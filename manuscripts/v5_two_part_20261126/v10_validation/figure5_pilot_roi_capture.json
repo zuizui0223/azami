@@ -1,0 +1,27 @@
+{
+  "assessable_heads": 24,
+  "sampled_heads": 56,
+  "total_interior_roi_pixels": 23063,
+  "original": {
+    "head_equal_median": 1.0,
+    "head_equal_q25": 0.9805468849534973,
+    "head_equal_q75": 1.0,
+    "head_equal_mean": 0.9257262384151513,
+    "covered_interior_pixels": 22313,
+    "pooled_pixel_fraction": 0.9674803798291636,
+    "zero_coverage_heads": 0,
+    "coverage_over_half_heads": 23,
+    "coverage_at_least_half_heads": 23
+  },
+  "mirror": {
+    "head_equal_median": 1.0,
+    "head_equal_q25": 0.9805468849534973,
+    "head_equal_q75": 1.0,
+    "head_equal_mean": 0.9257262384151513,
+    "covered_interior_pixels": 22313,
+    "pooled_pixel_fraction": 0.9674803798291636,
+    "zero_coverage_heads": 0,
+    "coverage_over_half_heads": 23,
+    "coverage_at_least_half_heads": 23
+  }
+}

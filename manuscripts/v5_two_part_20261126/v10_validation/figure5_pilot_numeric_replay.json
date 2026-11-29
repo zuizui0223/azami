@@ -1,0 +1,12 @@
+{
+  "sampled_observations": 12,
+  "sampled_photos": 24,
+  "sampled_heads": 56,
+  "retrieved_photos": 24,
+  "replayed_heads": 56,
+  "heads_matching_within_1e_6": 56,
+  "max_abs_head_difference": 7.105427357601002e-15,
+  "max_abs_flip_delta_difference": 0.0,
+  "replayed_observations": 12,
+  "max_abs_observation_median_difference": 3.552713678800501e-15
+}

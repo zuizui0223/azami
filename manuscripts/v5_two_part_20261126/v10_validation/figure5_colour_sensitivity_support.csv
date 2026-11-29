@@ -1,0 +1,17 @@
+panel,group,original_chroma_stratum,original_observations,original_pairs,original_usable_heads,excluded_heads,observations_any_excluded,observations_lost_all_heads,additional_observations_lost_empty_opposite_arm,retained_observations,retained_pairs,changed_observation_median_on_retained,retained_usable_heads
+5a,native,all,2645,338,9056,2778,1252,306,53,2286,312,896,6149
+5a,native,at_or_above_native_q70,821,213,2501,518,274,54,15,752,199,206,1941
+5a,native,below_native_q30,753,214,2524,715,329,112,15,626,188,205,1779
+5a,native,native_q30_to_below_q70,1071,261,4031,1545,649,140,23,908,242,485,2429
+5a,introduced,all,7180,338,22726,7498,3378,1007,639,5534,312,2064,13710
+5a,introduced,at_or_above_native_q70,2718,250,7744,1665,918,186,319,2213,233,625,5338
+5a,introduced,below_native_q30,1945,251,6049,2061,879,357,126,1462,223,459,3700
+5a,introduced,native_q30_to_below_q70,2517,270,8933,3772,1581,464,194,1859,241,980,4672
+5b,analogous,all,2188,146,7715,2462,1045,241,81,1866,125,755,5035
+5b,analogous,at_or_above_native_q70,736,109,2207,352,192,25,34,677,96,160,1763
+5b,analogous,below_native_q30,605,103,2214,662,280,92,22,491,89,176,1490
+5b,analogous,native_q30_to_below_q70,847,115,3294,1448,573,124,25,698,96,419,1782
+5b,novel,all,2071,146,7802,2576,1058,243,228,1600,125,708,4531
+5b,novel,at_or_above_native_q70,709,101,2309,423,229,26,74,609,92,179,1670
+5b,novel,below_native_q30,552,78,2162,766,283,108,62,382,71,155,1174
+5b,novel,native_q30_to_below_q70,810,114,3331,1387,546,109,92,609,95,374,1687

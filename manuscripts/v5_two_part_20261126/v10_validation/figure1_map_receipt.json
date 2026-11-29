@@ -1,0 +1,25 @@
+{
+  "grid_degrees": 5,
+  "minimum_records": 5,
+  "native_validation_rows": 237,
+  "cohorts": {
+    "a": {
+      "total": 153843,
+      "cells": 295,
+      "shown_cells": 237,
+      "shown_records": 153738,
+      "suppressed_cells": 58,
+      "suppressed_records": 105,
+      "largest_cell": 12290
+    },
+    "b": {
+      "total": 144178,
+      "cells": 351,
+      "shown_cells": 267,
+      "shown_records": 144002,
+      "suppressed_cells": 84,
+      "suppressed_records": 176,
+      "largest_cell": 9422
+    }
+  }
+}

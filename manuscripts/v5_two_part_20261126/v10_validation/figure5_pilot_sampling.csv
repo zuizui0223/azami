@@ -1,0 +1,13 @@
+panel,group,stratum,n_stratum
+5a,introduced,0,1945
+5a,introduced,1,2517
+5a,introduced,2,2718
+5a,native,0,753
+5a,native,1,1071
+5a,native,2,821
+5b,analogous,0,605
+5b,analogous,1,847
+5b,analogous,2,736
+5b,novel,0,552
+5b,novel,1,810
+5b,novel,2,709

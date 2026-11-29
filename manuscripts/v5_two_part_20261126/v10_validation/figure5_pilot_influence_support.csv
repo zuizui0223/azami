@@ -1,0 +1,5 @@
+panel,group,original_records,total_pairs,replaced_observations,affected_pairs,mean_signed_cstar_change,median_signed_cstar_change,largest_absolute_cstar_change
+5a,native,2645,338,0,0,,,
+5a,introduced,7180,338,0,0,,,
+5b,analogous,2188,146,0,0,,,
+5b,novel,2071,146,1,1,6.284879684448242,6.284879684448242,6.284879684448242

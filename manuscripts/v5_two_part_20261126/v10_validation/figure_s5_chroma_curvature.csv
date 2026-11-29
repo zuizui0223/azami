@@ -1,0 +1,7 @@
+figure5_panel,model,matched_pairs,observations,quadratic_coefficient
+5a,all_original,338,9825,0.1416589890296687
+5a,retained_original,312,7820,0.1798668902318269
+5a,retained_reaggregated,312,7820,0.190052747313826
+5b,all_original,146,4259,-0.1654946202134229
+5b,retained_original,125,3466,-0.1278795835538843
+5b,retained_reaggregated,125,3466,-0.1287635028027218

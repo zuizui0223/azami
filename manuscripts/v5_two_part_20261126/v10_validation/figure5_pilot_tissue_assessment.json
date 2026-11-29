@@ -1,0 +1,149 @@
+{
+  "n_sampled_observations": 12,
+  "n_source_photos": 24,
+  "n_heads": 56,
+  "n_assessable_heads": 24,
+  "head_failure_reason": {
+    "pappus": 10,
+    "indeterminate_target_or_clipped": 7,
+    "closed_senescent_bracts": 9,
+    "blur_low_resolution": 6
+  },
+  "median_manual_minus_automated_paired_heads": 7.3443717956543,
+  "median_abs_difference_paired_heads": 8.068062782287601,
+  "observations_by_group": {
+    "5a_introduced": {
+      "obs": 3,
+      "heads": 21,
+      "assessed_heads": 11,
+      "assessed_obs": 3,
+      "complete": 0,
+      "partial": 3,
+      "none": 0,
+      "median_manual_minus_full_frozen": 34.72712326049805,
+      "median_manual_minus_same_heads_frozen": 5.79255294799804,
+      "median_abs_manual_minus_full_frozen": 34.72712326049805,
+      "mean_manual_minus_full_frozen": 25.356364568074543
+    },
+    "5a_native": {
+      "obs": 3,
+      "heads": 14,
+      "assessed_heads": 5,
+      "assessed_obs": 3,
+      "complete": 0,
+      "partial": 3,
+      "none": 0,
+      "median_manual_minus_full_frozen": 25.571231842041016,
+      "median_manual_minus_same_heads_frozen": 24.919628143310547,
+      "median_abs_manual_minus_full_frozen": 25.571231842041016,
+      "mean_manual_minus_full_frozen": 22.656243960062664
+    },
+    "5b_analogous": {
+      "obs": 3,
+      "heads": 9,
+      "assessed_heads": 4,
+      "assessed_obs": 2,
+      "complete": 0,
+      "partial": 2,
+      "none": 1,
+      "median_manual_minus_full_frozen": 36.39996099472046,
+      "median_manual_minus_same_heads_frozen": 27.092510223388672,
+      "median_abs_manual_minus_full_frozen": 36.39996099472046,
+      "mean_manual_minus_full_frozen": 36.39996099472046
+    },
+    "5b_novel": {
+      "obs": 3,
+      "heads": 12,
+      "assessed_heads": 4,
+      "assessed_obs": 2,
+      "complete": 1,
+      "partial": 1,
+      "none": 1,
+      "median_manual_minus_full_frozen": 10.133469104766846,
+      "median_manual_minus_same_heads_frozen": 6.521109580993652,
+      "median_abs_manual_minus_full_frozen": 10.133469104766846,
+      "mean_manual_minus_full_frozen": 10.133469104766846
+    }
+  },
+  "coverage": {
+    "obs": 12,
+    "heads": 56,
+    "assessed_heads": 24,
+    "assessed_obs": 10,
+    "complete": 1,
+    "partial": 9,
+    "none": 2,
+    "median_manual_minus_full_frozen": 30.14917755126953,
+    "median_manual_minus_same_heads_frozen": 9.58371353149414,
+    "median_abs_manual_minus_full_frozen": 30.14917755126953,
+    "mean_manual_minus_full_frozen": 23.710468578338624
+  },
+  "obs_no_corolla_all_explicit_buds_or_pappus": 1,
+  "observations_by_coverage": {
+    "complete": {
+      "obs": 1,
+      "heads": 2,
+      "assessed_heads": 2,
+      "assessed_obs": 1,
+      "complete": 1,
+      "partial": 0,
+      "none": 0,
+      "median_manual_minus_full_frozen": 6.284879684448242,
+      "median_manual_minus_same_heads_frozen": 6.284879684448242,
+      "median_abs_manual_minus_full_frozen": 6.284879684448242,
+      "mean_manual_minus_full_frozen": 6.284879684448242
+    },
+    "none": {
+      "obs": 2,
+      "heads": 7,
+      "assessed_heads": 0,
+      "assessed_obs": 0,
+      "complete": 0,
+      "partial": 0,
+      "none": 2,
+      "median_manual_minus_full_frozen": null,
+      "median_manual_minus_same_heads_frozen": null,
+      "median_abs_manual_minus_full_frozen": null,
+      "mean_manual_minus_full_frozen": null
+    },
+    "partial": {
+      "obs": 9,
+      "heads": 47,
+      "assessed_heads": 22,
+      "assessed_obs": 9,
+      "complete": 0,
+      "partial": 9,
+      "none": 0,
+      "median_manual_minus_full_frozen": 34.72712326049805,
+      "median_manual_minus_same_heads_frozen": 12.410087585449219,
+      "median_abs_manual_minus_full_frozen": 34.72712326049805,
+      "mean_manual_minus_full_frozen": 25.64664512210422
+    }
+  },
+  "panel_contrasts": {
+    "5a_any": {
+      "n_reference": 3,
+      "n_comparison": 3,
+      "mean_resid_comparison_minus_reference": 2.700120608011879
+    },
+    "5a_complete": {
+      "n_reference": 0,
+      "n_comparison": 0,
+      "mean_resid_comparison_minus_reference": null
+    },
+    "5b_any": {
+      "n_reference": 2,
+      "n_comparison": 2,
+      "mean_resid_comparison_minus_reference": -26.266491889953613
+    },
+    "5b_complete": {
+      "n_reference": 0,
+      "n_comparison": 1,
+      "mean_resid_comparison_minus_reference": null
+    }
+  },
+  "erosion": {
+    "heads_with_pixels_after_erosion": 24,
+    "median_abs_shift_within_these_heads": 0.5842895507812536
+  }
+}
