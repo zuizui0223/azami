@@ -88,6 +88,16 @@ def run_species(sp,frame,out):
             mean=w@v[k,j2];var=w@((v[k,j2]-mean)**2)
             out["phenotypes"].append(dict(**meta,range=RANGES[j],trait=trait,mean=mean,
                  sd=np.sqrt(var),q05=q[0],q10=q[1],median=q[2],q90=q[3],q95=q[4]))
+            # Figure-only export: same matched cells, weights, native scale and grid.
+            # No model, cohort, threshold or inference change. Release aggregate only.
+            if trait == "chroma":
+                bw = .25 * scale[j2]
+                vals = v[k,j2]
+                for value in curve_grid(qq,j2):
+                    kernel = np.exp(-.5*((vals-value)/bw)**2)/(np.sqrt(2*np.pi)*bw)
+                    out["marginal_density"].append(dict(**meta,range=RANGES[j],trait=trait,
+                        value=float(value),density=float(w@kernel),bandwidth=float(bw),
+                        cells=len(ids),records=int(k.sum())))
     reason="limited_support"
     beta=cov=None;df=None
     if len(l)>=MIN_PAIRS and min(n,m)>=MIN_REGIONS:
@@ -133,7 +143,7 @@ def main():
     measured=load_three_axis(ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[c for c in measured if c!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
     assert set(wild.taxon_name.unique())==set(SPECIES)
-    out={k:[] for k in ("cohort","climate","balance","phenotypes","coefficients","curves")}
+    out={k:[] for k in ("cohort","climate","balance","phenotypes","coefficients","curves","marginal_density")}
     for sp,frame in wild.groupby("taxon_name"):
         run_species(sp,frame.dropna(subset=list(AXES)),out)
     d=pd.DataFrame(out["coefficients"])
