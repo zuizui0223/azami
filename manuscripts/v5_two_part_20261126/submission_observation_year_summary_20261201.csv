@@ -1,0 +1,14 @@
+cohort,records,dated,date_missing_or_unparsed,first_observation_year,last_observation_year,year_p05,median_observation_year,year_p95,unique_years
+part1_native_before_trait_climate_screen,313350,312918,432,1899,2026,2018,2023,2026,61
+part2_focal_before_observer_cell_dedup,297622,297261,361,1899,2026,2019,2023,2026,50
+part2_observer_cell_deduplicated_before_climate,144178,143906,272,1899,2026,2018,2023,2026,45
+part1_native_complete_five_climate_three_trait,157822,157822,0,1899,2026,2018,2023,2026,58
+part1_eligible_1degree,153843,153843,0,1899,2026,2018,2023,2026,58
+part1_eligible_5degree,132998,132998,0,1899,2026,2018,2023,2026,54
+part2_focal_complete_climate,144178,143906,272,1899,2026,2018,2023,2026,45
+part2_focal_complete_climate_and_traits,79421,79421,0,1899,2026,2018,2022,2025,43
+Cirsium arvense_native_complete,18505,18505,0,1899,2026,2019,2023,2025,29
+Cirsium arvense_introduced_complete,22269,22269,0,1982,2026,2018,2022,2025,32
+Cirsium vulgare_native_complete,13115,13115,0,1989,2026,2019,2023,2025,30
+Cirsium vulgare_introduced_complete,25532,25532,0,1970,2026,2018,2022,2025,34
+part1_part2_union_complete_sources,270380,270108,272,1899,2026,2018,2023,2026,59
