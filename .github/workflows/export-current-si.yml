@@ -1,0 +1,27 @@
+name: Export current supporting information files
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-current-si.yml'
+      - 'manuscripts/v5_two_part_20261126/export_current_si.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble public tracked SI sources and verify links
+        run: python manuscripts/v5_two_part_20261126/export_current_si.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-v13-1-si-repository-snapshot
+          path: work/si_export/
+          if-no-files-found: error
