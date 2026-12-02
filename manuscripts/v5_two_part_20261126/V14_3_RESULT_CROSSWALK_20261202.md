@@ -1,0 +1,42 @@
+# V14.3 manuscript / reproducibility crosswalk — 2026-12-02
+
+**Current manuscript version: V14.3, two parts and four results.** The author working Word document is `Azami_V14_3_GEB_two_parts_four_results.docx` (2026-12-02). This crosswalk synchronizes the scientific result ordering and the already archived aggregate evidence; it is not a public manuscript release, an anonymous-review bundle, or a declaration of submission readiness. Historical V13 documents remain unchanged. V14.3 does not reopen the V13.2 scientific result lock.
+
+## Main-text result order
+
+| Part / result / figure | Claim and frozen aggregate estimates | Controlling evidence |
+|---|---|---|
+| I / 1 / Fig. 2 | Climate-associated three-trait resemblance. Within-taxon excess distance reduction 0.084 / 0.238 at 1° / 5° (Holm P=.004 / .004); among-taxon 0.031 / 0.065 (Holm P=.076 / .012). | [Within](../../analysis/v5/results/native_seasonality/v5_within_analogue_seasonal.csv), [among](../../analysis/v5/results/native_seasonality/v5_cross_analogue_seasonal.csv), [matched three-axis sensitivity](../../analysis/v5/results/native_seasonality/RESULTS_JA.md) |
+| I / 2 / Fig. 3 | **Annual precipitation and precipitation seasonality correspond to distinct trait variation.** Annual rain → more downward image-referenced angle: standardized beta 0.117 [0.015,0.220] / 0.183 [0.022,0.339]. Precipitation seasonality → photographic chroma: 0.206 [0.067,0.348] / 0.226 [0.046,0.375] at 1° / 5°. | [All signed coefficients](../../analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv), rows sample=all_cells, scale=within_pair; [collinearity](../../analysis/v5/results/native_seasonality/v5_seasonal_collinearity.csv); [model](../../analysis/v5/signed_pairs.py) |
+| II / 3 / Fig. 4 | Native trait space shares the majority of the novel-climate volume in both focal species. C. arvense 98.3% [93.4,99.1]%; C. vulgare 81.5% [73.1,92.0]%. Raw occupied climatic volume ratio 0.912 [0.494,1.708] and 2.158 [1.073,3.466]. 97.5% geographic-block intervals. | [Trait intervals](part2_direct_trait_hypervolume_intervals_20261201.csv), [climate A](PART2_DIRECT_ARVENSE_CLIMATE_RESULTS_20261201.md), [climate V](PART2_DIRECT_VULGARE_CLIMATE_RESULTS_20261201.md) |
+| II / 4 / Fig. 5 | Chroma redistribution: matched-range C. vulgare central 80% width +4.993 C*, +14.47% [97.5% interval +0.115,+10.981 C*]; no width support for C. arvense. Lowest native quintile in analogous vs novel introduced cells: 18.44→11.35% (Holm P=.0234375) and 20.26→10.87% (Holm P=.0068359375). | [Marginal endpoints](part2_direct_marginal_20261201.csv), [current inference status](CURRENT_INTEGRATION_STATUS_20261201.md), [integrated scientific SI](V13_2_SUPPORTING_INFORMATION.md) |
+
+Result 2 is a **main-text biological result**, not a supplementary result. Its statistical basis remains exploratory signed geographical contrasts with pointwise 95% taxon-bootstrap intervals, not multiplicity-adjusted confirmation or independent replication between grains. The cross-taxon within-pair-centred estimand is not an individual reaction norm, a species-mean slope, or a pure within-species regression. Annual rain is not flowering-day exposure; photographic orientation is relative to image vertical; chroma is not calibrated pigment concentration. Retain the full 30 all-cell within-pair coefficients across grains, the other archived specifications, and all null/sensitivity results. No new inference is added by this crosswalk. Do not equate trait-space sharing or frequency redistribution with demonstrated selection on standing genetic variation.
+
+## Cohort and period
+
+Part I source 157,822 screened native records / 242 taxon names; eligible 63 taxa and 7,117 taxon-cells at 1°, 31 taxa and 814 taxon-cells at 5°. Part II 144,178 deduplicated complete-climate records, 79,421 complete-three-trait records. Cohorts overlap. Reported observation years 1899–2026, median 2023, 5th–95th percentile 2018–2026; metadata years, not authenticated historical capture dates. Climate normals 1981–2010. [Observation-year audit](SUBMISSION_OBSERVATION_YEAR_RESULTS_20261201.md).
+
+## Reproduction status checked 2026-12-02
+
+Scientific reference commit: `00f0c29b1d8496701ad6168cfa6e130fdaeb0efb`.
+Reproduction branch before this crosswalk: `813bea0eccf9ef8f8f275a0c49ec657d2ef41450`.
+
+[Authenticated-input archive/replay run 46831457051](https://github.com/zuizui0223/azami/actions/runs/46831457051): job metadata verifies **part1, marginal, hypervolume, curves all completed successfully**, including comparisons with the frozen results and sealing steps. The following four encrypted Actions artifacts exist and are not expired at this checkpoint. The final archive job in that run failed; its receipt was skipped. The separate repair code exists but its execution and remote-byte receipt have not been independently verified here.
+
+| Replay component | Scope | Encrypted artifact |
+|---|---|---:|
+| Part I | Original seven tables (240 rows), original rarefaction, permutations, taxon bootstrap and collinearity | 15580092824 |
+| Part II marginal | Four direct marginal endpoints | 15580871890 |
+| Part II hypervolume | Four original primary point-estimate comparisons; archived 796 bootstrap draws are a separate audit, not a fresh bootstrap replay here | 15580247850 |
+| Part II curves | Frozen conditional fits, distinct estimands and archived uncertainty | 15580117811 |
+
+See `analysis/v5/v143_part1_replay_audit.py`, `v143_part2_marginal_replay.py`, `v143_hv_replay_audit.py`, `v143_curve_replay.py`. The initial archive failure and repair script are preserved. Do not claim permanent storage until `PRIVATE_DRAFT_CIPHERTEXT_VERIFIED` receipt and all remote asset digests are checked. Successful processed-input replay does not independently validate biological measurement accuracy, the original image labels, geographic sampling, climate extraction, all hypervolume bootstraps, or licensing.
+
+## Submission / publication gates
+
+- The repository is public; do not upload the author-only manuscript, full working bundle, raw or row-level processed data, encryption keys, or unapproved reviewer-access material here. This crosswalk contains aggregate numbers already in the repository, not unpublished record-level inputs.
+- V14.3 Word and integrated SI remain author working documents; only the numerical / manuscript-section crosswalk is synchronized here. Actual binary/SI layout, exact caption version and full package have not been copied or audited in this checkpoint.
+- Preserve the original failed archive job and the repair path. Keep public redistribution rights and anonymized durable reviewer access explicitly pending. Do not publish an existing draft or submit to a journal without author approval.
+- See [GEB submission preflight](GEB_SUBMISSION_PREFLIGHT_20261201.md). Result 2's main-text priority is a manuscript organization decision, not evidence of a new significance test.
+

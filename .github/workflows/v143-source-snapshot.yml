@@ -1,0 +1,58 @@
+name: Export pinned V14.3 public source snapshot
+on:
+  push:
+    branches: [release/v14-3-reproducibility-20261202]
+    paths: ['.github/workflows/v143-source-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 00f0c29b1d8496701ad6168cfa6e130fdaeb0efb
+          persist-credentials: false
+      - name: Export existing tracked analysis source only
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import ast, hashlib, json, subprocess, shutil
+          ROOT=Path.cwd()
+          OUT=ROOT/"work"/"v143_code_export"
+          SNAP=OUT/"source_snapshot"
+          BASE="00f0c29b1d8496701ad6168cfa6e130fdaeb0efb"
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==BASE
+          tracked=subprocess.check_output(["git","ls-files","-z"]).decode().split("\0")
+          prefixes=("analysis/","legacy/","tests/","src/","scripts/","manuscripts/")
+          suffixes={".py",".r"}
+          explicit={"LICENSE","pyproject.toml","analysis/v4/environment_source_metadata.json",
+          "legacy/v3/reproducibility/frozen-numerical-rebuild-requirements.txt",
+          "legacy/v3/reproducibility/requirements-current.txt"}
+          files=[p for p in tracked if p and ((p.startswith(prefixes) and Path(p).suffix.lower() in suffixes) or p in explicit)]
+          assert "analysis/v5/signed_pairs.py" in files
+          assert "analysis/v5/part2_direct_marginal.py" in files
+          assert "analysis/v5/part2_hypervolume_inference_full_budget.R" in files
+          manifest=[]; errors=[]
+          for p in sorted(files):
+              f=ROOT/p
+              if not f.is_file() or f.is_symlink(): raise ValueError("unexpected source path")
+              raw=f.read_bytes()
+              if raw.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                  raise ValueError("LFS pointer in selected source: "+p)
+              if f.suffix==".py":
+                  try: ast.parse(raw,filename=p)
+                  except (SyntaxError,UnicodeError) as e: errors.append({"file":p,"error":str(e)})
+              dest=SNAP/p; dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+              manifest.append({"path":p,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)})
+          OUT.mkdir(parents=True,exist_ok=True)
+          (OUT/"SOURCE_MANIFEST.json").write_text(json.dumps({"base_commit":BASE,"files":manifest,"python_parse_errors":errors,"scope":"Selected tracked source code and explicit metadata only; no record-level inputs, images, encrypted archives, workflows or credentials. Historical scripts included; not a clean-environment run."},indent=2)+"\n")
+          print("Exported",len(manifest),"source/config files; Python parse errors",len(errors))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-v143-pinned-source-only
+          path: work/v143_code_export/
+          if-no-files-found: error
+          retention-days: 7
