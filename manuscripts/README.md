@@ -1,17 +1,31 @@
-# Manuscripts — one current GEB working paper
+# Manuscripts | V14.3 working paper
 
-**Current manuscript:** [`v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md`](v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md), merged to `main` via [PR #159](https://github.com/zuizui0223/azami/pull/159) at `e2229a2`. This is a working paper, not a submitted article. The dated folder name commemorates the original S1/S2 scientific freeze; the working article **also** includes the distinct exploratory H3c result added later.
+**Current author manuscript (2026-12-02):** *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles* (V14.3; GEB Research Article candidate). The current Word manuscript and formatted integrated SI are author working documents outside public Git. This directory preserves numerical evidence and version provenance, not a submitted article.
+
+Start with the [V14.3 result crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md), synchronized in [PR #175](https://github.com/zuizui0223/azami/pull/175). V13.2 is the scientific result freeze; V14.3 is the current manuscript organization.
+
+| Part | Main-text result | Figure |
+| --- | --- | --- |
+| I — Native ranges | 1. Climatic resemblance and multi-trait similarity | 2 |
+| I — Native ranges | 2. Annual precipitation–head angle and precipitation seasonality–chroma associations | 3 |
+| II — Native/introduced ranges | 3. Climatic occupancy and shared native trait space | 4 |
+| II — Native/introduced ranges | 4. Chroma distribution and frequency redistribution | 5 |
+
+Result 2 is a main-text result with exploratory signed geographical contrasts and pointwise intervals. The V14.3 crosswalk controls the interpretation of all four results, including the superseded cross-range curvature uncertainty.
+
+## Evidence and submission
 
 | Need | Document |
 | --- | --- |
-| Results 3.1, 3.2 and 3.3, methods and discussion | [Main text](v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md) |
-| Editable anonymous working text | [Blinded main text](v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE_BLINDED.md) |
-| What is proved and what is not | [Claim ledger](v4_s1_s2_frozen_20261025/CLAIM_LEDGER_AND_SUBMISSION_GATES.md) |
-| Exact cohorts, pending metadata and journal checklist | [Submission checklist](v4_s1_s2_frozen_20261025/GEB_SUBMISSION_CHECKLIST.md) |
-| Figures 1–5, source photography credit and licensing | [Figures](v4_s1_s2_frozen_20261025/figures/) · [photo-credit manifest](v4_s1_s2_frozen_20261025/FIGURE1_PHOTO_CREDITS_20261030.json) |
-| Source-verifiable aggregates and builders | [Reproducibility candidate](v4_s1_s2_frozen_20261025/reproducibility_v4/) · [runbook](../docs/REPRODUCIBILITY_AND_SUBMISSION_RUNBOOK.md) |
-| Original scope lock and older outline | [Scope lock](v4_s1_s2_frozen_20261025/SCOPE_LOCK_20261025_JA.md) · [working three-part outline](v4_s1_s2_frozen_20261025/GEB_THREE_PART_STRUCTURE_JA.md) |
+| Current claim boundaries, coefficients, cohort counts and reproducibility | [V14.3 crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Scientific SI (V13.2; not the formatted V14.3 SI) | [Integrated scientific SI](v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) |
+| Earlier updated figure legends | [V13.1 figure legends](v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
+| Observation dates | [Verified year audit](v5_two_part_20261126/SUBMISSION_OBSERVATION_YEAR_RESULTS_20261201.md) |
+| Submission gates | [1 December preflight](v5_two_part_20261126/GEB_SUBMISSION_PREFLIGHT_20261201.md) and the updated V14.3 crosswalk |
+| Reproduction code and verified runs | [Analysis guide](../analysis/README.md) |
 
-**Interpretation:** 3.1 is the native-taxon precipitation–angle result; 3.2 is colour–radiation/elevation within the two species' separate ranges; 3.3 is greater joint trait resemblance in similar climates across taxa. The supplementary 28-pair trait covariance and niche breadth/centroid/KDE tests are **not** replacements for the current 3.3.
+The four processed-input replays succeeded. The author-only encrypted archive and receipt were verified in an unpublished draft. The data licence census is complete; redistribution rights, anonymous reviewer access, final archive and author approvals remain pending. No manuscript binary, unapproved data, encryption key, reviewer link or public V14.3 DOI is supplied here.
 
-The present Word/PDF/ZIP reviewer package is produced **outside version control** and is not final publication. No final anonymous reviewer data link or V4 DOI is claimed. See [repository map](../docs/REPOSITORY_MAP.md).
+## Historical versions
+
+The [October V4 article](v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md), [V4 claim ledger](v4_s1_s2_frozen_20261025/CLAIM_LEDGER_AND_SUBMISSION_GATES.md), [V4 submission checklist](v4_s1_s2_frozen_20261025/GEB_SUBMISSION_CHECKLIST.md), [V4 figures](v4_s1_s2_frozen_20261025/figures/) and [V4 reproducibility candidate](v4_s1_s2_frozen_20261025/reproducibility_v4/) remain available as historical evidence. They are not the current three- or four-result manuscript index. Preserve previous sample counts, correction families and provenance.
