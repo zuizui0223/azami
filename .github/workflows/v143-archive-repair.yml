@@ -1,0 +1,32 @@
+name: V14.3 encrypted draft storage repair
+on:
+  push:
+    branches: [release/v14-3-reproducibility-20261202]
+    paths: ['.github/workflows/v143-archive-repair.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v143-archive-draft-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore verified ciphertext and repair existing author-only draft by ID
+        run: python analysis/v5/v143_archive_draft_repair.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-private-archive-receipt
+          path: work/v143_archive_final_receipt/
+          if-no-files-found: error
+          retention-days: 90
