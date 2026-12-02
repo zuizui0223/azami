@@ -22,7 +22,7 @@ Part I source 157,822 screened native records / 242 taxon names; eligible 63 tax
 Scientific reference commit: `00f0c29b1d8496701ad6168cfa6e130fdaeb0efb`.
 Reproduction branch before this crosswalk: `813bea0eccf9ef8f8f275a0c49ec657d2ef41450`.
 
-[Authenticated-input archive/replay run 46831457051](https://github.com/zuizui0223/azami/actions/runs/46831457051): job metadata verifies **part1, marginal, hypervolume, curves all completed successfully**, including comparisons with the frozen results and sealing steps. The following four encrypted Actions artifacts exist and are not expired at this checkpoint. The final archive job in that run failed; its receipt was skipped. The separate repair code exists but its execution and remote-byte receipt have not been independently verified here.
+[Authenticated-input archive/replay run 46831457051](https://github.com/zuizui0223/azami/actions/runs/46831457051): job metadata verifies **part1, marginal, hypervolume, curves all completed successfully**, including comparisons with the frozen results and sealing steps. The following four encrypted Actions artifacts exist and are not expired at this checkpoint. The final archive job in that run failed; its receipt was skipped. This historical failure was subsequently repaired; see the verified durable author-only archive checkpoint below.
 
 | Replay component | Scope | Encrypted artifact |
 |---|---|---:|
@@ -31,12 +31,30 @@ Reproduction branch before this crosswalk: `813bea0eccf9ef8f8f275a0c49ec657d2ef4
 | Part II hypervolume | Four original primary point-estimate comparisons; archived 796 bootstrap draws are a separate audit, not a fresh bootstrap replay here | 15580247850 |
 | Part II curves | Frozen conditional fits, distinct estimands and archived uncertainty | 15580117811 |
 
-See `analysis/v5/v143_part1_replay_audit.py`, `v143_part2_marginal_replay.py`, `v143_hv_replay_audit.py`, `v143_curve_replay.py`. The initial archive failure and repair script are preserved. Do not claim permanent storage until `PRIVATE_DRAFT_CIPHERTEXT_VERIFIED` receipt and all remote asset digests are checked. Successful processed-input replay does not independently validate biological measurement accuracy, the original image labels, geographic sampling, climate extraction, all hypervolume bootstraps, or licensing.
+See `analysis/v5/v143_part1_replay_audit.py`, `v143_part2_marginal_replay.py`, `v143_hv_replay_audit.py`, `v143_curve_replay.py`. The initial archive failure and repair script are preserved. The subsequent repair and receipt have now been verified. Successful processed-input replay does not independently validate biological measurement accuracy, the original image labels, geographic sampling, climate extraction, all hypervolume bootstraps, or licensing.
+
+## Author-only archive and licence census checkpoint (2026-12-02)
+
+- [Repair run 46834832283](https://github.com/zuizui0223/azami/actions/runs/46834832283), job 143300598484, succeeded. The run logged `All five remote assets matched. Draft status confirmed.` Downloaded receipt artifact 15581857370: SHA-256 `9876bdbae5eaf245921e9ab005fe39ea15151b5cf9aae4b9407bfa84e1dc3f25`, verified against the artifact metadata; ZIP CRC checks passed. Its status is `PRIVATE_DRAFT_CIPHERTEXT_VERIFIED`; all four bundles report `AUTHENTICATED_ROUNDTRIP_VERIFIED` and publication approval false. The five asset IDs, names, byte sizes and SHA-256 digests in this receipt match current GitHub release metadata. Draft=true, published_at=null, all five assets uploaded. This verifies durable author-only GitHub storage beyond the transient Actions artifacts, not public or reviewer-accessible archival release. No encryption key, unapproved original record, manuscript binary, or archive download link is disclosed here. Independent decryption/key custody and repository continuity remain separate from the verified storage step.
+- [Licence census run 46814429537](https://github.com/zuizui0223/azami/actions/runs/46814429537), job 143232391836, succeeded. Downloaded count-only artifact 15572921015: SHA-256 `ad7c647a053aa081e82a2ee9ecce1e1465b9a8e12fd65d1034ce2796e1f8e8f1` verified against metadata; ZIP CRC checks passed. All licence columns and photo attribution column were present in the authenticated historical source metadata. Aggregate counts only:
+
+| Census cohort | Unit | Total | CC0 + CC BY | CC BY-NC | Missing/unspecified | Other recorded CC variants |
+|---|---|---:|---:|---:|---:|---:|
+| Full source | Observation | 665115 | 98342 | 416259 | 138247 | 12267 |
+| Full source | Photo | 1122854 | 142189 | 711725 | 236681 | 32259 |
+| Native before trait screen | Observation | 313350 | 49987 | 199993 | 58443 | 4927 |
+| Native before trait screen | Photo | 534186 | 73790 | 345414 | 101824 | 13158 |
+| Focal before observer deduplication | Observation | 297622 | 49301 | 185613 | 57494 | 5214 |
+| Focal before observer deduplication | Photo | 466629 | 63093 | 298350 | 91822 | 13364 |
+| Focal after observer deduplication | Observation | 144178 | 11078 | 91968 | 39460 | 1672 |
+| Focal after observer deduplication | Photo | 224130 | 16872 | 143031 | 60114 | 4113 |
+
+The rows sum to their respective cohort totals; the cohorts overlap and must not be summed. This census describes historical source and pre-trait-screen licence strings, not present-day permission or the final trait cohorts. Separate observation and photo rights; attribution present does not grant redistribution rights; missing/unspecified is not cleared. Recorded CC variants are not blanket permission for every planned use. No release authorization follows from these counts. Keep all record-level and processed row-level inputs in the author-only archive pending a defensible rights determination and approved access route. Do not alter the frozen analyses or samples merely to enable public release. A separate public candidate package, if proposed, must distinguish aggregate/code evidence, rights-cleared source materials, derived measurements and restricted content, and document any resulting coverage differences without replacing the manuscript results.
 
 ## Submission / publication gates
 
 - The repository is public; do not upload the author-only manuscript, full working bundle, raw or row-level processed data, encryption keys, or unapproved reviewer-access material here. This crosswalk contains aggregate numbers already in the repository, not unpublished record-level inputs.
 - V14.3 Word and integrated SI remain author working documents; only the numerical / manuscript-section crosswalk is synchronized here. Actual binary/SI layout, exact caption version and full package have not been copied or audited in this checkpoint.
-- Preserve the original failed archive job and the repair path. Keep public redistribution rights and anonymized durable reviewer access explicitly pending. Do not publish an existing draft or submit to a journal without author approval.
+- Preserve the original failed archive job and the repair path. The author-only archive storage gate is verified; keep public redistribution rights and anonymized durable reviewer access explicitly pending. Do not publish an existing draft or submit to a journal without author approval.
 - See [GEB submission preflight](GEB_SUBMISSION_PREFLIGHT_20261201.md). Result 2's main-text priority is a manuscript organization decision, not evidence of a new significance test.
 
