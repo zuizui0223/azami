@@ -37,6 +37,61 @@ For inference, use the existing 338 climate-matched native/introduced pairs (13/
 
 Prior continuous conditional curvature: +0.175251 for novel versus analogous angle, Holm-24 P=0.07299805; neither this nor hypervolume geometry alone establishes different marginal distributions. The new explicit distributional comparison is intended to resolve that question under the existing sampling/matching assumptions.
 
-## Execution status
+## 5. Verified follow-up results (2026-12-03)
 
-[Follow-up workflow](../../.github/workflows/v143-supervisor-followup.yml) and [first run 46993329186](https://github.com/zuizui0223/azami/actions/runs/46993329186). Do not replace the scientific result lock until complete outputs are retrieved, checked and interpreted. No raw/private records are exported. This document records the analysis and revision plan; results are to be appended only after execution.
+[Run 46993329186](https://github.com/zuizui0223/azami/actions/runs/46993329186), commit `22baf85ddb56c679bafb7cad24b016b2e9db485b`: both jobs completed successfully. Downloaded aggregate ZIPs matched GitHub SHA-256 and passed ZIP CRC checks. No raw inputs retrieved into this conversation. Source-level re-estimation occurred in the authenticated runner. The original V14.3 claims and numerical inputs have not been changed.
+
+### Part I: identical analysis units; no consistent gain from using observation-month rain
+
+Artifact 15665067887, SHA-256 `f13ff8e978671c9b44040d668d09fd9ebd318fc5017d4731cc8cf375b7f70728`, 17,552 bytes. 222 coefficient rows, 52 fit-contrast rows. Full-cohort 30 coefficients and pointwise intervals exactly reproduced within the fixed numerical tolerance before evaluating alternatives. WorldClim monthly support: 157,821 of 157,822 records; all 242 taxa, all originally eligible taxon-cell units, all 24 draws and annual-based taxon pair draws retained (2,582/1,380 taxon-pair-by-rarefaction units). 1°: 153,842 contributing records; 5°: 132,997.
+
+| Fixed common-cohort rainfall predictor | Angle beta at 1° [pointwise 95%] | Angle beta at 5° [pointwise 95%] | Rain partial R² 1° / 5° |
+| --- | --- | --- | --- |
+| CHELSA annual | .117080 [.015474,.220216] | .182875 [.021658,.339272] | .004917 / .010666 |
+| WorldClim annual sum | .077454 [−.062231,.217650] | .102136 [.001673,.309955] | .001710 / .003094 |
+| WorldClim observation month | .070890 [−.084616,.227587] | .121468 [−.048848,.294779] | .001694 / .008351 |
+| WorldClim observation + preceding month | .074013 [−.080762,.234611] | .159577 [.001812,.341413] | .001687 / .012433 |
+
+At 1°, both monthly alternatives have nearly identical partial R² to WorldClim annual rain (differences −.000016 and −.000023). At 5°, the corresponding differences are +.005257 [−.019280,.045768] and +.009338 [−.013348,.044895]. Against CHELSA annual, the 5° two-month difference is +.001767 [−.018780,.028725]. All paired partial-R² and total-R² contrast intervals for angle include zero. The comparison is conditional on common support and fixed annual climate-based pair selection; model fit is not spatially held-out predictive performance. Annual versus monthly predictors are not interchangeable and cross-product contrasts are subject to different normal periods/resolution. Do not interpret non-support as equivalence. **Retain annual CHELSA as the manuscript main analysis; report the full monthly sensitivity.**
+
+### Part I: seasonal precipitation and chroma
+
+| Common-cohort model | BIO15 beta 1° [pointwise 95%] | BIO15 beta 5° [pointwise 95%] |
+| --- | --- | --- |
+| WorldClim annual + original four other CHELSA axes | .204881 [.065776,.345772] | .228456 [.037590,.375864] |
+| Also adjust observation + preceding month rain | .204970 [.064797,.350144] | .214057 [.026443,.353655] |
+| Also adjust driest-quarter rain | .239127 [.021097,.427867] | .248984 [−.209773,.449389] |
+
+Adding the two-month measure changes BIO15 beta by +.000090 [−.024772,.021362] at 1° and −.014398 [−.060867,.009697] at 5°. Adding dry-quarter rain changes beta by +.034247 [−.074404,.123274] and +.020528 [−.297156,.099663], respectively. No supported attenuation. The direct dry-quarter chroma coefficients are +.066378 [−.128688,.249227] / +.043814 [−.463598,.277564]. A two-month rain term is near zero at 1° but positive at 5° (+.142304 [.032897,.287041] in the joint annual model), not a consistent simple dry-month/high-chroma relationship. All pointwise post-result exploratory intervals; neither causal mediation nor proof of absence of drought effects. The seasonality association is not reducible to the tested precipitation proxies. Actual water balance, VPD, phenology and pigmentation remain unmeasured; do not claim a demonstrated drought mechanism.
+
+### Part II: observed orientation distributions (C. vulgare)
+
+Artifact 15666216469, SHA-256 `89da3c94dba4537839acdc4317472f466094304d56f15328df7214165d0251f9`, 18,185 bytes. 8 summary rows, 1,448 CDF rows, 16 tests. Verified CDF monotonicity, terminal probability one, exact mean/SD/tail differences, sum of both tail fractions, and both Holm families independently. Original cell counts, focal climate overlap and matching gates passed.
+
+| Group | 1° cells | Median angle (cell medians) | SD across cell medians | Central 80% width | Outer native quintile mass |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native | 1,113 | 62.44° | 26.09° | 62.14° | 39.98% |
+| Introduced all | 1,139 | 62.39° | 25.17° | 58.44° | 35.12% |
+| Introduced analogous | 931 | 62.20° | 24.43° | 55.97° | 33.51% |
+| Introduced novel | 190 | 63.14° | 28.93° | 67.30° | 42.63% |
+
+The outer tail cutpoints for cell medians are 42.364° and 81.121° from the contemporary native sample. New-climate cells show broader observed distribution, not a large median shift. These full-group summaries are descriptive.
+
+| Comparison / representation | SD reference → comparison | Difference [pointwise 95%] | Raw P | Holm-8 within representation | Holm-16 overall |
+| --- | --- | --- | ---: | ---: | ---: |
+| Native → introduced, 338 climate-matched pairs; cell medians | 25.872 → 24.051° | −1.821 [−9.558,6.916] | .690250 | 1 | 1 |
+| Same, equal-cell observation weights | 38.633 → 39.858° | +1.225 [−4.010,6.031] | .619500 | 1 | 1 |
+| Analogous → novel, 146 geographic pairs; cell medians | 23.909 → 29.009° | +5.100 [1.304,11.779] | .011108 | .088867 | .166626 |
+| Same, equal-cell observation weights | 37.389 → 41.284° | +3.895 [2.162,7.785] | .003418 | .027344 | .054688 |
+
+At the cell-median scale, geographically matched novel cells have +21.3% angle SD, while the equal-cell observation analysis has +10.4%. The primary cell-median analysis does not survive Holm-8; the observation-weighted sensitivity passes its own family but not Holm-16 across both representations. Matched mean differences (cell median / observation) are +1.980° / +2.428° across ranges and +2.511° / +2.412° within introduced climate groups; all adjusted P=1. The outer-tail mass increases by 8.22 pp / 7.53 pp within introduced matched comparisons (Holm-8 1 / .086304; Holm-16 1 / .172607). All four omnibus CDF-gap tests adjusted P=1. Therefore **angle variability broadening is a plausible exploratory pattern in novel climates, not confirmed by the overall family and not evidence of a general native–introduced orientation shift or a distinct mode of selection.** The high-angle set extension in the Gaussian hypervolume is compatible with this marginal pattern, not a density estimate.
+
+Suggested Results sentence: "In *C. vulgare*, the full native and introduced distributions of cell-median angle had similar medians (62.44° and 62.39°). Within the introduced range, geographically matched novel-climate cells had higher angle standard deviations than analogous-climate cells (29.01° versus 23.91°; unadjusted P=0.0111, Holm-8 P=0.0889). The increase was directionally consistent when observations were weighted equally by cell, but neither representation passed correction across the full 16-test family."
+
+## Revision disposition
+
+- Add the matched-support monthly rainfall sensitivity to Supporting Information, retain the V14.3 annual main result.
+- Add the seasonal water-stress discussion as a competing hypothesis, explicitly state non-support for the tested precipitation-only attenuation.
+- Adopt the paired-cell caption/label instructions above; actual Word/PPTX binary not yet changed.
+- Add the observed orientation distribution to Supporting Information, with the full tests (including null results), rather than converting the exploratory SD contrast to a new main finding.
+- The original manuscript and public-data approval remain unchanged. New analyses are post-feedback exploratory extensions, not independent confirmations. Keep both output ZIPs and receipts; GitHub Actions artifacts are time-limited. No record-level data or manuscript binary released.
