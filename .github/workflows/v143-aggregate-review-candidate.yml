@@ -1,0 +1,42 @@
+name: V14.3 aggregate evidence candidate
+
+on:
+  push:
+    branches: [docs/v143-aggregate-review-candidate-20261202]
+    paths:
+      - 'manuscripts/v5_two_part_20261126/v143_review_candidate/**'
+      - '.github/workflows/v143-aggregate-review-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact previously verified aggregate curve artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh api repos/${{ github.repository }}/actions/artifacts/15578811700/zip > work/v143_conditional_aggregate.zip
+      - name: Build and verify aggregate-only candidate
+        run: python manuscripts/v5_two_part_20261126/v143_review_candidate/build_candidate.py work/v143_conditional_aggregate.zip
+      - name: Upload candidate and separate author provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: v143-aggregate-review-candidate
+          path: |
+            work/v143_review_candidate/V14_3_aggregate_evidence_candidate.zip
+            work/v143_review_candidate/author_provenance.json
+          if-no-files-found: error
+          retention-days: 14

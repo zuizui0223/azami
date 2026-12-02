@@ -1,0 +1,115 @@
+{
+  "source_commit": "5dd4b62e5e8484e8951a7f5b92e6e85e4f094c3d",
+  "repository_files": [
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_cross_analogue_seasonal.csv",
+      "git_blob": "447510b18035ce2396bdfd58b41630ada7291c30",
+      "rows": 2,
+      "name": "r1_among_five.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_within_analogue_seasonal.csv",
+      "git_blob": "f07e460c5d843b69a4142fa296f2fa177106efe5",
+      "rows": 2,
+      "name": "r1_within_five.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_cross_analogue_matched3.csv",
+      "git_blob": "c78b6f1be9785eb8fcdaa2fd02cb384f00b79397",
+      "rows": 2,
+      "name": "r1_among_three.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_within_analogue_matched3.csv",
+      "git_blob": "3f955d45fdfeabc00e496528e78148e95486f2ff",
+      "rows": 2,
+      "name": "r1_within_three.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv",
+      "git_blob": "ad972a9deef827ae9ae21e8ed3e4b5c78a2a8d5b",
+      "rows": 120,
+      "name": "r2_all_coefficients_five.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_seasonal_collinearity.csv",
+      "git_blob": "6cb41c3ddb24ad113d86ae7744ab4fcb288fdd51",
+      "rows": 40,
+      "name": "r2_collinearity.csv"
+    },
+    {
+      "path": "analysis/v5/results/native_seasonality/v5_signed_pairs_matched3.csv",
+      "git_blob": "e919b8431c6f5c75fce16adb2ec70797a0f59a01",
+      "rows": 72,
+      "name": "r2_all_coefficients_three.csv"
+    },
+    {
+      "path": "analysis/v5/results/S2_full_range/niche.csv",
+      "git_blob": "96e87f8fd5cf26a16f302f72294a0f550c7a697d",
+      "rows": 6,
+      "name": "r3_climatic_occupancy.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/part2_direct_arvense_climate_interval_20261201.csv",
+      "git_blob": "90776ec93258420efad605084aad6c95b9d88b40",
+      "rows": 1,
+      "name": "r3_climate_volume_arvense.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/part2_direct_vulgare_climate_interval_20261201.csv",
+      "git_blob": "32537b90c90769360e407a384df44a4ecdf3a5b1",
+      "rows": 1,
+      "name": "r3_climate_volume_vulgare.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/part2_direct_trait_hypervolume_intervals_20261201.csv",
+      "git_blob": "ad11b19eb631682bb97f2d6d7a0a28a62eb43980",
+      "rows": 6,
+      "name": "r3_trait_volume_intervals.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/part2_direct_marginal_20261201.csv",
+      "git_blob": "32f158f70d414edc9fa31b113943c1d3518d5787",
+      "rows": 4,
+      "name": "r4_marginal_endpoints.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/submission_observation_year_summary_20261201.csv",
+      "git_blob": "7f8144213783032da3795d2503b567efa8dbf484",
+      "rows": 13,
+      "name": "observation_year_summary.csv"
+    },
+    {
+      "path": "manuscripts/v5_two_part_20261126/v10_validation/fig5a_jackknife_vs_original.csv",
+      "git_blob": "924deae289e6c036ca9c660cae9f10e3ee7b32c3",
+      "rows": 12,
+      "name": "r4_range_historical_vs_adopted.csv"
+    }
+  ],
+  "conditional_artifact": {
+    "id": 15578811700,
+    "sha256": "bfe2c0846eaab181a422be54f61e8cd269321ee58a520ae654d82abe911bd78a",
+    "tables": [
+      [
+        "range_coefficients.csv",
+        12
+      ],
+      [
+        "range_chroma_curves.csv",
+        202
+      ],
+      [
+        "range_fixed_contrasts.csv",
+        18
+      ],
+      [
+        "novelty_coefficients.csv",
+        24
+      ],
+      [
+        "novelty_curves.csv",
+        1212
+      ]
+    ]
+  }
+}
