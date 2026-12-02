@@ -299,9 +299,9 @@ def self_test():
             np.sqrt(np.average((z-np.average(z,weights=w))**2,weights=w)),qq[1]-qq[0]])
     obs=effects(p[0].mean(0),q[0].mean(0),p[1].mean(0),q[1].mean(0),grid)
     flips=paired_swaps(p,q,np.ones(2),np.array([[1,1],[-1,-1],[1,-1],[-1,1]]),grid)
-    np.testing.assert_allclose(flips[0],obs)
-    np.testing.assert_allclose(flips[1,:5],-obs[:5])
-    np.testing.assert_allclose(flips[1,5],obs[5])
+    np.testing.assert_allclose(flips[0],obs,atol=1e-12,rtol=1e-10)
+    np.testing.assert_allclose(flips[1,:5],-obs[:5],atol=1e-12,rtol=1e-10)
+    np.testing.assert_allclose(flips[1,5],obs[5],atol=1e-12,rtol=1e-10)
     print("Unified distribution synthetic tests passed.",flush=True)
 
 
