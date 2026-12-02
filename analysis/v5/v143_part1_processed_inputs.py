@@ -26,10 +26,15 @@ def read_processed(path,deg,width=5):
     return taxa,n,int(a["source_eligible_count"])
 
 def prepare(decoded,output):
-    from analysis.v4.s1_climate_trait_hypervolume import load_source,geo_aggregate,standardise_cells
+    from analysis.v4.s1_climate_trait_hypervolume import load_source
+    decoded=Path(decoded)
+    df,_=load_source(decoded/"observations.csv.gz",decoded/"measurement_receipt.json",EXTRA)
+    prepare_frame(df,output)
+
+def prepare_frame(df,output):
+    from analysis.v4.s1_climate_trait_hypervolume import geo_aggregate,standardise_cells
     from analysis.v4 import s1_h3_climate_analogue_alignment as h
-    decoded,output=Path(decoded),Path(output)
-    df,audit=load_source(decoded/"observations.csv.gz",decoded/"measurement_receipt.json",EXTRA)
+    output=Path(output)
     if len(df)!=157822 or df.accepted_key.nunique()!=242: raise ValueError("Source eligible count drift")
     output.mkdir(parents=True,exist_ok=True)
     for deg,(k,n) in EXPECTED.items():
@@ -37,6 +42,7 @@ def prepare(decoded,output):
         z,_=standardise_cells(cells,EXTRA)
         taxa=h.eligible_taxa(z)
         if (len(taxa),len(cells))!=(k,n): raise ValueError("Qualified cohort drift")
+        if int(cells.n_photos.sum())!={1:153843,5:132998}[deg]: raise ValueError("Qualified observation count drift")
         for t,(key,part) in zip(taxa,z.groupby("accepted_key",sort=True),strict=True):
             if t["taxon"]!=str(key):raise ValueError("Taxon ordering drift")
             t["x"]=np.column_stack([t["x"],part[["_z6","_z7"]].to_numpy()])

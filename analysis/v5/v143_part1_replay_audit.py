@@ -50,7 +50,8 @@ def main():
         "tolerances":{"rtol":1e-8,"atol":1e-10,"p_and_holm_exact":True},
         "versions":{"python":platform.python_version(),"numpy":np.__version__,"pandas":pd.__version__,"scipy":scipy.__version__,"statsmodels":statsmodels.__version__},
         "scope":"Recomputed original rarefaction, permutations and taxon bootstrap from ordered standardized cell inputs. Does not independently validate original image measurement, geography, climate extraction or scaling. No source or processed cell records released. Rights clearance pending."},indent=2)+"\n")
-    for name in ["v143_part1_processed_inputs.py","v143_part1_replay_kernel.py","v143_part1_replay_audit.py"]:
+    shutil.copyfile(Path("work/v143_part1_source_receipt.json"),a.output/"source_recovery.json")
+    for name in ["v143_part1_processed_inputs.py","v143_part1_replay_kernel.py","v143_part1_replay_audit.py","v143_part1_restore_native.py"]:
         shutil.copyfile(Path("analysis/v5")/name,a.output/name)
     print(f"Verified {len(rows)} tables, {sum(EXPECTED.values())} rows. All permutation p values and Holm corrections equal.")
 if __name__=="__main__":main()

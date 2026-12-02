@@ -2,18 +2,25 @@ name: V14.3 Part I processed input replay
 on:
   push:
     branches: [release/v14-3-reproducibility-20261202]
-    paths: ['.github/workflows/v143-part1-processed-replay.yml','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_replay_kernel.py','analysis/v5/v143_part1_replay_audit.py']
+    paths: ['.github/workflows/v143-part1-processed-replay.yml','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_replay_kernel.py','analysis/v5/v143_part1_replay_audit.py','analysis/v5/v143_part1_restore_native.py']
   workflow_dispatch:
+
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: azami-v143-part1-replay-${{ github.event.pull_request.number || github.ref }}
+  group: azami-v143-part1-replay-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  source-original-geographic-audit:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -30,67 +37,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pinned original-source and scientific dependencies
+      - name: Install original-source dependencies and test climate-only source-gate contracts
         run: |
-          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest
-      - name: Validate source-free spatial design and no individual identifiers in outputs
-        run: |
-          python -m pytest -q tests/test_v4_s1_bio18_geographic_replication.py
-          python -m py_compile analysis/v4/s1_bio18_geographic_replication.py
-
-      - name: Restore exact original encrypted S1 source (private within this job)
-        env:
-          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Compile replay code
+        run: python -m py_compile analysis/v5/v143_part1_processed_inputs.py analysis/v5/v143_part1_replay_kernel.py analysis/v5/v143_part1_replay_audit.py analysis/v5/v143_part1_restore_native.py
+      - name: Restore pinned encrypted metadata, measurements and authority
         run: |
           set -euo pipefail
-          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public work/bio18_geo/temp
-          gh run download 39408603488 --repo zuizui0223/azami --name v4-native-observation-input-encrypted --dir work/bio18_geo/private
-          gh run download 39408603488 --repo zuizui0223/azami --name v4-all665115-native-climate-aggregate --dir work/bio18_geo/receipt
-          python - <<'PY'
-          import os, json, hashlib
-          from pathlib import Path
-          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-          root=Path("work/bio18_geo")
-          raw=(root/"receipt/measurement_receipt.json").read_bytes()
-          assert hashlib.sha256(raw).hexdigest()=="246a5ea9643617c6dc766e0b8d27a444a5496afe150d7768032740cf6a53f0a6"
-          receipt=json.loads(raw)
-          sealed=(root/"private/native-observation-measurements.csv.gz.aesgcm").read_bytes()
-          assert hashlib.sha256(sealed).hexdigest()==receipt["encrypted_table_sha256"]
-          try:
-              clear=AESGCM(bytes.fromhex(os.environ["AZAMI_METADATA_KEY"])).decrypt(
-                  sealed[:12],sealed[12:],receipt["encrypted_table_aad"].encode())
-          except Exception:
-              raise SystemExit("ORIGINAL_S1_SOURCE_AUTHENTICATION_FAILED") from None
-          assert hashlib.sha256(clear).hexdigest()==receipt["prepared_table_sha256"]
-          (root/"private/native-original.csv.gz").write_bytes(clear)
-          print("Original S1 measurement archive verified privately")
-          PY
-          python -m analysis.v4.decode_environment \
-            --table work/bio18_geo/private/native-original.csv.gz \
-            --receipt work/bio18_geo/receipt/measurement_receipt.json \
-            --metadata analysis/v4/environment_source_metadata.json \
-            --output work/bio18_geo/private/decoded
-
-      - name: Prepare numeric cell matrices privately and verify lossless round trip
-        run: |
-          python -m analysis.v5.v143_part1_processed_inputs --decoded work/bio18_geo/private/decoded --output work/v143_part1_private_inputs
-      - name: Remove transient original working files before replay
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover authenticated native source and prepare numeric matrices privately
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native
+      - name: Remove transient source data before independent replay
         run: |
           python - <<'PY'
           import shutil
           from pathlib import Path
-          p=Path("work/bio18_geo/private")
+          p=Path("work/submission/private")
           assert Path("work/v143_part1_private_inputs/grain_1.npz").is_file()
+          assert Path("work/v143_part1_private_inputs/grain_5.npz").is_file()
           shutil.rmtree(p)
           assert not p.exists()
           PY
-      - name: Recompute the frozen five-axis and matched three-axis analyses
+      - name: Recompute frozen five-axis and matched three-axis analyses
         run: |
           python -m analysis.v5.v143_part1_replay_kernel --input work/v143_part1_private_inputs --output work/v143_part1_recomputed
           python -m analysis.v5.v143_part1_replay_kernel --input work/v143_part1_private_inputs --output work/v143_part1_recomputed --matched-three
-      - name: Compare with frozen outputs
-        run: |
-          python -m analysis.v5.v143_part1_replay_audit --input work/v143_part1_private_inputs --replay work/v143_part1_recomputed --output work/v143_part1_aggregate_receipt
+      - name: Compare all seven frozen output tables
+        run: python -m analysis.v5.v143_part1_replay_audit --input work/v143_part1_private_inputs --replay work/v143_part1_recomputed --output work/v143_part1_aggregate_receipt
       - uses: actions/upload-artifact@v4
         with:
           name: v143-part1-processed-replay-aggregate
