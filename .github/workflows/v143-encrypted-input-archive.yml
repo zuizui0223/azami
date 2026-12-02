@@ -1,0 +1,422 @@
+name: V14.3 encrypted author-only input archive
+on:
+  push:
+    branches: [release/v14-3-reproducibility-20261202]
+    paths: ['.github/workflows/v143-encrypted-input-archive.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v143-encrypted-input-archive
+  cancel-in-progress: false
+jobs:
+  part1:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Compile replay code
+        run: python -m py_compile analysis/v5/v143_part1_processed_inputs.py analysis/v5/v143_part1_replay_kernel.py analysis/v5/v143_part1_replay_audit.py analysis/v5/v143_part1_restore_native.py
+      - name: Restore pinned encrypted metadata, measurements and authority
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover authenticated native source and prepare numeric matrices privately
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native
+      - name: Remove transient source data before independent replay
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          p=Path("work/submission/private")
+          assert Path("work/v143_part1_private_inputs/grain_1.npz").is_file()
+          assert Path("work/v143_part1_private_inputs/grain_5.npz").is_file()
+          shutil.rmtree(p)
+          assert not p.exists()
+          PY
+      - name: Recompute frozen five-axis and matched three-axis analyses
+        run: |
+          python -m analysis.v5.v143_part1_replay_kernel --input work/v143_part1_private_inputs --output work/v143_part1_recomputed
+          python -m analysis.v5.v143_part1_replay_kernel --input work/v143_part1_private_inputs --output work/v143_part1_recomputed --matched-three
+      - name: Compare all seven frozen output tables
+        run: python -m analysis.v5.v143_part1_replay_audit --input work/v143_part1_private_inputs --replay work/v143_part1_recomputed --output work/v143_part1_aggregate_receipt
+      - name: Seal only verified processed inputs and references
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_archive_inputs seal part1 --output work/v143_sealed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-sealed-part1
+          path: work/v143_sealed/
+          if-no-files-found: error
+          retention-days: 7
+
+  marginal:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Validate direct marginal endpoints
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_direct_marginal.py
+          python -m analysis.v5.part2_direct_marginal --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Prepare original matched numeric inputs privately
+        run: python -m analysis.v5.v143_part2_marginal_prepare
+      - name: Remove transient source records before replay
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          assert len(list(Path("work/v143_part2_marginal_private").glob("*.npz")))==4
+          p=Path("work/submission/private")
+          shutil.rmtree(p)
+          assert not p.exists()
+          PY
+      - name: Replay all four marginal endpoints
+        run: python -m analysis.v5.v143_part2_marginal_replay
+      - name: Seal only verified processed inputs and references
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_archive_inputs seal marginal --output work/v143_sealed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-sealed-marginal
+          path: work/v143_sealed/
+          if-no-files-found: error
+          retention-days: 7
+
+  hypervolume:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::hypervolume
+          dependencies: 'c("Depends", "Imports", "LinkingTo")'
+      - name: Validate Python preparation and execute actual R package smoke test
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_r_hypervolume_prepare.py
+          python -m py_compile analysis/v5/part2_r_hypervolume_prepare.py
+          Rscript analysis/v5/part2_r_hypervolume_primary.R --self-test
+          python -m py_compile analysis/v5/part2_r_hypervolume_plot.py
+          python -m ruff check --select F821 analysis/v5/part2_r_hypervolume_plot.py
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Prepare fixed original-cell cohorts inside private runner
+        run: python -m analysis.v5.part2_r_hypervolume_prepare
+      - name: Preserve block input for future full interval replay
+        run: python -m analysis.v5.v143_hv_block_archive
+      - name: Restore frozen aggregate reference
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/15248972769/zip > work/v143_hv_reference.zip
+          echo '0966054331a64d90c85ba92ce7dc3fa6b226c7939e2a1638f5be9405beddaddd  work/v143_hv_reference.zip' | sha256sum -c -
+      - name: Minimize inputs and remove transient source records
+        run: python -m analysis.v5.v143_hv_replay_audit prepare
+      - name: Refit four frozen primary hypervolumes
+        run: Rscript analysis/v5/v143_hv_primary_replay.R
+      - name: Compare all numerical outputs
+        run: python -m analysis.v5.v143_hv_replay_audit compare
+      - name: Seal only verified processed inputs and references
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_archive_inputs seal hypervolume --output work/v143_sealed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-sealed-hypervolume
+          path: work/v143_sealed/
+          if-no-files-found: error
+          retention-days: 7
+
+  curves:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Validate direct marginal endpoints
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_direct_marginal.py
+          python -m analysis.v5.part2_direct_marginal --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Prepare frozen matched feature matrices
+        run: python -m analysis.v5.v143_curve_prepare
+      - name: Restore authenticated novelty reference and remove transient source files
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/15177324704/zip > work/v143_curve_reference.zip
+          echo '4e82494de32ca775f24c5b443430cc3916f50cafdb73a3f622b062b032428bcd  work/v143_curve_reference.zip' | sha256sum -c -
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          assert len(list(Path("work/v143_curve_private").glob("*.npz")))==6
+          shutil.rmtree("work/submission/private")
+          assert not Path("work/submission/private").exists()
+          PY
+      - name: Refit all conditional models and compare frozen outputs
+        run: python -m analysis.v5.v143_curve_replay
+      - name: Seal only verified processed inputs and references
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_archive_inputs seal curves --output work/v143_sealed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-sealed-curves
+          path: work/v143_sealed/
+          if-no-files-found: error
+          retention-days: 7
+
+  archive:
+    needs: [part1,marginal,hypervolume,curves]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v143-sealed-*
+          path: work/sealed
+          merge-multiple: true
+      - name: Store ciphertext in draft only and verify downloaded remote bytes
+        run: python analysis/v5/v143_archive_draft.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-private-archive-receipt
+          path: work/v143_archive_final_receipt/
+          if-no-files-found: error
+          retention-days: 90
