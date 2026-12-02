@@ -13,6 +13,7 @@ from analysis.v5 import part2_matched_continuous as r, phenotype_continuous_enri
 from analysis.v5.v143_part2_marginal_replay import resample_block_weights
 from analysis.v5.phenotype_redistribution import weighted_quantile
 from analysis.v5.phenotype_within_species_enrichment import sign_patterns
+from analysis.v5.novel_head_overlap import T
 
 OUT=r.ROOT/"supervisor_followup"
 SP="Cirsium vulgare"
@@ -50,7 +51,7 @@ def difference(a,b):
 
 def describe(label,mode,c,v,ix,thresholds,rows,curves):
     if mode=="cell_median":
-        v=c[n.T[0]].to_numpy(float);ix=np.arange(len(c))
+        v=c[T[0]].to_numpy(float);ix=np.arange(len(c))
     lo,hi=thresholds
     x=profile(v,ix,len(c),lo,hi).mean(0)
     w=1/np.bincount(ix,minlength=len(c))[ix]
@@ -119,7 +120,7 @@ def main():
     auth=r.authority_source((r.ROOT/"private/authority350.zip").read_bytes())
     wild=pd.read_csv(r.ROOT/"private/focal_wild.csv.gz",dtype={"obs_id":str},low_memory=False)
     assert len(wild)==297622
-    wild[" _cell".strip()]=r.angular_cells(wild.latitude,wild.longitude)
+    wild["_cell"]=r.angular_cells(wild.latitude,wild.longitude)
     wild=wild.sort_values("obs_id").drop_duplicates(["taxon_name","range_state","_cell","user_id"]).copy()
     land=r.background_mesh(auth)
     wild,land,_=r.apply_original_five_CHELSA(wild,land,source_meta=Path("analysis/v4/environment_source_metadata.json"),work=r.ROOT/"private/rasters")
@@ -159,7 +160,7 @@ def main():
     rows=[];curves=[];tests=[]
     for mode in ("cell_median","equal_cell_observations"):
         if mode=="cell_median":
-            ref=native[n.T[0]].to_numpy(float)
+            ref=native[T[0]].to_numpy(float)
             w=np.ones(len(ref))
             lo,hi=weighted_quantile(ref,w,[.2,.8])
         else:
@@ -176,7 +177,7 @@ def main():
         if mode=="cell_median":
             aa=profile(medians(va,ia,len(a)),np.arange(len(a)),len(a),lo,hi)
             bb=profile(medians(vb,ib,len(b)),np.arange(len(b)),len(b),lo,hi)
-            pp=profile(c[n.T[0]].to_numpy(float),np.arange(len(c)),len(c),lo,hi)
+            pp=profile(c[T[0]].to_numpy(float),np.arange(len(c)),len(c),lo,hi)
         else:
             aa=profile(va,ia,len(a),lo,hi);bb=profile(vb,ib,len(b),lo,hi)
             pp=profile(v,ix,len(c),lo,hi)
