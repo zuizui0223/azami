@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 00f0c29b1d8496701ad6168cfa6e130fdaeb0efb
           persist-credentials: false
       - name: Export existing tracked analysis source only
         run: |
-          git checkout --detach 00f0c29b1d8496701ad6168cfa6e130fdaeb0efb
           python - <<'PY'
           from pathlib import Path
           import ast, hashlib, json, subprocess, shutil
