@@ -44,15 +44,29 @@ class RepositoryNavigationTests(unittest.TestCase):
 
     def test_current_results_not_obsolete_index(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        paper = (ROOT / "manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md").read_text(encoding="utf-8")
-        for identifier in ("3.1", "3.2", "3.3"):
-            self.assertIn(identifier, readme)
-            self.assertIn(f"### {identifier}.", paper)
-        self.assertIn("H3c", readme)
-        self.assertIn("168,907", readme)
-        self.assertIn("7,117", readme)
-        self.assertIn("128-test", readme)
+        crosswalk = "manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md"
+        for text in (
+            "V14.3", crosswalk, "## Four main results",
+            "Result 1 |", "Result 2 |", "Result 3 |", "Result 4 |",
+            "Annual precipitation", "Precipitation seasonality",
+            "157,822", "7,117", "79,421",
+            "pointwise", "exploratory", "Pending",
+        ):
+            self.assertIn(text, readme)
+        for name in ("analysis/README.md", "manuscripts/README.md"):
+            self.assertIn("V14.3", (ROOT / name).read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / crosswalk).is_file())
+        self.assertNotIn("## Three results in the **current** article", readme)
         self.assertNotIn("Part 1: Phenotypic integration", readme)
+
+    def test_historical_v4_manuscript_preserved(self):
+        paper_path = "manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md"
+        paper = (ROOT / paper_path).read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(paper_path, readme)
+        self.assertIn("Historical versions", readme)
+        for identifier in ("3.1", "3.2", "3.3"):
+            self.assertIn(f"### {identifier}.", paper)
 
 
 if __name__ == "__main__":

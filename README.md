@@ -1,48 +1,103 @@
-# Azami | Global photographic phenomics of *Cirsium*
+# Azami | Global photographic phenotyping of thistles
 
-> **Current working paper:** *Global photographic phenomics reveals climate-associated capitulum traits and local floral resemblance in Cirsium* — a **GEB Research Article candidate, not submitted or published**. [PR #159](https://github.com/zuizui0223/azami/pull/159) was **merged into `main`** on 2026-10-30 (merge commit `e2229a20045044977afe235255355ca3892186fa`). This is the canonical working manuscript, **not** a submitted or published paper.
+> **Current working paper — V14.3 (2026-12-02)**  
+> *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles*. A Research Article candidate for **Global Ecology and Biogeography (GEB)**, not submitted or published. The scientific results were frozen in V13.2; V14.3 organizes them into **two parts and four main-text results**. The analysis and result crosswalk were merged into `main` in [PR #175](https://github.com/zuizui0223/azami/pull/175). The author working Word manuscript and integrated SI are maintained outside this public repository.
 >
-> **現在地:** 最新の論文はResults **3.1 降水と向き、3.2 日射・標高と花色、3.3 似た気候での多形質の類似**。古い「形質組合せ／向き／花色」の3部構成を現在の本文と混同しないでください。
+> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。降水量と頭花の向き、降水季節性と彩度は本文の独立した主結果2です。旧V4の3結果構成は現在の原稿ではありません。
 
-## Read the current research
+## Start here
 
-| Purpose | Canonical entry |
+| Purpose | Current entry point |
 | --- | --- |
-| **Latest manuscript and figures** | [Research Article](manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md) · [manuscript guide](manuscripts/README.md) |
-| Results, cohort definitions and pending decisions | [GEB preparation checklist](manuscripts/v4_s1_s2_frozen_20261025/GEB_SUBMISSION_CHECKLIST.md) · [claim and submission gates](manuscripts/v4_s1_s2_frozen_20261025/CLAIM_LEDGER_AND_SUBMISSION_GATES.md) |
-| Figures 1–5, provenance and licenses | [figure directory](manuscripts/v4_s1_s2_frozen_20261025/figures/) · [asset audit](manuscripts/v4_s1_s2_frozen_20261025/GEB_SUBMISSION_ASSET_AUDIT_20261030_JA.md) |
-| Frozen scientific evidence | [V4 analysis](analysis/v4/README.md) · [24 October freeze](analysis/v4/FINAL_V4_BIO18_HOLM_LEGO_FREEZE_20261024_JA.md) |
-| Repeat an allowed verification / prepare journal materials | [reproduction and submission runbook](docs/REPRODUCIBILITY_AND_SUBMISSION_RUNBOOK.md) |
-| Prepare a V4 Zenodo data-only deposit (not yet published) | [V4 Zenodo handoff](docs/ZENODO_V4_RELEASE_HANDOFF.md) · [CC BY 4.0 data-license notice](manuscripts/v4_s1_s2_frozen_20261025/reproducibility_v4/LICENSE_DATA_CC_BY_4_0.md) · [release-candidate receipt](manuscripts/v4_s1_s2_frozen_20261025/reproducibility_v4/CCBY4_RELEASE_CANDIDATE_RECEIPT_20261030.json) |
-| Find old work without treating it as a current result | [repository map](docs/REPOSITORY_MAP.md) · [archive guide](legacy/README.md) |
-| Branch/PR cleanup without losing provenance | [branch triage](docs/BRANCH_ARCHIVE_TRIAGE_20261030.md) |
+| **V14.3 results, figures, cohorts and interpretation** | [Current result crosswalk and evidence](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Numerical methods and supporting evidence | [Integrated scientific SI (V13.2)](manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) · [updated figure legends (V13.1)](manuscripts/v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
+| Manuscript versions and submission gates | [Manuscript guide](manuscripts/README.md) · [submission preflight, 1 December](manuscripts/v5_two_part_20261126/GEB_SUBMISSION_PREFLIGHT_20261201.md) |
+| Analysis and reproducibility | [Analysis guide](analysis/README.md) · [verified replay run](https://github.com/zuizui0223/azami/actions/runs/46831457051) · [archive repair and verification](https://github.com/zuizui0223/azami/actions/runs/46834832283) |
+| Historical analyses | [V4 article (October version)](manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md) · [legacy archive](legacy/README.md) |
 
-## Three results in the **current** article
+The scientific SI is the repository's numerical reference, not the latest formatted V14.3 submission SI. The crosswalk controls current interpretation when earlier prose or uncertainty estimates differ.
 
-1. **3.1 — Precipitation and photographed capitulum orientation:** among 178 native taxa (168,907 angle-eligible records), warmest-quarter precipitation (BIO18) is positively associated with image-frame head angle (standardised β=+0.045447; Holm P=0.00920635 in the original 80-test S1 family). This is *not* a measurement of gravity-based nodding.
-2. **3.2 — Floral colour along radiation and elevation:** separate within-range models for native/introduced *C. arvense* and *C. vulgare* yield three introduced-range associations surviving Holm correction in the original S2 128-test family. The four original colour-cohort sizes are **22,936/26,171** (*C. arvense*, native/introduced) and **17,335/27,200** (*C. vulgare*, native/introduced). The analysis did **not** formally test range-by-climate interaction or evolution after introduction.
-3. **3.3 — Multivariate resemblance under analogous local climates:** 63 taxa in the primary 1° analysis (7,117 taxon-by-cell values; 153,843 contributing photographic records *before* aggregation) show closer joint orientation–chroma–outline-aspect phenotypes at climate-matched cells than under a within-taxon whole-vector permutation null. Distance advantages: **+0.04096** at 1° and **+0.09433** at 5° (exploratory Holm-2 P=0.010 at each grain). The 1° signal depends on trait/region choices, documented in SI.
+## Four main results
 
-The shared **156,683 photographs across 174 taxa** form a separate eight-construct covariance cohort; they are **not** a universal denominator for results 3.1–3.3. S1 and S2 are original source cohorts, not three independent sets of images. The H3c exploratory correction is separate from their 80/128-test families. See the [manuscript guide](manuscripts/README.md) before reusing any sample size.
+### Part I — Within- and among-taxon variation across native ranges
 
-## What the work contributes — and what it does not claim
+**Result 1 | Similar climates share similar capitulum trait combinations (Figure 2).** In balanced comparisons of photographed head orientation, chroma and projected outline, the excess reduction in standardized trait distance relative to permutation expectation was 0.084 at 1° and 0.238 at 5° within taxa (Holm P = 0.004 at both grains). Among taxa, the corresponding values were 0.031 and 0.065 (Holm P = 0.076 and 0.012). The three-climate-axis sensitivity supports both among-taxon grains (Holm P = 0.016 at each). These are climate-associated similarities, not proof of independently evolved convergence.
 
-**Methodological:** observable, continuous measures of capitulum presentation, colour and two-dimensional outline can remain attached to the same photographic record and its location, enabling analyses beyond a single species mean.
+**Result 2 | Annual precipitation and precipitation seasonality correspond to distinct trait variation (Figure 3).** Water-related climate dimensions correspond to different photographed traits:
 
-**Ecological:** capitulum appearance has climatic associations among native taxa, within the ranges of two species, and across different taxa at locally analogous climates. Rain avoidance, photoprotection and thermal absorption are **functional hypotheses**, not demonstrated mechanisms. Image top is not gravity vertical; visible JPEG colour is not calibrated pigment chemistry. This study does not demonstrate adaptive convergence or fitness advantages.
+| Climate dimension → trait | 1° standardized coefficient [pointwise 95% interval] | 5° standardized coefficient [pointwise 95% interval] |
+| --- | ---: | ---: |
+| Annual precipitation → more downward image-referenced head angle | +0.117 [0.015, 0.220] | +0.183 [0.022, 0.339] |
+| Precipitation seasonality (BIO15) → greater photographed chroma | +0.206 [0.067, 0.348] | +0.226 [0.046, 0.375] |
 
-## Repository boundaries
+The associations have consistent positive directions and pointwise intervals across the two grains. Result 2 is a main biological result, but its five-climate-axis, between-taxon, taxon-pair-centred geographical contrasts are **exploratory**, not a multiplicity-adjusted confirmation, independent replication, experimental response, or pure within-species regression. All 30 primary coefficients across the two grains are retained in the [signed coefficient table](analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv) (all_cells, within_pair); other specifications and null results remain archived.
 
-- [`manuscripts/`](manuscripts/README.md): the current article, its SI, figure scripts, provenance and submission builders. Generated Word/PDF/ZIP review packages are produced outside Git, not scientific inputs.
-- [`analysis/`](analysis/README.md): V4 source contracts, scripts, checked aggregate outputs, and historical Chapter 1 code kept separate.
-- [`legacy/`](legacy/README.md): earlier V2/V3 and deferred experiments; preserved for provenance, not current claims.
-- [`tests/`](tests/): independent tests and frozen numerical/claim contracts.
-- [`.github/workflows/`](.github/workflows/): six current V4 verification or source-recovery workflows. These include protected-data operations; do not run or redistribute their private intermediates casually.
+[Part I results and sensitivity analyses](analysis/v5/results/native_seasonality/RESULTS_JA.md)
 
-**Science freeze:** the original S1/S2 statistical families were fixed on **2026-10-24**. H3c was added as a separate exploratory analysis on **2026-10-29**. The active manuscript keeps both histories explicit. The older [Japanese three-part working outline](manuscripts/v4_s1_s2_frozen_20261025/GEB_THREE_PART_STRUCTURE_JA.md) is historical planning context, **not** the current Results index.
+### Part II — Within-species comparisons of native and introduced ranges
 
-## Publication, licenses and privacy
+**Result 3 | Climatic occupancy differs across ranges while novel-climate trait space is largely shared (Figure 4).**
 
-**Data licensing choice (2026-10-30):** CC BY 4.0 is approved for original author-controlled, legally redistributable aggregate numerical outputs; original software remains MIT, and third-party rights require separate clearance. The [new CC BY 4.0 source-preserving candidate](manuscripts/v4_s1_s2_frozen_20261025/reproducibility_v4/AGGREGATE_RELEASE_CANDIDATE_README.md) passed nine offline replay checks. No V4 data DOI or final public/anonymous reviewer deposit is established. An Actions artifact can expire; a successful local check against an existing aggregate cannot recreate restricted image-level data. Raw observation identifiers, precise locations, protected source photographs and other third-party material must follow their original access restrictions. Code's MIT license does **not** override image/data licenses: [LICENSE](LICENSE), [NOTICE](NOTICE.md), [Figure 1 credits](manuscripts/v4_s1_s2_frozen_20261025/FIGURE1_PHOTO_CREDITS_20261030.json). The historical Zenodo DOI for V2 is not a V4 dataset DOI.
+| Metric | *Cirsium arvense* | *Cirsium vulgare* |
+| --- | ---: | ---: |
+| Introduced climatic occupancy mass outside the native 95% core | 18.8% | 44.0% |
+| Raw occupied five-dimensional climate volume (introduced/native), 97.5% block-bootstrap interval | 0.912 [0.494, 1.708] | 2.158 [1.073, 3.466] |
+| Novel-climate three-trait volume shared with the native reference, 97.5% block-bootstrap interval | 98.3% [93.4%, 99.1%] | 81.5% [73.1%, 92.0%] |
 
-**Maintainership policy:** edit the dated GEB paper via reviewable PRs onto `main`, keep source-locked scientific numbers stable, and record new verification separately. Do not bulk-move paths or delete branches before checking import paths, GitHub Actions, existing PR bases and archived artifact receipts. See [branch triage](docs/BRANCH_ARCHIVE_TRIAGE_20261030.md).
+Both species exceed the operational majority-sharing criterion. Only the *C. vulgare* raw occupied climate-volume interval excludes one, with a lower bound close to one. Raw climate volume, background-corrected occupancy mass and trait-volume sharing have distinct denominators; they are not interchangeable. No direct species contrast, fundamental-niche change, trait-space equivalence or adaptive genetic change is demonstrated.
+
+**Result 4 | Chroma distributions are redistributed across ranges and introduced climatic contexts (Figure 5).**
+
+| Contrast | *C. arvense* | *C. vulgare* |
+| --- | ---: | ---: |
+| Central 80% chroma width difference, introduced minus native (climate-matched cells), 97.5% interval | +1.747 C* [−4.750, 4.934] | +4.993 C* [0.115, 10.981] |
+| Lowest native chroma quintile: analogous → novel climates (geographically matched introduced cells) | 18.44% → 11.35% | 20.26% → 10.87% |
+| Holm-adjusted P for lowest-quintile difference | 0.0234 | 0.00684 |
+
+The width increase in *C. vulgare* (+14.47%) has marginal interval support; the low-chroma reduction is supported in both species in the specified comparisons. These follow-up endpoints are exploratory and use the existing records. For the conditional curves, the historical cross-range curvature P = 0.00284 is superseded by the regional endpoint-deletion inference (Holm P = 0.748). The *C. vulgare* within-introduced curvature remains supported only under the primary novelty definition (Holm P = 0.0264). These are relative photographic phenotype frequencies, not fitness curves or selection gradients.
+
+[Current Part II inference](manuscripts/v5_two_part_20261126/CURRENT_INTEGRATION_STATUS_20261201.md) · [direct marginal results](manuscripts/v5_two_part_20261126/part2_direct_marginal_20261201.csv) · [Gaussian trait intervals](manuscripts/v5_two_part_20261126/part2_direct_trait_hypervolume_intervals_20261201.csv)
+
+## Data scale and analysis units
+
+| Cohort | Records / taxa / cells |
+| --- | --- |
+| Full archived metadata source (not an analysis denominator) | 665,115 observations; 1,122,854 photo records |
+| Part I screened native source | 157,822 records; 242 taxon names |
+| Part I 1° eligible | 153,843 records; 63 taxa; 7,117 taxon–cell units |
+| Part I 5° eligible | 132,998 records; 31 taxa; 814 taxon–cell units |
+| Part II focal species, climate cohort | 144,178 records after observer–cell deduplication |
+| Part II complete three-trait cohort | 79,421 records (two species) |
+
+The cohorts overlap. Do not add these counts or equate photos, observations, detected heads and cell summaries. Reported observation years: 1899–2026, median 2023 (5th–95th percentiles 2018–2026); historical capture dates have not been independently authenticated. CHELSA climate normals: 1981–2010. [Observation-year audit](manuscripts/v5_two_part_20261126/SUBMISSION_OBSERVATION_YEAR_RESULTS_20261201.md).
+
+## Scientific contribution and limits
+
+Continuous photographic phenotyping retains distributions of multiple traits rather than reducing each taxon to one mean. Native climate-associated structure motivates comparisons of phenotype-space extent and representation in introduced climates. Extensive trait-space overlap and changed chroma frequencies suggest that existing phenotypic diversity may provide options in unfamiliar environments. They cannot distinguish ecological fitting, plasticity, source-population differences or natural selection on standing genetic variation.
+
+Image-referenced angle is not gravity-referenced posture; photographic C* is not calibrated reflectance or pigment concentration; projected outline depends on viewing conditions. Tissue/mask contamination and measurement-selection bias remain limitations. Successful numerical replay is not independent biological measurement validation. No specific adaptive mechanism, selection regime, or trait evolution is demonstrated.
+
+## Reproducibility and submission status — 2026-12-02
+
+| Gate | Status |
+| --- | --- |
+| Scientific result lock and V14.3 structure | Fixed; [main result crosswalk](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Part I processed-input replay | Successful: seven tables, 240 rows |
+| Part II processed-input replay | Successful: four direct marginal endpoints, four primary Gaussian hypervolume point-estimate comparisons, conditional curves |
+| Hypervolume interval audit | Four original 199-draw block bootstrap comparisons archived; 796 draws checked separately, not newly refitted by the primary replay |
+| Author-only processed-data archive | Verified: four encrypted bundles and one receipt saved in an unpublished GitHub draft; all five remote assets matched |
+| Source licence census | Completed: historical metadata; 138,247 of 665,115 observation licences and 236,681 of 1,122,854 photo licences missing/unspecified |
+| Public redistribution rights, anonymous reviewer access and stable publication archive | Pending |
+| Final author declarations, submission package and approval | Pending; not submitted |
+
+[Four successful replay jobs](https://github.com/zuizui0223/azami/actions/runs/46831457051) · [successful archive repair](https://github.com/zuizui0223/azami/actions/runs/46834832283) · [licence census](https://github.com/zuizui0223/azami/actions/runs/46814429537). The original storage failure is retained for provenance. Author-only storage is not a public deposit or a third-party reproducibility demonstration. Key custody, independent access, licensing and durable reviewer access are separate gates.
+
+## Repository and access boundaries
+
+- [`manuscripts/`](manuscripts/README.md): result crosswalk, numerical evidence, historical manuscript text and submission documentation. The current V14.3 Word and formatted SI binaries remain outside public Git.
+- [`analysis/`](analysis/README.md): V5 scripts and frozen outputs, V14.3 replay/archival code; V4 and earlier scientific histories retained separately.
+- [`legacy/`](legacy/README.md), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/): archived analyses, verification and protected-data workflows. Preserve original correction families, sample definitions, null results and run records.
+
+Original software remains MIT ([LICENSE](LICENSE)); prior CC BY 4.0 approval concerns only author-controlled, legally redistributable aggregate outputs, not all original photographs, observations, or row-level processed data. See [NOTICE](NOTICE.md) and the [V14.3 rights checkpoint](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md). A historical licence string is not a current authorization. No V14.3 public-data DOI or anonymous reviewer access link is established. Do not publish an unpublished draft, disclose encryption keys, release restricted material or submit the paper without author approval.
+
+**Historical versions:** the [October V4 scope lock and 3-result article](manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md), [V4 analysis](analysis/v4/README.md), [V4 deposit candidate](docs/ZENODO_V4_RELEASE_HANDOFF.md), and [historical repository map](docs/REPOSITORY_MAP.md) remain available for provenance. They are not the current article structure or a substitute for V14.3 evidence. Keep scientific results stable and record any new verification or revised interpretation through reviewable changes.
