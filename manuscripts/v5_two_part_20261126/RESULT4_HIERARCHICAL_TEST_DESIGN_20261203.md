@@ -25,3 +25,7 @@ If the omnibus gate fails, state that the model-level redistribution is not conf
 ## Execution record
 
 Run [47033123664](https://github.com/zuizui0223/azami/actions/runs/47033123664), source `632baefaa9d84040384f322f964685fac9a9494d`, job 144002611108. [Implementation](../../analysis/v5/v143_result4_hierarchical.py). The original full-core and alternative-definition continuous coefficients and individual score probabilities must replay before new omnibus/trait-block outputs are accepted. No new results at launch.
+
+## Final joint-test checkpoint
+
+[Completed continuous-model hierarchy](RESULT4_HIERARCHICAL_TEST_RESULTS_20261203.md): all original coefficients and P-values replayed exactly, all 16 tests estimated. Core95 CV omnibus Holm4=.195801; chroma block Holm12=.017578, angle=.106079. Alternative-definition CV chroma block Holm12=.289490. No hierarchical gate passes. Chroma is an exploratory candidate only, not a confirmed localization of a global change. Keep original corrected focal contrasts and native-support sensitivity with their limitations. Result 3 unchanged; no further test-family switching.
