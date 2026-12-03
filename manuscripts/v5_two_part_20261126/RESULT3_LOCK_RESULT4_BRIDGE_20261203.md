@@ -84,3 +84,7 @@ Run 47015174482 succeeded and all 24 coefficient rows, 1212 curve rows, original
 ## Final joint-test checkpoint
 
 [Completed continuous-model hierarchy](RESULT4_HIERARCHICAL_TEST_RESULTS_20261203.md): all original coefficients and P-values replayed exactly, all 16 tests estimated. Core95 CV omnibus Holm4=.195801; chroma block Holm12=.017578, angle=.106079. Alternative-definition CV chroma block Holm12=.289490. No hierarchical gate passes. Chroma is an exploratory candidate only, not a confirmed localization of a global change. Keep original corrected focal contrasts and native-support sensitivity with their limitations. Result 3 unchanged; no further test-family switching.
+
+## Current streamlined workflow
+
+[Minimal inference contract and completed audit](PART2_MINIMAL_INFERENCE_WORKFLOW_20261203.md) now defines the necessary analyses for Results 3–4. No further hypothesis testing or manuscript/figure change. Original Result 3 frozen; Result 4 trait-specific Holm12 with original coefficient Holm24 and shared-support descriptive sensitivity. The previously failed omnibus hierarchy is retained in the historical ledger/SI, not an independent main biological prediction or a newly passed gate. Broad-scan null and alternative-definition sensitivity remain visible. Run 47045567790 verified all eight aggregate archives; artifact 15690283436; new tests=0.
