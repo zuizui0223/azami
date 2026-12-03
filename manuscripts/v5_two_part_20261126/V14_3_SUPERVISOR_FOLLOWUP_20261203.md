@@ -95,3 +95,7 @@ Suggested Results sentence: "In *C. vulgare*, the full native and introduced dis
 - Adopt the paired-cell caption/label instructions above; actual Word/PPTX binary not yet changed.
 - Add the observed orientation distribution to Supporting Information, with the full tests (including null results), rather than converting the exploratory SD contrast to a new main finding.
 - The original manuscript and public-data approval remain unchanged. New analyses are post-feedback exploratory extensions, not independent confirmations. Keep both output ZIPs and receipts; GitHub Actions artifacts are time-limited. No record-level data or manuscript binary released.
+
+## Unified distribution follow-up — completed
+
+The symmetric two-species, three-trait, two-contrast analysis succeeded in [run 46998432010](https://github.com/zuizui0223/azami/actions/runs/46998432010), after correcting only numerical tolerance in the initial synthetic check. All 144 tests were estimated; none passed Holm correction in either 72-test representation or the joint family. The previous four targeted chroma point estimates and two raw permutation probabilities were reproduced. For interpretation of the new Part II results, use the [verified unified distribution report](PART2_UNIFIED_DISTRIBUTION_RESULTS_20261203.md). Keep the original focused-test history and full output; do not treat the broad null result as equivalence or revert to a narrower correction family to claim a new discovery. Current main manuscript is unchanged.
