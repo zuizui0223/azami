@@ -80,3 +80,7 @@ The adaptive value of a pre-existing phenotype can depend on environment: a phen
 ## Completed native-support curve sensitivity
 
 Run 47015174482 succeeded and all 24 coefficient rows, 1212 curve rows, original full-fit values and local support checks have been verified. CV inside-only chroma b=.447242, c=-.209025; angle b=-.061515, c=.125946, whose pointwise interval includes zero. CA local curve support is sparse. See [audited results and revised interpretation](RESULT4_SHARED_SUPPORT_CURVE_RESULTS_20261203.md). The subset is descriptive, with no new p-values. Result 3 remains fixed. The data support redistribution within the observed native repertoire, not identification of natural selection or native neutrality.
+
+## Final joint-test checkpoint
+
+[Completed continuous-model hierarchy](RESULT4_HIERARCHICAL_TEST_RESULTS_20261203.md): all original coefficients and P-values replayed exactly, all 16 tests estimated. Core95 CV omnibus Holm4=.195801; chroma block Holm12=.017578, angle=.106079. Alternative-definition CV chroma block Holm12=.289490. No hierarchical gate passes. Chroma is an exploratory candidate only, not a confirmed localization of a global change. Keep original corrected focal contrasts and native-support sensitivity with their limitations. Result 3 unchanged; no further test-family switching.
