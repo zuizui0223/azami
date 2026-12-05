@@ -148,21 +148,24 @@ def assemble(taxa, within, draws=DRAWS, seed=20261109):
                 ok_tight=nc_tight >= (draws+1)//2,nc=nc,matched_cells=matched_cells)
 
 
-def estimates(a, weights, omit=None, tight=False):
+def estimates(a, weights, omit=None, tight=False, resample=False):
     i, j = a["i"], a["j"]
     w = np.asarray(weights[i] if np.array_equal(i,j) else weights[i]*weights[j], float)
     if omit is not None:
         w[(a["sector"][i]==omit)|(a["sector"][j]==omit)] = 0
-    slopes = solve(a["xx"],a["xy"],a["yy"],w.copy()) if support(i,j,w>0) else np.full((2,4),np.nan)
+    # The observed support gate must not truncate ordinary bootstrap draws.
+    # Bootstrap replicates need only numerical identifiability and 3 taxa/groups.
+    gate = (3,3) if resample else (MIN_GROUPS,MIN_TAXA)
+    slopes = solve(a["xx"],a["xy"],a["yy"],w.copy()) if support(i,j,w>0,*gate) else np.full((2,4),np.nan)
     mask = a["ok_tight" if tight else "ok"] & (w>0)
-    ac = np.average(a["ac_tight" if tight else "ac"][mask],axis=0,weights=w[mask]) if support(i,j,mask) else np.full(4,np.nan)
+    ac = np.average(a["ac_tight" if tight else "ac"][mask],axis=0,weights=w[mask]) if support(i,j,mask,*gate) else np.full(4,np.nan)
     return np.vstack([slopes,ac])
 
 
 def summarize(a, resolution, within, nboot=BOOT):
     weights = taxon_weights(a["sector"],nboot,np.random.default_rng(SEED))
     point = estimates(a,weights[0])
-    boot = np.stack([estimates(a,w) for w in weights[1:]])
+    boot = np.stack([estimates(a,w,resample=True) for w in weights[1:]])
     leave = np.stack([estimates(a,weights[0],omit=s) for s in np.unique(a["sector"])])
     tight = estimates(a,weights[0],tight=True)
     rows = []
