@@ -1,0 +1,33 @@
+{
+  "status": "AGGREGATE_CONSISTENCY_VERIFIED",
+  "scope": "Independent aggregate arithmetic and source-locked comparison; not raw refit",
+  "run_id": 47479676568,
+  "artifact_sha256": [
+    "73b03d134f99ad239866d532e11062ebbfc024c92ed4073ffd7885f62bdcc821",
+    "a6edbf70b521857dae69937c85088badc6c19e61266181ea699823e3ebaa2f18"
+  ],
+  "part1_coefficients": 258,
+  "part1_contrasts": 54,
+  "part2_coefficients": 40,
+  "part2_skill_rows": 8,
+  "part2_profiles": 50,
+  "part2_paired_profiles": 10,
+  "original_frozen_coefficients_rechecked": 30,
+  "max_abs_frozen_coefficient_interval_error": 4.996003610813204e-16,
+  "max_abs_BIO15_change_error": 9.71445146547012e-17,
+  "focal_intervals_exclude_zero": 0,
+  "complete_cv_species": [
+    "Cirsium vulgare"
+  ],
+  "common_dryseason_mechanism_supported": false,
+  "c_arvense_cv_coverage": [
+    19,
+    30
+  ],
+  "limits": [
+    "WorldClim and CHELSA different reference periods/resolution",
+    "no independent measurement calibration",
+    "CA prediction incomplete",
+    "observational, not causal"
+  ]
+}
