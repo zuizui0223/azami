@@ -19,3 +19,19 @@ Use 3999 fixed-seed (20261205) whole-taxon bootstraps. In each draw normalize we
 ## Execution and outputs
 
 Unit tests: exact synthetic T0=Q*b0 and T_adj geography-removal identity, known coefficient recovery, invariance to within-group row ordering, support of all-analogue groups. Replay original results against versioned tables (four rows, raw P and Holm-2); archive aggregate-only original-scale unadjusted/adjusted effects, support and intervals, historical permutation replay, and receipt. No raw observations, coordinates, individual taxa, pair-level matrices or scores exported. Protected source restoration uses already successful workflow, with original permissions and SHA gates. Part II, Result 2, original manuscript and poster remain unchanged until numerical results verified. This completes the present geographic analysis alignment; further tests are not necessary to establish the intended correspondence.
+
+
+## Completed analysis — 2026-12-05
+
+Workflow [47478507931](https://github.com/zuizui0223/azami/actions/runs/47478507931), job 145543578092, completed successfully. [Aggregate artifact 15915591420](https://github.com/zuizui0223/azami/actions/runs/47478507931/artifacts/15915591420), ZIP SHA-256 `4213ceb9ce2e4ac652bf62a51f9ca9f325cd038aa5102d1f8646ea05b9dd5e0d`, verified locally. All four original permutation statistics, null means, raw and Holm-adjusted P values replayed. All 3999 bootstrap replicates valid for every endpoint. Independently checked both algebraic identities and interval classifications from the aggregate output.
+
+| Grain | Scope | Eligible groups (distinct) | Informative taxa | Original T0 | Null-centered excess | Original Holm P | Adjusted T | Bonferroni 98.75% percentile interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1° | within | 59 | 59 | .083954 | .084212 | .004 | .027800 | [-.028947, .082576] |
+| 5° | within | 30 | 30 | .238610 | .238369 | .004 | .159606 | [.053727, .291246] |
+| 1° | cross | 296 | 56 | .030485 | .030938 | .076 | .034710 | [-.090359, .162239] |
+| 5° | cross | 120 | 29 | .066621 | .065330 | .012 | .044174 | [-.177065, .270998] |
+
+The aligned analysis retains a positive conditional association only for 5° within-taxon comparisons (adjusted binary coefficient .244182, rescaled by Q=.653633). Its original-scale contrast retains 66.89% of the original observed contrast, with a paired change of -.079004 (descriptive pointwise 95% interval [-.133893,-.001526]). For 1° within, the corresponding retention is 33.11%; for the cross-taxon contrasts the adjusted intervals include zero. No direct difference across grains or scopes was tested. Partial climate R² is .006845 for 5° within, and .000109–.000344 elsewhere; the positive conditional association is modest in variance terms. Climate VIFs range 1.022–1.291. Inverse analogue-fraction weights reach 14 for within-taxon and 21.33 for cross-taxon comparisons, as dictated by the original contrast and eligible group rules.
+
+Recommended reporting sequence: original randomization demonstrates climate-associated trait similarity in the original eligible comparisons; algebraically aligned geographical adjustment establishes how much of that contrast remains conditional on the fixed distance function. Treat the 5° within-taxon result as a same-data sensitivity, not independent validation, and retain all negative endpoints and earlier geography models. Adjustment does not establish causal climatic selection or exclude phylogenetic, genetic, or residual spatial confounding. No Part II or Result 2 changes, no additional threshold or model search, and no poster/manuscript edits in this execution.
