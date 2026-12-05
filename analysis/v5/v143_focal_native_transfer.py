@@ -7,6 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
+from analysis.v5.novel_head_overlap import T
 from analysis.v5.v143_dryseason_bridge_part2 import r,n,aligned_core,make_joint_cells,EXPECT
 
 OUT=r.ROOT/"focal_native_transfer"
@@ -60,8 +61,8 @@ def prep_focal():
         np.testing.assert_array_equal(c.iloc[l].block.to_numpy(),c.iloc[u].block.to_numpy())
         # Native and classified introduced cell medians use the Part I chroma statistic.
         # Low-tail response is exactly the frozen R4 joint-bin fraction.
-        yc=np.column_stack([native[n.T[1]].to_numpy(float),nx])
-        yi=np.column_stack([c[n.T[1]].to_numpy(float),ih[:,mask].sum(1)*100.])
+        yc=np.column_stack([native[T[1]].to_numpy(float),nx])
+        yi=np.column_stack([c[T[1]].to_numpy(float),ih[:,mask].sum(1)*100.])
         assert np.isfinite(yc).all() and np.isfinite(yi[np.r_[l,u]]).all()
         yield sp,native_x,yc,native.block.to_numpy(),c[list(FIELDS)].to_numpy(float)/SCALE,yi,c.novel.to_numpy(),l,u,c.block.to_numpy()
 
@@ -199,12 +200,29 @@ def analyze(sp,x,y,g,xi,yi,novel,l,u,gi,coef,cv,transfer,groups,profiles):
                 transfer.append(row)
 
 def synthetic():
+    assert T[1]=="corolla_lab_chroma_median"
+    # Exercise the complete downstream pipeline on synthetic cells, not only fit().
     x=np.random.default_rng(10).normal(size=(100,5))
     b=np.arange(12,dtype=float).reshape(6,2)
     y=pred(x,b)
     np.testing.assert_allclose(fit(x,y,np.arange(5)),b,atol=1e-10)
     np.testing.assert_allclose(pred(x,fit(x,y,np.arange(5))),y,atol=1e-10)
     np.testing.assert_allclose(fit(x,y,np.array([],int))[0],y.mean(0))
+    rng=np.random.default_rng(17)
+    xx=rng.normal(size=(180,5));gg=np.repeat(np.arange(12),15)
+    yy=np.column_stack([30+xx[:,4],20-2*xx[:,4]])+rng.normal(size=(180,2))
+    # Four cells per introduced block, two analogous and two novel.
+    ix=np.arange(48);gi=np.repeat(np.arange(12),4);nn=np.tile([0,0,1,1],12)
+    left=ix[nn==0];right=ix[nn==1];xi=xx[ix].copy();yi=yy[ix].copy()
+    # Use 3 pairs per block to pass the 25-pair gate.
+    xi=xx[:72].copy();yi=yy[:72].copy();gi=np.repeat(np.arange(12),6)
+    nn=np.tile([0,0,0,1,1,1],12);left=np.flatnonzero(nn==0);right=np.flatnonzero(nn==1)
+    a,c,t,g,p=[],[],[],[],[]
+    analyze("synthetic",xx,yy,gg,xi,yi,nn,left,right,gi,a,c,t,g,p)
+    assert (len(a),len(c),len(t),len(g),len(p))==(24,6,12,18,10)
+    assert all(row["status"]=="estimated_descriptive" for row in t if row["scope"]=="all_original_pairs")
+    assert all(row["valid_bootstrap"]>0 for row in a)
+    print("Synthetic full transfer pipeline passed",flush=True)
 
 def main():
     synthetic();OUT.mkdir(parents=True,exist_ok=True)
