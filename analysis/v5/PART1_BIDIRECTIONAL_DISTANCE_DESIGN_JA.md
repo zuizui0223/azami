@@ -34,7 +34,7 @@ python -m analysis.v5.part1_bidirectional_distance \
   --out work/bio18_geo/public/part1
 ```
 
-2026-12-05確認: [元のrun](https://github.com/zuizui0223/azami/actions/runs/39408603488) には暗号化入力が残るが、30日保持の集計receipt artifact v4-all665115-native-climate-aggregateは一覧に存在しない。元のreceiptを回収できるまでは実データの新しい結果を確定しない。別コホートへの置換、検証の省略、P値の推定による補完は行わない。出力は集計値のみ。
+2026-12-05確認: [元のrun](https://github.com/zuizui0223/azami/actions/runs/39408603488) の30日保持の集計receipt artifactは失効したが、同runのjob 118580541399に暗号化前の集計receipt全体が記録されていた。[ログから復元した集計receipt](provenance/native_39408603488_preseal_receipt_from_log.json) と存続している暗号化入力（artifact 12257794094）を用いて、元の生成手順でreceiptを再構築する。過去の再計算で固定していたreceipt SHA-256 `246a5ea9643617c6dc766e0b8d27a444a5496afe150d7768032740cf6a53f0a6` との完全一致、AES-GCM認証、復号後の固定SHA-256 `8ceed49e4ac73b31f9a5c726ca84f4198bfc3c51e9ee43303e29524e915a5c29` との一致、環境メタデータの同一Git blob、適格観測・分類群・セル数一致を全て要求する。いずれかの検証が失敗すれば停止する。再計算は[original-source workflow](../../.github/workflows/v5-part1-bidirectional-distance.yml)で実施する。初回実行は[run 47489969324](https://github.com/zuizui0223/azami/actions/runs/47489969324)。別コホートへの置換、検証の省略、P値の推定による補完は行わない。出力は集計値のみ。
 
 ## Part IIとの関係
 
