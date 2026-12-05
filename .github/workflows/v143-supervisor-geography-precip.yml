@@ -15,7 +15,10 @@ concurrency:
 jobs:
   part1:
     permissions:
-      contents: read
+      # Same job-scoped permission as the previously successful supervisor workflow.
+      # Required for retrieval of the pinned encrypted assets on a private draft release.
+      # No release, repository settings, or protected data are written by the steps.
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -65,7 +68,10 @@ jobs:
 
   part2:
     permissions:
-      contents: read
+      # Same job-scoped permission as the previously successful supervisor workflow.
+      # Required for retrieval of the pinned encrypted assets on a private draft release.
+      # No release, repository settings, or protected data are written by the steps.
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
