@@ -20,3 +20,7 @@ The model controls the specified geographic distance function, not genetic dista
 ## Verification and stopping rule
 
 Replay all four continuous estimates and diagnostics against pinned aggregate artifact 15912999207 (SHA256 e56774e146dc93654e9720999a98104eab5a7983440da1b6cda37ae04c88f51f), source 1a22974e75a01a9272f2c22aad5517ceb52dd642. Verify original within-taxon observed threshold statistic. Synthetic binary coefficient recovery and rank checks before source restoration. Export only four aggregate result rows and receipt; no observation, coordinates, individual taxon keys or group-level scores. Use existing protected runner and existing permissions, no release or repository visibility changes. No manuscript or poster changes until numerical verification. This is the final targeted geography specification in the current analysis; no further model/threshold or correction-family search after results. Report all outcomes alongside the original, distance-matched and continuous diagnostics.
+
+## Execution
+
+[Run 47476450809](https://github.com/zuizui0223/azami/actions/runs/47476450809), source 909090dc5ac845b60ec446b77e99827b16f75a76. Synthetic checks and encrypted source restoration completed, binary model and continuous replay step entered. No result inferred from job launch. Previous poster V14.15, manuscript, main, data permissions and inference decisions unchanged.
