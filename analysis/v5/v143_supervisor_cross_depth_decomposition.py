@@ -82,11 +82,26 @@ def main():
             mean_analogue_trait_distance=float(np.mean([v[4] for v in vs])),
             raw_T=float(np.mean([v[0][18] for v in vs]))))
     np.testing.assert_allclose(sum(v["pairs"]*v["raw_T"] for v in desc[:2])/469,rows[-1]["original_observed"],atol=1e-10)
+    # Both directions of the same contrast; descriptive, not pair-level significance.
+    directions=[]
+    for label,keys in [("previously_represented",union),("newly_eligible",new),("all",set(full))]:
+        v=np.array([full[ij][0] for ij in sorted(keys)])
+        for scale,t in [("raw_T",v[:,18]),
+                        ("common_geography_adjusted_T",v[:,18]-rows[-1]["geo_linear"]*v[:,19]-rows[-1]["geo_quadratic"]*v[:,20])]:
+            # Fixed numerical zero tolerance, not an ecological effect threshold.
+            pos=t>1e-10;neg=t< -1e-10;zero=~(pos|neg)
+            directions.append(dict(group=label,scale=scale,pairs=len(t),positive=int(pos.sum()),
+                negative=int(neg.sum()),zero=int(zero.sum()),mean=float(t.mean()),
+                median=float(np.median(t)),q25=float(np.quantile(t,.25)),q75=float(np.quantile(t,.75)),
+                positive_contribution=float(np.maximum(t,0).mean()),
+                negative_contribution=float(np.minimum(t,0).mean())))
+    np.testing.assert_allclose(directions[-1]["mean"],rows[-1]["adjusted_original_scale"],atol=1e-8)
     for a in desc:np.testing.assert_allclose(a["mean_all_trait_distance"]-a["mean_analogue_trait_distance"],a["raw_T"],atol=1e-10)
     for v in ("original_observed","adjusted_original_scale"):
         np.testing.assert_allclose(sum(a["change_in_"+v] for a in rows),rows[-1][v]-rows[0][v],atol=1e-10)
     pd.DataFrame(rows).to_csv(OUT/"stage_decomposition.csv",index=False)
     pd.DataFrame(desc).to_csv(OUT/"group_composition.csv",index=False)
+    pd.DataFrame(directions).to_csv(OUT/"contrast_directions.csv",index=False)
     (OUT/"receipt.json").write_text(json.dumps(dict(status="CROSS_DEPTH_DECOMPOSITION_COMPLETE",
         original_8_and_full_point_estimates_replayed=True,original_group_counts_replayed=True,
         source_records=len(frame),source_rows_exported=0,grain=1,scope="cross_taxon",
