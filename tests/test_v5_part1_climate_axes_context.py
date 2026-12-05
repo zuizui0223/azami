@@ -27,7 +27,8 @@ def test_recover_signed_axis_and_context_interactions():
     aa,bb,v=centered_moments(x+30,y+50)
     out,sd,sy=fitted(aa[None],bb[None],v[None])
     np.testing.assert_allclose(out[0],b,atol=1e-10)
-    assert (out[0,7:12,0]<0).sum()==2
+    assert (out[0,7:12,0]<-1e-9).sum()==2
+    assert abs(out[0,9,0])<1e-9
     assert (out[0,7:12,0]>1e-9).sum()==2
 
 
