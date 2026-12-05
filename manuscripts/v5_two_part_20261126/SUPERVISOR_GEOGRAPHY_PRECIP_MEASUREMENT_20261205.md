@@ -27,3 +27,38 @@ BIO15 marginal median increases 27.23%, annual rain median decreases 11.22%; pai
 
 ## Execution repair
 Original run 47472476762: both jobs failed before analysis at encrypted draft release retrieval (HTTP 403 Resource not accessible by integration); compile checks passed. The new workflow had reduced the previously successful job-scoped contents permission to read. Commit 07dfb9df87ea0f22263504b33e9f83190da61882 restores the original proven job-scoped contents:write permission only; root default remains read, actions read, credentials not persisted, no release or repository setting changes. Re-execution [47472843043](https://github.com/zuizui0223/azami/actions/runs/47472843043) passed both original source restoration steps and entered both analysis steps. No new estimates reported until successful aggregate output audit. Main, locked results and poster unchanged.
+
+## Completed targeted diagnostics — 2026-12-05
+
+Run [47472843043](https://github.com/zuizui0223/azami/actions/runs/47472843043), source 07dfb9df87ea0f22263504b33e9f83190da61882, both jobs success. Geographic job 145525267045 artifact 15912367659 (1814 bytes), SHA256 0c3e7d05f80c97f7f2fd891b9054ee425fb1a6139285da0af71b860345cfba9a. Precipitation job 145525266803 artifact 15913020346 (2545 bytes), SHA256 c3c8f3842f6497614334ab5eec2f5c33e4f7acf5f5236975a921efdb3ee9e751. Both downloaded ZIP hashes and CRCs verified. All 8 distance endpoints estimated, 24 original draws and 3999 bootstrap draws, matching gap within fixed caliper in aggregate, nested interval/positive-support decisions consistent. Original observed within-taxon statistic .083954362/.238609710 replayed. All 30 climate profile rows, six paired contrasts and two low-tail gates present; paired mean arithmetic and tail difference arithmetic verified from aggregate output. This is independent aggregate auditing, not local reconstruction of private observations.
+
+| Grain | Scope | Minimum km | Groups / taxa | Mean analogue / nonanalogue km | Advantage | Bonferroni-8 percentile interval |
+|---|---|---:|---|---|---:|---|
+| 1 | within | 0 | 59 / 59 | 624.17 / 646.21 | .052481 | [-.088704,.181275] |
+| 1 | within | 1000 | 31 / 31 | 1295.73 / 1341.43 | .072407 | [-.045429,.216893] |
+| 1 | cross | 0 | 296 / 56 | 8494.60 / 8489.02 | -.021686 | [-.166016,.135001] |
+| 1 | cross | 1000 | 296 / 56 | 8502.72 / 8497.03 | -.019549 | [-.165050,.139759] |
+| 5 | within | 0 | 30 / 30 | 1051.53 / 1076.13 | .224339 | [.005477,.471993] |
+| 5 | within | 1000 | 23 / 23 | 1482.34 / 1525.01 | .321126 | [.026679,.744567] |
+| 5 | cross | 0 | 120 / 29 | 7337.05 / 7387.39 | -.000639 | [-.221315,.145512] |
+| 5 | cross | 1000 | 120 / 29 | 7371.39 / 7423.46 | .006106 | [-.221710,.158805] |
+
+Only the two 5-degree within-taxon endpoints have intervals above zero (99.375% individual percentile intervals, approximate simultaneous Bonferroni coverage). Distances are matched on log ratio <=1.25, not exact equality, and residual geographic imbalance is reported. At 5 degrees all-distance mean absolute log gap .100802 and signed .029941; far .103866 and signed .034741. Repeated anchor matches and cell draws are not independent. No direct test of effect differences between grain/scope/far strata. Do not claim that the 5-degree effect increases significantly with distance, that all taxa or 1-degree results are robust, or that genetic distance/phylogeny or spatial autocorrelation are fully controlled. Poster implication: scale-dependent within-taxon climate-phenotype association persists in far geographically distance-matched contrasts; cross-taxon analogy is unsupported after distance matching. Keep original results as historical estimates and report all eight new endpoints, not a selective replacement.
+
+### Original Result 4 climate-profile replay
+
+Original joint-bin low-tail replay (CA 30 pairs,9 regions,813/167 records, .184361->.113461; CV 146 pairs,14 regions,2188/2071 records, .202579->.108681) passes. Actual core95 cell membership 30/190 novel; native 1366/1113, all classified analogous 823/931. No changes to R3 or R4 groups, values, inference families, or matches.
+
+| Species / variable | Native median | All classified introduced analogous / novel median | Fixed-pair analogous / novel median | Mean paired difference [pointwise 95% interval] | Median paired difference | Fraction increased |
+|---|---:|---|---|---|---:|---:|
+| CA BIO12 mm | 668 | 778 / 1481.5 | 1029 / 1481.5 | +343.6167 [78.7921,479.0454] | +190 | .8000 |
+| CA BIO15 | 30.1 | 34.3 / 59.375 | 56.05 / 59.375 | +4.0600 [.8018,8.1842] | +.90 | .5667 |
+| CA dry-quarter mm | 94 | 92 / 113 | 92.5 / 113 | +14.9667 [-20.5434,29.2486] | +3.50 | .5333 |
+| CV BIO12 mm | 695 | 898.5 / 672.25 | 617.25 / 548 | +32.6815 [-49.0818,245.4861] | -36 | .4178 |
+| CV BIO15 | 29.2 | 29.55 / 61 | 47.55 / 60.5 | +10.5134 [-.9118,17.8775] | +3.45 | .6507 |
+| CV dry-quarter mm | 99 | 119 / 49 | 67 / 49 | -9.1233 [-21.4150,17.6033] | -10.50 | .2877 |
+
+Dry-quarter completeness native CA 1363/1366, CV 1113/1113; all classified introduced cells and both matched endpoints complete. CHELSA BIO12/BIO15 use original classified complete-record cell medians; WorldClim 2.1 1970–2000 10 arcminute monthly normal minimum consecutive three-month sum sampled at original representative cell coordinates. Not actual seasonal exposure or drought physiology; reference periods/sources differ. New CV paired mean BIO12 +32.6815 and BIO15 +10.5134 differ slightly from historical all-record cell climate means as expected; matched medians identical. All three CV descriptive paired intervals include zero; no new P values and group definitions depend on climate. Do not call differences significant. Part I BIO15-chroma pointwise association and CV low-chroma deficit are directionally concordant with the seasonal/dry-quarter context, but historical direct climate-tail tests and out-of-region water-only reconstruction remain unsupported. Avoid equating frequency with fitness, or assigning a drought-selected high-pigment phenotype. Conditional ecological hypothesis only.
+
+## Presentation / response decision
+Lead with the supported coarse-grain within-taxon distance-matched result, preserving scale and exploratory label. Present Part I seasonality/chroma and Part II median precipitation profiles as descriptive mechanistic context, not a proved causal chain. The hypothesis that seasonally dry conditions may favor or induce more saturated phenotypes is a candidate for common-garden/reciprocal transplant and calibrated photographic testing; photograph-derived C* is not measured pigment content. Image top, light and stage limitations explicit; no new image validation. No manuscript/poster edit, original results lock or main branch change. No protected record or coordinate export. Both targeted diagnostics complete.
