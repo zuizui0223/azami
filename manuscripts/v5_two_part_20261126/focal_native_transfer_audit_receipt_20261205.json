@@ -1,0 +1,21 @@
+{
+  "status": "AGGREGATE_CONSISTENCY_VERIFIED",
+  "run_id": 47482710061,
+  "artifact_id": 15917326294,
+  "artifact_sha256": "0dac303fba2e40c0ad8a3fa45f239cc67e5397ee38cf7bb3c1ab476f517461f6",
+  "zip_crc_pass": true,
+  "row_counts": {
+    "native_coefficients": 48,
+    "native_correlations": 20,
+    "native_region_cv": 12,
+    "range_profiles": 36,
+    "introduced_pair_transfer": 24
+  },
+  "max_arithmetic_error": 5.684341886080802e-14,
+  "valid_bootstrap_per_coefficient": 1999,
+  "original_r4_replay_runner_gate": true,
+  "adjusted_bio15_intervals_excluding_zero": 0,
+  "native_both_skill_positive_endpoints": 0,
+  "supported_subset_estimated_rows": 0,
+  "scope": "aggregate consistency audit; no independent raw-record refit"
+}
