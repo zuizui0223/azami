@@ -1,0 +1,3 @@
+degrees,source_native_records,source_native_taxa,trait_eligible_records,taxa,taxon_cells,unique_geographic_cells,other_taxon_present,other_two_trait_taxa,dispersion_supported_taxa,other_rich_median,other_rich_q90,other_records_median,focal_records_median
+1,313350,306,157822,63,7117,3107,6367,4468,57,3,6,26,9
+5,313350,306,157822,31,814,294,760,664,30,5,12,479,48
