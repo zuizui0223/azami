@@ -212,8 +212,33 @@ def self_test():
     ds=[np.array([[1.,2.],[3.,4.]]),np.array([[5.,6.],[7.,8.]])]
     ms=np.array([[2.,3.],[4.,1.]])
     np.testing.assert_allclose(assemble(ds,ms,[0,1]),(ds[0]*ms[0]+ds[1]*ms[1])/ms.sum(0))
+    # Exercise the actual group integration with synthetic observations:
+    # two introduced destinations, two climate classes, including one sparse group.
+    # Same native cutoff must be independent of the comparison group.
+    global M,S
+    old_m,old_s=M,S
+    M,S=1000,500
+    try:
+        sn=pd.DataFrame(dict(latitude=np.linspace(41,42,60),longitude=np.linspace(1,2,60),
+            user_id=[str(i) for i in range(60)]))
+        si=pd.DataFrame(dict(latitude=np.r_[np.full(40,-33.),np.full(40,-35.)],
+            longitude=np.r_[np.linspace(145,146,40),np.linspace(-70,-69,40)],
+            user_id=[str(i+60) for i in range(80)]))
+        lab=np.tile(np.repeat([0,1],20),2)
+        a=rng.normal(size=(60,3));b=rng.normal(size=(80,3))+.2
+        out={k:[] for k in ("geometry","halves","bootstrap","calibration","equal_n")}
+        geometry("synthetic","climate3",a,b,sn,si,lab,strata(si,lab),group_masks(si,lab),
+                 np.ones((60,3)),np.ones((80,3)),{},out,17)
+        d=pd.DataFrame(out["geometry"]);good=d[d.native_cutoff.notna()]
+        assert len(d)==99 and len(good)>0
+        assert good.groupby("weight").native_cutoff.nunique().eq(1).all()
+        z=good[(good.group_type=="pooled")&(good.climate_class=="novel")]
+        assert (z.comparison_records==40).all()
+        assert np.allclose(good.union,good.native_volume+good.comparison_volume-good.intersection)
+    finally:
+        M,S=old_m,old_s
     full.self_test()
-    print("regional mixture algebra and dimension-matched PCA checks passed")
+    print("regional mixture, actual synthetic integration, native cutoff invariance, and dimension-matched PCA checks passed")
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
