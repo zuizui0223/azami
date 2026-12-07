@@ -8,7 +8,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist
-from analysis.v5 import v143_part2_invasion_distance as b
+from analysis.v5 import v143_part2_invasion_distance as base
 from analysis.v5 import v143_part2_unified_distribution as u
 from analysis.v5 import phenotype_continuous_enrichment as n
 from analysis.v5 import part2_matched_continuous as r
@@ -19,12 +19,12 @@ EXPECTED=np.array([-.102236581341308,-.0011790358466115])
 EXPECTED_SE=np.array([.0227207947958239,.0443131256441034])
 
 def fit(x,y,g,blocks,scale=None):
-    xx=b.within_center(x,g)
+    xx=base.within_center(x,g)
     scale=xx.std(0) if scale is None else scale
     if not np.all(scale>1e-10) or len(np.unique(blocks))<2:
         raise ValueError("insufficient fit support")
     x=xx/scale
-    y=b.within_center(y,g)
+    y=base.within_center(y,g)
     ids=np.unique(blocks);ng=len(np.unique(g))
     if np.linalg.matrix_rank(x)!=2 or len(y)<=ng+2:raise ValueError("rank")
     inv=np.linalg.inv(x.T@x);coef=inv@x.T@y
@@ -35,7 +35,7 @@ def fit(x,y,g,blocks,scale=None):
     return coef,se,scale,x,y
 
 def audit(native,c,ncl,icl,d,out):
-    reg=b.regions(c.latitude,c.longitude);block=c.block.to_numpy()
+    reg=base.regions(c.latitude,c.longitude);block=c.block.to_numpy()
     south=c.latitude.to_numpy()<0
     keep=np.zeros(len(c),bool)
     for g in np.unique(reg[south]):
@@ -73,9 +73,9 @@ def audit(native,c,ncl,icl,d,out):
         else:out["sensitivity"].append(dict(family="hypothetical_source_distance",spec=label,status="missing_reference"))
     # Recompute phenotype reference, holding original native standardization fixed.
     cm=ncl.mean(0);cs=ncl.std(0)
-    nt=b.cell_traits(native);it=b.cell_traits(c)[keep];ts=nt.std(0)
+    nt=base.cell_traits(native);it=base.cell_traits(c)[keep];ts=nt.std(0)
     cd=cdist((icl[keep]-cm)/cs,(ncl-cm)/cs)
-    gd=b.great_circle(c.loc[keep,["latitude","longitude"]],native[["latitude","longitude"]])
+    gd=base.great_circle(c.loc[keep,["latitude","longitude"]],native[["latitude","longitude"]])
     nn=np.argsort(cd,axis=1,kind="stable")
     for k in (1,10,20):
         yy=np.sqrt(np.mean(((it-nt[nn[:,:k]].mean(1))/ts)**2,axis=1))
@@ -171,8 +171,8 @@ def species(sp,f,env,out):
         classified_only_analogous_kept=int(lk[left].sum()),classified_only_novel_kept=int(lk[right].sum()),
         eligible_full_cell_records=len(iv),eligible_classified_only_records=len(lv),status="passed"))
     ncl=n.climate_cells(n.eligible(sn),native);icl=n.climate_cells(n.eligible(lab),c)
-    native=b.attach_medians(native,nv,ni);c=b.attach_medians(c,iv,ii)
-    d=b.geometry(native,c,ncl,icl)
+    native=base.attach_medians(native,nv,ni);c=base.attach_medians(c,iv,ii)
+    d=base.geometry(native,c,ncl,icl)
     audit(native,c,ncl,icl,d,out)
 
 def self_test():
@@ -182,7 +182,13 @@ def self_test():
     cb,ss,sc,_,_=fit(x,y,g,blocks)
     np.testing.assert_allclose(cb,[-.3*sc[0],.2*sc[1]],atol=1e-10)
     assert (ss<1e-10).all()
-    print("fixed-effect fit and source-free checks passed")
+    # Regression test for the original failure: no local variable may shadow
+    # the imported module used to build the climate-neighbor geometry.
+    import dis
+    assert "base" not in species.__code__.co_varnames
+    assert any(i.opname=="LOAD_GLOBAL" and i.argval=="base" for i in dis.get_instructions(species))
+    assert callable(base.attach_medians) and callable(base.geometry)
+    print("fixed-effect fit, module-shadow regression and source-free checks passed")
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
