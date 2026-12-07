@@ -177,7 +177,7 @@ def group(a,b,within):
 def weighted_groups(M,W,aa,bb,within,mask):
     # Reuse taxon-node multiplicities for every incident dyad; bounded memory.
     M=np.asarray(M)[mask];a=aa[mask];b=bb[mask]
-    shape=M.shape[1:];flat=M.reshape(len(M),-1)
+    shape=M.shape[1:];flat=M.reshape(len(M),int(np.prod(shape)))
     out=np.full((len(W),flat.shape[1]),np.nan)
     if not len(M):return out.reshape((len(W),)+shape)
     for k in range(0,len(W),128):
