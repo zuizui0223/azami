@@ -1,0 +1,2 @@
+species,training_cells,records,analogous_cells,novel_cells,other_training_cells,regions,native_chroma_sd,native_median,q20,q80,chroma_bandwidth,heldout_cells,heldout_regions,mean_logscore_gain,region_equal_logscore_gain,regions_improved
+Cirsium vulgare,1139,25532,931,190,18,34,14.2828409,29.2745628,17.9069343,42.1900444,3.57071022,1139,34,0.00161355512,-0.00647689585,19
