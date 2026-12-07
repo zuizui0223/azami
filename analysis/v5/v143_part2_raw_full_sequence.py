@@ -101,7 +101,9 @@ def geom_stats(f,g,p):
         native_cutoff=ca,comparison_cutoff=cb,native_mass=ma,comparison_mass=mb,
         native_volume_ess=ess(a),comparison_volume_ess=ess(b),intersection_ess=ess(a&b))
 
-def matrix_weights(f):return np.column_stack([raw.weights(f)[k] for k in MODES])
+def matrix_weights(f):
+    w=raw.weights(f)
+    return np.column_stack([w[k] for k in MODES])
 
 def geometry(sp,space,design,a,b,fa,fb,out,seed,bootstrap):
     meta=dict(species=sp,space=space,design=design,dimensions=a.shape[1],
