@@ -232,8 +232,7 @@ def main():
 
     for name,d in zip(("cohort","breadth","axis_variance","breadth_tests","native_validation","transfer"),run(sn,si,tr,edges,nat,inv)):
         d.to_csv(OUT/(name+".csv"),index=False)
-        print(name.upper()+"_BEGIN
-"+d.to_csv(index=False,float_format="%.9g")+name.upper()+"_END",flush=True)
+        print(name.upper()+"_BEGIN\n"+d.to_csv(index=False,float_format="%.9g")+name.upper()+"_END",flush=True)
     (OUT/"design.json").write_text(json.dumps(dict(status="exploratory_post_result",
        cohort="frozen CV native 1113 cells 13115 records, three traits complete; original 146 paired introduced cells",
        types="fixed native lowest20/middle60/highest20 percentiles; fractional cell frequencies",
@@ -241,8 +240,7 @@ def main():
        primary="within-region variance contrasts, region equal, all three type ESS >=5, >=8 regions, paired region sign test Holm2",
        validation="one fixed Gaussian KDE bandwidth .5 native SD, leave native 20-degree region out, low-tail squared error vs training mean, pooled & equal-region Q2 positive and two-sided region sign p<.05; no new model search",
        support="both endpoints within native heldout 95th percentile 20th-neighbor distance; >=25 pairs >=8 regions",
-       no_transfer_if_native_gate_fails=True,no_causal_inference=True,no_region_ids=True),indent=2)+"
-")
+       no_transfer_if_native_gate_fails=True,no_causal_inference=True,no_region_ids=True),indent=2)+"\n")
     print("PASS original pair and native reference gates; type breadth and gated native-only composition model",flush=True)
 
 if __name__=="__main__":main()
