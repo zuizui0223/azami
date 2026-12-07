@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from statsmodels.tools.sm_exceptions import PerfectSeparationError
 from scipy.special import expit
 from scipy.stats import t,f
 from scipy.spatial import cKDTree
@@ -59,7 +60,7 @@ def curves(sp,definition,subset,frame,z,lab,g,native,center,scale,out):
             try:
                 coef,cov,df=conditional(z,lab,g,raw.block(frame),frame.user_id.to_numpy(),modes[mode])
                 status="estimated" if cov is not None and subset=="all_local" and mode=="records" else "descriptive"
-            except (ValueError,np.linalg.LinAlgError,RuntimeError,sm.tools.sm_exceptions.PerfectSeparationError) as e:
+            except (ValueError,np.linalg.LinAlgError,RuntimeError,PerfectSeparationError) as e:
                 status="model_failed_"+type(e).__name__
         infer=coef is not None and cov is not None and subset=="all_local" and mode=="records"
         for j,tr in enumerate(TRAITS):
