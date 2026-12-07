@@ -1,0 +1,5 @@
+species,cells,records,regions,axis,outcome,status,informative_regions,p_score,raw_spearman_dry_rho,raw_dry_slope,beta,lo,hi,p_t,vif,score_patterns,leave_region_valid,leave_region_positive,leave_region_min,leave_region_max,holm4
+Cirsium arvense,30,167,9,chelsa_bio14,mean_chroma,insufficient_support,4,1,-0.165090667,-0.116230578,,,,,,,,,,,1
+Cirsium arvense,30,167,9,chelsa_bio17,mean_chroma,insufficient_support,4,1,-0.195127379,-0.0474284319,,,,,,,,,,,1
+Cirsium vulgare,190,3158,21,chelsa_bio14,mean_chroma,estimated,15,0.35355,-0.0848546084,-0.099529496,0.355924217,-0.400824255,1.11267269,0.338264114,1,19999,21,21,0.0698799374,0.551735062,1
+Cirsium vulgare,190,3158,21,chelsa_bio17,mean_chroma,estimated,15,0.4752,-0.0640373361,-0.0301509382,0.104231915,-0.15364297,0.362106799,0.409122453,1,19999,21,21,0.00444962966,0.161912908,1
