@@ -1,0 +1,11 @@
+degrees,scope,taxa,taxon_cells,sections,coverage_fraction,enough_between_fixed_effect_df
+1,all,63,7117,0,1,False
+1,mapped,53,6747,9,0.841269841,True
+1,sections_ge3,46,3934,4,0.73015873,True
+1,America_Petrak1917:Onotrophe,23,1705,1,0.365079365,False
+1,WestEurasia_traditional:Cirsium,16,1997,1,0.253968254,False
+5,all,31,814,0,1,False
+5,mapped,29,790,7,0.935483871,True
+5,sections_ge3,22,446,2,0.709677419,True
+5,America_Petrak1917:Onotrophe,12,183,1,0.387096774,False
+5,WestEurasia_traditional:Cirsium,10,263,1,0.322580645,False
