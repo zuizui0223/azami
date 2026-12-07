@@ -44,7 +44,7 @@ def test_scale_contrast_not_significance_comparison():
         X=(x[:,None,:]+u).reshape(-1,5)
         Y=np.repeat(2*x[:,:3],8,axis=0)+.5*u[:,:,:3].reshape(-1,3)
         # Distinct 1-degree cells with paired photos; some share 5-degree cells.
-        geo=np.column_stack([np.repeat(30+np.arange(10)+.1,8),np.full(80,130.1)])
+        geo=np.column_stack([np.repeat(30+2*np.arange(10)+.1,8),np.full(80,130.1)])
         taxa.append(dict(z=np.column_stack([X,Y]),geo=geo,w=np.full(80,1/80)))
     W=np.full((BOOT+1,len(taxa)),1/len(taxa))
     A,R,C,by=covariance_stage(taxa,np.zeros(8),np.ones(8),W,"density100")
