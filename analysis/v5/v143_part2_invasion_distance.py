@@ -43,6 +43,15 @@ def group_masks(c):
                    ("pooled","all"):np.ones(len(c),bool)})
     return result
 
+def attach_medians(c,v,ix):
+    # make_cells contains legacy raw medians; use the actual joint eligible
+    # scan values from the replayed observation cohort for all trait geometry.
+    counts=np.bincount(ix,minlength=len(c))
+    if len(counts)!=len(c) or np.any(counts==0):raise ValueError("empty joint cell")
+    c=c.copy()
+    c[n.COLS]=np.stack([np.median(v[ix==i],axis=0) for i in range(len(c))])
+    return c
+
 def cell_traits(c):
     return c[[n.COLS[n.NAMES.index(x)] for x in TRAITS]].to_numpy(float)
 
@@ -172,6 +181,7 @@ def species(sp,f,env,out):
         [old.reference,old.comparison,old.reference_native_q20,old.reference_records,old.comparison_records],atol=1e-8)
     out["replay"].append(dict(species=sp,pairs=len(left),blocks=len(pairs),analogous=a.mean(),novel=b.mean(),status="passed"))
     ncl=n.climate_cells(n.eligible(sn),native);icl=n.climate_cells(n.eligible(lab),c)
+    native=attach_medians(native,nv,ni);c=attach_medians(c,iv,ii)
     d=geometry(native,c,ncl,icl)
     d["bio15"]=icl[:,list(n.VARIABLES).index("chelsa_bio15")]
     supported=(kept>0)
@@ -198,7 +208,10 @@ def self_test():
     assert list(regions([45,44,-30,-42,-35,-29,12],[-95,-120,145,173,-70,25,38]))==list(REGIONS[:6])+["other_north"]
     np.testing.assert_allclose(great_circle([[0,179]],[[0,-179]]),[[222.390160467]],rtol=1e-8)
     np.testing.assert_allclose(within_center([1.,3.,10.,14.],np.array(["a","a","b","b"])),[-1,1,-2,2])
-    print("destination, dateline and within-region tests passed")
+    v=np.array([[1.,2.,3.],[3.,4.,5.],[7.,8.,9.]])
+    c=attach_medians(pd.DataFrame({"latitude":[0,1],"longitude":[0,1]}),v,np.array([0,0,1]))
+    np.testing.assert_allclose(c[n.COLS],[[2,3,4],[7,8,9]])
+    print("destination, dateline, joint medians and within-region tests passed")
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
