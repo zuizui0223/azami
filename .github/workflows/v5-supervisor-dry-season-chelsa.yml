@@ -44,7 +44,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check ruff
           python -m ruff check --select F821 analysis/v5/supervisor_dry_season_chelsa.py analysis/v5/phenotype_within_species_enrichment.py
-          python -m pytest -q tests/test_v5_supervisor_dry_season_chelsa.py
+          python -m pytest -q tests/test_v5_supervisor_dry_season.py
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
