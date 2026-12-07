@@ -1,9 +1,7 @@
-"""Supervisor response: dry-season climate description on frozen S2 pairs.
-No new novelty labels, phenotype models, thresholds or significance search.
-The original CHELSA niche and matched-cell design are retained. The additional
-WorldClim 2.1 10-minute 1970-2000 monthly precipitation product is checksum
-pinned by the already used seasonal exposure analysis. No private rows,
-locations, observation identifiers or region identifiers are exported.
+"""Add official CHELSA v2.1 BIO14 and BIO17 to the frozen paired cohort.
+Original 1981-2010 grid and source metadata checked; first-acquisition hashes recorded.
+No new novelty labels, rematching, significance search, or private rows exported.
+BIO17 retained in original physical units.
 """
 from pathlib import Path
 import hashlib
@@ -26,7 +24,6 @@ def attach_precipitation(frame):
     # Official original v2.1 BIO14/BIO17 rasters. Record actual SHA-256 and
     # metadata at first acquisition; no previous frozen SHA exists for these.
     from analysis.v5.native_pca_env_fullcoverage import sample_original_pixels
-    from analysis.v4.native_cached_climate import digest_file
     folder=ROOT/"private/rasters";folder.mkdir(parents=True,exist_ok=True)
     meta=json.loads(Path("analysis/v4/environment_source_metadata.json").read_text())["chelsa_bio12"]
     receipt={}
@@ -79,7 +76,7 @@ def attach_precipitation(frame):
                 errors.append({"url":url,"error":str(exc)[:200]});target.unlink(missing_ok=True)
         else:raise RuntimeError("Official CHELSA source unavailable "+json.dumps(errors))
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/"new_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\\n")
+    (OUT/"new_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     return frame
 
 def cell_values(f,c):
