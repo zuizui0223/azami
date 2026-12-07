@@ -25,6 +25,7 @@ def unit(lat,lon):
 def chord(km):return 2*np.sin(km/(2*R))
 def km(d):return 2*R*np.arcsin(np.clip(d/2,0,1))
 def weights(f):
+    if f.empty:return {k:np.empty(0,float) for k in ("records","observer_balanced","local_density_balanced")}
     _,ix,cnt=np.unique(f.user_id.to_numpy(),return_inverse=True,return_counts=True)
     w1=1./cnt[ix]
     v=unit(f.latitude,f.longitude)
@@ -101,7 +102,7 @@ def fit(x,y,g,blocks,users,w,scale=None,standardize=True):
 def fit_rows(sp,f,xx,ys,g,groups,w,terms,scope,out,allow_p=True,standardize=True):
     # f and supplied weights already restricted to the same fixed cohort.
     x=np.asarray(xx,float);bl=block(f);users=f.user_id.to_numpy()
-    w0=w["records"];sc=None
+    sc=None
     for name,y in ys.items():
         for weight,ww in w.items():
             info=dict(species=sp,scope=scope,endpoint=name,weight=weight,records=len(f),
@@ -174,7 +175,7 @@ def summarize(sp,sn,si,lab,x,y,out):
             ix=sel&(reg==g)
             if ix.sum()>=20 and len(np.unique(bl[ix]))>=2:keep|=ix
         fit_rows(sp,si.loc[keep],x[keep],{k:v[keep] for k,v in y.items()},reg[keep],2,
-                 {k:v[keep] for k,v in w.items()},("log_geographic_distance","climate_distance"),scope,out["distance"],
+                 weights(si.loc[keep]),("log_geographic_distance","climate_distance"),scope,out["distance"],
                  allow_p=True)
     near=local_support(si,lab);g=np.array([f"{a}:{b}" for a,b in zip(reg,bl)])
     for (kind,label),sel in masks(si).items():
@@ -189,7 +190,7 @@ def summarize(sp,sn,si,lab,x,y,out):
         # Fit at least 20 per climate class, >=3 strata, >=60 total; no
         # geographic aggregation; descriptive destination-specific estimates.
         ix=keep if min(na,nn)>=20 and ng>=3 else np.zeros(len(si),bool)
-        ww={k:v[ix] for k,v in w.items()}
+        ww=weights(si.loc[ix])
         fit_rows(sp,si.loc[ix],lab[ix,None],{"low_chroma":low[ix,0].astype(float),"high_chroma":high[ix,0].astype(float)},
             g[ix],3,ww,("novel_vs_analogous",),label,out["local"],allow_p=kind!="destination",standardize=False)
 def self_test():
