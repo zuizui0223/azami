@@ -17,7 +17,9 @@ def residual_contribution(A,C,axis):
     r=np.eye(len(a))[axis]
     r[other]=-np.linalg.solve(a[np.ix_(other,other)],a[other,axis])
     den=np.einsum("i,nij,j->n",r,A,r)
-    num=np.einsum("i,nij->nj",r,C)
+    gamma=np.linalg.solve(a[np.ix_(other,other)],c[other])
+    # Residualize the response using the same pooled nuisance regression.
+    num=np.einsum("i,nij->nj",r,C-A[:,:,other]@gamma)
     beta=G.fit(a[None],c[None])[0,axis]
     np.testing.assert_allclose(num.sum(0)/den.sum(),beta,rtol=1e-7,atol=1e-8)
     return den/den.sum(),num/den.sum()
