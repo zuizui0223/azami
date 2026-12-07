@@ -166,7 +166,12 @@ def species(sp,f,env,out):
     np.testing.assert_array_equal(c.iloc[left].block,c.iloc[right].block)
     nv,ni,nw=n.joint_records(n.eligible(sn),native,n.COLS,False)
     fv,fi,fw=n.joint_records(n.eligible(si),full,n.COLS,False)
-    iv,ii,iw=n.joint_records(n.eligible(lab),c,n.COLS,False)
+    # Replay the frozen cell-level estimand: lab determines cell classification,
+    # but all eligible observations in each classified cell come from si.
+    # Filtering individual records by PCA grid inclusion would change the estimand.
+    iv,ii,iw=n.joint_records(n.eligible(si),c,n.COLS,False)
+    lv,li,lw=n.joint_records(n.eligible(lab),c,n.COLS,False)
+    u.require(len(lv)<=len(iv),"classified-record cohort larger than full cell cohort")
     u.require((len(nv),len(fv))==ex[4:6],"eligible observation drift")
     cuts,lo,hi=n.native_cuts(nv,1/np.bincount(ni)[ni])
     code,valid=n.rank_codes(nv,cuts,lo,hi)
@@ -179,7 +184,13 @@ def species(sp,f,env,out):
     old=ref[(ref.species==sp)&(ref.contrast=="novel_low_chroma")].iloc[0]
     np.testing.assert_allclose([a.mean(),b.mean(),cuts[j,0],kept[left].sum(),kept[right].sum()],
         [old.reference,old.comparison,old.reference_native_q20,old.reference_records,old.comparison_records],atol=1e-8)
-    out["replay"].append(dict(species=sp,pairs=len(left),blocks=len(pairs),analogous=a.mean(),novel=b.mean(),status="passed"))
+    lh,lt,lk=n.cell_hist(lv,li,len(c),cuts,lo,hi,support)
+    out["replay"].append(dict(species=sp,pairs=len(left),blocks=len(pairs),analogous=a.mean(),novel=b.mean(),
+        analogous_kept=int(kept[left].sum()),novel_kept=int(kept[right].sum()),
+        classified_only_analogous=float(lh[left][:,low].sum(1).mean()),
+        classified_only_novel=float(lh[right][:,low].sum(1).mean()),
+        classified_only_analogous_kept=int(lk[left].sum()),classified_only_novel_kept=int(lk[right].sum()),
+        eligible_full_cell_records=len(iv),eligible_classified_only_records=len(lv),status="passed"))
     ncl=n.climate_cells(n.eligible(sn),native);icl=n.climate_cells(n.eligible(lab),c)
     native=attach_medians(native,nv,ni);c=attach_medians(c,iv,ii)
     d=geometry(native,c,ncl,icl)
