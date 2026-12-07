@@ -1,0 +1,4 @@
+model,heldout_pairs,heldout_regions,regions_improved,error_ratio,within_region_r
+native_rarity_change,141,9,3,1.00782871,0.00734178903
+climate_displacement,141,9,4,1.10148876,-0.117629754
+signed_climate_displacement,141,9,2,1.4415025,-0.179650125
