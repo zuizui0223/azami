@@ -191,7 +191,7 @@ def distance_stage(by,W):
             X=aggregate(np.stack([r[0] for r in moments]),g)
             Y=aggregate(np.stack([r[1] for r in moments]),g)
             beta=slopes(X,Y)
-            np.testing.assert_allclose(beta[:,:4]+beta[:,4:8],beta[:,8:],atol=1e-8,equal_nan=True)
+            np.testing.assert_allclose(beta[:,:,:4]+beta[:,:,4:8],beta[:,:,8:],atol=1e-8,equal_nan=True)
             for p,pred in enumerate(("climate_rms","log_geographic_distance")):
                 for k,component in enumerate(COMPONENTS):
                     for j,t in enumerate(ENDPOINTS):
