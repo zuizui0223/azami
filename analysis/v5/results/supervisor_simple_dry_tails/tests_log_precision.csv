@@ -1,0 +1,9 @@
+species,cells,records,regions,axis,outcome,status,informative_regions,p_score,raw_spearman_rho,raw_rank_slope,beta,lo,hi,p_t,vif,score_patterns,leave_region_valid,leave_region_positive,leave_region_min,leave_region_max,holm8
+Cirsium arvense,30,167,9,chelsa_bio14,existing_low20_pp,insufficient_support,4,1,0.32975792,1.8887793,,,,,,,,,,,1
+Cirsium arvense,30,167,9,chelsa_bio14,existing_high20_pp,insufficient_support,4,1,0.306186105,2.49921249,,,,,,,,,,,1
+Cirsium arvense,30,167,9,chelsa_bio17,existing_low20_pp,insufficient_support,4,1,0.343348811,1.93079151,,,,,,,,,,,1
+Cirsium arvense,30,167,9,chelsa_bio17,existing_high20_pp,insufficient_support,4,1,0.347042227,3.0740025,,,,,,,,,,,1
+Cirsium vulgare,190,3158,21,chelsa_bio14,existing_low20_pp,estimated,15,0.5072,-0.028810208,-0.509149853,-0.49306494,-2.00687302,1.02074314,0.504658209,1,19999,21,1,-0.763626613,0.0270149,1
+Cirsium vulgare,190,3158,21,chelsa_bio14,existing_high20_pp,estimated,15,0.80195,0.0416901003,0.0413458959,-0.208257726,-2.02969268,1.61317723,0.813917576,1,19999,21,2,-0.873851171,0.199580625,1
+Cirsium vulgare,190,3158,21,chelsa_bio17,existing_low20_pp,estimated,15,0.71985,-0.00434563047,-0.41085017,-0.329939907,-1.78617513,1.12629532,0.641602553,1,19999,21,1,-0.563913863,0.274154982,1
+Cirsium vulgare,190,3158,21,chelsa_bio17,existing_high20_pp,estimated,15,0.38445,0.020129797,-0.266101762,-0.968352272,-3.10916009,1.17245554,0.356662003,1,19999,21,0,-1.78587363,-0.513131543,1

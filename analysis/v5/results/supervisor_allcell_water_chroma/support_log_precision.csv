@@ -1,0 +1,17 @@
+species,group,cells,records,regions,reference,dimensions,supported_cells,fraction
+Cirsium arvense,introduced_analogous,823,22060,17,native,water4,815,0.99027947
+Cirsium arvense,introduced_analogous,823,22060,17,native,climate7,747,0.90765492
+Cirsium arvense,introduced_analogous,823,22060,17,introduced_novel,water4,608,0.73876063
+Cirsium arvense,introduced_analogous,823,22060,17,introduced_novel,climate7,230,0.27946537
+Cirsium arvense,introduced_novel,30,167,9,native,water4,25,0.83333333
+Cirsium arvense,introduced_novel,30,167,9,native,climate7,11,0.36666667
+Cirsium arvense,introduced_novel,30,167,9,introduced_analogous,water4,25,0.83333333
+Cirsium arvense,introduced_novel,30,167,9,introduced_analogous,climate7,19,0.63333333
+Cirsium vulgare,introduced_analogous,931,22314,26,native,water4,917,0.98496241
+Cirsium vulgare,introduced_analogous,931,22314,26,native,climate7,640,0.68743287
+Cirsium vulgare,introduced_analogous,931,22314,26,introduced_novel,water4,757,0.81310419
+Cirsium vulgare,introduced_analogous,931,22314,26,introduced_novel,climate7,317,0.34049409
+Cirsium vulgare,introduced_novel,190,3158,21,native,water4,169,0.88947368
+Cirsium vulgare,introduced_novel,190,3158,21,native,climate7,75,0.39473684
+Cirsium vulgare,introduced_novel,190,3158,21,introduced_analogous,water4,177,0.93157895
+Cirsium vulgare,introduced_novel,190,3158,21,introduced_analogous,climate7,129,0.67894737

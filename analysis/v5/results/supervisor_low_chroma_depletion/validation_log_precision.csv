@@ -1,0 +1,3 @@
+model,heldout_pairs,heldout_regions,regions_improved,error_ratio,within_region_r
+native_rarity_change,141,9,5,0.998615323,0.0624602818
+five_axis_distance,141,9,4,1.03578772,-0.0404019596

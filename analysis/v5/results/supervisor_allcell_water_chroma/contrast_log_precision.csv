@@ -1,0 +1,7 @@
+species,analogous_cells,novel_cells,regions,all_analogous,all_novel,outcome,status,p_score,informative_regions,beta,lo,hi,p_t,vif,score_patterns,leave_region_valid,leave_region_positive,leave_region_min,leave_region_max,holm6
+Cirsium arvense,192,17,7,823,30,mean_chroma,insufficient_support,1,,,,,,,,,,,,1
+Cirsium arvense,192,17,7,823,30,existing_low20_pp,insufficient_support,1,,,,,,,,,,,,1
+Cirsium arvense,192,17,7,823,30,existing_high20_pp,insufficient_support,1,,,,,,,,,,,,1
+Cirsium vulgare,253,121,11,931,190,mean_chroma,estimated,0.065429688,11,2.9473288,0.20280523,5.6918524,0.037778387,1.3713806,2048,11,11,1.491735,3.7283019,0.32714844
+Cirsium vulgare,253,121,11,931,190,existing_low20_pp,estimated,0.00390625,11,-7.768027,-12.30178,-3.2342738,0.0033866007,1.3713806,2048,11,0,-9.5736418,-5.7931113,0.0234375
+Cirsium vulgare,253,121,11,931,190,existing_high20_pp,estimated,0.75878906,11,3.0367414,-7.77779,13.851273,0.54554785,1.3713806,2048,11,10,-2.4246416,6.2266924,1

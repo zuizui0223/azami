@@ -1,0 +1,11 @@
+degrees,scope,taxa,taxon_cells,dominant_sectors,r2_min_taxa,r2_min_pairs,r2_mean_pairs
+1,all,63,7117,3,40,77,107.583333
+1,only:Onotrophe,3,123,1,0,0,0
+1,omit:Onotrophe,60,6994,3,37,58,83.2083333
+1,only:Pseudoeriolepis,1,38,1,0,0,0
+1,omit:Pseudoeriolepis,62,7079,3,39,75,104.833333
+5,all,31,814,3,22,47,57.5
+5,only:Onotrophe,2,31,1,0,0,0
+5,omit:Onotrophe,29,783,3,20,41,47.8333333
+5,only:Pseudoeriolepis,1,16,1,0,0,0
+5,omit:Pseudoeriolepis,30,798,3,22,47,56.5833333

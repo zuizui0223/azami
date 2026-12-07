@@ -1,0 +1,11 @@
+degrees,analysis,level,comparison,term,trait,estimate,lo,hi,p,valid,status,holm10
+1,B,within,America_minus_WestEurasia_raw_slope,nonanalogue,joint,0.0617688918,-0.143403218,0.27362774,0.5625,1999,estimated,1
+1,C_geo,within,America_minus_WestEurasia_raw_slope,geographic_distance,joint,0.0206165485,-0.231744229,0.246046957,0.863,1999,estimated,1
+1,C_axis,within,America_minus_WestEurasia_raw_slope,precipitation_seasonality,joint,-0.0843967061,-0.276837438,0.0904269283,0.3435,1999,estimated,1
+1,within_signed,within_taxon,America_minus_WestEurasia_raw_slope,annual_rain,angle,-0.00158850139,-0.326877538,0.234544437,0.9925,1999,estimated,1
+1,within_signed,within_taxon,America_minus_WestEurasia_raw_slope,precipitation_seasonality,chroma,-0.145202935,-0.351071877,0.224570626,0.4355,1999,estimated,1
+5,B,within,America_minus_WestEurasia_raw_slope,nonanalogue,joint,0.46406236,0.0565957443,0.833175965,0.0235,1999,estimated,0.235
+5,C_geo,within,America_minus_WestEurasia_raw_slope,geographic_distance,joint,-0.109613282,-0.586846589,0.283455609,0.6335,1999,estimated,1
+5,C_axis,within,America_minus_WestEurasia_raw_slope,precipitation_seasonality,joint,0.170790124,-0.066179598,0.536393978,0.255,1999,estimated,1
+5,within_signed,within_taxon,America_minus_WestEurasia_raw_slope,annual_rain,angle,0.0233433662,-0.465559358,0.442656959,0.913,1999,estimated,1
+5,within_signed,within_taxon,America_minus_WestEurasia_raw_slope,precipitation_seasonality,chroma,-0.162685007,-0.429400565,0.453407475,0.385,1999,estimated,1

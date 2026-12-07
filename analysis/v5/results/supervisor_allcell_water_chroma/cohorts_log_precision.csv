@@ -1,0 +1,7 @@
+species,group,cells,records,regions,mean_Cstar,low20_pct,high20_pct,native_Cstar_q20,native_Cstar_q80
+Cirsium arvense,native,1366,18505,24,20.955347,19.877377,20.000592,13.892444,26.523373
+Cirsium arvense,introduced_analogous,823,22060,17,21.426101,17.554646,23.284823,13.892444,26.523373
+Cirsium arvense,introduced_novel,30,167,9,21.409567,11.34607,19.99823,13.892444,26.523373
+Cirsium vulgare,native,1113,13115,13,30.496613,19.997818,20.014648,17.906934,42.190044
+Cirsium vulgare,introduced_analogous,931,22314,26,31.987781,18.412191,24.519854,17.906934,42.190044
+Cirsium vulgare,introduced_novel,190,3158,21,33.653892,12.444514,25.004066,17.906934,42.190044

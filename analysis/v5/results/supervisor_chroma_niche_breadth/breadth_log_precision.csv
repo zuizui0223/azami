@@ -1,0 +1,7 @@
+scope,type,regions,cells,mass,effective_cells,variance_trace,rms_width
+pooled_native_cells,low20,13,1113,0.19997818,427.67666,4.76904642,2.18381465
+pooled_native_cells,middle60,13,1113,0.599875335,868.743979,5.21703041,2.28408196
+pooled_native_cells,high20,13,1113,0.200146485,422.722546,4.50074527,2.121496
+equal_region_within_region,low20,11,,,47.8655948,2.39308908,1.54696124
+equal_region_within_region,middle60,11,,,68.0741376,2.50217755,1.58182728
+equal_region_within_region,high20,11,,,36.8617448,2.33153657,1.52693699

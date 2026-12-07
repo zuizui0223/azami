@@ -1,0 +1,9 @@
+degrees,level,model,groups,taxa,design_condition,max_vif
+1,within_taxon,axis,63,63,5.3556667,1.6496834
+1,within_taxon,context,63,63,79.377069,7.572719
+1,cross_sector_taxon_pair,axis,1098,63,2.2095668,1.1200729
+1,cross_sector_taxon_pair,context,1098,63,8637.4161,532.77
+5,within_taxon,axis,31,31,5.6388944,1.6725095
+5,within_taxon,context,31,31,186.0085,14.837183
+5,cross_sector_taxon_pair,axis,295,31,2.6469988,1.184988
+5,cross_sector_taxon_pair,context,295,31,4980.7587,313.97954

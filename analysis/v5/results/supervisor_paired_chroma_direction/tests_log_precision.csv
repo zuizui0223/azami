@@ -1,0 +1,8 @@
+model,term,status,pairs,regions,beta,lo,hi,p_score,loo_min,loo_max,loo_positive,loo_total,holm7
+native_rarity_change,rarity_change,estimated,146,9,29.1022873,-25.9446475,84.1492221,0.40234375,8.12870913,56.1965022,14,14,1
+climate_displacement,five_axis_distance,estimated,146,9,0.982155194,-5.15387086,7.11818125,0.60546875,-0.840172146,5.54524756,13,14,1
+signed_climate_displacement,chelsa_bio01,estimated,146,9,-2.65401009,-9.19155341,3.88353322,0.45703125,-5.45214504,6.81028539,1,14,1
+signed_climate_displacement,chelsa_bio04,estimated,146,9,0.525142957,-11.2990006,12.3492865,0.87109375,-15.4449454,4.48728448,12,14,1
+signed_climate_displacement,chelsa_bio12,estimated,146,9,2.70435156,-2.78140223,8.19010536,0.47265625,-0.201078673,3.80987243,13,14,1
+signed_climate_displacement,chelsa_bio15,estimated,146,9,-0.317937928,-6.73590068,6.10002483,0.93359375,-3.20650576,4.38005072,5,14,1
+signed_climate_displacement,chelsa_rsds_mean,estimated,146,9,0.0136762383,-16.3315373,16.3588898,1,-12.5756924,6.75336333,7,14,1

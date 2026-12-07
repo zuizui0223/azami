@@ -1,0 +1,11 @@
+group,axis,pairs,regions,standardized_mean_delta,standardized_median_delta
+depletion,chelsa_bio01,73,11,0.147970537,0.0253564536
+depletion,chelsa_bio04,73,11,-0.0468349835,-0.000393752596
+depletion,chelsa_bio12,73,11,0.171273052,-0.116727112
+depletion,chelsa_bio15,73,11,0.770581499,0.384980531
+depletion,chelsa_rsds_mean,73,11,0.0503228205,0.0251289621
+no_depletion,chelsa_bio01,73,12,0.313134835,-0.0253564536
+no_depletion,chelsa_bio04,73,12,-0.0683457418,-0.00551253635
+no_depletion,chelsa_bio12,73,12,0.0196477314,-0.0831680675
+no_depletion,chelsa_bio15,73,12,0.816700574,0.230233455
+no_depletion,chelsa_rsds_mean,73,12,0.0688887952,0.043666721

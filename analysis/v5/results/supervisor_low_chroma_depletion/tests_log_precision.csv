@@ -1,0 +1,3 @@
+model,term,status,pairs,regions,beta,lo,hi,p_score,loo_min,loo_max,loo_positive,loo_total,holm2
+native_rarity_change,native_rarity_change,estimated,146,9,45.1790016,-7.1336133,97.4916165,0.1875,21.2809778,64.1924053,14,14,0.375
+five_axis_distance,five_axis_distance,estimated,146,9,1.17589862,-3.00893111,5.36072834,0.5546875,-0.142855892,3.84833829,13,14,0.5546875
