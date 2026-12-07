@@ -1,0 +1,2 @@
+analogous_cells,novel_cells,regions,analogous_mean_Cstar,novel_mean_Cstar,mean_shift_Cstar,mean_shift_lo,mean_shift_hi,direction_pp,direction_lo,direction_hi,log_relative_q80_q20,bootstrap_draws,additive_direction_error,additive_mean_error,training_cells,training_records,native_chroma_sd,native_median,q20,q80
+931,190,34,31.9877811,33.6538919,1.66611071,-1.1636302,4.43332925,3.47841564,-1.80083179,8.71399758,0.355494656,1999,3.55271368e-15,2.39808173e-14,1139,25532,14.2828409,29.2745628,17.9069343,42.1900444
