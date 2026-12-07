@@ -164,7 +164,7 @@ def species(sp,f,env,out):
     np.testing.assert_allclose([a.mean(),b.mean(),cuts[j,0],kept[left].sum(),kept[right].sum()],
         [old.reference,old.comparison,old.reference_native_q20,old.reference_records,old.comparison_records],atol=1e-8)
     lh,lt,lk=n.cell_hist(lv,li,len(c),cuts,lo,hi,support)
-    out["replay"].append(dict(species=sp,pairs=len(left),blocks=len(pairs),analogous=a.mean(),novel=b.mean(),
+    out["cohort_replay"].append(dict(species=sp,pairs=len(left),blocks=len(pairs),analogous=a.mean(),novel=b.mean(),
         analogous_kept=int(kept[left].sum()),novel_kept=int(kept[right].sum()),
         classified_only_analogous=float(lh[left][:,low].sum(1).mean()),
         classified_only_novel=float(lh[right][:,low].sum(1).mean()),
@@ -196,7 +196,7 @@ def main():
     wild,land,_=r.apply_original_five_CHELSA(wild,land,source_meta=Path("analysis/v4/environment_source_metadata.json"),work=r.ROOT/"private/rasters")
     measured=r.load_three_axis(r.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[c for c in measured if c!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
-    out={k:[] for k in ("replay","sensitivity","native_omission","wild","north")}
+    out={k:[] for k in ("cohort_replay","replay","sensitivity","native_omission","wild","north")}
     f=wild.loc[wild.taxon_name==SP].dropna(subset=list(r.AXES)).copy()
     env,_=n._background_species_audit(auth,land.dropna(subset=list(n.VARIABLES)),SP,land)
     species(SP,f,env,out)
