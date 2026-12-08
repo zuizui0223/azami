@@ -186,6 +186,7 @@ def main():
     d=pd.read_csv(a.source,dtype={"obs_id":str},low_memory=False)
     assert len(d)==SOURCE_N and d.obs_id.notna().all() and d.obs_id.is_unique
     inv,checks=inventory(d)
+    raw_names=d[['accepted_key','taxon_name']].copy()
     q=np.isfinite(d[list(CLIM)+["latitude","longitude"]].to_numpy(float)).all(1)
     d=d.loc[q].reset_index(drop=True)
     assert d.latitude.between(-90,90).all() and d.longitude.between(-180,180).all()
@@ -196,7 +197,7 @@ def main():
     table=pd.read_csv(MAP);assert len(table)==174 and table.species.is_unique
     mp=dict(zip(table.species,table.scheme+":"+table.section))
     g,keys=pd.factorize(d.accepted_key,sort=True);assert np.all(g>=0)
-    section=resolve(d,list(keys),mp)
+    section=resolve(raw_names,list(keys),mp)
     _,mean,sd=B.prepare(legacy,"photo_equal")
     x=(d[list(CLIM)].to_numpy(float)-mean[:5])/sd[:5]
     geo=d[["latitude","longitude"]].to_numpy(float);z=position(geo)
