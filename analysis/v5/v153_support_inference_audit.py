@@ -12,15 +12,24 @@ from analysis.v5 import v146_regional_support_bridge as V
 from analysis.v4 import s1_h3_climate_analogue_alignment as H
 
 @njit
-def med(z,base,mult,order):
+def med(z,base,mult,order,legacy_kernel=True):
     nb,n=mult.shape;d=z.shape[1];ans=np.empty((nb,d))
     for b in range(nb):
-        w=base*mult[b];mid=w.sum()/2
+        w=base*mult[b]
         for j in range(d):
+            # V14.6 uses the total of the cumulative weights in each
+            # trait's sorted order, not a separately reduced sum.
+            end=0.
+            for ii in range(n):
+                end+=w[order[ii,j]]
+            mid=end/2
             total=0.
             for ii in range(n):
                 k=order[ii,j];total+=w[k]
-                if total>=mid*(1-1e-13) or ii==n-1:
+                # Strict first crossing for the historical kernel CDF;
+                # unweighted-cell median ties use a symmetric tolerance.
+                reached=total>=mid if legacy_kernel else total>=mid*(1-1e-13)
+                if reached or ii==n-1:
                     if abs(total-mid)<=1e-13*abs(mid) and ii+1<n:
                         ans[b,j]=(z[k,j]+z[order[ii+1,j],j])/2
                     else:ans[b,j]=z[k,j]
@@ -59,6 +68,13 @@ def self_test():
     V.self_test()
     rng=np.random.default_rng(52);z=rng.normal(size=(25,8));w=rng.uniform(.1,2,25);m=rng.uniform(.1,2,(7,25))
     np.testing.assert_allclose(med(z,w,m,np.argsort(z,axis=0,kind='stable')),np.stack([V.wmedian(z,w*a) for a in m]),atol=1e-12)
+    # Exact and near-half-weight crossings: use the original sorted CDF.
+    z=np.arange(24,dtype=float).reshape(6,4)
+    z[:,1]=z[::-1,1]
+    for base in (np.ones(6)/6,np.array([1.,1.,1.,1.,1.,1.+1e-14]),np.array([1.,2.,3.,1.,2.,3.])):
+        base=base/base.sum()
+        np.testing.assert_allclose(med(z,base,np.ones((1,6)),np.argsort(z,axis=0,kind='stable'),True)[0],V.wmedian(z,base),atol=1e-12)
+    np.testing.assert_allclose(med(z,np.ones(6)/6,np.ones((1,6)),np.argsort(z,axis=0,kind='stable'),False)[0],np.median(z,axis=0),atol=1e-12)
     x=rng.normal(size=(1,4,8,5));y=rng.normal(size=(1,4,8,3));i=np.array([0,1,2]);j=np.array([1,2,3])
     a,b=gram(x,y,np.ones((1,4,8)),np.ones((1,4)),i,j);aa,bb=V.signed(x[0],y[0],i,j)
     np.testing.assert_allclose(a[0],aa,atol=1e-12);np.testing.assert_allclose(b[0],bb,atol=1e-12)
@@ -102,7 +118,7 @@ def refit(taxa,picks,h):
             ok=ds<=3*h+1e-8;k,ds=k[ok],ds[ok];wk=np.exp(-.5*(ds/h)**2);wk/=wk.sum()
             for r,ix,weight in ((0,k0,np.full(len(k0),1/len(k0))),(1,k,wk)):
                 zz=t['z'][ix];m=gw[:,g[ix]]*ow[:,o[ix]]
-                out=med(zz,weight,m,np.argsort(zz,axis=0,kind='stable'))
+                out=med(zz,weight,m,np.argsort(zz,axis=0,kind='stable'),r==1)
                 target=t['cell'][a] if r==0 else V.wmedian(zz,weight)
                 np.testing.assert_allclose(out[0],target,atol=1e-10,rtol=0)
                 out[0]=target;v[r,:,a]=out
