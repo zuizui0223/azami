@@ -22,7 +22,7 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main():
+def main(block_output=None):
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -50,7 +50,7 @@ def main():
     for v in VARIABLES:native[v]=sites[v].to_numpy()
     native=native.loc[np.isfinite(native[list(VARIABLES)+list(PHENOTYPE)]).all(axis=1)].copy()
     assert (len(native),native.accepted_key.nunique())==(157822,242)
-    prepare_frame(native,OUT)
+    prepare_frame(native,OUT,block_output=block_output)
     receipt={"status":"authenticated_source_recovery_and_counts_verified",
         "original_metadata_sha256":ORIGINAL_SHA,"original_measurements_sha256":MEASUREMENT_SHA,
         "native_before_screen":313350,"eligible_records":len(native),"eligible_taxa":int(native.accepted_key.nunique()),
@@ -61,4 +61,8 @@ def main():
         "numerical_equivalence_requires_separate_replay_comparison":True}
     Path("work/v143_part1_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print("Native eligible source and processed matrix count gates passed.",flush=True)
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument("--block-output",type=Path)
+    main(p.parse_args().block_output)
