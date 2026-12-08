@@ -1,0 +1,87 @@
+name: V15.4 V14.3 all-result preservation gate
+on:
+  push:
+    branches: [analysis/probability-part1-pilot-20261208]
+    paths:
+      - 'analysis/v5/v154_replay_gate.py'
+      - '.github/workflows/v5-v154-preservation-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-v154-preservation-gate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [part1, marginal, hypervolume, curves, aggregate]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0e5b912234f793360d775d5afa96507b5fdb6543
+          path: frozen
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original replay dependencies
+        if: matrix.kind != 'aggregate'
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn matplotlib
+      - uses: r-lib/actions/setup-r@v2
+        if: matrix.kind == 'hypervolume'
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        if: matrix.kind == 'hypervolume'
+        with:
+          packages: any::hypervolume@3.1.7
+          dependencies: 'c("Depends", "Imports", "LinkingTo")'
+      - name: Recompute original results from authenticated private matrices
+        if: matrix.kind != 'aggregate'
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python gate/analysis/v5/v154_replay_gate.py --kind ${{ matrix.kind }} --frozen frozen --out gate-receipts
+      - name: Verify all archived aggregate results including original R3 intervals
+        if: matrix.kind == 'aggregate'
+        run: python gate/analysis/v5/v154_replay_gate.py --kind aggregate --frozen frozen --out gate-receipts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v154-gate-${{ matrix.kind }}
+          path: gate-receipts/*.json
+          if-no-files-found: error
+          retention-days: 90
+  preservation:
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v154-gate-*
+          path: receipts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python analysis/v5/v154_replay_gate.py --kind consolidate --receipts receipts --out final-gate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v154-all-results-preservation-receipt
+          path: final-gate/preservation_gate.json
+          if-no-files-found: error
+          retention-days: 90
