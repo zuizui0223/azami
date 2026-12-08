@@ -108,6 +108,10 @@ def evaluate(frame,names,output):
     # Freeze calibration independently before using any trait or climate value.
     (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(f"Metadata-only selection: {side} km, {max(r['qualified_replicated_taxa'] for r in rows)} qualified taxa.",flush=True)
+    # PR187 metadata-only selection was independently verified. This branch
+    # must reproduce that support, not optimize the spatial scale again.
+    if side != 8:
+        raise ValueError("Frozen 8 km support changed")
     c=cell_support(meta,x,y,side)
     q,_=eligible_cells(c)
     a=cells(frame,c,x,y,side)
@@ -132,6 +136,14 @@ def evaluate(frame,names,output):
     es,su,pa=old.run_geometry(tax_all,{"all_occupied_same_taxa":np.ones(len(q))},side,sections)
     estimates+=es;support+=su;partition+=pa
     assert len(estimates)==4*23 and len(support)==4
+    assert (len(q),len(rep),int(rep.n_photos.sum()),len(a),int(a.n_photos.sum()))==(64,18036,109189,55133,154924)
+    from analysis.v5.v143_single_support_inference import verify_points, infer, aligned_blocks
+    verify_points(estimates)
+    boot= infer(tax,scopes,aligned_blocks(tax,z),estimates)
+    boot+=infer(tax_all,{"all_occupied_same_taxa":np.ones(len(q))},
+                aligned_blocks(tax_all,a),estimates)
+    assert len(boot)==92
+    pd.DataFrame(boot).to_csv(output/"selected_intervals.csv",index=False)
     for filename,table in (("selected_estimates.csv",estimates),("selected_support.csv",support),("selected_taxonomic_trace.csv",partition)):
         pd.DataFrame(table).rename(columns={"degrees":"cell_side_km"}).to_csv(output/filename,index=False)
     receipt.update(status="SINGLE_SCALE_DESIGN_COMPLETE",
@@ -140,7 +152,9 @@ def evaluate(frame,names,output):
         all_occupied_same_taxa_cells=len(a),all_occupied_same_taxa_records=int(a.n_photos.sum()),
         section_map_sha256=hashlib.sha256(old.MAP.read_bytes()).hexdigest(),
         qualified_signed_family=bool(next(s["R2_estimable"] for s in support if s["scope"]=="replicated_all")),
-        endpoint_rows=len(estimates))
+        endpoint_rows=len(estimates),
+        conditional_interval_rows=len(boot),
+        uncertainty_scope="1999 shared taxon bootstrap replicates and fixed 20-degree geographic block exponential endpoint weights; conditional on selected 8 km cells, summaries, eligibility, scales and draws. Pointwise, not calibrated significance tests or phylogenetic correction.")
     (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print("Single selected scale evaluated. Unsupported endpoints retained, no model/scale reselection.",flush=True)
 
