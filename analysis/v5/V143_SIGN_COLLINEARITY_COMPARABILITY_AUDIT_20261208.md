@@ -1,0 +1,32 @@
+# V14.3 sign and collinearity audit — 2026-12-08 JST
+
+## Scope
+Author interruption prioritizes collinearity and apparent reversals relative to V14.3, before new measurement-selection/simulation work. Previous focal selection script is preparatory only in this turn; no new selection-adjusted result claimed. Fixed R1–R4 questions retained. Existing cross-scale covariances are marginal descriptive quantities, NOT the original multivariable signed-pair estimand. Correct earlier interpretation of R4 width as below.
+
+## Actual matched computation
+Local authenticated same-head data 154484 observations / 242 taxa / 393656 heads. Equal taxon and observer within taxon, exact original native trait scaling, equal photos then heads. Weighted point-estimate least squares for species-centered records and separate species means. Fixed environmental scales shared across levels; M5 historical, M7 fixed positive orthogonal pair sums, M9 full. Nuisance specifications climate only, geographic fixed spherical coordinates/quadratic terms, plus existing seasonal and observation covariates. FWL residualization of both predictors and outcomes for each nuisance specification. Conditional environmental VIF on residualized predictor matrix. Not fitted Matérn field, phylogenetic or causal model; no new intervals or tests.
+Additionally replicate exact local100 observer-disjoint anchors and original cross-species within-pair-centered signed difference design (45 taxa, 50654 location dyads), with same weighting and support. Point slopes across the three nuisance variants. Final 5-axis coefficients of all 15 mean endpoints exactly agree with previous locked R2 (tolerance 1e-9). 1134 aggregate coefficient rows. Additional 504 focal native rows (CA 45424, CV 29909 on date-complete Part I cohort; this is one fewer CA than date-unrestricted Part II). All three traits and all axes retained.
+| Scope | Environment | Maximum VIF climate only / geography+season+observation |
+|---|---|---|
+| within taxa | M5 | 1.230 / 1.144 |
+| within taxa | M7 | 1.410 / 1.278 |
+| within taxa | M9 | 10.158 / 8.536 |
+| among taxa | M5 | 2.173 / 1.792 |
+| among taxa | M7 | 2.937 / 1.720 |
+| among taxa | M9 | 29.769 / 15.894 |
+| original within-pair local100 | M5 | 1.656 / 1.462 |
+| original within-pair local100 | M7 | 1.527 / 1.803 |
+| original within-pair local100 | M9 | 15.211 / 8.259 |
+Actual design VIF is not identical to prior diagnostic with different weights, cohorts, nuisance designs. Climate-only M9 mean temp/VPD collinearity high; climate-only among-taxon M5 BIO15/C* one-axis slope -.02304 versus adjusted five-axis +.04749 (M9 +.07534). With geography/season/observation M5 +.19414, M9 +.20590. Within M5 climate-only BIO15/C* +.08313, M9 +.07892; adjusted +.10614 / +.10423. Thus previous negative among-taxon marginal covariance cannot be reported as a reversal of V14.3's conditional positive cross-species within-pair slope.
+Original signed-pair local100 same-head coefficients:
+| Target | M5 climate only | +geography | +season/obs | M9 all nuisances |
+|---|---:|---:|---:|---:|
+| rain-angle | .07704 | .02348 | .01860 | .03492 |
+| BIO15-chroma | .07424 | .13914 | .16162 | .16958 |
+| radiation-chroma | -.10289 | -.09315 | -.13376 | -.12786 |
+The old observation-median full-adjusted local5 rain-angle .012279, BIO15-chroma .148655. Prior conditional multiplier intervals for full-adjusted same-head M5 .018598 [-.371795,.330748] and .161621 [-.229790,.366598], respectively; M9 .034918 [-.486840,.742171], .169582 [-.161777,.406865]. All span zero. Same-cohort numerical change with nuisance adjustment is informative about estimands but not proof of which specific causal driver is removed. Historical V14.3 had different gridded cohorts and permutations/uncertainty. No exact causal accounting of old-to-new changes.
+Species-level/within-level difference in rain-angle: among taxa M5 climate only +.12449, full nuisance +.00813; within all taxa +.07186 and +.04579. Focal native CA M5 -.12239 and -.13989; CV -.04461 and -.02223. Full M9 focal CA -.07810 and CV -.16730. Opposite focal vs pooled genus directions persist under M5 low collinearity and broad nuisance adjustment; point estimates only, no direct cross-scale contrast CI or genetic adaptive inference. Focal M9 rain VIF ~8.65/11.08 after nuisance adjustment; do not overinterpret independent rain coefficients. 
+## Correct Part II comparisons
+Verified frozen source analysis/v5/v143_part2_marginal_prepare.py, v143_part2_marginal_replay.py and manuscripts/v5_two_part_20261126/part2_direct_marginal_20261201.csv. Original CV +4.992929 C* width is climate-matched native-vs-introduced range_width (338 matched pairs), NOT novel-vs-analogous introduced comparison. CA old +1.746725 interval spans zero. New R4 M9 within-introduced novel-vs-analogous width CA -4.6779, CV -1.6548 is a different contrast. Earlier report calling the width reversal a direct old/new comparison was misleading. New previous overlap-standardized native-vs-introduced CV chroma SD +.131442 native standardized units [.073936,.203169] is same direction as original width expansion but different metric/cohort; comparable matched central80 width with new representation still needed.
+Original low chroma threshold differences novel-minus-analogous CA -7.090 pp, CV -9.390 pp. Current same-head shared-stratum fixed original cutoffs, M5-full CA +.194 pp, CV -2.421 pp; M5-common9 CA -2.147 pp, CV +2.642 pp; M7-common9 CA -1.954 pp, CV +.540 pp; M9-common9 CA -4.981 pp, CV +1.754 pp; all pointwise intervals span zero. Changing climate backgrounds, environmental membership, geographical match, sampling and representation can affect these contrasts; cannot attribute direction to collinearity alone. The prior common-support native-introduced high-chroma increases are different tail/contrast, not refutation of old low-chroma frequency result. R3 still strong repertoire sharing; R1 requires matched analogue contrasts; avoid replacing either with covariance results.
+Outputs azami_v143_matched_collinearity_reversal_audit.csv, azami_v143_focal_collinearity_reversal_audit.csv. No private rows exported, no main/V14.3 changes. Next evidence step: common-estimand old/new bridge incl exact old geographic sampling and uncertainty, direct within-vs-among contrast; all four results remain equal priority. No definitive new claim based on point estimates.
