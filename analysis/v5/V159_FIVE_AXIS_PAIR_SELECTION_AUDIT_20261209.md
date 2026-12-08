@@ -1,0 +1,19 @@
+# V15.9 — five-axis R2 all-cross-sector pair-support audit
+
+Author fixes the original five climate variables and requests retention of the original rainfall/orientation finding. No new climate variables, alternative scale, bandwidth search or outcome-based subset selection. The exact V15.7 private prepared source is unchanged: 80 eligible taxa, 153496 same-head observations, 7183 regional centers, 24 draws, 32.09923159127022 km Gaussian regional aggregation, common historical numerical scale. Original occupied-cell anchor allocation remains. Compare the original analogue-screened cross-sector R2 pair set against a single climate-unscreened cross-sector target, retaining the original geographic-sector distinction and requiring at least two distinct usable regional anchors on each side. Equal taxon-pair mass, all usable Cartesian dyads and original signed within-pair centering. Five climate variables and three traits throughout. The new pair set is a different estimand, not an equivalent or automatic replacement. All 499 original-style taxon multinomial bootstrap draws shared across pair sets; all 15 coefficients and paired differences retained, conditional pointwise intervals without spatial/observer correction.
+
+Execution: source-free Cartesian moment test initially failed due to NumPy boolean-index broadcasting in the independent check. Fixed the test indexing only; rerun passed at 1e-12. Exact V15.7 reproduction of all 15 five-axis point estimates and both interval limits passed at 1e-10. Both support configurations passed all 24 draw gates. No model parameter or selection rule altered after seeing results.
+
+| Comparison | Mean taxon pairs/draw | Mean dyads/draw | Contributing taxa across draws |
+|---|---:|---:|---:|
+| Original climate-screened | 128.208 | 7580.250 | 67 |
+| All cross-sector | 1755.000 | 90299.958 | 78 |
+
+| Endpoint | Original screened estimate [95%] | All cross-sector estimate [95%] | Paired difference [95%] |
+|---|---|---|---|
+| Annual rain-angle | .011948 [-.078413,.107001] | -.050197 [-.136350,.032431] | -.062145 [-.138129,.003697] |
+| Precipitation seasonality-chroma | .187585 [.035094,.330302] | .115120 [-.007301,.236421] | -.072464 [-.149434,.005381] |
+
+Annual rainfall VIF 1.2111 vs 1.2031. No evidence that simply removing the analogue selection recovers the original rainfall/orientation result; even the seasonality/chroma conditional interval now includes zero. Both paired changes include zero. Expanded pair target does not invalidate the original conditional association. The original V14.3 five-axis positive annual-rain coefficient and pointwise interval remain exactly reproduced by V15.4; V15.5 historical mixed-support coefficient .142900 [.059475,.220400] under taxon-only inference also remains valid for its distinct target, with its full-dependence interval crossing zero. Neither establishes a positive association across the unified 80-taxon continuous-region target. Keep all results, including unfavorable ones. Do not optimize h, eligibility, weights, significance cutoffs or inference to rescue the original positive. Original claims can be reported for their original estimand, with transparent limitations and the new sensitivity, not as universally robust or causal. R1, Part II and manuscript unchanged.
+
+Executed aggregate-only archive azami_v159_five_axis_pair_selection_audit.zip (17602 bytes), SHA256 86deac554e584648e734f5e00e885719af19debf96ca87e3a6c2b2689a63c41c; CRC verified. Script SHA256 b5d724ff5b33e2ab51ea638444c40eb2e86c4b564afb4506f9323cd295be6dee. Includes 30 coefficient rows, 15 paired differences, 48 support rows, receipt, executed code and helper scripts. Requires prior authenticated private inputs/dependencies; no source records, coordinates, identifiers, keys or private matrices exported.
