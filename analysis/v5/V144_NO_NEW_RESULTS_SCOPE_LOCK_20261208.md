@@ -1,0 +1,12 @@
+# V14.4 scope clarification: no new scientific results (2026-12-08 JST)
+
+Author direction: 「新しい結果追加したくない」. This supersedes any expansion of the main scientific scope proposed in SCALE_RESOLVED_REPERTOIRE_WORKFLOW_20261208.md and subsequent cross-level analyses. Preserve the two parts, four original result questions, main figure roles and original contrasts of V14.3 (frozen crosswalk at 0e5b912234f793360d775d5afa96507b5fdb6543). R1–R4 remain equally important. Revise methods and environmental variables only when needed to answer those original questions. Do not make new scientific discoveries, new endpoints, or a new methodological result a condition of completion. This is a scope decision, not a guarantee of the previous signs or significance.
+
+- R1: existing within-/among-taxon climate-analogue resemblance/differentiation, whole floral space and established trait-domain comparisons. Improve representation and geographical/phylogenetic dependence treatment without changing the comparison silently.
+- R2: original signed environmental/phenotype contrasts. Keep all original trait-by-environment coefficient estimates, assess collinearity, sampling and conditional spatial/history structure. Additional pure within-/among-species slopes, their contrasts, and radiation/chroma patterns are not new main findings; retain for interpretation only if necessary.
+- R3: original native/introduced occupied climate geometry and native trait-space coverage of introduced novel climates. Improve distribution estimation, scaling, support and uncertainty; do not add new primary ecological endpoints.
+- R4: original matched-range width and within-introduced analogous/novel frequency redistribution. Preserve distinct contrasts, support and original thresholds for bridges. Additional occupancy/conditional mixture decompositions, pooled joint-association remainder, and cross-range slopes are not new main results.
+
+Existing new analyses remain archived, not deleted. Use auxiliary analyses only if they diagnose a concrete limitation or clarify interpretation of an original contrast. No automatic promotion to manuscript or supplement. Avoid omnibus adjustment or expanding the analysis solely to seek new findings. Prioritize original estimates and comparable necessary revisions, with transparent limitations and direction-neutral inference. If valid revisions weaken or reverse an original result, revise the claim rather than choose a method to recover it.
+
+No new computation or manuscript changes in this scope clarification. Main and V14.3 unchanged.
