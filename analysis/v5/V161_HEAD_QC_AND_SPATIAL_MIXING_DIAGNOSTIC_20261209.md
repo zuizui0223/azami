@@ -1,0 +1,41 @@
+# V16.1 — exact head-QC selection and regional mixing diagnostic (2026-12-09 JST)
+
+## Scope and execution
+Author asks why the V14.3 five-climate-variable rain/orientation result attenuates after moving to the unified 80-taxon regional design. This is a diagnostic, not an estimator search. Retain the authenticated V15.7/V16.0 source, 80 eligible taxa/153496 same-head observations, original 5-axis climate-screened pair masks, scales, 24 anchor draws and fixed 32.09923159127022-km bandwidth. Keep the original 63-taxon subset for matched historical comparison only. Use 499 original-style shared taxon multinomial bootstrap replicates; pointwise conditional intervals, not familywise or spatially calibrated tests. No new predictor, outcome, bandwidth or selected replacement.
+
+Read all 1255791 head rows from the previously authenticated original head member. Among all 157822 original eligible observations, 436645 heads have usable orientation; all original observation angle counts and medians match, and all 395257 joint-complete head rows match the previous five-column multiset exactly. Orientation reference for all usable angles is exif_oriented_image_vertical, not calibrated 3D gravity. Angle values are unchanged; only the head eligibility and aggregation change. No new images inspected, no independent measurement-accuracy claim. Extraction initially failed to launch because the container streaming execution interface was unavailable; ordinary synchronous execution succeeded without changing the extraction or model.
+
+## What the joint-complete restriction removes
+In the exact 153496 common80 observations, 428049 orientation-usable heads: joint complete 390630 (91.2582%); colour passes/outline fails 21709 (5.0716%); outline passes/colour fails 7018 (1.6395%); both fail 8692 (2.0306%). Thus 30401 outline failures vs 15710 colour failures (overlap retained). Outline reasons low_outline_quality 29019, horizontal-flip instability 1382. Colour reasons low_colour_quality 15314, low_visible_corolla_fraction 392, horizontal-flip instability 4. All comparisons are conditional on the original orientation-usable and common-observation population.
+
+Observation angle median changes in 18.139% of the 153496 observations after joint restriction; 10.499% change by >10 degrees. Mean absolute difference 3.551 degrees (record-weighted); mean signed change -0.072028 [-.289144,.126161] degrees with equal taxon mass. Applying only colour eligibility changes 8.431% and mean absolute angle 1.531 degrees; only outline eligibility 15.323% and 2.967 degrees. No evidence of an overall uniform angle shift. Among 22180 mixed-quality photos (20730 observations), joint-retained vs excluded head angles differ -2.482294 [-5.271060,.020600] degrees (equal photo within obs, equal obs within taxon, equal taxon). Same-photo contrast has higher orientation confidence (+.054461 [.048975,.060160]) and head-mask quality (+.266457 [.257012,.276919]) in retained heads, but these are algorithm quality metrics, not ground truth. Cannot infer discarded heads are valid or invalid, nor a causal biological selection mechanism. Complete-head selection may improve accuracy as well as change the measured phenotype composition.
+
+## Exact fixed-pair regression diagnostics
+Reconstructed all 7183 regional centers and raw scale values. Exact replay of 70 V16.0 coefficient/interval rows max absolute difference 9.71445146547012e-17; other trait slopes exactly invariant when only angle eligibility changes. All 390 coefficients and 170 paired angle changes retained.
+
+| Angle eligibility | 63 historical subset, ordinary region median [95%] | 80, ordinary region median [95%] | 80, full Gaussian region median [95%] |
+|---|---|---|---|
+| orientation only | .117154 [.017596,.219410] | .090357 [-.027613,.192119] | .028584 [-.057632,.110977] |
+| orientation + colour | .102122 [.013368,.199069] | .075946 [-.038086,.167389] | .010581 [-.081124,.091911] |
+| orientation + outline | .088378 [-.016748,.191201] | .063469 [-.055600,.170518] | .027175 [-.062712,.120731] |
+| orientation only, retained photos | .093667 [-.002222,.193311] | .068588 [-.054617,.174016] | .016313 [-.064262,.093561] |
+| joint complete | .079392 [-.022838,.180292] | .055527 [-.069957,.164505] | .011948 [-.078413,.107001] |
+
+63 subset cell-based joint minus orientation-only coefficient change -.037762 [-.070484,-.003627]; outline-only minus orientation -.028776 [-.062310,-.000965]; colour-only minus orientation -.015032 [-.033887,.008742]. Average path attribution to colour -.012009 [-.025390,.004761], outline -.025753 [-.061345,.000740]; neither individual component is established, even though total has pointwise support. 80 cell-based joint change -.034831 [-.069093,.002339]; 80 full Gaussian change -.016636 [-.058152,.040780]. Keep all diagnostic intervals, not just the favorable contrasts. The apparent head-QC contribution varies by regional aggregation. These are angle-only hybrid diagnostics, not new three-trait primary representations. Holding all other outcomes fixed is legitimate here because response coefficients are computed independently on the same X/pair support.
+
+## Spatial mixing diagnostic (same exact complete-head support, kernel climate held fixed)
+All 7159 common centers contain usable same-head observations in the original allocation cell within 3h, so no anchors/pairs were lost in the inside-kernel comparison. Mean pairs/draw remain 106.958/128.208 (63/80). 80-taxon mean weight outside allocated cell .322856; mean absolute angle change ordinary-cell to inside-kernel median 5.879730 degrees, inside to full-kernel median 7.392272 degrees, ordinary-cell to full 8.081446 degrees (equal contributing taxa/anchors).
+
+| Angle aggregation with identical kernel climate | 63 subset beta [95%] | 80 beta [95%] |
+|---|---|---|
+| ordinary region median | .057500 [-.028470,.148093] | .031483 [-.069730,.119788] |
+| Gaussian restricted to allocation cell | .068928 [-.028691,.176207] | .059490 [-.039742,.160510] |
+| full Gaussian across boundary | .027241 [-.054899,.121993] | .011948 [-.078413,.107001] |
+
+80 within-cell distance-weighting change +.028006 [-.019041,.091158], outside-cell inclusion change -.047542 [-.097829,.011583]; total -.019535 [-.065483,.045526]. At 63 the corresponding changes +.011428 [-.029806,.062932] and -.041686 [-.089901,.025812]. Point attenuation is associated with borrowing observations outside allocated regions, not merely Gaussian weights inside them; paired intervals cross zero. Do not infer significant attenuation, a correct biological boundary, or adopt restricted kernels merely to increase beta.
+
+## Decision
+Angle-only eligibility and boundary mixing explain concrete changes in the measured summaries. Neither reverting angle eligibility alone nor removing outside-cell borrowing alone restores interval support under the unified 80-taxon design. V14.3 original positive evidence remains exactly reproducible for its original target. Do not delete original nulls or select the estimator by significance. The next defensible measurement step is independently validated angle quality (e.g. stratified blinded remeasurement across QC classes and geography), rather than further tuning the spatial estimator. Actual gravity-referenced orientation is not established by these image-derived angles. Original R1-R4 results and sensitivities remain; no Part II or manuscript changes.
+
+## Reproducibility
+Aggregate-only executed archive azami_v161_head_qc_and_spatial_mixing_diagnostic.zip (84387 bytes), SHA256 0766e50de6205bc1ca748fb5d022158492b23d37543ef47f98b7b45b208d5f2b; 27 members, CRC verified. Includes all aggregate QC tables, 390 coefficient rows, 170 paired changes, support, receipts, V16.0 reference, V14.6 frozen aggregate reference, and exact scripts/helpers. Script SHA256: extraction 4d5b74e504019633552ba74d2ed8e288c99e0fe20639fcd73b2d9478667562e5; head selection 7a30fd806ab5c624f57015e48acfe2dc6f37109affad7761244f92b76510dda6; regional diagnostic f7a48d0200e1946a29a75ee7426accee5904cf1bc25229ecc5288a56cb9035e4. Requires prior authenticated private source/prepared arrays; no identifiers, private coordinates, source rows or keys included.
