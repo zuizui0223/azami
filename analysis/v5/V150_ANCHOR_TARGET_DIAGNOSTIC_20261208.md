@@ -1,0 +1,20 @@
+# V15.0 — diagnose V14.6 versus V14.9 regional-anchor target (2026-12-08)
+
+Author points out that V14.6 retained the original positive directions. V14.9 method unification was premature as a final replacement. This is a point-estimate diagnostic, not selection of a new primary design by significance.
+
+All 80 taxa and 153496 authenticated same-head observations, original V14.9 scaling, Gaussian weighted medians with exactly h=32.37041991364314 km and 3h truncation, same observation weights for climate and phenotype, 32 draws of 12 distinct actual coordinates/taxon and fixed seed 20261208. V14.9 record-proportional distinct-coordinate sampling versus uniform unique coordinates versus equal initial mass per occupied old 1-degree cell, with record-proportional coordinates within each cell. The latter is only a diagnostic of the legacy geographic target: distinct-coordinate sampling without replacement does not enforce exact equal-cell realized counts and does not aggregate by grid. No bandwidth changes. Sector labels unchanged; climate analogue eligibility/pairs recomputed for each design. Cross both anchor rules and all80 vs fixed legacy63 subset of the same-head cohort (151369 records). In each mode, the 63-subset uses the same anchor draws as the all80 counterpart. All 23 point endpoints of record/all80 replayed V14.9 to 1e-9; 32 qualified draws in all six specifications.
+
+| Anchor sampling | Taxa | R1 within joint | R1 among joint | R2 rain-angle | R2 BIO15-chroma | Mean supported among pairs | Median taxon anchor nearest-distance km |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| record | 80 | .138103 | -.047794 | .027112 | .061954 | 139.875 | 32.370 |
+| record | 63 | .142690 | -.038817 | .036936 | .056186 | 115.688 | 41.947 |
+| unique coordinate | 80 | .149787 | -.052942 | .035602 | .105881 | 143.938 | 30.073 |
+| unique coordinate | 63 | .154915 | -.048802 | .047106 | .105477 | 119.156 | 43.813 |
+| equal occupied-region initial mass | 80 | .143698 | -.059326 | .024786 | .166434 | 200.313 | 88.560 |
+| equal occupied-region initial mass | 63 | .139714 | -.043265 | .049310 | .174814 | 162.500 | 110.725 |
+
+Thus anchor-target choice contributes materially to attenuation of the original precipitation-seasonality/chroma coefficient: +.104480 on all80, whereas restricting record target to legacy63 changes it by -.005768. This is a finite-draw point contrast including changes in climate/pair eligibility; not an isolated causal effect of density or a significant coefficient difference. The legacy V14.6 fixed-pair smooth coefficient .203445 also differs in exact anchors, source trait representation, eligibility and selection. No claim of exact recovery. Rain-angle and among-taxon R1 do not recover the original positive magnitude/direction merely by changing anchor probabilities. No selective reporting: all 138 point estimates retained locally.
+
+Equal occupied-region mass increases geographic anchor separation and mean eligible pairs, with lower local support (median taxon median local ESS 22.7937 vs 44.4686 under record target; not spatial effective n). Keep this tradeoff visible. Next: define a continuous geography-balanced occupied-support target independently of phenotype/effect direction, compare its geographic coverage to the legacy target; use one bandwidth, 80 eligible taxa, no strong inverse density reweighting of raw phenotype measurements. Apply common source-level dependence refits and paired uncertainty before claiming any restored support. Do not make the legacy grid diagnostic the new main model, choose bandwidth by significance, or add new ecological endpoints. Part II/main/manuscript unchanged.
+
+Executed aggregate-only archive azami_v150_anchor_target_diagnostic.zip, 15572 bytes, SHA256 c11ebde464822a2390cd497c11f3bcb1790175c212f7d8272fd04383b4ef5ef2; CRC passed. Contains executed diagnostic script, dependencies, 138 point rows, six support rows and receipt; private authenticated inputs not included. No new CI or P values.
