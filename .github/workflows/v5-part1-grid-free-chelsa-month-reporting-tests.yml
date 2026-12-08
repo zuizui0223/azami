@@ -1,0 +1,22 @@
+name: V5 Part I CHELSA month reporting source-free tests
+on:
+  push:
+    branches: [analysis/part1-common-scale-bridge-20261207]
+    paths:
+      - '.github/workflows/v5-part1-grid-free-chelsa-month-reporting-tests.yml'
+      - 'analysis/v5/part1_grid_free_chelsa_month_reporting.py'
+      - 'tests/test_v5_part1_grid_free_chelsa_month_reporting.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_v5_part1_grid_free_chelsa_month_reporting.py -v
