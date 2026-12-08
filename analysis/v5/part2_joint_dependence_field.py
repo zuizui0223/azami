@@ -55,7 +55,7 @@ def raw_environment(en,ei,sn,si,axes):
     edges=[np.linspace(lo[j]-margin[j],hi[j]+margin[j],npe.BINS+1) for j in range(2)]
     def density(env,occ):
         e,o=tr(env),tr(occ)
-        ew=env._area_weight.to_numpy(float);ew/=ew.sum()
+        ew=env._area_weight.to_numpy(float);ew=ew/ew.sum()
         h=np.histogram2d(e[:,0],e[:,1],bins=edges,weights=ew)[0]
         q=np.histogram2d(o[:,0],o[:,1],bins=edges,weights=np.full(len(o),1/len(o)))[0]
         assert h.sum()>=.95 and q.sum()>=.80
@@ -230,7 +230,12 @@ def self_test():
     dependencies(dict(model="four_axis",species="synthetic"),p,p,f,f,{"records":(np.ones(30),np.ones(30))},SEED,out)
     assert all(abs(x["estimate"])<1e-7 for x in out["dependence"])
     assert all(abs(x["estimate"])<1e-7 for x in out["bin_decomposition"])
-    print("PASS R4 joint and marginal decomposition identity")
+    z=rng.normal(size=(400,4))
+    e=pd.DataFrame(z,columns=FOUR);e["_area_weight"]=1.
+    t,edge,nat,inv,var=raw_environment(e,e,e,e,FOUR)
+    np.testing.assert_allclose(nat,inv,atol=1e-12)
+    assert np.isclose(nat.sum(),1.) and 0<var<=1 and t(e).shape==(400,2)
+    print("PASS R4 joint/marginal decomposition and four-axis climate reference")
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
