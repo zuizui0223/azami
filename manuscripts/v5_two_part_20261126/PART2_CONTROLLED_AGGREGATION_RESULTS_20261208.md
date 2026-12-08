@@ -51,3 +51,29 @@ The equal-stratum/cell comparison has a negative point contrast in both species 
 
 ## Decision
 Retain the full raw-record equal-cell target B as a scientifically interpretable geographically standardized repertoire, with A and C/D as contrasting estimands. Large observed trait-space sharing persists under B and across fixed sensitivities, but exact near-total sharing depends on target. Main remaining task: apply B consistently to same-cohort climate versus trait geometry and climate PCA-env reference, retaining fixed raw-core95 labels as the direct weighting comparison and a separately reported B-derived boundary as sensitivity. No new empirical conclusion until verified. Previous regional analysis establishes large same-record climate–trait gaps under record/observer/density weights, not yet this specific B weight. No existing manuscript/poster/main changes; no protected data exports.
+
+## Additional aggregate-only interpretation: two-directional overlap and central chroma representation
+
+Reopened the already successful primary artifact 16119334326; SHA256 d42a0c0514801c20abd62a326e221dcc66a0cd60cefb4b56696a6fe6e41b43cd and ZIP CRC verified again. No refit. From geometry.csv and bootstrap.csv, B/B comparison-volume sharing and conditional 97.5% percentile intervals (199 draws, descriptive), reverse-direction sharing and volume ratio:
+
+| Species / climate boundary | Novel share | Conditional 97.5% interval | Native share | Novel/native volume ratio | Jaccard |
+|---|---:|---:|---:|---:|---:|
+| CA raw | .989226 | [.906238,.999151] | .785408 | .793962 | .778747 |
+| CA old | .901313 | [.787817,.978090] | .768177 | .852286 | .708579 |
+| CV raw | .936000 | [.860794,.966567] | .921396 | .984397 | .866787 |
+| CV old | .912276 | [.837391,.955770] | .900132 | .986689 | .828426 |
+
+High overlap relative to novel volume does not imply the entire native repertoire is observed in novel climates. In CA the reverse-direction share is appreciably lower; CV point estimates are more symmetric. No direct species contrast or evidence of temporal trait-volume contraction.
+
+The local geographic target (equal stratum/class mass, equal occupied-cell mass within class) gives the following chroma frequency differences (novel minus analogous, percentage points; middle is 100 minus low and high). From local.csv, no new hypothesis tests:
+
+| Species / climate definition | Low | Middle | High |
+|---|---:|---:|---:|
+| CA raw core95 | -1.502617 | -0.492768 | +1.995385 |
+| CA old core95 | -11.740476 | +3.299485 | +8.440991 |
+| CA density surplus | -6.233161 | +15.731866 | -9.498705 |
+| CV raw core95 | -6.839137 | +11.870706 | -5.031569 |
+| CV old core95 | -3.485649 | +3.805846 | -0.320197 |
+| CV density surplus | -2.387548 | +4.209460 | -1.821912 |
+
+CV shows descriptive depletion of both chroma tails under all three definitions with this specific target; quadratic conditional coefficients are negative (-.196717/-.059572/-.116246), but not newly tested. CA low tail is negative in all three, high tail changes direction. No universal high-chroma enrichment or established stabilizing selection; data measure contemporary photographic phenotype representation. This is not a direct estimate of fitness or an independent confirmatory result. All earlier raw-weighted nulls and differing directions remain. Next bridge run 47957075048 is in empirical calculation as checked; prepared independent aggregate verifier `analysis/v5/audit_part2_geographic_standardized.py`. Do not claim new bridge results before completion and artifact audit.
