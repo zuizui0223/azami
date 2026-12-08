@@ -1,0 +1,101 @@
+name: V14.3 Part I fixed 8 km uncertainty
+on:
+  push:
+    branches: [analysis/v143-single-support-inference-20261209]
+    paths: ['.github/workflows/v143-single-support-inference.yml','analysis/v5/v143_single_support_inference.py','analysis/v5/v143_single_spatial_support.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-v143-single-support-inference-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib 'pyproj>=3.6,<4'
+      - name: Compile and verify endpoint-moment identity
+        run: |
+          python -m py_compile analysis/v5/v143_part1_processed_inputs.py analysis/v5/v143_part1_replay_kernel.py analysis/v5/v143_part1_replay_audit.py analysis/v5/v143_part1_restore_native.py analysis/v5/v143_part1_refined_workflow.py
+          python -m analysis.v5.v143_part1_refined_workflow --self-test
+          python -m py_compile analysis/v5/v143_equalarea_taxonomy.py
+          python -m analysis.v5.v143_equalarea_taxonomy --self-test
+          python -m py_compile analysis/v5/v143_single_spatial_support.py
+          python -m analysis.v5.v143_single_spatial_support --self-test
+          python -m py_compile analysis/v5/v143_single_support_inference.py
+          python -m analysis.v5.v143_single_support_inference --self-test
+      - name: Restore pinned encrypted metadata, measurements and authority
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover authenticated native source and prepare numeric matrices privately
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native --single-scale-output work/v143_single_scale_aggregate
+      - name: Remove transient source data before independent replay
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          p=Path("work/submission/private")
+          assert Path("work/v143_part1_private_inputs/grain_1.npz").is_file()
+          assert Path("work/v143_part1_private_inputs/grain_5.npz").is_file()
+          shutil.rmtree(p)
+          assert not p.exists()
+          PY
+      - name: Check aggregate schema and remove private matrices
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          p=Path("work/v143_single_scale_aggregate")
+          r=json.loads((p/"receipt.json").read_text())
+          names={"scale_calibration.csv","receipt.json"}
+          if r["status"]=="SINGLE_SCALE_DESIGN_COMPLETE":
+              names.update({"selected_estimates.csv","selected_support.csv","selected_taxonomic_trace.csv","selected_intervals.csv"})
+              assert r["selected_side_km"]==8 and r["conditional_interval_rows"]==92
+              assert r["endpoint_rows"]==92
+          else:
+              assert r["status"]=="CALIBRATION_NO_SUPPORT"
+          assert {f.name for f in p.iterdir()}==names
+          shutil.rmtree("work/v143_part1_private_inputs")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-single-support-inference-aggregate
+          path: work/v143_single_scale_aggregate/
+          if-no-files-found: error
+          retention-days: 30
