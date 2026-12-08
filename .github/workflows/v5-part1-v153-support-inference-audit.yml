@@ -14,6 +14,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   replay:
+    # Existing private draft asset GET requires push-capable contents permission.
+    # This job only reads the pinned asset; checkout does not persist credentials.
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -23,6 +28,8 @@ jobs:
       OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -74,6 +81,32 @@ jobs:
             --receipt work/bio18_geo/receipt/measurement_receipt.json \
             --metadata analysis/v4/environment_source_metadata.json \
             --output work/bio18_geo/private/decoded
+      - name: Restore checksum-pinned original observer metadata privately
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/octet-stream' repos/zuizui0223/azami/releases/assets/658986481 > work/bio18_geo/private/original-metadata.aesgcm
+          python - <<'PY'
+          import hashlib,io,os,zipfile
+          import pandas as pd
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=Path('work/bio18_geo/private')
+          sealed=(root/'original-metadata.aesgcm').read_bytes()
+          assert hashlib.sha256(sealed).hexdigest()=='dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0'
+          try:
+              raw=AESGCM(bytes.fromhex(os.environ['AZAMI_METADATA_KEY'])).decrypt(sealed[:12],sealed[12:],b'azami-original-metadata-v1')
+          except Exception:
+              raise SystemExit('ORIGINAL_METADATA_AUTHENTICATION_FAILED') from None
+          assert hashlib.sha256(raw).hexdigest()=='2f216652602a0b3c42b64780d9b31a3ecb2e7fc1300b28b303e8c369b31884ae'
+          with zipfile.ZipFile(io.BytesIO(raw)) as z, z.open('photo_metadata_merged.csv') as f:
+              d=pd.read_csv(f,usecols=['obs_id','user_id'],dtype=str)
+          assert len(d)==1122854 and d.obs_id.nunique()==665115
+          assert d.groupby('obs_id').user_id.nunique(dropna=False).le(1).all()
+          d.drop_duplicates('obs_id').to_csv(root/'observer-roster.csv.gz',index=False)
+          print('PASS checksum-pinned original metadata and unique observation-observer mapping')
+          PY
       - name: Restore verified aggregate reference and run matched diagnostic
         run: |
           mkdir -p work/bio18_geo/reference
@@ -83,6 +116,7 @@ jobs:
             --source work/bio18_geo/private/decoded/observations.csv.gz \
             --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
             --reference work/bio18_geo/reference \
+            --observer-roster work/bio18_geo/private/observer-roster.csv.gz \
             --out work/bio18_geo/public/v153_support_inference_audit
       - name: Publish aggregate outputs only
         if: success()

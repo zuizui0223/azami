@@ -152,14 +152,19 @@ def rowify(out,deg,method):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--self-test',action='store_true')
-    for k in ('source','receipt','reference','out'):p.add_argument('--'+k,type=Path)
+    for k in ('source','receipt','reference','observer-roster','out'):p.add_argument('--'+k,type=Path)
     a=p.parse_args();self_test()
     if a.self_test:return
     d,prov=V.load_source(a.source,a.receipt,V.EXTRA)
     assert (len(d),d.accepted_key.nunique())==(157822,242)
-    roster=pd.read_csv(a.source,usecols=['user_id'],dtype={'user_id':str})
-    assert len(roster)==313350
-    d['_observer']=pd.factorize(roster.loc[d.index,'user_id'],sort=False)[0];assert (d._observer>=0).all()
+    roster=pd.read_csv(a.source,usecols=['obs_id'],dtype={'obs_id':str})
+    assert len(roster)==313350 and roster.obs_id.is_unique
+    original=pd.read_csv(a.observer_roster,dtype=str)
+    assert len(original)==665115 and original.obs_id.is_unique
+    linked=roster.obs_id.map(original.set_index('obs_id').user_id)
+    assert linked.loc[d.index].notna().all()
+    d['_observer']=pd.factorize(linked.loc[d.index],sort=False)[0];assert (d._observer>=0).all()
+    print('PASS exact private observation-ID join to original observer metadata',flush=True)
     ref=pd.read_csv(a.reference/'estimates.csv').fillna('')
     old=pd.read_csv(a.reference/'v143_signed.csv')
     allq=[];diags=[]
