@@ -13,7 +13,9 @@ N_KNOTS=768
 SUPPORT_KM=2000.
 NCLASS=27
 NFOLD=3
-MAXITER=160
+MAXITER=1200
+CHECKPOINTS=(160,480,1200)
+GAP_PER_RECORD=1e-4
 SEED=20261208
 EARTH=6371.0088
 
@@ -104,14 +106,37 @@ def fit(X,y):
         prob=np.exp(z-l[:,None]);prob[idx,y]-=1
         grad=A.T@prob+t*(inv[:,None]**2)
         return loss,grad.ravel()
-    opt=minimize(fg,np.zeros(p*NCLASS),jac=True,method="L-BFGS-B",
-                 options=dict(maxiter=MAXITER,ftol=1e-8,gtol=1e-4,maxcor=7))
-    if not np.isfinite(opt.fun) or not np.isfinite(opt.x).all():
-        raise RuntimeError("nonfinite field fit")
-    coeff=opt.x.reshape(p,NCLASS)*inv[:,None]
-    diag=dict(converged=bool(opt.success),iterations=int(opt.nit),
-        loss_per_record=float(opt.fun/n),max_preconditioned_gradient=float(np.max(abs(opt.jac))),
-        optimizer_status=int(opt.status))
+    # Same convex objective, preprocessing, folds and regularization as pilot.
+    # In original coefficients the unit ridge gives 1-strong convexity:
+    # objective gap <= ||original gradient||^2 / 2.
+    # This is a conservative numerical certificate, not a statistical interval.
+    checkpoints=[];v=np.zeros(p*NCLASS);last=0;total=0
+    for target in CHECKPOINTS:
+        opt=minimize(fg,v,jac=True,method="L-BFGS-B",
+            options=dict(maxiter=target-last,ftol=1e-11,gtol=1e-5,maxcor=12))
+        if not np.isfinite(opt.fun) or not np.isfinite(opt.x).all():
+            raise RuntimeError("nonfinite field fit")
+        v=opt.x;total+=int(opt.nit);last=target
+        original_grad=opt.jac.reshape(p,NCLASS)*s[:,None]
+        gap=float(np.sum(original_grad**2)/(2*n))
+        cp=dict(budget=target,iterations=total,loss_per_record=float(opt.fun/n),
+            max_preconditioned_gradient=float(np.max(abs(opt.jac))),
+            original_grad_l2=float(np.linalg.norm(original_grad)),
+            objective_gap_upper_per_record=gap,optimizer_success=bool(opt.success),
+            optimizer_status=int(opt.status))
+        checkpoints.append(cp)
+        print("optimizer checkpoint",cp,flush=True)
+        if gap<=GAP_PER_RECORD:break
+    coeff=v.reshape(p,NCLASS)*inv[:,None]
+    first=checkpoints[0];final=checkpoints[-1]
+    diag=dict(converged=bool(final["objective_gap_upper_per_record"]<=GAP_PER_RECORD),
+        iterations=total,loss_per_record=final["loss_per_record"],
+        max_preconditioned_gradient=final["max_preconditioned_gradient"],
+        objective_gap_upper_per_record=final["objective_gap_upper_per_record"],
+        initial_checkpoint_loss=first["loss_per_record"],
+        loss_improvement=first["loss_per_record"]-final["loss_per_record"],
+        optimizer_status=int(opt.status),optimizer_success=bool(opt.success),
+        checkpoints=checkpoints)
     return coeff,diag
 
 def predict(X,b):
