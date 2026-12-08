@@ -22,7 +22,7 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None, audit_output=None):
+def main(block_output=None, audit_output=None, contrast_output=None):
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -58,6 +58,9 @@ def main(block_output=None, audit_output=None):
     if audit_output is not None:
         from analysis.v5.v143_part1_design_audit import audit
         audit(native,OUT,audit_output,joint_screen,block_output)
+    if contrast_output is not None:
+        from analysis.v5.v143_hierarchical_contrast import evaluate
+        evaluate(native,OUT,contrast_output)
     receipt={"status":"authenticated_source_recovery_and_counts_verified",
         "original_metadata_sha256":ORIGINAL_SHA,"original_measurements_sha256":MEASUREMENT_SHA,
         "native_before_screen":313350,"eligible_records":len(native),"eligible_taxa":int(native.accepted_key.nunique()),
@@ -73,5 +76,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--block-output",type=Path)
     p.add_argument("--audit-output",type=Path)
+    p.add_argument("--contrast-output",type=Path)
     a=p.parse_args()
-    main(a.block_output,a.audit_output)
+    main(a.block_output,a.audit_output,a.contrast_output)
