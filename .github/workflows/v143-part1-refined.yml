@@ -2,7 +2,7 @@ name: V14.3 Part I refined workflow
 on:
   push:
     branches: [analysis/v143-workflow-refinement-20261209]
-    paths: ['.github/workflows/v143-part1-refined.yml','analysis/v5/v143_part1_refined_workflow.py','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_restore_native.py']
+    paths: ['.github/workflows/v143-part1-refined.yml','analysis/v5/v143_part1_refined_workflow.py','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_restore_native.py','analysis/v5/v143_part1_design_audit.py','analysis/v5/v143_part1_frozen_contract.json','analysis/v5/taxonomy/section_regional_explicit_v3.csv']
   workflow_dispatch:
 
 permissions:
@@ -44,6 +44,7 @@ jobs:
         run: |
           python -m py_compile analysis/v5/v143_part1_processed_inputs.py analysis/v5/v143_part1_replay_kernel.py analysis/v5/v143_part1_replay_audit.py analysis/v5/v143_part1_restore_native.py analysis/v5/v143_part1_refined_workflow.py
           python -m analysis.v5.v143_part1_refined_workflow --self-test
+          python -m analysis.v5.v143_part1_design_audit --self-test
       - name: Restore pinned encrypted metadata, measurements and authority
         run: |
           set -euo pipefail
@@ -58,7 +59,7 @@ jobs:
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
           AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
-        run: python -m analysis.v5.v143_part1_restore_native --block-output work/v143_part1_private_inputs
+        run: python -m analysis.v5.v143_part1_restore_native --block-output work/v143_part1_private_inputs --audit-output work/v143_design_audit
       - name: Remove transient source data before independent replay
         run: |
           python - <<'PY'
@@ -72,6 +73,20 @@ jobs:
           PY
       - name: Run integrated frozen replay and fixed-support uncertainty sensitivity
         run: python -m analysis.v5.v143_part1_refined_workflow
+      - name: Assemble audited design and unchanged scientific outputs
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          src=Path("work/v143_design_audit")
+          dst=Path("work/v143_refined_aggregate")
+          assert set(p.name for p in src.iterdir())=={"regional_support_audit.csv","taxonomic_coverage_audit.csv","coverage_flow.csv","design_receipt.json"}
+          assert json.loads((src/"design_receipt.json").read_text())["status"]=="FROZEN_DESIGN_AUDITED"
+          assert json.loads((dst/"workflow_receipt.json").read_text())["status"]=="REFINED_WORKFLOW_VERIFIED"
+          shutil.copytree(src,dst/"design_audit")
+          shutil.copyfile("analysis/v5/v143_part1_frozen_contract.json",dst/"design_audit"/"frozen_contract.json")
+          shutil.rmtree("work/v143_part1_private_inputs")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: v143-part1-refined-aggregate

@@ -22,14 +22,17 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None):
+def main(block_output=None, audit_output=None):
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
     auth=authority_source((PRIVATE/"authority350.zip").read_bytes())
     roster=source_roster(photos,auth)
     del photos
-    native=roster.loc[roster.native_primary,["obs_id","accepted_key","latitude","longitude"]].copy()
+    cols=["obs_id","accepted_key","latitude","longitude"]
+    if audit_output is not None:
+        cols+=["accepted_name","taxon_name","user_id"]
+    native=roster.loc[roster.native_primary,cols].copy()
     assert len(native)==313350 and native.obs_id.is_unique
     del roster
     counts=[t.removesuffix("_median")+"_n_usable_heads" for t in T]
@@ -43,6 +46,7 @@ def main(block_output=None):
     for canonical,trait,count in zip(PHENOTYPE,T,counts,strict=True):
         native[canonical]=native[trait].where(native[count]>0)
     native=native.loc[np.isfinite(native[list(PHENOTYPE)]).all(axis=1)&native[PHENOTYPE[0]].between(0,180)].copy()
+    joint_screen=(len(native),int(native.accepted_key.nunique()))
     sites,_,source_audit=apply_original_five_CHELSA(
         native[["latitude","longitude"]].reset_index(drop=True),background_mesh(auth),
         source_meta=Path("analysis/v4/environment_source_metadata.json"),work=PRIVATE/"rasters")
@@ -51,6 +55,9 @@ def main(block_output=None):
     native=native.loc[np.isfinite(native[list(VARIABLES)+list(PHENOTYPE)]).all(axis=1)].copy()
     assert (len(native),native.accepted_key.nunique())==(157822,242)
     prepare_frame(native,OUT,block_output=block_output)
+    if audit_output is not None:
+        from analysis.v5.v143_part1_design_audit import audit
+        audit(native,OUT,audit_output,joint_screen,block_output)
     receipt={"status":"authenticated_source_recovery_and_counts_verified",
         "original_metadata_sha256":ORIGINAL_SHA,"original_measurements_sha256":MEASUREMENT_SHA,
         "native_before_screen":313350,"eligible_records":len(native),"eligible_taxa":int(native.accepted_key.nunique()),
@@ -65,4 +72,6 @@ if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument("--block-output",type=Path)
-    main(p.parse_args().block_output)
+    p.add_argument("--audit-output",type=Path)
+    a=p.parse_args()
+    main(a.block_output,a.audit_output)
