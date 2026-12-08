@@ -1,0 +1,23 @@
+# V15.2 correction: annual-rain / head-angle support remains unresolved
+
+Author explicitly flags that the annual-rain/angle result, originally a main R2 outcome, has not retained its statistical support. This corrects the readiness statement in V152_EXACT_V146_REGIONAL_CONSOLIDATION_20261208.md. V15.2 is a consolidated regional estimator with verified reproduction and an incomplete biological-equivalence gate, NOT a finalized replacement of V14.3. Preserve R1–R4 and both signs; no new endpoints, no significance-directed parameter selection, no Part II or manuscript modifications.
+
+## Verified archived evidence
+Frozen V14.3 commit 0e5b912234f793360d775d5afa96507b5fdb6543, analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv, sample=all_cells, scale=within_pair:
+- annual_rain / angle: 1 degree .11706474861172791 [.015443845131955491,.2202128636020584]; 5 degrees .1828596216703836 [.02163825298385038,.3392622468448286].
+- precipitation_seasonality / chroma: 1 degree .2059427093951967 [.06697797248678833,.3476449418750593]; 5 degrees .22628749816479476 [.04637724452385181,.37468362189292614].
+These are pointwise 95% taxon bootstrap intervals, not multiplicity-adjusted confirmation. The frozen crosswalk expressly retains rain-angle as a main biological result.
+
+Read the existing V15.2 aggregate archive azami_v152_regional_consolidation.zip, verified SHA256 4e280faf57e529332a1dc4d1c420f1dabe866304291ff53297b980b1270367e4 and ZIP CRC. Exact rows from aggregate/inference.csv and independently replayed V14.6 reference:
+| Step, fixed legacy pair support | Annual rain-angle beta | Conditional 95% interval | Paired change (95% interval, where computed) |
+|---|---|---|---|
+| Original V14.3 1 degree cell median | .117065 | [.015444,.220213] (old taxon-only resampling) | not computed |
+| V14.6 baseline63 Gaussian median, reproduced in V15.2 | .053215 | [-.081348,.213003] | not computed for cell-to-kernel |
+| common63_domain | .050032 | [-.084348,.222264] | -.003183 [-.022485,.032154] |
+| common63_samehead | .027241 | [-.108331,.200494] | -.022791 [-.070847,.049677] |
+| common80_samehead | .011948 | [-.124235,.195657] | -.015293 [-.091068,.017163] |
+
+The initial same-source, same-frame, same-scale and same-legacy-pair representation change (hard within-cell median to continuous Gaussian neighborhood median) reduces the fine-reference point coefficient by .0638498, about 54.5% of the original .1170647. At the old coarse reference the coefficient also changes from .182860 to .111681. These are descriptive contrasts, not evidence of a statistically significant reduction. The three later paired change intervals all include zero. V14.4 already reported weak support under same-head representation and crossed taxon/geography multipliers (1 degree .081005 [-.022953,.215205], 5 degrees .142053 [-.131938,.391224]); the V14.4 observer-equal spatial basis sensitivities also all span zero. Thus neither loss of support nor changes in coefficient can be attributed only to expanding taxa, eliminating the coarse primary output, or spatial conditioning. The original and revised intervals use different resampling designs; differences in significance are not paired tests.
+
+## Next fixed diagnostic (not executed)
+Do NOT start another bandwidth, geographic-footprint, weighting, covariate or GP search. Use one existing V15.2 allocation frame, 80 eligible taxa, same source, scales, anchor draw list, original climate masks and pair eligibility. Compare the original within-region summary and V14.6 continuous regional summary on exactly the same contributing source support, retaining all 15 R2 and 8 R1 endpoints (both signs). For the 63 legacy taxa first cross representation (cell vs kernel, matched support) with uncertainty design (original taxon-node only vs shared observer/geography/taxon source refit). Keep climate summaries and trait summaries matched in each representation; if diagnosing which summary causes attenuation, label cross-support substitutions auxiliary only. Report paired effect differences under a common dependence-aware resampling, not differences in nominal significance. Carry forward to all 80 only after the exact common-support comparison. Report old positive evidence with its original estimand and limitations, and revised results with their actual uncertainty. Do not declare restoration of annual rain-angle unless supported by valid inference. If methods differ materially because their supports differ, preserve the original regional estimand as a separately named estimate rather than treating it as interchangeable. No new empirical model/refit was performed in this correction; only authenticated archived aggregate verification and interpretation.
