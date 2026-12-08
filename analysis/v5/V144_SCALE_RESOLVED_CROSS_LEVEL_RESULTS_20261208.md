@@ -1,0 +1,48 @@
+# V14.4 scale-resolved repertoire: cross-level and cross-range comparisons
+
+Author direction: prioritize the biological comparisons in SCALE_RESOLVED_REPERTOIRE_WORKFLOW_20261208.md, not increasingly elaborate adjustment or prediction. Keep V14.3 R1–R4 at equal priority. New executed comparisons below build directly on V144_MINIMAL_MATCHED_BRIDGE_RESULTS_20261208.md. No change to main or manuscript.
+
+## Design
+Authenticated S1/S2, legacy five environmental axes, same complete-head support and original geographical sampling. S1 155209 same-head observations; qualified 7093 1-degree cells/63 taxa (151369 observations) and 806 5-degree cells/30 taxa (130572 observations). Focal old climate matched pairs 457/338 CA/CV reproduced, 456/335 with same-head support. Old PCA-env D .4739379685/.4424543915 reproduced, original novel cells 30/190, geographic novelty pairs 30/146, 30/145 with same-head/native-support mask. R2 common scaling uses original 1-degree native cell equal-taxon mean/SD across grains and focal analyses. Equal heads within photo, photos within observation, observations within cells, cells within taxon, taxa equally weighted for genus fits. Climate exposures are cell medians; phenotype outcomes are weighted mean continuous head values and all 27 empirical category probabilities and nine margins (native genus-wide equal-taxon observation-median 20/80 cutpoints). Category slopes are linear probability contrasts, not fitted multinomial probabilities. R3 retains original focal species-specific native cell scale. No new data selection by outcome signs.
+
+## R1: whole and modules
+Fixed legacy 24 draws of eight cells/taxon, same climate-analogue criterion and cross-sector pair support. Direct all-pairs minus analogue TV distance reduction. 499 conditional crossed taxon/geographical endpoint exponential multipliers; same joint point estimates as previous V14.4 to 1e-10. Geography-dependent uncertainty, not a constrained null or geographically matched point contrast.
+| Domain | Within species 1deg | Within species 5deg | Among species 1deg | Among species 5deg |
+|---|---:|---:|---:|---:|
+| joint | .0258 [.0161,.0325] | .0617 [.0327,.0819] | -.0027 [-.0163,.0122] | .0221 [-.0150,.0574] |
+| angle | .0171 [.0085,.0257] | .0406 [.0166,.0585] | -.0026 [-.0202,.0219] | .0305 [.000019,.0680] |
+| chroma | .0220 [.0126,.0322] | .0421 [.0180,.0638] | .0014 [-.0201,.0266] | .0144 [-.0216,.0462] |
+| outline | .0169 [.0070,.0249] | .0332 [.0141,.0489] | -.0128 [-.0326,.0083] | .0330 [-.0021,.0660] |
+Positive within-taxon resemblance across all measured domains on this realized-geography design; among-taxon support weak (5deg angle pointwise lower bound barely positive). No direct contrast of R1 effect magnitudes across different dyad support or evidence of evolutionary convergence. Same photographer and spatial structure could contribute; not replacement for restricted observer-disjoint/geography-matched sensitivities.
+
+## R2: direct differences between biological scales
+Five-axis multivariable within-taxon pooled centered cell association and among-taxon cell-mean association on identical eligible taxa, with same scale. Recompute within/among covariance matrices and coefficients in each of 999 shared crossed taxon/geographic endpoint exponential multipliers; estimate among-minus-within directly. Do not confuse with historical within-taxon-pair coefficient or marginal covariance. Full 5*39 signed endpoint slopes (means, nine marginal probabilities, 27 joint probabilities). M5 max VIF within/among 1.578/2.404 (1deg) and 1.905/3.451 (5deg).
+1deg rain-angle within -.013, among +.224, difference +.2368 [.0686,.3844]; 5deg difference +.255 [~-.005,.558]. Radiation-chroma 1deg within -.061, among -.428, difference -.3678 [-.6024,-.1040]; 5deg within -.055, among -.626, difference -.5710 [-.9219,-.1447]. BIO15-chroma within +.143 [.046,.255] at 1deg, among +.062; difference spans zero; 5deg within +.163 interval spans zero. Four of 30 direct mean-coefficient contrasts have pointwise intervals excluding zero, not multiplicity-adjusted confirmation; both grains share data. The 5deg mean-temp/chroma difference +.5867 [.0067,1.0044] is another exploratory contrast. Retain all. Realized associations may reflect ecology, occupancy/history or observation, not physiological responses or historical adaptive events. No genuine phylogenetic covariance or new continuous spatial field in this fit.
+
+## R2–R4 cross-range bridge: does native association persist?
+Original focal native-introduced matched cell design (456 CA/335 CV pairs), common genus-wide units. Regress phenotype distributions in each range on same matched pair-mean climate, separately actual endpoint climates as sensitivity. 999 positive shared geographical endpoint multipliers; direct introduced-minus-native slopes. Residual matched endpoint climate mismatch mean RMS .338/.310 on common genus scale. Max VIF pair mean 4.173/4.547, actual endpoint 3.64–4.83. All 30 direct continuous mean slope differences for shared design and all 30 for actual endpoint sensitivity include zero at pointwise 95%. Not evidence of equivalence/conservation: low support and uncertainty. Example BIO15-chroma CA native +.0291, introduced +.0725, difference +.0434 [-.1364,.2401]; CV -.1743 / -.0884, difference +.0859 [-.1899,.4310]. Rain-angle CA -.0681 / -.0286; CV -.1160 / +.0723; direct differences uncertain. Two focal species are case studies and their native samples overlap S1, not independent replication. Matching uses legacy five-axis overlap only, not complete nine-axis or all environmental conditions. Cross-range differences confounded by residual climate, history, stage/sex and measurement. No extrapolation into novel climates.
+
+## R3: joint repertoire and candidate modules
+Same legacy native/novel cells, same weighted actual heads, marginalize the exact same 3D Gaussian KDE (h=.5 SD, .125 numerical trait-grid step) to each of three univariate distributions. Directional shared HDR length/volume and mass overlap:
+| Domain | CA shared / mass overlap | CV shared / mass overlap |
+|---|---:|---:|
+| angle | .9792/.9492 | .9821/.9707 |
+| chroma | 1/.9388 | .9286/.9284 |
+| outline | .9853/.9561 | 1/.9697 |
+| joint | .9105/.7831 | .8934/.8387 |
+Point estimates only; different dimensional geometry means lower joint overlap alone does not demonstrate dependence change. High repertoire sharing across modules; joint mass distributions less alike. No claim of new genetic forms, selection or physical measurement calibration. Raw expanded climate geometry and new interval estimation remain open.
+
+## R4: marginal and joint redistribution
+Both original matched contrasts kept. Fixed genus-wide categories used for cross-level comparison (distinct from original species-specific native q20/80, which remain in minimal bridge). Original novelty observation native-support filtering retained; all same-head values for kept observations retained. 999 positive shared endpoint block multipliers, conditional pointwise intervals. Native→introduced on matched climates: all nine marginal category changes in both species have intervals including zero, high chroma +2.15/+3.13 pp. Novel minus analogous within introduced: CA low angle +8.48 pp [1.40,18.04], high chroma -4.12 [-12.02,.58]; CV low chroma -3.92 [-5.60,-1.16], high chroma +5.95 [.15,9.08]. Pointwise exploratory only; genus cutpoints are not original species q20.
+Pooled 27-state distributions have positive bins. IPF changes source margins to target, preserving source log-linear dependence; exact margin match (numerical error <1e-7). Point-only descriptive TV:
+| Species/contrast | observed joint | margin-only | same-margin remainder |
+|---|---:|---:|---:|
+| CA native-introduced | .06728 | .04549 | .05514 |
+| CV native-introduced | .08052 | .04749 | .06101 |
+| CA analogue-novel | .14879 | .08685 | .10350 |
+| CV analogue-novel | .11278 | .05985 | .09831 |
+TV norms are nonadditive. Remainder indicates the observed pooled joint distribution is not reconstructed merely by marginal reweighting; sampling variability, location mixing, projection and biological stages could contribute. No uncertainty for IPF remainder or inference of local functional integration. Retain existing environment-occupancy/conditional mixture decomposition as complementary, not substituted.
+
+## Artifacts and scope
+Actual local execution: first attempt requested unsupported streaming interface and did not run; ordinary foreground execution succeeded for all four comparisons, R1 exact joint-point crosscheck passed. Aggregate-only ZIP azami_v144_scale_resolved_results.zip 150266 bytes SHA256 ae4722237cd8b774f23bd0ec3d73e72df867ebcfeda65a486cf241c559f934ca, CRC verified. Seven CSVs 16 R1, 3510 slopes, 120 vector alignments, 12 diagnostics, 40 R3, 172 R4, 4 association rows, receipt and three scripts. Scripts require existing private helper modules and source data, not a standalone public package. No source IDs, coordinates, photographers, individual data or keys exported.
+This advances the biological framework without additional correction optimization. Retain five-axis baseline and prior seven/nine-axis diagnostics; expanded-variable cross-level fit, true phylogenetic sensitivity, observer selection, independent biotic environment, continuous distribution width/covariance response and calibrated novelty/uncertainty are not completed in this new comparison. Do not delay all four results for those extensions. Main/V14.3 unchanged.
