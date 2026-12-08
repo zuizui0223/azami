@@ -1,0 +1,44 @@
+name: V15.4 R3 archived bootstrap interval audit
+on:
+  push:
+    branches: [analysis/probability-part1-pilot-20261208]
+    paths:
+      - 'analysis/v5/v154_r3_interval_audit.py'
+      - '.github/workflows/v5-v154-r3-interval-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0e5b912234f793360d775d5afa96507b5fdb6543
+          path: frozen-reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3'
+      - name: Read verified aggregate archives only
+        run: |
+          set -euo pipefail
+          mkdir -p work/r3_archives
+          for id in 15473340966 15473695626 15473466510 15482492803; do
+            gh api "repos/zuizui0223/azami/actions/artifacts/$id/zip" > "work/r3_archives/azami_v143_r3_$id.zip"
+          done
+          python analysis/v5/v154_r3_interval_audit.py --input work/r3_archives --out work/r3_audit --reference frozen-reference/manuscripts/v5_two_part_20261126
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v154-r3-archived-bootstrap-audit
+          path: work/r3_audit/
+          if-no-files-found: error
+          retention-days: 90
