@@ -36,3 +36,7 @@ Use [the ecological rationale and minimal workflow](../../manuscripts/v5_two_par
 ## R2 final workflow decision (author-confirmed)
 
 Use [R2 final workflow lock](V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) for manuscript routing. V14.3 regional signed coefficients with the same-estimand Matérn covariance intervals are the adopted reporting specification; the two water-related associations are the narrative focus, not a reduced testing family. Report all 30 coefficients, original bootstrap and Matérn intervals, existing Holm30 = 0/30, the rain-angle geographic-block non-support and the 1° radiation-angle pointwise exception. No change to input contract, code, estimand, or R1/R3/R4. No new fitting or significance search. This section sets reporting priority over earlier generic descriptions; it does not supersede historical results.
+
+## R2 reduced execution
+
+The routine R2 report uses `python -m analysis.v5.v143_r2_report_frozen` (read-only two frozen tables). The original replay and the regional covariance refit are not routine duplicate analyses. The [reduced execution commit](https://github.com/zuizui0223/azami/commit/ab977d97a58dadb82f3554bb711a981ac05ff7a2) retains all scientific weights and covariance, moves explicit trait dyads to synthetic tests, and requires manual dispatch for any actual-data fit. Original values and limitations remain controlling; no new data fit was performed for this refactor.
