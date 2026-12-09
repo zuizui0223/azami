@@ -87,7 +87,10 @@ def selftest():
     t=pd.DataFrame(dict(taxon=np.repeat([0,1],4),cluster=np.repeat([0,1],4),
         block_a=np.arange(8),block_b=np.arange(8),dry=np.zeros(8),wet=np.ones(8)))
     z=summarize(t,"equal_taxon",True)
-    assert z[-1]["estimate"]==1 and z[-1]["lo"]==1 and z[-1]["hi"]==1
+    # Separate BLAS reductions of the identical numerator and denominator
+    # can differ at machine precision. Keep the same arithmetic, test tolerance.
+    np.testing.assert_allclose([z[-1]["estimate"],z[-1]["lo"],z[-1]["hi"]],
+                               [1.,1.,1.],rtol=0,atol=1e-12)
     print("PASS exact site aggregation, reciprocal matches and paired probability arithmetic",flush=True)
 
 def main():
