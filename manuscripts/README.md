@@ -2,11 +2,11 @@
 
 **Current author manuscript (2026-12-02):** *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles* (V14.3; GEB Research Article candidate). The current Word manuscript and formatted integrated SI are author working documents outside public Git. This directory preserves numerical evidence and version provenance, not a submitted article.
 
-Start with the [V14.3 result crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md), synchronized in [PR #175](https://github.com/zuizui0223/azami/pull/175). V13.2 is the scientific result freeze; V14.3 is the current manuscript organization.
+Start with the [V14.3 result crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md), synchronized in [PR #175](https://github.com/zuizui0223/azami/pull/175). V14.3 is the current organization; R1 and R2 were adopted on 9 December, with R3/R4 retaining their historical scientific freeze.
 
 | Part | Main-text result | Figure |
 | --- | --- | --- |
-| I — Native ranges | 1. Climatic resemblance and multi-trait similarity | 2 |
+| I — Native ranges | 1. Hierarchical variation and climate–phenotype distribution correspondence | [2](r1_adopted_20261209/FIGURE_2_R1.svg) |
 | I — Native ranges | 2. Contrasting climatic associations of head angle and chroma (precipitation, radiation, precipitation seasonality) | [3](v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | II — Native/introduced ranges | 3. Climatic occupancy and shared native trait space | 4 |
 | II — Native/introduced ranges | 4. Chroma distribution and frequency redistribution | 5 |
@@ -18,6 +18,7 @@ Result 2 is a main-text result with exploratory signed geographical contrasts an
 | Need | Document |
 | --- | --- |
 | Current claim boundaries, coefficients, cohort counts and reproducibility | [V14.3 crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Adopted R1 manuscript replacement text | [Methods, Results, Discussion and Figure 2](r1_adopted_20261209/README.md) · [Supplement](r1_adopted_20261209/R1_SUPPLEMENT.md) |
 | Adopted R2 manuscript replacement text | [Methods, Results, Discussion and figure caption](v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Figure 3](v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Scientific SI (V13.2; not the formatted V14.3 SI) | [Integrated scientific SI](v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) |
 | Earlier updated figure legends | [V13.1 figure legends](v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |

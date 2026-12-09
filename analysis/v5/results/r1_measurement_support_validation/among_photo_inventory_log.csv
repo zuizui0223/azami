@@ -1,0 +1,14 @@
+column,all_nonmissing,joint_nonmissing,all_records,joint_records
+source_photo_count,313350,157822,313350,157822
+orientation_image_vertical_angle,170066,157822,313350,157822
+orientation_image_vertical_angle__eligible,313350,157822,313350,157822
+corolla_lab_lightness,186439,157822,313350,157822
+corolla_lab_lightness__eligible,313350,157822,313350,157822
+corolla_lab_chroma,186439,157822,313350,157822
+corolla_lab_chroma__eligible,313350,157822,313350,157822
+capitulum_outline_aspect_ratio,176048,157822,313350,157822
+capitulum_outline_aspect_ratio__eligible,313350,157822,313350,157822
+capitulum_outline_circularity,176048,157822,313350,157822
+capitulum_outline_circularity__eligible,313350,157822,313350,157822
+capitulum_outline_solidity,176048,157822,313350,157822
+capitulum_outline_solidity__eligible,313350,157822,313350,157822
