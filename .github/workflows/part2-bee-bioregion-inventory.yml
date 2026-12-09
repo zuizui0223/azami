@@ -1,0 +1,29 @@
+name: Part II published bee bioregion asset inventory
+on:
+  push:
+    branches: [analysis/part2-biogeographic-discontinuity-20261209]
+    paths: ['analysis/v5/part2_bee_bioregion_inventory.py','.github/workflows/part2-bee-bioregion-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'requests>=2.31,<3'
+      - run: python -m analysis.v5.part2_bee_bioregion_inventory
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part2-bee-bioregion-asset-inventory
+          path: work/bee_bioregions/aggregate/
+          if-no-files-found: warn
+          retention-days: 30
