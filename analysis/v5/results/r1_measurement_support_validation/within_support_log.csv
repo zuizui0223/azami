@@ -1,0 +1,2 @@
+candidate_taxa,eligible_taxa,eligible_anchors,eligible_unique_records,graph_supported_taxa,common_slope_taxa,fitted_pairs,mapped_taxa,exact_pairs,rmse,bank_mean_abs
+242,81,4898,49028,79,78,103962,62,632,0.0009221951327236551,0.0009276930430158236
