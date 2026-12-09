@@ -1,0 +1,41 @@
+# Part II — climate novelty versus geographical separation: verified frequency results
+2026-12-09. Completed author-requested comparison specified in PART2_FREQUENCY_CLIMATE_GEOGRAPHY_DESIGN_20261209.md, following the prior revaluation reporting lock. This is retrospective observational evidence, not a newly confirmatory test, independent replication or measured adaptation. No new model fitting, threshold selection or significance search after this result.
+
+## Reproducibility
+Run [48296239097](https://github.com/zuizui0223/azami/actions/runs/48296239097), job 148276272683, head 385c421f, SUCCESS. Artifact 16280073342, downloaded ZIP SHA256 ea2d3523a2d72f2af250ee28582d3528ce8258e3c4498260d0b5b026e91b32fe matches API; CRC pass, receipt COMPLETE. All 1,632 coefficient rows, 72 validation rows, 12 local-balance rows, 8 support rows and 6 validation coverage rows checked. 1,629 coefficient rows have pointwise intervals, three descriptive only. All low/middle/high slope triplets sum to zero within 1e-9. Synthetic projection and class-weight identities passed. Original 161089 joint eligible observations and frozen novelty/local support replayed; broad introduced cohorts CA 39638 (15 blocks, 4 destinations), CV 44065 (30 blocks, 6 destinations); local CA 6689/6547 (11 blocks, 13 strata), CV 9705/7184 (19 blocks, 21 strata). No new p-values.
+
+## 1. Local class contrast: annual climatic novelty associated with lower CV low-chroma representation
+Same historical local support, destination x 20-degree block intercepts, opposite-class observation within 100 km, equal strata and class mass. Low chroma is the previously fixed native q20 event, retrospective focal endpoint, not a fitness or pigment measure.
+| Adjustment | Equal stratum, CV | Observer-balanced, CV |
+|---|---:|---:|
+| None | -.051847 [-.095748,-.007947] | -.065327 [-.116520,-.014133] |
+| Native geographic distance | -.051090 [-.095257,-.006924] | -.064636 [-.115895,-.013377] |
+| Geographic and flowering climate distances | -.050593 [-.093773,-.007414] | -.063157 [-.113340,-.012974] |
+
+Intervals pointwise 95%, two-way spatial-block/observer clustered covariance, not multiplicity-adjusted or independent confirmation. All other 23 endpoint class coefficients in the final local CV specification have intervals including zero for both weighting modes. CA fully adjusted class coefficient -.008719 [-.055063,.037625] / -.006330 [-.043080,.030420]. CV final local geographic slope on low chroma +.013723 [-.005745,.033191] / +.017339 [-.002785,.037464] per within-stratum SD of log1p nearest-native km. No robust local continuous annual, flowering or geographic slope for low chroma after simultaneous adjustment. Class association does not demonstrate a threshold effect, dose response, or a particular selection regime.
+
+Actual CV local novel-minus-analogue difference in log1p native geographic km -.002998 [-.014922,.011695] (observer -.002321 [-.013533,.011211]); differences in log1p nearest annual RMS +.067232 [.035326,.098288], flowering RMS +.022650 [.007359,.037831]. This indicates good mean balance in the sampled-reference geographic metric, not equivalence of histories or distributions. Narrow within-local geographic variation (SD .052493/.052974) limits extrapolation of geographic slope. Thus the focal local contrast is not accounted for by this linear geographic distance adjustment; it is not proof that geography never matters or climate is causal.
+
+## 2. Broad within-destination continuous association differs by annual vs flowering domain
+CV 44065 records/30 blocks/6 historical destination windows. Joint three-distance specification, observer-balanced, effect per one within-destination SD of log1p distance:
+| Distance | Low-chroma frequency (probability) | Mean chroma (native SD) | High-chroma frequency (probability) |
+|---|---:|---:|---:|
+| Geographic | +.005944 [-.018480,.030368] | -.030815 [-.070411,.008780] | -.021382 [-.034426,-.008337] |
+| Annual climate | +.015856 [.000188,.031523] | -.074375 [-.128188,-.020562] | -.032341 [-.053020,-.011661] |
+| Flowering exposure | -.025749 [-.038229,-.013268] | +.064929 [.035862,.093996] | +.007960 [-.005621,.021542] |
+
+Equal-stratum low-chroma corresponding +.005340 [-.009960,.020639], +.016572 [.003408,.029735], -.021150 [-.031860,-.010439]. Direction of annual and flowering associations opposite in both weighting modes; not a generic monotonic climate-novelty effect. Annual binary core95 class coefficient in broad final model +.007148 [-.031452,.045748] observer-balanced; not the local contrast. No contradiction: within-destination slopes and local matched class contrasts differ in support, weight, controls, and definition. Geographic high-chroma association illustrates why a null focal low-tail slope does not justify dismissing geographic effects on all traits. Across 1,632 pointwise coefficients, selective interval exclusion cannot be interpreted as controlled familywise significance. Report all endpoints in archive and avoid post hoc selection of other supported rows.
+
+## 3. Held-out prediction: climate-only is better than distance-only for some CV endpoints, but neither improves the regional baseline reliably
+Known destination heldout blocks, identical evaluation observations across all models, observer/destination-balanced scoring; CA 39595 records/11 blocks, CV 41222/27. Linear projection squared error, not calibrated probabilities, and not a completely new-destination forecast. 
+| CV model | Marginal event squared error | Paired event squared error | Continuous trait MSE | Low-chroma squared error |
+|---|---:|---:|---:|---:|
+| Destination only | .182004697 | .037443 | .942237727 | .126595211 |
+| Geographic | .184473690 | .037728 | .950147439 | .126715319 |
+| Annual + flowering | .182348119 | .037543 | .941500608 | .126029201 |
+| Climate + geographic | .185295580 | .037863 | .955815114 | .128087817 |
+
+Paired geography-minus-climate gain marginal +.002125570 [.000325974,.005611135]; continuous MSE +.008646831 [.001714089,.019549363]; low chroma +.000686119 [-.002232225,.003099195]. But destination-minus-climate marginal -.000343422 [-.001555710,.000333370], continuous +.000737119 [-.005119163,.005290428], focal low chroma +.000566010 [-.002632915,.003297624]. Destination-minus-geography marginal -.002468992 [-.007001127,-.000292691]; adding geography to climate marginal -.002947461 [-.007862611,-.000470177]. Climate-only beats geography-only on marginal frequency and mean trait prediction partly because geographic-only degrades prediction. Neither offers reliable increment over destination baseline; paired-event climate-only worse (-.000100 [-.000208,-.000038]). CA similarly no robust positive gain; destination-minus-geography marginal -.000110 [-.000435,-.000012]. Intervals conditional on fixed cross-fitted prediction, not full training refits. Geographic isolation as distance does not explain generalizable variation by itself.
+
+## Interpretation and decision
+Strongest existing conclusion remains extensive observed native phenotype repertoire sharing despite annual environmental novelty, with greater observed flowering-exposure resemblance. New result strengthens *local CV* association of low-chroma representation with annual-core novelty independent of the measured geographic distance and flowering-distance covariates. It does NOT establish a causal climate effect, an invasion-specific mechanism, cross-species generality, a monotonic climatic distance effect, or adaptive revaluation/fitness. Broad flowering and annual distance associations are opposite; geography can relate to some other endpoints; explanatory/predictive dominance over regional context not established. Earlier strict donor, observer, source, pseudo-introduction and reweighting evidence and failures remain. Nearest sampled native geographic distance is not actual dispersal route or donor ancestry; 100 km local support does not randomize environment; geography/observer cluster intervals pointwise; same data repeatedly explored. Do not add more models or redefine novelty to rescue nulls. If further causal inference is sought, obtain independent population source/history, establishment and reproductive performance, biotic/flowering-stage or habitat data. No main/manuscript modification.
