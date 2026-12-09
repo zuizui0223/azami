@@ -218,12 +218,12 @@ def species(sp,f,env,ref_ids,out,index):
     # Evaluate original annual replay, dated selection, and seasonal common
     # support; each stage reports original annual model on identical targets.
     summarize(sp,"annual_original_support",si,lab,g,final["annual_original"],obs,
-              {"annual_original":models["annual_original"]},b,s[n:],out,SEED+index)
+              {"annual_original":models["annual_original"]},b,s[n:],out,SEED+1000*index)
     summarize(sp,"annual_dated_support",si,lab,g,final["annual_dated"],obs,
-              {k:models[k] for k in MODELS[:2]},b,s[n:],out,SEED+index)
+              {k:models[k] for k in MODELS[:2]},b,s[n:],out,SEED+1000*index)
     summarize(sp,"seasonal_common_support",si,lab,g,final["annual_and_seasonal"],obs,
-              models,b,s[n:],out,SEED+index)
-    observer_audit(sp,si,lab,g,base,obs,dates.iloc[n:].reset_index(drop=True),out,SEED+index)
+              models,b,s[n:],out,SEED+1000*index)
+    observer_audit(sp,si,lab,g,base,obs,dates.iloc[n:].reset_index(drop=True),out,SEED+1000*index)
     print(sp,"mechanism support",[(k,int((v&(lab==0)).sum()),int((v&(lab==1)).sum())) for k,v in final.items()],flush=True)
 
 def replay(out):

@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: azami-part2-redistribution-mechanism-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   unified:
     permissions:
