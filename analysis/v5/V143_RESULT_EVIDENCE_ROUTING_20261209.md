@@ -51,3 +51,6 @@ The author retains historical 1° and 5° but wants one workflow, not two primar
 ## Single routine reporting entry point
 
 `python -m analysis.v5.v143_r2_report_frozen` produces the complete English manuscript handoff from the two frozen aggregate tables. `--write` regenerates it and `--check` verifies exact output plus the 30-row inventory and coefficient/interval/variance arithmetic. Existing Part I refined Actions runs the report-only check on push; full historical replay is retained but restricted to explicit dispatch. This changes execution and display, not the estimand or historical inference. See final lock section 9 and [generated text](../../manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md).
+
+## Grain rationale completed
+The four-grain descriptive audit is verified (run 48272228539; [results](results/v143_grain_support/RESULTS.md)). The 1°/5° reporting role is supported by the documented coverage–replication–climate heterogeneity trade-off and Swenson et al. (2012), not an optimized scale or a significance-based comparison. No 0.5°/2° ecological fits; all previous inference and limitations unchanged. The manuscript handoff now contains the rationale.
