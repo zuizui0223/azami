@@ -1,0 +1,48 @@
+name: V18 Part II frozen matched distribution extension
+on:
+  push:
+    branches: [analysis/probability-part1-pilot-20261208]
+    paths:
+      - 'analysis/v5/v18_part2_matched_distribution.py'
+      - '.github/workflows/v18-part2-matched-distribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v18-part2-matched-distribution-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: ${{ github.workspace }}/frozen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: frozen
+          ref: 0e5b912234f793360d775d5afa96507b5fdb6543
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install archived analysis dependencies
+        run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn matplotlib
+      - name: Verify and use frozen matched numerical archives
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python gate/analysis/v5/v18_part2_matched_distribution.py --frozen frozen --out aggregate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v18-part2-matched-distribution-aggregate
+          path: aggregate/
+          if-no-files-found: error
+          retention-days: 90
