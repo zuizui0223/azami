@@ -59,7 +59,7 @@ def run(source,receipt,out):
         np.testing.assert_allclose([a,b],N.REF[m],atol=1e-8,rtol=0)
         replay.append(dict(metric=metric,raw=a,count_partial=b))
     print("PASS four frozen V18 correlations",flush=True)
-    G,rms=spatial_kernel(taxa)
+    G,rms=A.spatial_kernel(taxa)
     pp=[("global_section_spatial",np.arange(242),None)]+[(a,b,c) for a,b,c,*_ in panels]
     ref=pd.read_csv(REF)
     res=[];deletions=[]
