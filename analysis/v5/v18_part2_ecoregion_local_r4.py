@@ -142,6 +142,12 @@ def sign_null(D,seed):
                 null_q95=float(np.quantile(v[1:],.95)),p=float(np.mean(v>=v[0]-1e-12)),
                 permutations=len(v),regions=R)
 
+def test_row(meta,perm):
+    # Region count is present in both records; verify rather than overwrite.
+    assert meta['regions']==perm['regions']
+    assert set(meta).intersection(perm)=={'regions'}
+    return {**meta,**perm}
+
 def selftest():
     support_selftest()
     z=np.array([[0.,0.,0.],[1.,0.,0.],[0.,0.,0.],[1.,0.,0.]])
@@ -150,7 +156,10 @@ def selftest():
     x=decompose(a,a,.25,np.ones(len(a),bool))
     np.testing.assert_allclose([x["jaccard"],x["density_overlap"],x["total_variation"]],[1,1,0],atol=1e-10)
     A=vstack([csr_matrix(a),csr_matrix(b)]);B0=vstack([csr_matrix(b),csr_matrix(a)])
-    assert sign_null(B0-A,SEED)["observed_tv"]<1e-10
+    perm=sign_null(B0-A,SEED)
+    assert perm["observed_tv"]<1e-10
+    row=test_row(dict(species="synthetic",regions=2),perm)
+    assert row["regions"]==2 and row["permutations"]==N_PERM+1 and row["p"]==1.0
     print("PASS density and regional cancellation contracts",flush=True)
 
 def analyze(sp,sn,si,lab,index):
@@ -184,14 +193,15 @@ def analyze(sp,sn,si,lab,index):
                 for j,metric in enumerate(("mean_z","below_native_q20","at_or_above_native_q80")):
                     t=j*3+k
                     tails.append(dict(**meta,trait=trait,metric=metric,
-                        native_raw_threshold20=float(q20[k]),native_raw_threshold80=float(q80[k]),
+                        native_z_threshold20=float(q20[k]),native_z_threshold80=float(q80[k]),
+                        native_raw_threshold20=float(q20[k]*sd[k]+mu[k]),native_raw_threshold80=float(q80[k]*sd[k]+mu[k]),
                         analogous=float(profile[:,0,t].mean()),novel=float(profile[:,1,t].mean()),
                         difference=float(delta[:,t].mean()),positive_regions=int((delta[:,t]>0).sum()),
                         negative_regions=int((delta[:,t]<0).sum())))
             if step==.25 and mode=="equal_region_equal_record":
                 perm=sign_null(B0-A,SEED+index)
                 np.testing.assert_allclose(perm["observed_tv"],m["total_variation"],atol=1e-9)
-                tests.append(dict(**meta,**perm))
+                tests.append(test_row(meta,perm))
                 rng=np.random.default_rng(SEED+index)
                 # Fixed ecoregion bootstrap; intervals describe sampling
                 # variation of the finite-sample estimator, not a zero-TV test.
