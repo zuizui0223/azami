@@ -1,7 +1,7 @@
 name: V14.3 orientation probability training plus evaluation refit
 on:
   push:
-    branches: [analysis/v143-orientation-probability-refit-collinearity-20261209]
+    branches: [analysis/v143-orientation-probability-collinearity-20261209]
     paths:
       - '.github/workflows/v143-orientation-probability-refit.yml'
       - 'analysis/v5/v143_orientation_probability_refit.py'
