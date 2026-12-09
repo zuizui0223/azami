@@ -1,0 +1,12 @@
+# V16.9 verified results and V17.0 fixed-model numerical audit
+
+V16.9 run 48210031087 job 147983592404 succeeded; artifact 16240877050 (13769 bytes), independently downloaded SHA256 708763acff9993b6e5f5e6d6ab91dd4e8204266bcc9ba95c6783298a50f6c2b6, CRC valid. All 270 rows checked; six Holm45 families recomputed (max discrepancy 3.95e-15); all 45 historical coefficients replayed within 4.90e-11. Synthetic whitening and fixed-covariance inference passed. Common 242 cohort angle/chroma/outline 170064/186436/176047 observations, 152 modeled taxon/section blocks. No observer identifier recognized in the archived regression table; no observer random effect. Independent within-taxon Vecchia covariance fixed from previous fit, shared geography modeled only as degree-2 spherical fixed trend with within/between decomposition, not SPDE or a shared residual field.
+
+| Focal between-taxon endpoint | Common242 original beta [95%], Holm45 block score | Geography adjusted beta [95%], Holm45 block score | Geography adjusted delete-block Holm45 |
+|---|---|---|---|
+| Annual rain/angle | .120427 [.071119,.169735], .0001455 | -.051746 [-.165737,.062244], 1 | 1 |
+| BIO15/chroma | .105230 [-.006481,.216940], 1 | .210711 [.094198,.327225], .0208452 | .0551155 |
+
+Rain/angle within .014046 [-.017762,.045853] -> .010873 [-.023502,.045248]. Chroma within .045718 [.000961,.090474] -> .053023 [.005854,.100193]; both Holm45 unsupported. Geography model retains 2/45 block-score tests (BIO15/chroma among, temperature seasonality/outline within) and 0/45 delete-block tests. Standardized information matrix condition numbers 10.19/8.57/8.64 become 34368.57/19976.59/22194.37. Cannot infer geography causally explains rainfall association; conditional collinearity and change of estimand matter. Original pair estimands and V14.3 results retained. Unified readiness OPEN.
+
+V17.0 planned exact same design/covariance replay (no alternative model, scale or term selection): independently solve normalized information matrix by eigendecomposition, calculate exact GLS Schur-complement climate information, response information, crossproduct, and partial correlation for all 30 within/between trait-climate coefficients on each of three same specifications. Compare common242 before/after geography. Changes are descriptive conditional algebra, not causal mechanism, no new significance search. All coefficients and original intervals retained, no raw exports or Part II changes.
