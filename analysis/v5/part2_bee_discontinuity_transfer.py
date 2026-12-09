@@ -34,10 +34,16 @@ def source():
         md5,size=EXPECTED[name];f=by[name]
         assert f["checksum"]=="md5:"+md5 and f["size"]==size
         p=ROOT/name;h=hashlib.md5()
-        with requests.get(f["links"]["self"],stream=True,timeout=(30,180)) as q:
-            q.raise_for_status()
-            with p.open("wb") as o:
-                for b in q.iter_content(1024*1024):h.update(b);o.write(b)
+        # The public-source preflight precedes private restoration. On the
+        # same runner reuse only the exact verified archive bytes.
+        if p.exists():
+            with p.open("rb") as o:
+                for b in iter(lambda:o.read(1024*1024),b""):h.update(b)
+        else:
+            with requests.get(f["links"]["self"],stream=True,timeout=(30,180)) as q:
+                q.raise_for_status()
+                with p.open("wb") as o:
+                    for b in q.iter_content(1024*1024):h.update(b);o.write(b)
         assert p.stat().st_size==size and h.hexdigest()==md5
         with zipfile.ZipFile(p) as z:assert z.testzip() is None
         rec.append(dict(file=name,md5=md5,bytes=size,crc="PASS"))
@@ -57,16 +63,40 @@ def source():
     tips=tree.get_terminals()
     for t in tips:t.name=" ".join(str(t.name).split("_")[:2])
     names=[t.name for t in tips]
-    shared=sorted(set(names)&set(pa.species))
-    pr=pa.loc[pa.species.isin(shared),["siteid","species"]].drop_duplicates()
-    counts=pr.groupby("siteid").species.nunique()
+    # The pinned published deposit, independently verified in failed run
+    # 48341343640, contains 3379 tree/PA intersecting names, not the 3370
+    # species described in the article. The author script first screens
+    # cells at >=5 species, then at >5. Audit both stages without imposing
+    # the article's reported total or removing any taxa by name.
+    raw_shared=sorted(set(names)&set(pa.species))
+    pr0=pa.loc[pa.species.isin(raw_shared),["siteid","species"]].drop_duplicates()
+    counts=pr0.groupby("siteid").species.nunique()
+    valid5=set(counts[counts>=5].index)
     valid=set(counts[counts>=6].index)
-    meta=dict(raw_PA_rows=len(pa),raw_PA_species=int(pa.species.nunique()),tree_tips=len(tips),
-              shared_species=len(shared),unique_PA_rows=len(pr),valid_hexes=len(valid),
-              duplicate_shared_tip_names=len([s for s in shared if names.count(s)>1]),grid_rows=len(grid),grid_crs=str(grid.crs))
+    pr5=pr0.loc[pr0.siteid.isin(valid5)]
+    pr=pr0.loc[pr0.siteid.isin(valid)].copy()
+    shared=sorted(set(pr.species))
+    meta=dict(status="PENDING_VALIDATION",raw_PA_rows=len(pa),raw_PA_species=int(pa.species.nunique()),
+              tree_tips=len(tips),raw_tree_PA_intersection=len(raw_shared),
+              unique_PA_rows_before_grid_filter=len(pr0),hexes_ge5=len(valid5),
+              species_ge5=int(pr5.species.nunique()),valid_hexes=len(valid),
+              shared_species=len(shared),unique_PA_rows=len(pr),
+              taxa_lost_in_ge5_filter=sorted(set(raw_shared)-set(pr5.species)),
+              taxa_lost_in_gt5_filter=sorted(set(pr5.species)-set(shared)),
+              published_species_count=3370,
+              final_minus_published_count=len(shared)-3370,
+              duplicate_shared_tip_names=len([s for s in raw_shared if names.count(s)>1]),
+              grid_rows=len(grid),grid_crs=str(grid.crs),
+              inclusion_rule="all unique tree-matched species occurring in >=6-species hexagons; no paper-total targeting",
+              source_identity="byte-identical Zenodo 20525240; previously audited 48341343640")
     receipt("bee_schema",meta)
-    assert len(shared)==3370,("PUBLISHED_SHARED_SPECIES_DRIFT",len(shared))
+    assert (len(pa),int(pa.species.nunique()),len(tips),len(raw_shared),
+            len(pr0),len(valid),len(grid))==(396703,11594,4586,3379,172362,2647,10242),("PINNED_DEPOSIT_DRIFT",meta)
     assert meta["duplicate_shared_tip_names"]==0
+    assert len(shared)>0 and set(shared)<=set(raw_shared)
+    assert (pr.groupby("siteid").species.nunique()>=6).all()
+    meta["status"]="VERIFIED"
+    receipt("bee_schema",meta)
     grid=grid.loc[grid.siteid.isin(valid),["siteid","geometry"]].reset_index(drop=True)
     grid["geometry"]=shapely.make_valid(grid.geometry.to_numpy())
     assert not grid.geometry.isna().any() and not grid.geometry.is_empty.any()
@@ -303,4 +333,7 @@ def main():
     if len(d):print(d.query("scope == 'all' and weight == 'observer' and metric == 'logscore'").to_string(index=False),flush=True)
 if __name__=="__main__":
     if "--self-test" in sys.argv:self_test()
+    elif "--source-only" in sys.argv:
+        OUT.mkdir(parents=True,exist_ok=True)
+        source()
     else:main()
