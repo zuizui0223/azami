@@ -1,0 +1,3 @@
+# Part I current decision — 2026-12-09 JST
+
+R2 method is author-approved and frozen: [V16.9 common242_original observation-level hierarchy](V169_R2_AUTHOR_APPROVED_MODEL_LOCK_20261209.md). The earlier OPEN note is historical; it no longer controls R2 model choice. Common spherical geography trend is not a required model component or routine sensitivity analysis; already obtained results and limitations are retained transparently. The supported rainfall-angle result concerns among-taxon association, not the original signed screened-pair regression. Original five climate variables, all 242 candidate taxa, endpoint-specific observation counts. R1 among-taxon resemblance remains open; no overall manuscript-readiness assertion. Part II and manuscript unchanged.
