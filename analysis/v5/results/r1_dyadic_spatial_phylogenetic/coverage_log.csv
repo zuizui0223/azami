@@ -1,0 +1,4 @@
+panel,taxa,pairs,records,singletons,mapped_taxa,known_sections,modeled_blocks,phylogeny,section_covariance,dropped_fixed_nuisance,fixed_columns
+global_section_spatial,242,29161,157822,36,100,10,152,False,True,,intercept;log_min_n;log_max_n;log_min_n_sq;log_max_n_sq;log_n_product;geographic_rms;one_mapped;both_mapped;same_known_section;climate_affinity
+NA_published_nuclear,41,820,24790,0,22,3,22,True,True,,intercept;log_min_n;log_max_n;log_min_n_sq;log_max_n_sq;log_n_product;geographic_rms;one_mapped;both_mapped;same_known_section;patristic;climate_affinity
+Japan_176_loci_reconstructed,12,66,553,4,5,2,9,True,True,,intercept;log_min_n;log_max_n;log_min_n_sq;log_max_n_sq;log_n_product;geographic_rms;one_mapped;both_mapped;same_known_section;patristic;climate_affinity
