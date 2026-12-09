@@ -70,15 +70,21 @@ def scope_mask(f,scope):
     t=f.interactionTypeName.map(norm)
     return t.isin(["visitsflowersof","pollinates"]).to_numpy() if scope==SCOPES[1] else t.eq("pollinates").to_numpy()
 def inventory(f,r,receipt):
-    columns=pd.read_csv(f,nrows=0).columns.tolist()
+    columns=pd.read_csv(f,nrows=0,encoding="latin-1").columns.tolist()
+    # Strict UTF-8 failed on authenticated byte 0xfa in run 48329925910.
+    # Latin-1 is a reversible byte mapping, not a claim about the intended
+    # text encoding. Use ASCII exact focal names/types, numeric coordinates,
+    # and byte-preserving reference-string identities, not citation text.
     receipt["columns"]=columns
+    receipt["encoding_policy"]="latin-1 reversible byte mapping; strict UTF-8 failed; no replacement or skipped records"
+    (OUT/"interaction_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     if not set(FIELDS)<=set(columns):
         receipt.update(status="SCHEMA_UNVERIFIED",missing_columns=sorted(set(FIELDS)-set(columns)))
         (OUT/"interaction_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
         raise ValueError("Source schema differs from published author script; inspect before interpreting")
     use=list(FIELDS)+[k for k in OPTIONAL if k in columns]
     rows=[];n=0;bees=set();plants=set()
-    for q in pd.read_csv(f,usecols=use,dtype=str,keep_default_na=False,chunksize=100000):
+    for q in pd.read_csv(f,usecols=use,dtype=str,keep_default_na=False,chunksize=100000,encoding="latin-1",on_bad_lines="error"):
         n+=len(q);bees.update(q.bee_species);plants.update(q.plant_species)
         rows.append(q[q.plant_species.isin(SP)].copy())
     d=pd.concat(rows,ignore_index=True)
