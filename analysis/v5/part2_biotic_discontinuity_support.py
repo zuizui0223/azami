@@ -18,7 +18,7 @@ OLD_SHA="abd0a010fb105746f30e00900d64bfc7159b0f7edbb41ac9a05baeb3a03c5a18"
 URL="https://zenodo.org/records/18303036/files/GloBI_Curated.csv?download=1"
 BEE_RECORD="https://zenodo.org/api/records/20525240"
 SP=("Cirsium arvense","Cirsium vulgare")
-FIELDS=("plant_species","scientificName","interactionTypeName","x","y","ref")
+FIELDS=("plant_species","bee_species","interactionTypeName","x","y","referenceCitation","sourceCitation","referenceDoi","plant_level")
 OPTIONAL=("bee_genus","bee_family","bee_tribe")
 SCOPES=("all_associations","flower_visit_or_pollinates","pollinates_only")
 def norm(s):
@@ -79,11 +79,19 @@ def inventory(f,r,receipt):
     use=list(FIELDS)+[k for k in OPTIONAL if k in columns]
     rows=[];n=0;bees=set();plants=set()
     for q in pd.read_csv(f,usecols=use,dtype=str,keep_default_na=False,chunksize=100000):
-        n+=len(q);bees.update(q.scientificName);plants.update(q.plant_species)
+        n+=len(q);bees.update(q.bee_species);plants.update(q.plant_species)
         rows.append(q[q.plant_species.isin(SP)].copy())
     d=pd.concat(rows,ignore_index=True)
-    receipt.update(rows=n,unique_bee_names=len(bees),unique_plant_names=len(plants),focal_rows=len(d))
-    assert n==981982
+    # The published v3.1 schema is authenticated by MD5. Older author scripts
+    # used scientificName and ref; preserve the new explicit provenance fields.
+    d=d.rename(columns={"bee_species":"scientificName","referenceCitation":"ref"})
+    receipt.update(rows=n,unique_bee_names=len(bees),unique_plant_names=len(plants),focal_rows=len(d),
+                   provenance_mapping={"scientificName":"bee_species","ref":"referenceCitation"},
+                   focal_plant_levels=d.plant_level.value_counts(dropna=False).to_dict())
+    if n!=981982:
+        receipt.update(status="ROW_COUNT_MISMATCH")
+        (OUT/"interaction_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        raise ValueError("Unexpected archived interaction count")
     d["longitude"]=pd.to_numeric(d.x,errors="coerce");d["latitude"]=pd.to_numeric(d.y,errors="coerce")
     valid=d.longitude.between(-180,180)&d.latitude.between(-90,90)
     ctx=np.full((len(d),3),ECO.MISSING,dtype=object)
@@ -117,7 +125,9 @@ def inventory(f,r,receipt):
                         valid_coordinates=int(b.valid_coordinates.sum()),assigned=int(b.ecoregion.ne(ECO.MISSING).sum()),
                         ecoregions=b.loc[b.ecoregion.ne(ECO.MISSING),"ecoregion"].nunique(),
                         bee_names=b.loc[known(b.scientificName),"scientificName"].nunique(),
-                        distinct_reference_strings=b.loc[known(b.ref),"ref"].nunique()))
+                        distinct_reference_strings=b.loc[known(b.ref),"ref"].nunique(),
+                        distinct_source_citation_strings=b.loc[known(b.sourceCitation),"sourceCitation"].nunique(),
+                        distinct_reference_dois=b.loc[known(b.referenceDoi),"referenceDoi"].nunique()))
                     if realm=="all":continue
                     for bee,t in b.loc[known(b.scientificName)].groupby("scientificName",sort=True):
                         taxa.append(dict(species=sp,scope=scope,context=context,realm=realm,bee_name=bee,
