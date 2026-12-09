@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: azami-part2-natural-control-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   unified:
     permissions:

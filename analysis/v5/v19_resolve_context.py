@@ -83,7 +83,7 @@ def assign(frame,root):
     if receipt["status"]!="SOURCE_GATE_PASSED":return result,receipt
     d,meta=load(root/receipt["shapefile"])
     tree=STRtree(d.geometry.to_numpy())
-    attrs=d[list(COLS)].astype(str).to_numpy()
+    attrs=d[list(COLS)].to_numpy(dtype=str)
     ambiguous=0;matched=0
     for j in range(0,len(frame),20000):
         f=frame.iloc[j:j+20000]
