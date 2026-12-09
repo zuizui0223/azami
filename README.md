@@ -3,13 +3,14 @@
 > **Current working paper — V14.3 (2026-12-02)**  
 > *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles*. A Research Article candidate for **Global Ecology and Biogeography (GEB)**, not submitted or published. The scientific results were frozen in V13.2; V14.3 organizes them into **two parts and four main-text results**. The analysis and result crosswalk were merged into `main` in [PR #175](https://github.com/zuizui0223/azami/pull/175). The author working Word manuscript and integrated SI are maintained outside this public repository.
 >
-> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。降水量と頭花の向き、降水季節性と彩度は本文の独立した主結果2です。旧V4の3結果構成は現在の原稿ではありません。
+> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。主結果2は降水量・日射量と頭花の向きの対照的な地域対応、および降水季節性と彩度の対応です（2026-12-09確定、探索的関連）。旧V4の3結果構成は現在の原稿ではありません。
 
 ## Start here
 
 | Purpose | Current entry point |
 | --- | --- |
 | **V14.3 results, figures, cohorts and interpretation** | [Current result crosswalk and evidence](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| **Adopted R2 (9 December)** | [Methods, Results, Discussion and all 30 estimates](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Final analysis specification](analysis/v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) |
 | Numerical methods and supporting evidence | [Integrated scientific SI (V13.2)](manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) · [updated figure legends (V13.1)](manuscripts/v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
 | Manuscript versions and submission gates | [Manuscript guide](manuscripts/README.md) · [submission preflight, 1 December](manuscripts/v5_two_part_20261126/GEB_SUBMISSION_PREFLIGHT_20261201.md) |
 | Analysis and reproducibility | [Analysis guide](analysis/README.md) · [verified replay run](https://github.com/zuizui0223/azami/actions/runs/46831457051) · [archive repair and verification](https://github.com/zuizui0223/azami/actions/runs/46834832283) |
@@ -23,14 +24,15 @@ The scientific SI is the repository's numerical reference, not the latest format
 
 **Result 1 | Similar climates share similar capitulum trait combinations (Figure 2).** In balanced comparisons of photographed head orientation, chroma and projected outline, the excess reduction in standardized trait distance relative to permutation expectation was 0.084 at 1° and 0.238 at 5° within taxa (Holm P = 0.004 at both grains). Among taxa, the corresponding values were 0.031 and 0.065 (Holm P = 0.076 and 0.012). The three-climate-axis sensitivity supports both among-taxon grains (Holm P = 0.016 at each). These are climate-associated similarities, not proof of independently evolved convergence.
 
-**Result 2 | Annual precipitation and precipitation seasonality correspond to distinct trait variation (Figure 3).** Water-related climate dimensions correspond to different photographed traits:
+**Result 2 | Contrasting climatic associations of capitulum orientation and chroma (Figure 3; adopted 9 December 2026).** The same regional estimator uses 1° as the primary support and 5° as a coarse-support sensitivity. All five climate predictors enter the model simultaneously.
 
-| Climate dimension → trait | 1° standardized coefficient [pointwise 95% interval] | 5° standardized coefficient [pointwise 95% interval] |
+| Climate dimension → trait | 1° standardized coefficient [conditional pointwise 95% interval] | 5° standardized coefficient [conditional pointwise 95% interval] |
 | --- | ---: | ---: |
-| Annual precipitation → more downward image-referenced head angle | +0.117 [0.015, 0.220] | +0.183 [0.022, 0.339] |
-| Precipitation seasonality (BIO15) → greater photographed chroma | +0.206 [0.067, 0.348] | +0.226 [0.046, 0.375] |
+| Annual precipitation → more downward image-referenced head angle | +0.117 [0.005, 0.229] | +0.183 [0.001, 0.365] |
+| Mean shortwave radiation → more upward image-referenced head angle | −0.190 [−0.343, −0.037] | −0.045 [−0.266, 0.175] |
+| Precipitation seasonality (BIO15) → greater photographed chroma | +0.206 [0.090, 0.322] | +0.226 [0.063, 0.389] |
 
-The associations have consistent positive directions and pointwise intervals across the two grains. Result 2 is a main biological result, but its five-climate-axis, between-taxon, taxon-pair-centred geographical contrasts are **exploratory**, not a multiplicity-adjusted confirmation, independent replication, experimental response, or pure within-species regression. All 30 primary coefficients across the two grains are retained in the [signed coefficient table](analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv) (all_cells, within_pair); other specifications and null results remain archived.
+The radiation–angle interval excludes zero only at 1°. None of the historical 30 tests survived Holm correction; rain–angle is sensitive to geographic-block resampling. These are exploratory regional associations. Protection–presentation is a literature-grounded hypothesis, not a demonstrated fitness trade-off. See [adopted R2 manuscript text](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) and [all 30 frozen regional coefficients and intervals](analysis/v5/results/v143_regional_covariance_sensitivity/r2_regional_intervals_log_precision.csv). Original [bootstrap coefficients and intervals](analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv) are retained. The two supports differ in eligible taxa and are not independent replicates. Image-plane angle and chroma are photographic proxies.
 
 [Part I results and sensitivity analyses](analysis/v5/results/native_seasonality/RESULTS_JA.md)
 
