@@ -22,7 +22,7 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None, audit_output=None):
+def main(block_output=None, audit_output=None, field_output=None, field_association_output=None):
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -54,7 +54,17 @@ def main(block_output=None, audit_output=None):
     for v in VARIABLES:native[v]=sites[v].to_numpy()
     native=native.loc[np.isfinite(native[list(VARIABLES)+list(PHENOTYPE)]).all(axis=1)].copy()
     assert (len(native),native.accepted_key.nunique())==(157822,242)
-    prepare_frame(native,OUT,block_output=block_output)
+    if field_output is not None or field_association_output is not None:
+        if block_output is not None or audit_output is not None or (field_output is not None and field_association_output is not None):
+            raise ValueError("Field analysis is an independent source-recovery route")
+        if field_output is not None:
+            from analysis.v5.v143_continuous_field_gate import evaluate
+            evaluate(native,field_output)
+        else:
+            from analysis.v5.v143_continuous_field_associations import evaluate
+            evaluate(native,field_association_output)
+    else:
+        prepare_frame(native,OUT,block_output=block_output)
     if audit_output is not None:
         from analysis.v5.v143_part1_design_audit import audit
         audit(native,OUT,audit_output,joint_screen,block_output)
@@ -67,11 +77,13 @@ def main(block_output=None, audit_output=None):
         "raw_or_processed_cell_records_exported":False,
         "numerical_equivalence_requires_separate_replay_comparison":True}
     Path("work/v143_part1_source_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
-    print("Native eligible source and processed matrix count gates passed.",flush=True)
+    print("Native eligible source count gates passed.",flush=True)
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument("--block-output",type=Path)
     p.add_argument("--audit-output",type=Path)
+    p.add_argument("--field-output",type=Path)
+    p.add_argument("--field-association-output",type=Path)
     a=p.parse_args()
-    main(a.block_output,a.audit_output)
+    main(a.block_output,a.audit_output,a.field_output,a.field_association_output)
