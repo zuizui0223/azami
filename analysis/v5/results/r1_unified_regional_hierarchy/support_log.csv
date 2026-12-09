@@ -1,0 +1,3 @@
+level,candidate_pairs,common_pairs,candidate_groups,common_groups,common_taxa,effective_taxa,pair_ess,retained_base_mass
+within,6898,6802,78,76,76,39.40852934437126,3068.7111313153396,0.9728528940237586
+among,96096,74586,3003,2569,78,69.22368172099709,27072.80753743165,0.7761613386613385
