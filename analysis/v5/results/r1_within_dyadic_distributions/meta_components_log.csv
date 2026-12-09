@@ -1,0 +1,15 @@
+panel,metric,component,variance,gate
+global,trait_hdr_jaccard,taxon,0.011437406307535836,True
+global,trait_hdr_jaccard,space,0.15215238676231183,True
+global,trait_hdr_jaccard,section,1.0490459359048332e-09,True
+NA_published_nuclear,trait_hdr_jaccard,taxon,0.003580009057941649,True
+NA_published_nuclear,trait_hdr_jaccard,space,0.06572261449839144,True
+NA_published_nuclear,trait_hdr_jaccard,section,1.1538642038869555e-09,True
+NA_published_nuclear,trait_hdr_jaccard,phylogeny,1.1538642038869555e-09,True
+global,trait_density_overlap,taxon,0.047282942497066466,True
+global,trait_density_overlap,space,0.0037871528108397155,True
+global,trait_density_overlap,section,1.09274304364776e-09,True
+NA_published_nuclear,trait_density_overlap,taxon,0.0019598252434449553,True
+NA_published_nuclear,trait_density_overlap,space,0.06533136567232888,True
+NA_published_nuclear,trait_density_overlap,section,1.3049381917913087e-09,True
+NA_published_nuclear,trait_density_overlap,phylogeny,1.3049381917913087e-09,True
