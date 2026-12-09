@@ -1,0 +1,92 @@
+name: V14.3 continuous field R1 R2
+on:
+  push:
+    branches: [analysis/v143-continuous-field-gate-20261209]
+    paths: ['.github/workflows/v143-continuous-field-associations.yml','analysis/v5/v143_continuous_field_associations.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-v143-continuous-field-associations-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Verify dense GP likelihood and latent-field conditional algebra
+        run: |
+          python -m py_compile analysis/v5/v143_continuous_field_gate.py analysis/v5/v143_part1_restore_native.py
+          python -m analysis.v5.v143_continuous_field_associations --self-test
+      - name: Restore pinned encrypted metadata, measurements and authority
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover authenticated source and run frozen R1 R2 projections
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native --field-association-output work/v143_field_association_aggregate
+      - name: Remove private source and verify aggregate-only schema
+        if: always()
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          for p in (Path("work/submission/private"),Path("work/v143_part1_private_inputs")):
+              if p.exists():
+                  shutil.rmtree(p)
+          PY
+      - name: Verify aggregate R1 R2 report
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          p=Path("work/v143_field_association_aggregate")
+          assert {f.name for f in p.iterdir()}=={"r1.csv","r2.csv","receipt.json"}
+          r=json.loads((p/"receipt.json").read_text())
+          assert r["status"]=="CONTINUOUS_FIELD_ASSOCIATIONS_COMPLETE"
+          assert (r["source_records"],r["candidate_taxa"])==(157822,242)
+          for name,n,keys in (("r1",8,("level","trait")),("r2",15,("axis","trait"))):
+              rows=list(csv.DictReader((p/(name+".csv")).open()))
+              assert len(rows)==n and len({tuple(x[k] for k in keys) for x in rows})==n
+              assert not {"accepted_key","taxon_name","latitude","longitude","obs_id"}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-continuous-field-associations-aggregate
+          path: work/v143_field_association_aggregate/
+          if-no-files-found: error
+          retention-days: 30
