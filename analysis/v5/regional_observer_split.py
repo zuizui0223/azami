@@ -2,7 +2,7 @@
 No new regional scales, climate fits, trait-based exclusions, or hypothesis tests.
 All rows in exports are aggregate; no observer, taxon or cell IDs.
 """
-import argparse,json
+import argparse,json,os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -84,7 +84,7 @@ def selftest():
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true")
-    for k in ("source","receipt","out"):p.add_argument("--"+k,type=Path)
+    for k in ("source","receipt","out","metadata"):p.add_argument("--"+k,type=Path)
     a=p.parse_args();selftest()
     if a.self_test:return
     d,prov=load_source(a.source,a.receipt,B.EXTRA)
@@ -92,9 +92,23 @@ def main():
     # load_source returns the original pandas row index (not a reset index).
     # Recover metadata from the exact same authenticated source and explicitly
     # check taxon and coordinate alignment, without exporting observer IDs.
-    cols=["obs_id","accepted_key","latitude","longitude","user_id"]
-    raw=pd.read_csv(a.source,usecols=cols,dtype={"obs_id":str,"user_id":"string"},low_memory=False)
+    cols=["obs_id","accepted_key","latitude","longitude"]
+    raw=pd.read_csv(a.source,usecols=cols,dtype={"obs_id":str},low_memory=False)
     check(len(raw)==313350 and raw.obs_id.notna().all() and raw.obs_id.is_unique,"metadata source drift")
+    # The immutable S1 prepared archive does not contain user_id. Restore the
+    # independently authenticated original photo metadata (same source as the
+    # successful V14.3 design audit), without changing the eligible cohort.
+    from analysis.v4.native_introduced_opportunity import (
+        decrypt_checked,source_photos,ORIGINAL_SHA,ORIGINAL_SEALED_SHA,ORIGINAL_AAD)
+    clear=decrypt_checked(a.metadata.read_bytes(),os.environ["AZAMI_METADATA_KEY"],
+                          ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD)
+    photos=source_photos(clear)
+    del clear
+    master=photos[["obs_id","user_id"]].drop_duplicates("obs_id").set_index("obs_id",verify_integrity=True)
+    check(raw.obs_id.isin(master.index).all(),"native observation metadata coverage")
+    raw["user_id"]=raw.obs_id.map(master.user_id)
+    del master,photos
+    print("PASS all 313350 original native observation IDs matched to authenticated metadata",flush=True)
     m=raw.loc[d.index]
     check(np.array_equal(m.accepted_key.to_numpy(),d.accepted_key.to_numpy()),"taxon alignment")
     np.testing.assert_array_equal(m[["latitude","longitude"]].to_numpy(),d[["latitude","longitude"]].to_numpy())
@@ -121,6 +135,8 @@ def main():
         scopes={"all_candidates":set(d.accepted_key),"historical":ref[deg],"common31":ref[5]}
         for scope,keys in scopes.items():
             z=cells[cells.index.get_level_values("accepted_key").isin(keys)]
+            if scope=="historical":
+                check(int((z.known_observers>=2).sum())=={1:5179,5:709}[deg],"historical observer support drift")
             support.append(dict(degrees=deg,scope=scope,taxa=len(keys),cells=len(z),records=int(z.records.sum()),
                                 known_records=int(z.known_records.sum()),
                                 singleton_cells=int((z.records==1).sum()),
@@ -162,6 +178,7 @@ def main():
             print(name.upper()+"_BEGIN\n"+df.to_csv(index=False,float_format="%.10g")+name.upper()+"_END",flush=True)
     (a.out/"receipt.json").write_text(json.dumps(dict(status="REGIONAL_OBSERVER_SPLIT_COMPLETE",source=prov,
         grains=[1,5],scopes=list(SCOPES),repeats=REPEATS,seed=SEED,
+        original_metadata_sha256=ORIGINAL_SHA,matched_native_observations=313350,
         climate_relationships_fit=False,region_scale_selected=False,
         observer_rule="32 global random disjoint observer partitions; unknown observer records excluded from split only; original historical cohorts unchanged",
         summary="median across fixed partitions, q10/q90 descriptive spread, equal taxon and equal jointly assessed cell weights",

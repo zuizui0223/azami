@@ -11,6 +11,11 @@ permissions:
   actions: read
 jobs:
   audit:
+    # The original metadata asset is in a private draft release. GitHub
+    # requires a push-capable token for the authorized GET only. No mutation.
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -73,11 +78,18 @@ jobs:
             --receipt work/bio18_geo/receipt/measurement_receipt.json \
             --metadata analysis/v4/environment_source_metadata.json \
             --output work/bio18_geo/private/decoded
+      - name: Restore authenticated observer metadata
+        run: |
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/bio18_geo/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/bio18_geo/private/original-metadata.aesgcm' | sha256sum -c -
       - name: Audit original regional summaries with disjoint observer halves
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
           python -m analysis.v5.regional_observer_split \
             --source work/bio18_geo/private/decoded/observations.csv.gz \
             --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
+            --metadata work/bio18_geo/private/original-metadata.aesgcm \
             --out work/bio18_geo/public/regional_observer_split
       - name: Verify aggregate inventory
         run: |
