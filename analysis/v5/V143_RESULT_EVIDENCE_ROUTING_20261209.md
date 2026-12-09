@@ -40,3 +40,7 @@ Use [R2 final workflow lock](V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) for man
 ## R2 reduced execution
 
 The routine R2 report uses `python -m analysis.v5.v143_r2_report_frozen` (read-only two frozen tables). The original replay and the regional covariance refit are not routine duplicate analyses. The [reduced execution commit](https://github.com/zuizui0223/azami/commit/ab977d97a58dadb82f3554bb711a981ac05ff7a2) retains all scientific weights and covariance, moves explicit trait dyads to synthetic tests, and requires manual dispatch for any actual-data fit. Original values and limitations remain controlling; no new data fit was performed for this refactor.
+
+## Verified conditional real-data equivalence
+
+[Fixed-covariance replay 48259657430](https://github.com/zuizui0223/azami/actions/runs/48259657430) passed all 30 coefficients and intervals, with max point/interval differences 3.84e-11/5.40e-11 and identical pointwise support inventory. Archive 16262840991 independently SHA256/CRC checked. Full reoptimization run 48258492084 failed its prespecified interval tolerance (max 4.3542e-6, 5° angle) despite matching points and support; retain that failure. The verified reduction is conditional on the previously estimated covariance. See section 7 of the R2 final lock. Adaptive support is a separate fixed experiment [PR #202](https://github.com/zuizui0223/azami/pull/202), not a replacement chosen for significance.
