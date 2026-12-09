@@ -1,5 +1,5 @@
 """Read-only adopted R1 reporting and optional replay comparison."""
-import argparse,csv,hashlib,io,json,math
+import argparse,csv,hashlib,io,json,math,tempfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2]
@@ -66,11 +66,23 @@ def check():
             if y[k]:close(x[k],y[k])
             else:assert x[k]==""
     assert one(am,panel="ge40_81",traits="angle_chroma",metric="trait_density_overlap")["valid_deletions"]=="26"
+    geo=read(RES/"r1_dyadic_spatial_phylogenetic/geographic_comparison_log.csv")
+    assert len(geo)==6 and all(r["both_gates"]==r["same_sign"]=="True" for r in geo)
+    for f in ("0","1","2"):
+        r=one(geo,fold=f,metric="trait_density_overlap")
+        assert 0<float(r["fold_deleted_beta"])<float(r["matched_original_beta"])
+        close(float(r["fold_deleted_beta"])-float(r["matched_original_beta"]),r["difference"])
+    assert len(selected_rows(am,"focused"))==3 and len(selected_rows(wi,"focused"))==2
     ET.parse(DOC/"FIGURE_2_R1.svg")
     print(json.dumps(dict(status="R1_FROZEN_AGGREGATES_VERIFIED",frozen_files=len(manifest["frozen_files"]),
-        protected_R2_PartII_files=len(manifest["unchanged_reference_files"]),figure_rows=7,sensitivity_rows=12,
+        protected_R2_PartII_files=len(manifest["unchanged_reference_files"]),figure_rows=7,archived_model_rows=12,focused_replay_rows=5,geographic_archive_rows=6,
         primary_coefficients=[float(b["beta"]),float(c["beta"])],no_refit=True),indent=2))
-def compare_replay(path):
+def selected_rows(rows,scope):
+    if scope=="archive":return rows
+    assert scope=="focused"
+    return [r for r in rows if r["metric"]=="trait_density_overlap"
+            and not (r["panel"]=="ge40_81" and r["traits"]=="angle_chroma")]
+def compare_replay(path,scope="focused"):
     old=variance();new=read(path/"variance.csv")
     for r in [x for x in old if x["cohort"]=="joint"]:
         v=one(new,**{k:r[k] for k in ("cohort","mode","level","trait")})
@@ -78,17 +90,40 @@ def compare_replay(path):
         assert v["valid"]==r["valid"]
     m=RES/"r1_measurement_support_validation"
     for mode in ("among","within"):
-        old=read(m/(mode+"_models_log.csv"));new=read(path/mode/"models.csv")
-        assert len(old)==len(new)
+        old=selected_rows(read(m/(mode+"_models_log.csv")),scope);new=read(path/mode/"models.csv")
+        assert len(old)==len(new)==({"among":3,"within":2} if scope=="focused" else {"among":8,"within":4})[mode]
         for a in old:
             b=one(new,**{k:a[k] for k in ("panel","traits","metric")})
             for k in ("gate","status"):assert a[k]==b[k]
             for k in ("taxa","pairs","valid_deletions","beta_reference" if mode=="among" else "beta","block_lo","block_hi","raw_slope"):
                 if not a[k]:assert not b[k],(mode,k)
                 else:close(a[k],b[k],TOL)
-    print("PASS original A variance and all 12 among/within rows; references unchanged")
+    print("PASS original A variance and "+str(5 if scope=="focused" else 12)+" "+scope+" among/within rows; references unchanged")
+def fixture_check():
+    # Exercise both output inventories and the failure path without real-data
+    # replay. Fixtures are frozen aggregate rows, not new estimates.
+    def write(p,rows):
+        p.parent.mkdir(parents=True,exist_ok=True)
+        with p.open("w",newline="",encoding="utf-8") as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    m=RES/"r1_measurement_support_validation"
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td)
+        write(p/"variance.csv",[r for r in variance() if r["cohort"]=="joint"])
+        for scope in ("focused","archive"):
+            for mode in ("among","within"):
+                write(p/mode/"models.csv",selected_rows(read(m/(mode+"_models_log.csv")),scope))
+            compare_replay(p,scope)
+        # A changed coefficient in an otherwise valid archive must fail.
+        rows=read(p/"among/models.csv");rows[0]["beta_reference"]="999"
+        write(p/"among/models.csv",rows)
+        try:compare_replay(p,"archive")
+        except AssertionError:pass
+        else:raise AssertionError("changed coefficient accepted")
+    print("PASS focused/archive verifier fixtures and changed-coefficient rejection (no refit)")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");p.add_argument("--verify-replay",type=Path)
+    p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");p.add_argument("--verify-replay",type=Path);p.add_argument("--scope",choices=("focused","archive"),default="focused");p.add_argument("--self-test",action="store_true")
     a=p.parse_args();check()
-    if a.verify_replay:compare_replay(a.verify_replay)
+    if a.self_test:fixture_check()
+    if a.verify_replay:compare_replay(a.verify_replay,a.scope)
 if __name__=="__main__":main()

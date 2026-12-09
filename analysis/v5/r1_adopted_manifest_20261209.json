@@ -64,8 +64,8 @@
     "analysis/v5/results/r1_within_dyadic_distributions/meta_models_log.csv": "3c2a5cdbba5859f8cc6e53688f3233cd4e1ee69a",
     "analysis/v5/results/r1_within_dyadic_distributions/support_log.csv": "b70a07c39ee26855d232fa32a43dc02ae961304f",
     "manuscripts/r1_adopted_20261209/FIGURE_2_R1.svg": "5f90a0b6a161bf65ef0d271696d78d1dd2aaf246",
-    "manuscripts/r1_adopted_20261209/R1_SUPPLEMENT.md": "8e39b0797dd03452cfdd4b73dc1ff0b12a1b492f",
-    "manuscripts/r1_adopted_20261209/figure2_data.csv": "47652907c026fa928cb706a361e08bb7368c7a31"
+    "manuscripts/r1_adopted_20261209/figure2_data.csv": "47652907c026fa928cb706a361e08bb7368c7a31",
+    "manuscripts/r1_adopted_20261209/R1_EXPLORATORY_HISTORY.md": "8e39b0797dd03452cfdd4b73dc1ff0b12a1b492f"
   },
   "unchanged_reference_files": {
     ".github/workflows/v143-r2-adopted.yml": "79fe8cda84d1bd37ccc7b66077378aaeda46f609",
@@ -91,5 +91,18 @@
     "manuscripts/v5_two_part_20261126/part2_direct_marginal_20261201.csv": "32f158f70d414edc9fa31b113943c1d3518d5787",
     "manuscripts/v5_two_part_20261126/part2_direct_trait_hypervolume_intervals_20261201.csv": "ad11b19eb631682bb97f2d6d7a0a28a62eb43980",
     "manuscripts/v5_two_part_20261126/part2_direct_vulgare_climate_interval_20261201.csv": "32537b90c90769360e407a384df44a4ecdf3a5b1"
+  },
+  "reporting_scope": {
+    "main": "unchanged",
+    "core_sensitivities": [
+      "outline omission",
+      "at least 40 observations per taxon (among only)",
+      "geographic record deletion (archived)"
+    ],
+    "default_protected_replay": "focused",
+    "focused_model_rows": 5,
+    "archive_model_rows": 12,
+    "original_supplement_path": "manuscripts/r1_adopted_20261209/R1_EXPLORATORY_HISTORY.md",
+    "original_supplement_blob": "8e39b0797dd03452cfdd4b73dc1ff0b12a1b492f"
   }
 }

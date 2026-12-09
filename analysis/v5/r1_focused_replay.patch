@@ -1,0 +1,59 @@
+diff --git a/analysis/v5/r1_measurement_support_validation.py b/analysis/v5/r1_measurement_support_validation.py
+--- a/analysis/v5/r1_measurement_support_validation.py
++++ b/analysis/v5/r1_measurement_support_validation.py
+@@ -105,9 +105,11 @@
+         cs=float(C[i,j].std());X[:,-1]=(C[u,v]-C[i,j].mean())/cs
+         coverage.append(dict(panel=panel,taxa=k,records=int(n[ix].sum()),pairs=len(u),mapped_taxa=int((l!="unmapped").sum()),
+             modeled_blocks=len(np.unique(blocks)),dropped_nuisance=";".join(drop),section_covariance=S is not None))
+-        for dim,M in zip(("three","angle_chroma"),matrices):
+-            for m,metric in enumerate(METRICS):
+-                # Same all242 outcome SD within each trait representation.
++        for dim,M in zip(("three","angle_chroma"),matrices):
++            for m,metric in enumerate(METRICS):
++                # Focused reporting: same models, only required density rows.
++                if metric!="trait_density_overlap" or (panel=="ge40_81" and dim=="angle_chroma"):continue
++                # Same all242 outcome SD within each trait representation.
+                 # Also report raw-unit slope for comparability across dimensions.
+                 yy=M[u,v,m];ys=float(M[i,j,m].std());row=dict(panel=panel,traits=dim,metric=metric,taxa=k,pairs=len(u),
+                     climate_reference_sd=cs,trait_reference_sd=ys,planned_deletions=len(np.unique(blocks)),gate=False)
+@@ -135,10 +137,10 @@
+                     row.update(status=type(e).__name__,gate=False)
+                 rows.append(row)
+                 print("AMONG_FIT",json.dumps(row),flush=True)
+-    assert len(rows)==8
+-    export(out,dict(support=coverage,models=rows,deletions=deletions,photo_inventory=photo_inventory(source,d)),
+-        dict(status="R1_MEASUREMENT_AMONG_COMPLETE",source=prov,baseline_replayed=True,climate_numerical=qa,
++    assert len(rows)==3
++    export(out,dict(support=coverage,models=rows,deletions=deletions,photo_inventory=photo_inventory(source,d)),
++        dict(status="R1_MEASUREMENT_AMONG_COMPLETE",source=prov,baseline_replayed=True,climate_numerical=qa,
+-            planned_rows=8,aggregate_only=True,interpretation="Same original climate and covariates; marginalize outline; >=40 count sensitivity; fixed all242 pair units within trait representation; conditional refit blocks; no biological calibration."))
++            planned_rows=3,aggregate_only=True,interpretation="Same original climate and covariates; marginalize outline; >=40 count sensitivity; fixed all242 pair units within trait representation; conditional refit blocks; no biological calibration."))
+ 
+ def both_region_data(t,a,omega,rng):
+     h2=[];original=W.weighted_hdr
+@@ -199,9 +201,10 @@
+     old=pd.read_csv(ROOT/"r1_within_dyadic_distributions/meta_models_log.csv")
+     old=old[old.panel=="global"].set_index("metric")
+     rows=[];locals=[];comps=[]
+-    for dim,s in (("three",sy),("angle_chroma",sy2)):
+-        for m,metric in enumerate(METRICS):
+-            row=dict(traits=dim,metric=metric,panel="global",taxa=len(ids),pairs=n_pairs,gate=False)
++    for dim,s in (("three",sy),("angle_chroma",sy2)):
++        for m,metric in enumerate(METRICS):
++            if metric!="trait_density_overlap":continue
++            row=dict(traits=dim,metric=metric,panel="global",taxa=len(ids),pairs=n_pairs,gate=False)
+             try:
+                 assert s[m]>0
+                 items=baseline[m]
+@@ -240,8 +243,9 @@
+             print("WITHIN_FIT",json.dumps(row),flush=True)
+     support=dict(candidate_taxa=242,eligible_taxa=81,eligible_anchors=anchors_count,eligible_unique_records=covered,
+         graph_supported_taxa=79,common_slope_taxa=len(ids),fitted_pairs=n_pairs,mapped_taxa=int((lab[ids]!="unmapped").sum()),**qa)
+-    export(out,dict(support=[support],models=rows,local_models=locals,components=comps),
+-        dict(status="R1_MEASUREMENT_WITHIN_COMPLETE",source=prov,baseline_replayed=True,roster_replayed=True,planned_rows=4,
++    assert len(rows)==2
++    export(out,dict(support=[support],models=rows,local_models=locals,components=comps),
++        dict(status="R1_MEASUREMENT_WITHIN_COMPLETE",source=prov,baseline_replayed=True,roster_replayed=True,planned_rows=2,
+              aggregate_only=True,interpretation="Same original regional support, both outcomes, fixed climate KDE, all original weights and two-stage covariance; no additional rank-driven selection after marginalization; conditional meta refits only."))
+ 
+ if __name__=="__main__":
