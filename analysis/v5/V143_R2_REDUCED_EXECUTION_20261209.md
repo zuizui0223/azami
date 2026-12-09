@@ -1,0 +1,12 @@
+# V14.3 R2 — reduced execution, unchanged estimand (2026-12-09)
+
+The frozen verified reference is commit 561f4a67dfb32e92213cef4f479fa581f63f7b69, run [48220179236](https://github.com/zuizui0223/azami/actions/runs/48220179236). The new production path reuses the existing endpoint projection and the same covariance fit. It does not replace the point estimate by GLS.
+
+- Preserve the sampled 8 cells, 24 draws, seed, climate-only pair eligibility, cross-sector graph, equal pair weights, support gates, 1°/5° summaries, all five axes and all three outcomes.
+- For each draw, compute the degree of each taxon in the exact eligible graph. Accumulate centered climate rows with weight degree/(8 * number of pairs). The full Cartesian centered covariance is the sum of endpoint within-taxon covariances. The result is the identical projection L and beta=L y, without constructing phenotype dyads or computing trait distances in production.
+- The climate-only graph uses the exact original norm, threshold, minimum matched-cell counts, distinct-cell checks and sector support. The legacy function and explicit Cartesian regression run in synthetic self-tests only. Original frozen 30-coefficient comparison remains a fail-closed gate whenever authenticated input is re-run.
+- Keep all six inherited REML covariance fits, both starts, intercepts in nuisance estimation, species and known-section slope variance, Matérn 3/2 Vecchia15, covariance propagation and diagnostics. No dropping of intercept variance from REML, no parameter transfer or new P-value family. The intercept terms are already annihilated in the coefficient projection.
+- Push-triggered Actions now run only source-free algebra checks. Full authenticated re-estimation is explicitly manual, on workflow_dispatch only. The prior expensive replay, original bootstrap and geographic-block sensitivity remain archived as validation/sensitivity, not routine extra primary analyses.
+- Existing numerical outputs and all adverse results are unchanged. No new real-data fit required to adopt the workflow; a future manual run is required to empirically verify new-path numerical equivalence of all actual-data coefficients and intervals. Source-free check status must be confirmed separately. This is a computation refactor, not an ecological discovery.
+
+Main manuscript, main branch, R1/R3/R4 and all earlier outputs untouched. No outcome-dependent scope, variable or interval selection.

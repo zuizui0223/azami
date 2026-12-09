@@ -1,4 +1,4 @@
-name: V14.3 fixed regional estimand with V18-style covariance
+name: V14.3 reduced regional R2 with fixed spatial covariance
 on:
   push:
     branches: [analysis/v143-v18-regional-covariance-20261209]
@@ -34,6 +34,7 @@ jobs:
       - name: Verify projection and Vecchia covariance algebra before private data access
         run: python -m analysis.v5.part1_v143_v18_regional_covariance --self-test
       - name: Restore and verify original S1 archive and exact historical receipt
+        if: github.event_name == 'workflow_dispatch'
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
@@ -78,12 +79,14 @@ jobs:
             --metadata analysis/v4/environment_source_metadata.json \
             --output work/bio18_geo/private/decoded
       - name: Reproduce frozen regional R2 then fit regional covariance models
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python -m analysis.v5.part1_v143_v18_regional_covariance \
             --source work/bio18_geo/private/decoded/observations.csv.gz \
             --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
             --out work/bio18_geo/public/part1_v143_v18_regional_covariance
       - name: Check output inventory and delete private inputs
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python - <<'PY'
           import json,shutil
@@ -94,7 +97,7 @@ jobs:
           shutil.rmtree("work/bio18_geo/private")
           PY
       - name: Publish aggregate results only
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: v5-part1-v143-v18-regional-covariance

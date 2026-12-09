@@ -29,6 +29,32 @@ REF=Path("analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv")
 THRESH=h.CLIMATE_ANALOG_Z*np.sqrt(5/3)
 EXPECTED={1:(63,7117,153843),5:(31,814,132998)}
 
+def climate_pair_indices(x,sector):
+    """R2 needs climate-only eligibility and endpoint indices, not trait distances.
+
+    Preserve the original cross-sector, climate-caliper, distinct-cell and
+    minimum-support rules from h.matched_pairs. No phenotype enters this gate.
+    """
+    if x.ndim!=3 or x.shape[1]!=h.RAREFIED_CELLS or sector.shape!=(len(x),):
+        raise ValueError("INVALID_MULTIVARIATE_SOURCE")
+    ii=[];jj=[];types=set()
+    for i in range(len(x)):
+        for j in range(i+1,len(x)):
+            if sector[i]==sector[j]:
+                continue
+            matched=np.linalg.norm(x[i,:,None,:]-x[j,None,:,:],axis=2)<=THRESH
+            if (int(matched.sum())<h.MIN_ANALOG_CELL_PAIRS
+                or np.flatnonzero(matched.any(axis=1)).size<h.MIN_DISTINCT_CELLS_PER_SIDE
+                or np.flatnonzero(matched.any(axis=0)).size<h.MIN_DISTINCT_CELLS_PER_SIDE):
+                continue
+            ii.append(i);jj.append(j)
+            types.add(tuple(sorted((int(sector[i]),int(sector[j])))))
+    status=("no_analogous_pair_support" if not ii else
+            "qualified" if len(ii)>=h.MIN_ELIGIBLE_TAXON_PAIRS
+            and len(types)>=h.MIN_SECTOR_PAIR_TYPES else "insufficient_analogue_pairs")
+    return np.asarray(ii,int),np.asarray(jj,int),status
+
+
 def projection(taxa,check_direct=False):
     """Each taxon's 5 x n coefficient matrix; identical to legacy R2.
 
@@ -44,10 +70,17 @@ def projection(taxa,check_direct=False):
     for _ in range(24):
         ix=[rng.choice(len(t["x"]),8,replace=False) for t in taxa]
         x=np.stack([t["x"][p] for t,p in zip(taxa,ix,strict=True)])
-        y=np.stack([t["y"][p] for t,p in zip(taxa,ix,strict=True)])
-        pairs,support=h.matched_pairs(x,y,sector,THRESH)
-        if support["status"]!="qualified":continue
-        i,j=pairs["i"],pairs["j"]
+        i,j,status=climate_pair_indices(x,sector)
+        if check_direct:
+            y=np.stack([t["y"][p] for t,p in zip(taxa,ix,strict=True)])
+            legacy,support=h.matched_pairs(x,y,sector,THRESH)
+            assert status==support["status"]
+            if legacy is not None:
+                np.testing.assert_array_equal(i,legacy["i"])
+                np.testing.assert_array_equal(j,legacy["j"])
+            else:
+                assert len(i)==len(j)==0
+        if status!="qualified":continue
         count=len(i)
         degree=np.bincount(np.r_[i,j],minlength=len(taxa))
         success+=1;pair_counts.append(count)
@@ -122,7 +155,31 @@ def projection_cov(T,L,theta,nugget,seed):
 def selftest():
     rng=np.random.default_rng(411)
     taxa=[dict(x=rng.normal(0,.1,(12,5)),y=rng.normal(size=(12,3)),sector=i%3) for i in range(12)]
-    projection(taxa,check_direct=True)
+    # Exercise dense support, heterogeneous cell counts and unequal degrees.
+    sparse=[dict(x=rng.normal(0,.1,(8+i%7,5))+3*(i>=16),
+                 y=rng.normal(size=(8+i%7,3)),sector=i%3) for i in range(24)]
+    for panel in (taxa,sparse):
+        b,L,s=projection(panel)
+        b0,L0,s0=projection(panel,check_direct=True)
+        np.testing.assert_array_equal(b,b0)
+        for a,a0 in zip(L,L0,strict=True):
+            np.testing.assert_array_equal(a,a0)
+        assert s==s0
+    # Compare empty, insufficient and qualified climate gates with the legacy
+    # graph, including an outcome permutation that cannot change eligibility.
+    for x,sector in ((rng.normal(0,.01,(3,8,5)),np.zeros(3,int)),
+                     (rng.normal(0,.01,(3,8,5)),np.arange(3)),
+                     (rng.normal(0,.01,(12,8,5)),np.arange(12)%3)):
+        i,j,status=climate_pair_indices(x,sector)
+        for y in (rng.normal(size=(len(x),8,3)),rng.normal(size=(len(x),8,3))*100):
+            p,s=h.matched_pairs(x,y,sector,THRESH)
+            assert status==s["status"]
+            if p is None:
+                assert len(i)==len(j)==0
+            else:
+                np.testing.assert_array_equal(i,p["i"])
+                np.testing.assert_array_equal(j,p["j"])
+    print("PASS reduced climate-only graph, weighted within-taxon projection and legacy dyad equivalence",flush=True)
     # Exact dense GP check for a full-predecessor Vecchia factor.
     raw=dict(z=rng.normal(size=(14,6)),geo=rng.uniform([-12,-50],[12,50],(14,2)))
     seed=29
@@ -160,7 +217,9 @@ def main():
             t["x"]=np.column_stack([t["x"],g[["_z6","_z7"]].to_numpy()])
             t["geo"]=g[["latitude","longitude"]].to_numpy()
         assert (len(taxa),len(z),int(c.n_photos.sum()))==EXPECTED[deg]
-        beta,L,sup=projection(taxa,check_direct=True)
+        # Production uses only the exact endpoint projection. The legacy
+        # Cartesian implementation is retained exclusively in selftest().
+        beta,L,sup=projection(taxa)
         lab=resolve(raw,keys,mp)
         assert int((lab!="unmapped").sum())=={1:53,5:29}[deg]
         support.append(dict(degrees=deg,taxa=len(taxa),cells=len(z),records=int(c.n_photos.sum()),mapped=int((lab!="unmapped").sum()),**sup))
@@ -213,6 +272,7 @@ def main():
         section_map_sha256=hashlib.sha256(S.MAP.read_bytes()).hexdigest(),
         method="original fixed linear projection with plug-in Gaussian covariance propagated via Vecchia triangular solves, taxon random slopes and shared known-section random slopes; model fitted to original regional medians",
         covariance_fits=int(dg.converged.sum()),original_bootstrap_preserved=True,
+        production_explicit_trait_dyads=False,legacy_dyads_test_only=True,
         no_new_p_values=True,original_r2_estimand_unchanged=True,
         r1_unchanged=True,part2_unchanged=True,no_raw_export=True,
         limitations="Conditional on observed climate and regional support, fixed draws, chosen covariance family, fitted variance parameters and historical section mapping. Normal model-based pointwise intervals, not independent replication or calibrated spatial permutation null. No raw-record median sampling variance, shared cross-taxon spatial field, observer effect or phylogeny. Report convergence, boundaries and multistart differences, not select significant models."
