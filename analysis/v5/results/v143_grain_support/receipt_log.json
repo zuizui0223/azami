@@ -1,0 +1,19 @@
+{
+  "status": "GRAIN_SUPPORT_AUDIT_COMPLETE",
+  "source_records": 157822,
+  "source_taxa": 242,
+  "grains": [
+    0.5,
+    1,
+    2,
+    5
+  ],
+  "minimum_records": 40,
+  "minimum_occupied_cells": 8,
+  "common_taxa": 31,
+  "common_records": 132998,
+  "support_rows": 8,
+  "axis_rows": 40,
+  "climate_rms": "RMS deviations of observed climate values from their taxon-cell median in fixed taxon-equal raw climate SD units; equally average squared error over records within cell, cells within taxon, taxa and axes. Separate nonsingleton diagnostic.",
+  "caveat": "Sampled locations only; singletons have zero empirical dispersion, not proven homogeneous climate. Eligible rosters vary; common roster uses identical records. Angular cell areas vary with latitude. No trait values after common QC, observer data, regression or inferential test. No unique optimal grain selected."
+}
