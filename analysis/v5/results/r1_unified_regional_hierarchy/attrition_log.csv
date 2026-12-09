@@ -1,0 +1,2 @@
+candidate,one_record,two_to_39,at_least_40,fewer_than_40,fewer_than_8_anchors,fewer_than_40_covered,graph_failure,rank_df_failure,eligible,graph_supported,roster,original_anchors,original_unique_records,original_pure_fold_anchors,selected_anchors,selected_unique_records,mapped_taxa
+242,36,125,81,161,0,0,2,1,81,79,78,4898,49028,4568,1248,24121,62
