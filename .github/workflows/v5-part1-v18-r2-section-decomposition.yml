@@ -38,7 +38,7 @@ jobs:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
           set -euo pipefail
-          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public/part1_v18_r2_section_decomposition
+          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public
           gh run download 39408603488 --repo zuizui0223/azami --name v4-native-observation-input-encrypted --dir work/bio18_geo/private
           python - <<'PY'
           import hashlib, json, os
