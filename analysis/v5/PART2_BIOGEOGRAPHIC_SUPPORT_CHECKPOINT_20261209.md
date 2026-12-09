@@ -1,0 +1,19 @@
+# Biogeographic support checkpoint — 2026-12-09
+Author requested progressing ecoregion and pollinator discontinuity. No private source restore or phenotype regression in this checkpoint.
+
+## Verified reaggregation of existing RESOLVE roster
+Local independent SHA256/CRC check of artifact 16274757787 (abd0a010fb105746f30e00900d64bfc7159b0f7edbb41ac9a05baeb3a03c5a18, 16 members). ecoregion_roster.csv, 499 rows; preserve literal Nearctic code NA and remove UNASSIGNED only from the denominator. Both species native and introduced recorded ecoregion sets disjoint. Use p_{range,c}=record_count_{range,c}/sum_c record_count_{range,c}; categorical observation-mass overlap = sum_c min(p_native,c,p_introduced,c). This is a distribution of photo records across existing ecological categories, not community turnover, independent biological abundance or cause.
+
+| species | native/introduced assigned observations | native/introduced/shared ecoregions | native/introduced/shared biomes | biome mass overlap | realm mass overlap |
+|---|---:|---:|---:|---:|---:|
+| CA | 45211/39968 | 115/87/0 | 12/8/8 | .627827190420 | .000500400320 |
+| CV | 30043/43567 | 81/146/0 | 9/13/9 | .632461042761 | .003091810974 |
+
+Introduced assigned realm counts: CA Nearctic39059, Australasia881, Neotropic8, Palearctic20; CV Nearctic35509, Australasia3826, Afrotropic2065, Neotropic1941, Oceania83, Palearctic126, Indomalaya17. Nearctic shares 97.7257%/81.5043%. Realm is not hemisphere. Some same-native-realm labels arise from tiny native realm memberships (CV Afrotropic2/Indomalaya4). Do not infer independent hemisphere or realm effects from photo N. Primary new mechanism contrast must not be the saturated binary same-ecoregion indicator. Independent quantitative bee turnover (on comparable climate/biome/geography support) is a separate question.
+
+## Public source execution and repair
+Run 48329344908 failed at *schema gate*, not absence of focal interactions. Artifact 16299355060 (SHA256 e497d3d607e85e3b4e8cdec45f2b88e577234e98b93b105bfb1b8751ce8a11d7) downloaded, all 5 CRCs pass. RESOLVE source gate passed (846/14/8) and Laborieux et al. Zenodo version 20525240 metadata verified. Noori v3.1 GloBI_Curated.csv 611932610 bytes, MD5 a8e280aad62f2f6d99ff00f84ef30cd1 verified. Published actual CSV contains bee_species, referenceCitation, sourceCitation, referenceDoi, plant_level, etc. Older tagged R scripts use scientificName and ref. No focal outcomes were read before schema gate failed. Fix a9db3f1 explicitly maps bee_species to internal scientificName and referenceCitation to ref; keeps reference and source citations and DOI separately. No threshold or outcome selection. Replacement [run 48329925910](https://github.com/zuizui0223/azami/actions/runs/48329925910) launched; focal counts pending verification.
+
+Laborieux et al. 2026 PNAS (doi:10.1073/pnas.2620558123) identifies 21 bee bioregions with phylogenetic Simpson turnover among equal-area grid assemblages. The versioned deposit 20525240 metadata actually lists data.zip 126014850 bytes, output.zip 216327067 bytes, Hexgon_shapefile.zip 13239571 bytes, readme and analysis scripts, plus sdm.zip 21650768708 bytes. Launched separate public-only [run 48330021826](https://github.com/zuizui0223/azami/actions/runs/48330021826) to verify published MD5, size, CRC and inspect member names/readme/code, excluding 21.65 GB SDM archive. File contents and spatial/assemblage schema still pending. Do not assume outputs contain the required matrix until verified.
+
+Next scientific decision is fixed support-first: potential bee-fauna dissimilarity from independent assemblage data, then actual focal visits/pollination links conditional on available records. Separate both from climate and straight-line distance; use same-biome climate analog support and independent geographic units. No causal selection, functional replacement, or direct pollinator pressure inferred. No new R3/R4 refit, main or manuscript edits.
