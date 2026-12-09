@@ -22,7 +22,7 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None, design_output=None, single_scale_output=None):
+def main(block_output=None, design_output=None, single_scale_output=None, adaptive_output=None):
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -31,10 +31,10 @@ def main(block_output=None, design_output=None, single_scale_output=None):
     del photos
     native=roster.loc[roster.native_primary,["obs_id","accepted_key","latitude","longitude"]].copy()
     assert len(native)==313350 and native.obs_id.is_unique
-    if design_output is not None or single_scale_output is not None:
+    if design_output is not None or single_scale_output is not None or adaptive_output is not None:
         # Retain only private authority names, for explicit historical section mapping.
         names=roster.loc[roster.native_primary,["accepted_key","accepted_name"]].drop_duplicates()
-    if single_scale_output is not None:
+    if single_scale_output is not None or adaptive_output is not None:
         native["user_id"]=roster.loc[roster.native_primary,"user_id"].to_numpy()
     del roster
     counts=[t.removesuffix("_median")+"_n_usable_heads" for t in T]
@@ -55,7 +55,12 @@ def main(block_output=None, design_output=None, single_scale_output=None):
     for v in VARIABLES:native[v]=sites[v].to_numpy()
     native=native.loc[np.isfinite(native[list(VARIABLES)+list(PHENOTYPE)]).all(axis=1)].copy()
     assert (len(native),native.accepted_key.nunique())==(157822,242)
-    prepare_frame(native,OUT,block_output=block_output)
+    if adaptive_output is None:
+        prepare_frame(native,OUT,block_output=block_output)
+    else:
+        assert block_output is None and design_output is None and single_scale_output is None
+        from analysis.v5.v143_adaptive_regions import evaluate
+        evaluate(native,names,adaptive_output,PRIVATE/"adaptive_regions.csv")
     if design_output is not None:
         from analysis.v5.v143_equalarea_taxonomy import evaluate
         evaluate(native,names,design_output)
@@ -78,5 +83,6 @@ if __name__=="__main__":
     p.add_argument("--block-output",type=Path)
     p.add_argument("--design-output",type=Path)
     p.add_argument('--single-scale-output',type=Path)
+    p.add_argument('--adaptive-output',type=Path)
     a=p.parse_args()
-    main(a.block_output,a.design_output,a.single_scale_output)
+    main(a.block_output,a.design_output,a.single_scale_output,a.adaptive_output)

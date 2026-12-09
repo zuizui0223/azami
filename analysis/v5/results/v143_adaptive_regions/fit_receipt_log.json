@@ -1,0 +1,13 @@
+{
+  "status": "ADAPTIVE_R2_COMPLETE",
+  "eligible_taxa": 55,
+  "eligible_regions": 6521,
+  "mapped_taxa": 46,
+  "fit_count": 3,
+  "qualified_draws": 24,
+  "mean_pairs_per_draw": 63.916666666666664,
+  "represented_taxa": 41,
+  "covariance_reference": "ab977d97a58dadb82f3554bb711a981ac05ff7a2",
+  "estimand": "Reduced historical weighted within-taxon projection, adaptive support and authority-backed section labels; all five axes and three responses. Separate standardization; not identical historical estimand.",
+  "uncertainty": "Conditional model pointwise intervals only, not new multiplicity-adjusted inference, no independent biological validation."
+}

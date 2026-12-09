@@ -1,0 +1,50 @@
+{
+  "status": "ADAPTIVE_SUPPORT_COMPLETE",
+  "source_records": 157822,
+  "source_taxa": 242,
+  "records_with_known_observer": 157822,
+  "regions_before_taxon_gate": 6716,
+  "records_before_taxon_gate": 150875,
+  "taxa_before_taxon_gate": 158,
+  "eligible_regions": 6521,
+  "eligible_records": 147261,
+  "eligible_taxa": 55,
+  "excluded_before_taxon_gate": 6947,
+  "excluded_by_taxon_gate": 3614,
+  "side_km_quantiles": [
+    1,
+    32,
+    64,
+    64,
+    128
+  ],
+  "radius_km_quantiles": [
+    0.015927999455005927,
+    13.376272093447184,
+    28.825981351357527,
+    50.775770488182495,
+    99.9248672816834
+  ],
+  "records_per_region_quantiles": [
+    5,
+    8,
+    13,
+    25,
+    906
+  ],
+  "observers_per_region_quantiles": [
+    2,
+    6,
+    9,
+    16,
+    585
+  ],
+  "root_km": 128,
+  "min_side_km": 1,
+  "max_geodesic_radius_km": 100,
+  "min_region_records": 5,
+  "min_region_known_observers": 2,
+  "min_taxon_regions": 8,
+  "min_taxon_records": 40,
+  "limitations": "Observed sampled supports, not equal area or independent individuals. Sparse unsupported records excluded. No climate/phenotype values used in support. Region size and inclusion vary with observation density. Not a population census or a uniquely optimal scale."
+}
