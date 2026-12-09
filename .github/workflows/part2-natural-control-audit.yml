@@ -40,7 +40,7 @@ jobs:
           python -m ruff check --select F821 analysis/v5/part2_natural_control_audit.py
           python -m analysis.v5.part2_natural_control_audit --self-test
       - name: Acquire and validate public RESOLVE ecoregions before outcomes
-        run: python -m analysis.v5.v19_resolve_context --acquire work/submission/private/resolve2017
+        run: python -m analysis.v5.v19_resolve_context --acquire work/submission/private/resolve2017 --require-source
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
