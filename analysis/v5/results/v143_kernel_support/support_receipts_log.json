@@ -1,0 +1,65 @@
+{
+  "scopes": [
+    {
+      "status": "ADAPTIVE_SUPPORT_COMPLETE",
+      "scope": "angular1_matched",
+      "eligible_regions": 4072,
+      "eligible_taxa": 18,
+      "eligible_records": 114539,
+      "common_scale": true,
+      "common_taxon_sectors": true
+    },
+    {
+      "status": "ADAPTIVE_SUPPORT_COMPLETE",
+      "scope": "angular5_matched",
+      "eligible_regions": 497,
+      "eligible_taxa": 18,
+      "eligible_records": 114539,
+      "common_scale": true,
+      "common_taxon_sectors": true
+    },
+    {
+      "status": "ADAPTIVE_SUPPORT_COMPLETE",
+      "scope": "adaptive_matched",
+      "eligible_regions": 5279,
+      "eligible_taxa": 18,
+      "eligible_records": 114539,
+      "common_scale": true,
+      "common_taxon_sectors": true
+    },
+    {
+      "status": "ADAPTIVE_SUPPORT_COMPLETE",
+      "scope": "kernel_selected",
+      "eligible_regions": 1545,
+      "eligible_taxa": 38,
+      "eligible_records": 94201,
+      "common_scale": true,
+      "common_taxon_sectors": true
+    }
+  ],
+  "kernel": {
+    "selected_radius_km": 64,
+    "candidate_anchors": 26006,
+    "common_calibration_anchors": 6610,
+    "common_calibration_taxa": 115,
+    "rule": "Minimize equal-taxon observer-split trait RMSE plus within-neighborhood climate RMS, identical calibration anchors; at least 25 eligible taxa, 10 calibration taxa and 30 common anchors. Both in raw equal-taxon SD units. Fixed tradeoff; not uniquely optimal.",
+    "secondary_split": "Same observations, different deterministic hash; diagnostic, not independent validation.",
+    "final_support": "Disjoint circles; known observers weighted by mean biweight kernel mass. No record duplication; repeated observers across regions remain unmodeled. No sampling or measurement covariance claim.",
+    "no_slope_used": true
+  },
+  "fit": {
+    "status": "ADAPTIVE_R2_COMPLETE",
+    "eligible_taxa": 38,
+    "eligible_regions": 1545,
+    "mapped_taxa": 32,
+    "fit_count": 3,
+    "qualified_draws": 24,
+    "mean_pairs_per_draw": 52,
+    "represented_taxa": 28,
+    "covariance_reference": "ab977d97a58dadb82f3554bb711a981ac05ff7a2",
+    "estimand": "Reduced historical weighted within-taxon projection; scope-specific regional support, common scale when specified, and authority-backed section labels; all five axes and three responses. Not identical historical estimand.",
+    "uncertainty": "Conditional model pointwise intervals only, not new multiplicity-adjusted inference, no independent biological validation."
+  },
+  "matched_fit_status": "PROJECTION_GATE_FAILED",
+  "matched_fit_count": 0
+}
