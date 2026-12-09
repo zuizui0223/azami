@@ -1,0 +1,7 @@
+trait,spec,sections,records,fixed_design_condition,full_fit_finite,valid_delete_sections,fixed_gp_range_km
+angle,mapped_original,10,163322,8.453015841,True,10,8.362036573
+angle,mapped_decomposed,10,163322,109.9853113,True,10,8.362036573
+chroma,mapped_original,10,179206,9.372799406,True,10,7.218283695
+chroma,mapped_decomposed,10,179206,46.82852104,True,10,7.218283695
+outline,mapped_original,10,169143,8.744354985,True,10,4998.333189
+outline,mapped_decomposed,10,169143,73.28280287,True,10,4998.333189

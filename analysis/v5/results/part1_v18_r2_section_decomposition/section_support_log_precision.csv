@@ -1,0 +1,4 @@
+trait,global_taxa,global_records,mapped_taxa,mapped_records,known_sections,multi_taxon_sections,single_taxon_sections,unmapped_taxa,unmapped_records,section_center
+angle,242,170064,100,163322,10,7,3,142,6742,equal_taxon_mean_of_sampled_taxon_means
+chroma,242,186436,100,179206,10,7,3,142,7230,equal_taxon_mean_of_sampled_taxon_means
+outline,242,176047,100,169143,10,7,3,142,6904,equal_taxon_mean_of_sampled_taxon_means
