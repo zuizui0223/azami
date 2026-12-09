@@ -54,3 +54,7 @@ The author retains historical 1° and 5° but wants one workflow, not two primar
 
 ## Grain rationale completed
 The four-grain descriptive audit is verified (run 48272228539; [results](results/v143_grain_support/RESULTS.md)). The 1°/5° reporting role is supported by the documented coverage–replication–climate heterogeneity trade-off and Swenson et al. (2012), not an optimized scale or a significance-based comparison. No 0.5°/2° ecological fits; all previous inference and limitations unchanged. The manuscript handoff now contains the rationale.
+
+## Author-approved R2 manuscript interpretation
+
+The adopted R2 includes positive annual precipitation–angle and precipitation seasonality–chroma slopes at both historical supports, and the existing negative radiation–angle estimate (1° −0.190 [−0.343, −0.037]; 5° −0.045 [−0.266, 0.175]). The radiation association is finer-support pointwise evidence only, not a newly tested or independently replicated mechanism. [Updated Methods/Results/Discussion and Figure 3 caption](../../manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) distinguish the protection–presentation hypothesis from causal evidence, cite experimental analogues and counterevidence, and retain all original limitations and coefficients. No observer-split analysis in manuscript or supplement, no additional fit or test. See section 12 of the final lock.
