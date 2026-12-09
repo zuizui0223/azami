@@ -1,0 +1,56 @@
+{
+  "status": "REPLICATED_R2_EVALUATED",
+  "source_records": 157822,
+  "source_taxa": 242,
+  "observer_A": 27556,
+  "observer_B": 27694,
+  "split_seed": 20261101,
+  "bootstrap": 1999,
+  "grains": [
+    1,
+    5
+  ],
+  "slope_rows": 240,
+  "repeatability_rows": 12,
+  "simultaneous_rows": 30,
+  "support": [
+    {
+      "grain": 1,
+      "candidate_cells": 7747,
+      "replicated_cells_before_taxon_gate": 2367,
+      "taxa": 72,
+      "regions": 2331,
+      "records_A": 67556,
+      "records_B": 69701,
+      "observer_cell_units_A": 41532,
+      "observer_cell_units_B": 41647,
+      "median_half_A_observers": 9,
+      "median_half_B_observers": 9,
+      "geo_blocks": 30,
+      "climate_gram_condition": 4.515311052060332,
+      "status": "ESTIMATED",
+      "taxon_valid": 1999,
+      "crossed_valid": 1999
+    },
+    {
+      "grain": 5,
+      "candidate_cells": 1272,
+      "replicated_cells_before_taxon_gate": 649,
+      "taxa": 64,
+      "regions": 585,
+      "records_A": 74557,
+      "records_B": 77537,
+      "observer_cell_units_A": 41489,
+      "observer_cell_units_B": 41718,
+      "median_half_A_observers": 24,
+      "median_half_B_observers": 24,
+      "geo_blocks": 32,
+      "climate_gram_condition": 5.843178023347695,
+      "status": "ESTIMATED",
+      "taxon_valid": 1999,
+      "crossed_valid": 1999
+    }
+  ],
+  "estimand": "Equal-taxon pooled within-taxon regional partial slopes on common A/B replicated cells, identical predictors and weights. Different target from V14.3; no R1 pair gate or rarefaction.",
+  "uncertainty": "Taxon and crossed shared 20 degree geographic multiplier sensitivity, conditional on observed support and observer split; not calibrated spatial null or independent biological evidence. Does not refit observer assignment or fully model shared observers across cells, source measurement error or phylogeny."
+}
