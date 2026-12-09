@@ -7,7 +7,7 @@ Start with the [V14.3 result crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSW
 | Part | Main-text result | Figure |
 | --- | --- | --- |
 | I — Native ranges | 1. Climatic resemblance and multi-trait similarity | 2 |
-| I — Native ranges | 2. Annual precipitation–head angle and precipitation seasonality–chroma associations | 3 |
+| I — Native ranges | 2. Contrasting climatic associations of head angle and chroma (precipitation, radiation, precipitation seasonality) | [3](v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | II — Native/introduced ranges | 3. Climatic occupancy and shared native trait space | 4 |
 | II — Native/introduced ranges | 4. Chroma distribution and frequency redistribution | 5 |
 
@@ -18,6 +18,7 @@ Result 2 is a main-text result with exploratory signed geographical contrasts an
 | Need | Document |
 | --- | --- |
 | Current claim boundaries, coefficients, cohort counts and reproducibility | [V14.3 crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Adopted R2 manuscript replacement text | [Methods, Results, Discussion and figure caption](v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Figure 3](v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Scientific SI (V13.2; not the formatted V14.3 SI) | [Integrated scientific SI](v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) |
 | Earlier updated figure legends | [V13.1 figure legends](v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
 | Observation dates | [Verified year audit](v5_two_part_20261126/SUBMISSION_OBSERVATION_YEAR_RESULTS_20261201.md) |
