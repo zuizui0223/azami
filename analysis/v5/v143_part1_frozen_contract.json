@@ -1,0 +1,56 @@
+{
+  "scientific_reference": "0e5b912234f793360d775d5afa96507b5fdb6543",
+  "verified_workflow_reference": "fc99eda6a4fdee99e96cb61e704998769a96cfc5",
+  "cohort": {
+    "native_before_screen": 313350,
+    "eligible_records": 157822,
+    "eligible_taxa": 242
+  },
+  "grains": {
+    "1": {
+      "taxa": 63,
+      "cells": 7117,
+      "records": 153843
+    },
+    "5": {
+      "taxa": 31,
+      "cells": 814,
+      "records": 132998
+    }
+  },
+  "min_records": 40,
+  "min_cells": 8,
+  "rarefied_cells": 8,
+  "draws": 24,
+  "permutations": 499,
+  "taxon_bootstrap": 499,
+  "climate_axes": [
+    "chelsa_bio12",
+    "chelsa_bio01",
+    "chelsa_rsds_mean",
+    "chelsa_bio04",
+    "chelsa_bio15"
+  ],
+  "traits": [
+    "orientation_image_vertical_angle",
+    "corolla_lab_chroma",
+    "capitulum_outline_aspect_ratio"
+  ],
+  "cell_origin_degrees": [
+    -90,
+    -180
+  ],
+  "sector_boundaries_longitude": [
+    -30,
+    60
+  ],
+  "section_map_blob": "ae68ade909e89b2284a8e42234576d3a28d7b410",
+  "pinned_blobs": {
+    "analysis/v5/v143_part1_replay_kernel.py": "ed39b9f127252813c49bfd787be6d8e02a8062a5",
+    "analysis/v4/s1_climate_trait_hypervolume.py": "b95ec067828083ed8664d768e8b077b840eb3f37",
+    "analysis/v4/s1_h3_climate_analogue_alignment.py": "b5040a3f779629bd9d0a61ce756a32e00e359aec",
+    "analysis/v5/v143_part1_processed_inputs.py": "af776df435d06f331704d7af3d9ac83c13ad67f9",
+    "analysis/v5/v143_part1_refined_workflow.py": "9b7a8aafb56c2eedadb20f2564a856b30682d86c"
+  },
+  "interpretation": "Same original occupied angular cells, medians, grain-specific pooled equal-taxon z-scores, equal cell within taxon and original eligible pairs. The two historical grains are sensitivity representations, not independent studies. No new selection, estimates, or phylogenetic correction."
+}

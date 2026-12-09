@@ -1,5 +1,6 @@
 """Ordered numeric cell inputs for V14.3 Part I. Private preparation; no cell arrays exported."""
 from pathlib import Path
+import hashlib
 import numpy as np
 EXPECTED={1:(63,7117),5:(31,814)}
 KEYS={"degrees","source_eligible_count","offsets","sector","x","y"}
@@ -31,7 +32,7 @@ def prepare(decoded,output):
     df,_=load_source(decoded/"observations.csv.gz",decoded/"measurement_receipt.json",EXTRA)
     prepare_frame(df,output)
 
-def prepare_frame(df,output):
+def prepare_frame(df,output,block_output=None):
     from analysis.v4.s1_climate_trait_hypervolume import geo_aggregate,standardise_cells
     from analysis.v4 import s1_h3_climate_analogue_alignment as h
     output=Path(output)
@@ -57,6 +58,17 @@ def prepare_frame(df,output):
             assert a["sector"]==b["sector"]
             np.testing.assert_array_equal(a["x"],b["x"])
             np.testing.assert_array_equal(a["y"],b["y"])
+        if block_output is not None:
+            # Private sidecar only. Same group and cell order as the original NPZ.
+            from analysis.v5.v143_part1_refined_workflow import geographic_blocks
+            block_output=Path(block_output)
+            block_output.mkdir(parents=True,exist_ok=True)
+            coords=np.vstack([part[["latitude","longitude"]].to_numpy(float)
+                              for _,part in z.groupby("accepted_key",sort=True)])
+            blocks=geographic_blocks(coords)
+            assert blocks.shape==(n,)
+            np.savez_compressed(block_output/f"grain_{deg}_blocks.npz",
+                blocks=blocks, matrix_sha256=np.array(hashlib.sha256(path.read_bytes()).hexdigest()))
         print(f"Grain {deg}: {k} taxa; {n} cells; numeric input round-trip verified")
 if __name__=="__main__":
     import argparse

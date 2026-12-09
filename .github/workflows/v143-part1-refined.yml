@@ -1,0 +1,179 @@
+name: V14.3 Part I refined workflow
+on:
+  push:
+    branches: [analysis/v143-workflow-refinement-20261209]
+    paths: ['analysis/v5/v143_grain_support_audit.py','.github/workflows/v143-part1-refined.yml','analysis/v5/v143_part1_refined_workflow.py','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_restore_native.py','analysis/v5/v143_part1_design_audit.py','analysis/v5/v143_part1_frozen_contract.json','analysis/v5/taxonomy/section_regional_explicit_v3.csv','analysis/v5/v143_r2_report_frozen.py','analysis/v5/results/v143_regional_covariance_sensitivity/r2_regional_intervals_log_precision.csv','analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv','manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-v143-part1-refined-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    # Routine reporting: immutable aggregate tables, no credentials or model fitting.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all 30 coefficients and the 15-row manuscript handoff
+        run: python -m analysis.v5.v143_r2_report_frozen --check
+  climate_fit:
+    # Expensive historical Part I replay remains available only on explicit dispatch.
+    needs: report
+    if: github.event_name == 'workflow_dispatch'
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Compile and verify endpoint-moment identity
+        run: |
+          python -m py_compile analysis/v5/v143_part1_processed_inputs.py analysis/v5/v143_part1_replay_kernel.py analysis/v5/v143_part1_replay_audit.py analysis/v5/v143_part1_restore_native.py analysis/v5/v143_part1_refined_workflow.py
+          python -m analysis.v5.v143_part1_refined_workflow --self-test
+          python -m analysis.v5.v143_part1_design_audit --self-test
+      - name: Restore pinned encrypted metadata, measurements and authority
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover authenticated native source and prepare numeric matrices privately
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native --block-output work/v143_part1_private_inputs --audit-output work/v143_design_audit
+      - name: Remove transient source data before independent replay
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          p=Path("work/submission/private")
+          assert Path("work/v143_part1_private_inputs/grain_1.npz").is_file()
+          assert Path("work/v143_part1_private_inputs/grain_5.npz").is_file()
+          shutil.rmtree(p)
+          assert not p.exists()
+          PY
+      - name: Run integrated frozen replay and fixed-support uncertainty sensitivity
+        run: python -m analysis.v5.v143_part1_refined_workflow
+      - name: Assemble audited design and unchanged scientific outputs
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          src=Path("work/v143_design_audit")
+          dst=Path("work/v143_refined_aggregate")
+          assert set(p.name for p in src.iterdir())=={"regional_support_audit.csv","taxonomic_coverage_audit.csv","coverage_flow.csv","design_receipt.json"}
+          assert json.loads((src/"design_receipt.json").read_text())["status"]=="FROZEN_DESIGN_AUDITED"
+          assert json.loads((dst/"workflow_receipt.json").read_text())["status"]=="REFINED_WORKFLOW_VERIFIED"
+          shutil.copytree(src,dst/"design_audit")
+          shutil.copyfile("analysis/v5/v143_part1_frozen_contract.json",dst/"design_audit"/"frozen_contract.json")
+          shutil.rmtree("work/v143_part1_private_inputs")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-part1-refined-aggregate
+          path: work/v143_refined_aggregate/
+          if-no-files-found: error
+          retention-days: 30
+  grain_support_audit:
+    # Author-requested one-time audit; routine push remains report-only.
+    needs: report
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[grain-support-audit-20261209]')
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib
+      - name: Verify climate-only grain diagnostic
+        run: python -m analysis.v5.v143_grain_support_audit --self-test
+      - name: Restore pinned encrypted metadata, measurements and authority
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+      - name: Recover source and audit four spatial supports without trait regression
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_part1_restore_native --grain-audit-output work/v143_grain_support
+      - name: Clean private files
+        if: always()
+        run: rm -rf work/submission/private work/v143_part1_private_inputs
+      - name: Check aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path("work/v143_grain_support")
+          r=json.loads((p/"receipt.json").read_text())
+          assert r["status"]=="GRAIN_SUPPORT_AUDIT_COMPLETE"
+          assert {x.name for x in p.iterdir()}=={"receipt.json","grain_support.csv","climate_axes.csv"}
+          assert len(list(csv.DictReader((p/"grain_support.csv").open())))==8
+          assert len(list(csv.DictReader((p/"climate_axes.csv").open())))==40
+          assert not Path("work/submission/private").exists()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v143-grain-support-aggregate
+          path: work/v143_grain_support/
+          if-no-files-found: error
+          retention-days: 30
