@@ -1,0 +1,4 @@
+trait,records,candidate_taxa,distinct_locations,within_location_groups,nonconstant_climate_groups,blocks,valid_delete_blocks,condition,fixed_gp_scale_km,original_v18_nugget,max_bank_difference
+angle,170064,242,167655,207,203,152,152,33.67775558,8.362036573,1.065002347,0.01410769046
+chroma,186436,242,183712,208,205,152,152,34.38566178,7.218283695,1.140842158,0.02270489517
+outline,176047,242,173483,209,205,152,152,33.60773375,4998.333189,1.173072695,0.01767281401
