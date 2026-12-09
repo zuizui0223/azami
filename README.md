@@ -1,15 +1,16 @@
 # Azami | Global photographic phenotyping of thistles
 
 > **Current working paper — V14.3 (2026-12-02)**  
-> *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles*. A Research Article candidate for **Global Ecology and Biogeography (GEB)**, not submitted or published. The scientific results were frozen in V13.2; V14.3 organizes them into **two parts and four main-text results**. The analysis and result crosswalk were merged into `main` in [PR #175](https://github.com/zuizui0223/azami/pull/175). The author working Word manuscript and integrated SI are maintained outside this public repository.
+> *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles*. A Research Article candidate for **Global Ecology and Biogeography (GEB)**, not submitted or published. V14.3 retains **two parts and four main-text results**, with R1 and R2 adopted on 9 December 2026 and R3/R4 unchanged. The analysis and result crosswalk were merged into `main` in [PR #175](https://github.com/zuizui0223/azami/pull/175). The author working Word manuscript and integrated SI are maintained outside this public repository.
 >
-> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。主結果2は降水量・日射量と頭花の向きの対照的な地域対応、および降水季節性と彩度の対応です（2026-12-09確定、探索的関連）。旧V4の3結果構成は現在の原稿ではありません。
+> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。主結果1は種内変異の優占（70.5%）と種間の弱い気候–形質分布対応、種内地域間の対応は未確証。主結果2は降水量・日射量と頭花の向きの対照的な地域対応、および降水季節性と彩度の対応です（2026-12-09確定、探索的関連）。旧V4の3結果構成は現在の原稿ではありません。
 
 ## Start here
 
 | Purpose | Current entry point |
 | --- | --- |
 | **V14.3 results, figures, cohorts and interpretation** | [Current result crosswalk and evidence](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| **Adopted R1 (9 December)** | [Methods, Results, Discussion and Figure 2](manuscripts/r1_adopted_20261209/README.md) · [Workflow lock](analysis/v5/R1_ADOPTED_WORKFLOW_LOCK_20261209_JA.md) |
 | **Adopted R2 (9 December)** | [Methods, Results, Discussion and all 30 estimates](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Final analysis specification](analysis/v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) · [Figure 3](manuscripts/v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Numerical methods and supporting evidence | [Integrated scientific SI (V13.2)](manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) · [updated figure legends (V13.1)](manuscripts/v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
 | Manuscript versions and submission gates | [Manuscript guide](manuscripts/README.md) · [submission preflight, 1 December](manuscripts/v5_two_part_20261126/GEB_SUBMISSION_PREFLIGHT_20261201.md) |
@@ -22,7 +23,7 @@ The scientific SI is the repository's numerical reference, not the latest format
 
 ### Part I — Within- and among-taxon variation across native ranges
 
-**Result 1 | Similar climates share similar capitulum trait combinations (Figure 2).** In balanced comparisons of photographed head orientation, chroma and projected outline, the excess reduction in standardized trait distance relative to permutation expectation was 0.084 at 1° and 0.238 at 5° within taxa (Holm P = 0.004 at both grains). Among taxa, the corresponding values were 0.031 and 0.065 (Holm P = 0.076 and 0.012). The three-climate-axis sensitivity supports both among-taxon grains (Holm P = 0.016 at each). These are climate-associated similarities, not proof of independently evolved convergence.
+**Result 1 | Within-taxon variation predominates, with weak climatic correspondence among whole-range phenotypic distributions (Figure 2; adopted 9 December 2026).** Across 157,822 observations and 242 taxa, 70.5% [66.6%, 74.2%] of standardized observed trait variance occurs within taxa (equal taxon weighting). Across 29,161 whole-range taxon pairs, climate affinity is weakly positively associated with trait density overlap after accounting for record counts, geographic distance and specified spatial and taxonomic dependence (β = 0.0372 [0.0197, 0.0546]; covariance-refitted block-deletion sensitivity interval). The common regional association within 78 taxa and 103,962 regional pairs is unresolved (β = 0.0225 [−0.0727, 0.1178]; conditional second-stage refits). These estimands have distinct spatial supports and standardizations. Neither a hierarchy effect difference nor historical convergence is established. Outline omission preserves the qualitative full-cohort pattern; restriction to ≥40 observations gives a similar among-taxon estimate but wider uncertainty. Global molecular phylogeny remains incomplete. [Adopted R1 text and Figure 2](manuscripts/r1_adopted_20261209/README.md) · [Supplement](manuscripts/r1_adopted_20261209/R1_SUPPLEMENT.md). Earlier 1°/5° median-distance results remain supplementary evidence.
 
 **Result 2 | Contrasting climatic associations of capitulum orientation and chroma (Figure 3; adopted 9 December 2026).** The same regional estimator uses 1° as the primary support and 5° as a coarse-support sensitivity. All five climate predictors enter the model simultaneously.
 
@@ -66,8 +67,10 @@ The width increase in *C. vulgare* (+14.47%) has marginal interval support; the 
 | --- | --- |
 | Full archived metadata source (not an analysis denominator) | 665,115 observations; 1,122,854 photo records |
 | Part I screened native source | 157,822 records; 242 taxon names |
-| Part I 1° eligible | 153,843 records; 63 taxa; 7,117 taxon–cell units |
-| Part I 5° eligible | 132,998 records; 31 taxa; 814 taxon–cell units |
+| R1 whole-range comparison | 242 taxa; 29,161 non-independent pairs |
+| R1 within-taxon regional comparison | 78 taxa; 103,962 non-independent regional pairs |
+| R2 1° eligible | 153,843 records; 63 taxa; 7,117 taxon–cell units |
+| R2 5° eligible | 132,998 records; 31 taxa; 814 taxon–cell units |
 | Part II focal species, climate cohort | 144,178 records after observer–cell deduplication |
 | Part II complete three-trait cohort | 79,421 records (two species) |
 
@@ -83,8 +86,8 @@ Image-referenced angle is not gravity-referenced posture; photographic C* is not
 
 | Gate | Status |
 | --- | --- |
-| Scientific result lock and V14.3 structure | Fixed; [main result crosswalk](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
-| Part I processed-input replay | Successful: seven tables, 240 rows |
+| Scientific result lock and V14.3 structure | R1/R2 adopted 9 December; R3/R4 unchanged; [main result crosswalk](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Part I processed-input replay | Historical seven tables / 240 rows verified; adopted R1 source runs in [R1 lock](analysis/v5/R1_ADOPTED_WORKFLOW_LOCK_20261209_JA.md) |
 | Part II processed-input replay | Successful: four direct marginal endpoints, four primary Gaussian hypervolume point-estimate comparisons, conditional curves |
 | Hypervolume interval audit | Four original 199-draw block bootstrap comparisons archived; 796 draws checked separately, not newly refitted by the primary replay |
 | Author-only processed-data archive | Verified: four encrypted bundles and one receipt saved in an unpublished GitHub draft; all five remote assets matched |

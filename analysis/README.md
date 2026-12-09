@@ -1,15 +1,17 @@
 # Analysis | V14.3 reproducibility entry point
 
-The current GEB working article is V14.3 (2026-12-02), with two parts and four results. Its scientific estimates are frozen from V13.2. See the [main result crosswalk](../manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) for controlling estimates, inference and cohort definitions.
+The current GEB working article is V14.3 (2026-12-02), with two parts and four results. R1 and R2 were adopted on 9 December 2026; R3/R4 retain the V13.2/V14.3 numerical archive. See the [main result crosswalk](../manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) for controlling estimates, inference and cohort definitions.
 
 ## Current analyses
 
 | Main result | Evidence |
 | --- | --- |
-| Part I / 1: climate-associated resemblance | [Native seasonal-climate results](v5/results/native_seasonality/RESULTS_JA.md) |
+| Part I / 1: hierarchical variation and climatic distribution correspondence | [Adopted R1 lock](v5/R1_ADOPTED_WORKFLOW_LOCK_20261209_JA.md) · [R1 text and figure](../manuscripts/r1_adopted_20261209/README.md) · [Sensitivity results](v5/results/r1_measurement_support_validation/RESULTS_20261209.md) |
 | Part I / 2: precipitation and radiation–head angle, precipitation seasonality–chroma | [Adopted regional R2](v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) · [All 30 coefficients and conditional intervals](v5/results/v143_regional_covariance_sensitivity/r2_regional_intervals_log_precision.csv) · [Original intervals](v5/results/native_seasonality/v5_signed_pairs_seasonal.csv) |
 | Part II / 3: climatic occupancy and shared trait space | [Current inference](../manuscripts/v5_two_part_20261126/CURRENT_INTEGRATION_STATUS_20261201.md) · [Gaussian trait intervals](../manuscripts/v5_two_part_20261126/part2_direct_trait_hypervolume_intervals_20261201.csv) |
 | Part II / 4: chroma redistribution | [Direct marginal endpoints](../manuscripts/v5_two_part_20261126/part2_direct_marginal_20261201.csv) · [scientific SI](../manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) |
+
+For routine R1 reporting, run `python -m analysis.v5.r1_adopted_report --check`. This checks immutable aggregates, figure values and retained sensitivities without protected inputs or refitting. [Adopted workflow](../.github/workflows/v143-r1-adopted.yml) offers optional pinned-source replay.
 
 Result 2 is a main-text result, not a supplement; the 1° primary and 5° coarse-support regional contrasts remain exploratory. The radiation–angle interval excludes zero only at 1°, and historical Holm30 = 0/30. For routine reporting and Figure 3, run `python -m analysis.v5.v143_r2_report_frozen --check` and `python -m analysis.v5.v143_r2_figure3 --check`; both use frozen aggregates only. [Figure 3](../manuscripts/v5_two_part_20261126/figures/Figure_3_adopted_R2.svg). Do not mix correction families, analysis cohorts, novelty definitions or hypervolume denominators.
 

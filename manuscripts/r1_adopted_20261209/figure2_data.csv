@@ -1,0 +1,8 @@
+panel,endpoint,estimate,lo,hi,unit
+A,All three traits,70.47366145,66.64562509,74.24184031,percent within taxon
+A,Image-referenced angle,73.3750304,,,percent within taxon
+A,Photographic chroma,57.61727936,,,percent within taxon
+A,Projected outline,80.42867459,,,percent within taxon
+A,Angle + chroma,65.49615488,61.53247291,69.53509122,percent within taxon
+B,Density overlap,0.037183781237295876,0.019746297879887405,0.054621264594704344,standardized whole-range beta
+C,Density overlap,0.022541142858115572,-0.07267990058588614,0.1177621863021173,standardized regional beta

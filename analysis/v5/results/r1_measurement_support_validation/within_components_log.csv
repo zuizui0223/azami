@@ -1,0 +1,13 @@
+traits,panel,metric,component,variance,gate
+three,global,trait_hdr_jaccard,taxon,0.011437406307535836,True
+three,global,trait_hdr_jaccard,space,0.15215238676231183,True
+three,global,trait_hdr_jaccard,section,1.0490459359048332e-09,True
+three,global,trait_density_overlap,taxon,0.047282942497066466,True
+three,global,trait_density_overlap,space,0.0037871528108397155,True
+three,global,trait_density_overlap,section,1.09274304364776e-09,True
+angle_chroma,global,trait_hdr_jaccard,taxon,0.024313010641610327,True
+angle_chroma,global,trait_hdr_jaccard,space,0.055966262880847245,True
+angle_chroma,global,trait_hdr_jaccard,section,0.003306793517952642,True
+angle_chroma,global,trait_density_overlap,taxon,0.07164804053111497,True
+angle_chroma,global,trait_density_overlap,space,1.4037715228711044e-09,True
+angle_chroma,global,trait_density_overlap,section,1.4037715228711044e-09,True
