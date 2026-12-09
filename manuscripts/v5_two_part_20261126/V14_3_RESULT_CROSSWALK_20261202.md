@@ -2,6 +2,10 @@
 
 **Current manuscript version: V14.3, two parts and four results.** The author working Word document is `Azami_V14_3_GEB_two_parts_four_results.docx` (2026-12-02). This crosswalk synchronizes the scientific result ordering and the already archived aggregate evidence; it is not a public manuscript release, an anonymous-review bundle, or a declaration of submission readiness. Historical V13 documents remain unchanged. The 9 December R1/R2 reporting modules supersede their earlier main-result entries; historical V13.2 estimates and R3/R4 remain preserved.
 
+## Part I integrated narrative
+
+[Integrated Part I manuscript](V143_PART1_INTEGRATED_TEXT_20261209.md) combines the adopted R1 and R2 texts without changing their estimates, sample supports, uncertainty assessments or figures. Hierarchical distributional variation and directional regional trait associations are complementary estimands; R2 is not a causal explanation or decomposition of R1. The connection to Part II motivates, rather than establishes, redistribution within a contemporary native phenotypic repertoire. [Editorial scope](V143_PART1_INTEGRATION_NOTE_20261209_JA.md).
+
 ## Main-text result order
 
 | Part / result / figure | Claim and frozen aggregate estimates | Controlling evidence |

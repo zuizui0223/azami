@@ -18,6 +18,7 @@ Result 2 is a main-text result with exploratory signed geographical contrasts an
 | Need | Document |
 | --- | --- |
 | Current claim boundaries, coefficients, cohort counts and reproducibility | [V14.3 crosswalk](v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| Integrated Part I manuscript text | [R1–R2 narrative and methods](v5_two_part_20261126/V143_PART1_INTEGRATED_TEXT_20261209.md) · [Editorial scope](v5_two_part_20261126/V143_PART1_INTEGRATION_NOTE_20261209_JA.md) |
 | Adopted R1 manuscript replacement text | [Methods, Results, Discussion and Figure 2](r1_adopted_20261209/README.md) · [Supplement](r1_adopted_20261209/R1_SUPPLEMENT.md) |
 | Adopted R2 manuscript replacement text | [Methods, Results, Discussion and figure caption](v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Figure 3](v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Scientific SI (V13.2; not the formatted V14.3 SI) | [Integrated scientific SI](v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) |

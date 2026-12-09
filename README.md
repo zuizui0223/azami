@@ -10,6 +10,7 @@
 | Purpose | Current entry point |
 | --- | --- |
 | **V14.3 results, figures, cohorts and interpretation** | [Current result crosswalk and evidence](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
+| **Part I integrated manuscript (R1–R2)** | [Unified native-range text](manuscripts/v5_two_part_20261126/V143_PART1_INTEGRATED_TEXT_20261209.md) · [Editorial scope](manuscripts/v5_two_part_20261126/V143_PART1_INTEGRATION_NOTE_20261209_JA.md) |
 | **Adopted R1 (9 December)** | [Methods, Results, Discussion and Figure 2](manuscripts/r1_adopted_20261209/README.md) · [Workflow lock](analysis/v5/R1_ADOPTED_WORKFLOW_LOCK_20261209_JA.md) |
 | **Adopted R2 (9 December)** | [Methods, Results, Discussion and all 30 estimates](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Final analysis specification](analysis/v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) · [Figure 3](manuscripts/v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Numerical methods and supporting evidence | [Integrated scientific SI (V13.2)](manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) · [updated figure legends (V13.1)](manuscripts/v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
@@ -21,7 +22,7 @@ The scientific SI is the repository's numerical reference, not the latest format
 
 ## Four main results
 
-### Part I — Within- and among-taxon variation across native ranges
+### Part I — Hierarchical organization and trait-specific climatic associations of floral diversity
 
 **Result 1 | Within-taxon variation predominates, with weak climatic correspondence among whole-range phenotypic distributions (Figure 2; adopted 9 December 2026).** Across 157,822 observations and 242 taxa, 70.5% [66.6%, 74.2%] of standardized observed trait variance occurs within taxa (equal taxon weighting). Across 29,161 whole-range taxon pairs, climate affinity is weakly positively associated with trait density overlap after accounting for record counts, geographic distance and specified spatial and taxonomic dependence (β = 0.0372 [0.0197, 0.0546]; covariance-refitted block-deletion sensitivity interval). The common regional association within 78 taxa and 103,962 regional pairs is unresolved (β = 0.0225 [−0.0727, 0.1178]; conditional second-stage refits). These estimands have distinct spatial supports and standardizations. Neither a hierarchy effect difference nor historical convergence is established. Outline omission preserves the qualitative full-cohort pattern; restriction to ≥40 observations gives a similar among-taxon estimate but wider uncertainty. Global molecular phylogeny remains incomplete. [Adopted R1 text and Figure 2](manuscripts/r1_adopted_20261209/README.md) · [Supplement](manuscripts/r1_adopted_20261209/R1_SUPPLEMENT.md). Earlier 1°/5° median-distance results remain supplementary evidence.
 
