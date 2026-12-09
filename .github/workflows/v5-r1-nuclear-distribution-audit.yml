@@ -82,7 +82,7 @@ jobs:
           python -m analysis.v5.r1_nuclear_distribution_audit \
             --source work/bio18_geo/private/decoded/observations.csv.gz \
             --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
-            --out work/bio18_geo/public/part1_v18_r1_distribution_overlap
+            --out work/bio18_geo/public/r1_nuclear_distribution_audit
       - name: Publish aggregate results only
         if: success()
         uses: actions/upload-artifact@v4
