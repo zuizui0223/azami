@@ -1,0 +1,28 @@
+{
+  "status": "ALL_TRAIT_MATCHED_R2_COMPLETE",
+  "records": 157822,
+  "taxa": 242,
+  "axes": [
+    "annual_rain",
+    "mean_temperature",
+    "radiation",
+    "temperature_seasonality",
+    "precipitation_seasonality"
+  ],
+  "traits": [
+    "angle",
+    "chroma",
+    "outline"
+  ],
+  "replay": {
+    "original_six_points_reproduced": true,
+    "original_four_difference_limits_reproduced": true,
+    "matched_taxa": 53,
+    "matched_pairs": 3871
+  },
+  "replicates": 1999,
+  "source": "authenticated original S1",
+  "definition": "within-taxon sampled-site median split per focal climate; reciprocal nonreplacement exact-coordinate matching on four other axes and continuous geography, PR197 gates",
+  "limits": "Conditional matched design intervals and descriptive max-deviation envelopes, not calibrated confidence or causal inference. Native reference cutpoints, local overlap support only, no species-mean comparison or model fit.",
+  "aggregate_only": true
+}
