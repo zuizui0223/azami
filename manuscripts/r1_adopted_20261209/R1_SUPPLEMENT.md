@@ -1,11 +1,40 @@
-# R1 supporting evidence and claim boundary
+# R1 — focused supplementary analyses
 
-- A: global variance partition, [source](../../analysis/v5/results/part1_grid_free_all_eligible/RESULTS_JA.md); section-mapped partition [source](../../analysis/v5/results/part1_grid_free_sections/RESULTS_JA.md). Within 70.4737%, among 29.5263%, taxon-resampling interval 66.6456–74.2418%; angle+chroma 65.4962% [61.5325,69.5351]. Known-section subset 100 taxa: within 75.5933%, among taxa within section 21.0121%, among sections 3.3946%; a separate conditional denominator. 36 singleton taxa are included as empirical observations; their observed within variance is zero, not established biological invariance.
-- B: [PR205 refit results](../../analysis/v5/results/r1_dyadic_spatial_phylogenetic/REFIT_RESULTS_20261209.md) and [geographic record deletion](../../analysis/v5/results/r1_dyadic_spatial_phylogenetic/GEOGRAPHIC_SUPPORT_RESULTS_20261209.md). Six matched geographic deletion contrasts retain positive signs and attenuate by 2.6–45.7%; no independent regional replication. Genuine nuclear panels NA41/Japan12 inconclusive. All 152 global block refits valid per metric.
-- C: [PR206 results](../../analysis/v5/results/r1_within_dyadic_distributions/RESULTS_20261209.md). 161 taxa had fewer than 40 original observations, 2 failed the geographic pair graph, 1 failed the rank/df criterion. 78 retained; 62 mapped. First-stage boundary components, second-stage fixed first-stage variance. NA26 inconclusive/Japan3 insufficient; HDR 24/25 valid deletions, no complete interval.
-- [PR210 completed sensitivities](../../analysis/v5/results/r1_measurement_support_validation/RESULTS_20261209.md): all 12 full gates pass; all results and incomplete deletion intervals preserved. Not independent measurement validation. Outline omission preserves the qualitative full-cohort pattern; subset with >=40 observations has wider intervals. No choice based on increased effect.
-- PR209: [numerical repair run](https://github.com/zuizui0223/azami/actions/runs/48282688332); common regional density slopes in percentage points per +0.1 affinity: within .163369 [-.147170,.473909], among .001508 [-.094078,.097093], difference -.161861 [-.526335,.202612]. All 25/25 deletions valid after same-likelihood numerical repair. HDR difference -.182003 [-.487493,.123487]. No formal support for a hierarchy effect difference or equivalence. Neither is the whole-range estimand.
-- V14.3: positive geography-matched within-taxon regional median result at 5 degrees (-.261277 [-.413929,-.108704], Holm12=.0143, trait distance); [frozen results](../../analysis/v5/results/part1_final_frozen/RESULTS_JA.md). V16.8 regional representative analysis likewise gave positive within resemblance .106800 [.049902,.186535]. Different support, outcome and inference; neither rejected by nor an independent replicate of PR206.
-- Earlier V18 raw/count-adjusted correlations and PR199 Shapley decomposition remain descriptive history. The chroma allocation is not a component of PR205's GLS slope and does not prove larger selection on chroma.
+The adopted variance partition and PR205/206 density-overlap models are unchanged. Block-deletion refits are part of their original uncertainty assessment, not additional sensitivity models. The three checks below address distinct threats to interpretation; all are based on the same observational source, not independent replications.
 
-No additional tests planned for R1. Reporting limitations: observed distributions, incomplete molecular phylogeny, photo measurement and same-head limitations, sparse taxa, fixed kernels and conditional uncertainty, exploratory/post-result reporting choices. Do not label density overlap as niche overlap or positive slope as historical convergence, infer absence of climate effects from intervals including zero, or attribute shape variance to genetics. See [previous literature/method review](../../analysis/v5/R1_LITERATURE_AND_METHOD_VALIDITY_REVIEW_20261209_JA.md). Actual manuscript and R2–4 left unchanged.
+## S1. Sensitivity to the projected outline proxy
+
+The archived outline aspect ratio is rotation sensitive. We marginalized it out of the original three-dimensional KDEs, retaining the same observations, feature scales, bandwidth, geographic support and covariance specification. The two-dimensional outcome has its own standardization; differences in standardized coefficients do not identify a contribution of outline.
+
+| Comparison | Taxa | Three-trait density β [95% deletion interval] | Angle + chroma density β [95% deletion interval] |
+|---|---:|---:|---:|
+| Among taxa, whole range | 242 | .037184 [.019746, .054621] | .044043 [.022776, .065309] |
+| Within taxa, local regions | 78 | .022541 [−.072680, .117762] | .027606 [−.057503, .112716] |
+
+The within-taxon variance fraction also remains predominant without outline (65.50% [61.53, 69.54], versus 70.47% with all three traits). The qualitative conclusions persist; this check is not calibration of image-referenced angle or photographic chroma against field measurements.
+
+## S2. Sparse taxon sampling
+
+We retained the three-trait specification and restricted the whole-range model to the 81 taxa with at least 40 observations (156,114 observations, 3,240 taxon pairs, 27 modeled blocks). The coefficient was .034072 [−.007229, .075373] in the same full-cohort reference units, compared with .037184 [.019746, .054621] for all 242 taxa. All 27 deletions were valid. The point estimate is similar but the interval includes zero; the restriction changes taxonomic composition and precision, and does not establish sampling robustness.
+
+[S1–S2 complete source results](../../analysis/v5/results/r1_measurement_support_validation/RESULTS_20261209.md). The additional crossed two-trait/sparse-roster fits and repeated HDR fits are preserved there, including the incomplete deletion intervals, but are not required additional paper analyses.
+
+## S3. Geographic record support
+
+PR205 was repeated after removing each of three historical geographic folds, reconstructing the climate and phenotype distributions and comparing with the full observations restricted to the same retained taxon roster.
+
+| Deleted fold | Retained taxa | Original matched-roster density β | Fold-deleted density β |
+|---|---:|---:|---:|
+| 0 | 174 | .032992 | .020295 |
+| 1 | 204 | .047349 | .042260 |
+| 2 | 191 | .038642 | .037628 |
+
+The density-overlap signs remain positive but attenuate in all three comparisons. The matched rosters and pair reference units differ from the original 242-taxon analysis. These are descriptive geographic-support sensitivities, not three independent regions, new confidence intervals or proof of independence from geographic sampling. [Complete geographic results](../../analysis/v5/results/r1_dyadic_spatial_phylogenetic/GEOGRAPHIC_SUPPORT_RESULTS_20261209.md).
+
+## Secondary indicators and interpretation boundaries
+
+The original 95% HDR Jaccard analysis is a secondary geometric indicator: among taxa .030027 [.014088, .045966]; within taxa .018866 (conditional model interval [−.161436, .199169], complete deletion interval unavailable: 24/25). The original genuine nuclear-tree panels remain inconclusive (among NA41/Japan12, within NA26; Japan within3 insufficient). The known-section subset's descriptive variance partition is 75.59% within taxa, 21.01% among taxa within sections and 3.39% among sections (100 taxa, a separate denominator). Neither historical sections nor these small regional tree panels establish global phylogenetic independence.
+
+Earlier broad-region median analyses indicated positive climate correspondence at some supports; PR209's common-region comparison did not resolve a within/among slope difference. These results delimit the interpretation of PR206, not its replacement. They are preserved in the [exploratory history and complete source links](R1_EXPLORATORY_HISTORY.md), including numerical failures and nulls. They need not be presented as additional robustness tests of the adopted estimands.
+
+The scope remains observed photographic distributions; sparse records, measurement conditions, domain medians not necessarily from the same head, conditional covariance uncertainty and incomplete global phylogeny limit inference. No historical convergence, adaptive radiation, genetic variance or difference between hierarchical slopes is established. No further sensitivity exploration is planned.
