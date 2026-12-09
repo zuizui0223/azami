@@ -39,7 +39,8 @@ def main():
     got=read(args.output/"r2_regional_intervals.csv")
     receipt=json.loads((args.output/"receipt.json").read_text())
     if not (receipt["status"]=="FROZEN_REGIONAL_PROJECTION_COVARIANCE_COMPLETE"
-            and receipt["covariance_fits"]==6
+            and receipt["covariance_models_verified"]==6
+            and receipt["covariance_fits"]==(0 if receipt["covariance_mode"]=="frozen_log_precision" else 6)
             and receipt["original_estimates_replayed"]==30
             and receipt["production_explicit_trait_dyads"] is False):
         raise ValueError("Reduced-fit receipt gate failed")
@@ -67,9 +68,10 @@ def main():
     if old_support!=SUPPORT or new_support!=SUPPORT:
         failures.append(["pointwise support inventory",sorted(old_support),sorted(new_support)])
     result=dict(status="R2_REAL_REPLAY_EQUIVALENT" if not failures else "R2_REAL_REPLAY_MISMATCH",
-                rows=30,covariance_fits=6,tolerances=TOL,max_abs_differences=errors,
+                rows=30,covariance_fits=receipt["covariance_fits"],covariance_mode=receipt["covariance_mode"],
+                covariance_models_verified=6,tolerances=TOL,max_abs_differences=errors,
                 reference_support=sorted(old_support),replay_support=sorted(new_support),
-                failures=failures,interpretation="Numerical replay on same input, not independent biological evidence. Existing Holm and sensitivity results unchanged.")
+                failures=failures,interpretation="Conditional numerical replay on same input; frozen mode reuses historical estimated covariance, not a new fit. Existing Holm and sensitivity results unchanged.")
     (args.output/"replay_equivalence.json").write_text(json.dumps(result,indent=2)+"\n")
     with (args.output/"replay_differences.csv").open("w",encoding="utf-8",newline="") as f:
         out=csv.DictWriter(f,fieldnames=list(rows[0]))

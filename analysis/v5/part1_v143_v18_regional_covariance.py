@@ -196,6 +196,8 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--self-test",action="store_true")
     for k in ("source","receipt","out"):ap.add_argument("--"+k,type=Path)
+    ap.add_argument("--frozen-covariance",type=Path,
+                    help="Replay the old conditional covariance, no optimization")
     a=ap.parse_args();selftest()
     if a.self_test:return
     assert a.source is not None and a.receipt is not None and a.out is not None
@@ -207,6 +209,11 @@ def main():
     ref=pd.read_csv(REF)
     ref=ref[(ref["sample"]=="all_cells")&(ref["scale"]=="within_pair")]
     assert len(ref)==30
+    frozen=None
+    if a.frozen_covariance is not None:
+        frozen=pd.read_csv(a.frozen_covariance).set_index(["degrees","trait"],verify_integrity=True)
+        assert set(frozen.index)=={(d,t) for d in (1,5) for t in TRAITS}
+        assert frozen.converged.eq(True).all()
     allrows=[];diagnostics=[];support=[]
     for deg in (1,5):
         c,_=geo_aggregate(d,deg,EXTRA)
@@ -237,7 +244,23 @@ def main():
             seed=20261208+10000*k
             fit_taxa=[dict(z=np.column_stack([t["x"],t["y"][:,k]]),geo=t["geo"]) for t in taxa]
             T=H.prepare(fit_taxa,lab,seed,H.M)
-            theta,det,diag,variances,scale=H.estimate(T,True)
+            if frozen is None:
+                theta,det,diag,variances,scale=H.estimate(T,True)
+            else:
+                r=frozen.loc[(deg,trait)]
+                assert int(r.regional_cells)==len(z)
+                nug=float(r.estimated_nugget)
+                variances=r[["taxon_intercept_variance","taxon_slope_variance",
+                             "section_intercept_variance","section_slope_variance",
+                             "spatial_gp_nominal_variance"]].to_numpy(float)
+                scale=float(r.fitted_gp_scale_km)
+                assert nug>0 and scale>0 and (variances>0).all()
+                theta=np.log(np.r_[variances/nug,scale])
+                det={"nugget":nug}
+                diag={name:r[name] for name in ("converged","objective","iterations",
+                    "evaluations","covariance_evaluations","clusters","start_objective_gap",
+                    "both_starts_converged","boundaries")}
+                print("FROZEN_COVARIANCE_REPLAY",deg,trait,flush=True)
             good=bool(diag["converged"] and np.isfinite(theta).all() and np.isfinite(det["nugget"]))
             if good:
                 cv,parts=projection_cov(T,L,theta,det["nugget"],seed)
@@ -271,7 +294,10 @@ def main():
         original_estimates_replayed=30,regional_support=support,
         section_map_sha256=hashlib.sha256(S.MAP.read_bytes()).hexdigest(),
         method="original fixed linear projection with plug-in Gaussian covariance propagated via Vecchia triangular solves, taxon random slopes and shared known-section random slopes; model fitted to original regional medians",
-        covariance_fits=int(dg.converged.sum()),original_bootstrap_preserved=True,
+        covariance_fits=int(dg.converged.sum()) if frozen is None else 0,
+        covariance_models_verified=int(dg.converged.sum()),
+        covariance_mode="refit" if frozen is None else "frozen_log_precision",
+        original_bootstrap_preserved=True,
         production_explicit_trait_dyads=False,legacy_dyads_test_only=True,
         no_new_p_values=True,original_r2_estimand_unchanged=True,
         r1_unchanged=True,part2_unchanged=True,no_raw_export=True,
