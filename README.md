@@ -10,7 +10,7 @@
 | Purpose | Current entry point |
 | --- | --- |
 | **V14.3 results, figures, cohorts and interpretation** | [Current result crosswalk and evidence](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) |
-| **Adopted R2 (9 December)** | [Methods, Results, Discussion and all 30 estimates](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Final analysis specification](analysis/v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) |
+| **Adopted R2 (9 December)** | [Methods, Results, Discussion and all 30 estimates](manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) · [Final analysis specification](analysis/v5/V143_R2_FINAL_WORKFLOW_LOCK_20261209_JA.md) · [Figure 3](manuscripts/v5_two_part_20261126/figures/Figure_3_adopted_R2.svg) |
 | Numerical methods and supporting evidence | [Integrated scientific SI (V13.2)](manuscripts/v5_two_part_20261126/V13_2_SUPPORTING_INFORMATION.md) · [updated figure legends (V13.1)](manuscripts/v5_two_part_20261126/V13_1_SUPPORTING_FIGURE_LEGENDS.md) |
 | Manuscript versions and submission gates | [Manuscript guide](manuscripts/README.md) · [submission preflight, 1 December](manuscripts/v5_two_part_20261126/GEB_SUBMISSION_PREFLIGHT_20261201.md) |
 | Analysis and reproducibility | [Analysis guide](analysis/README.md) · [verified replay run](https://github.com/zuizui0223/azami/actions/runs/46831457051) · [archive repair and verification](https://github.com/zuizui0223/azami/actions/runs/46834832283) |

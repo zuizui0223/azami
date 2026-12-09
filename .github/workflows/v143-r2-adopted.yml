@@ -1,10 +1,12 @@
 name: Adopted V14.3 R2
 on:
   push:
-    branches: [main, release/v143-r2-adopted-20261209]
+    branches: [main, release/v143-r2-adopted-20261209, release/v143-r2-figure3-20261209]
     paths:
       - '.github/workflows/v143-r2-adopted.yml'
       - 'analysis/v5/v143_r2_report_frozen.py'
+      - 'analysis/v5/v143_r2_figure3.py'
+      - 'manuscripts/v5_two_part_20261126/figures/Figure_3_adopted_R2.svg'
       - 'analysis/v5/results/v143_regional_covariance_sensitivity/**'
       - 'analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv'
       - 'manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md'
@@ -34,6 +36,7 @@ jobs:
           test "$(git hash-object analysis/v5/results/v143_regional_covariance_sensitivity/r2_regional_intervals_log_precision.csv)" = 436ed577e38f00481439bc5a2164d56da47a1888
           test "$(git hash-object analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv)" = ad972a9deef827ae9ae21e8ed3e4b5c78a2a8d5b
           python -m analysis.v5.v143_r2_report_frozen --check
+          python -m analysis.v5.v143_r2_figure3 --check
   replay:
     if: github.event_name == 'workflow_dispatch' && inputs.fixed_covariance_replay
     needs: report

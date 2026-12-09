@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="71.25mm" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+<title id="title">Regional climate associations of three capitulum traits</title>
+<desc id="desc">Three panels show all five partial climate coefficients for image-referenced head angle, chroma, and outline aspect ratio at 1 and 5 degrees. Points and lines are estimates and conditional pointwise 95% Matérn intervals. None of the historical 30 tests survived Holm correction.</desc>
+<rect width="960" height="380" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#202124" font-size="14">
+<circle cx="240" cy="23" r="4.6" fill="#2166AC" stroke="#2166AC"/>
+<text x="252" y="28">1° primary (63 eligible taxa)</text>
+<rect x="543.5" y="18.5" width="9" height="9" fill="white" stroke="#B35806" stroke-width="2"/>
+<text x="561" y="28">5° coarse support (31 eligible taxa)</text>
+<text x="18" y="101">Annual precipitation</text>
+<text x="18" y="141">Mean annual temperature</text>
+<text x="18" y="181">Shortwave radiation</text>
+<text x="18" y="221">Temperature seasonality</text>
+<text x="18" y="261">Precipitation seasonality</text>
+<text x="184" y="64" font-weight="bold" font-size="17">A  Head angle</text>
+<line x1="196.500" y1="78" x2="196.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="196.500" y="303" text-anchor="middle" font-size="12.5">−0.4</text>
+<line x1="246.500" y1="78" x2="246.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="246.500" y="303" text-anchor="middle" font-size="12.5">−0.2</text>
+<line x1="296.500" y1="78" x2="296.500" y2="280" stroke="#777777" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="296.500" y="303" text-anchor="middle" font-size="12.5">0</text>
+<line x1="346.500" y1="78" x2="346.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="346.500" y="303" text-anchor="middle" font-size="12.5">0.2</text>
+<line x1="396.500" y1="78" x2="396.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="396.500" y="303" text-anchor="middle" font-size="12.5">0.4</text>
+<line x1="184.000" y1="281" x2="409.000" y2="281" stroke="#777777" stroke-width="1"/>
+<g data-trait="angle" data-axis="annual_rain" data-grain="1" data-beta="0.1170647486" data-lo="0.004679088238" data-hi="0.229450409" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="297.670" y1="90" x2="353.863" y2="90"/>
+<path d="M 297.670 87 V 93 M 353.863 87 V 93" fill="none"/>
+<circle cx="325.766" cy="90" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="angle" data-axis="annual_rain" data-grain="5" data-beta="0.1828596217" data-lo="0.000691742818" data-hi="0.3650275005" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="296.673" y1="102" x2="387.757" y2="102"/>
+<path d="M 296.673 99 V 105 M 387.757 99 V 105" fill="none"/>
+<rect x="338.215" y="98" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="angle" data-axis="mean_temperature" data-grain="1" data-beta="-0.1083018314" data-lo="-0.2652131222" data-hi="0.0486094594" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="230.197" y1="130" x2="308.652" y2="130"/>
+<path d="M 230.197 127 V 133 M 308.652 127 V 133" fill="none"/>
+<circle cx="269.425" cy="130" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="angle" data-axis="mean_temperature" data-grain="5" data-beta="0.1196655607" data-lo="-0.1279616138" data-hi="0.3672927352" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="264.510" y1="142" x2="388.323" y2="142"/>
+<path d="M 264.510 139 V 145 M 388.323 139 V 145" fill="none"/>
+<rect x="322.416" y="138" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="angle" data-axis="radiation" data-grain="1" data-beta="-0.1900355819" data-lo="-0.3430407184" data-hi="-0.03703044531" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="210.740" y1="170" x2="287.242" y2="170"/>
+<path d="M 210.740 167 V 173 M 287.242 167 V 173" fill="none"/>
+<circle cx="248.991" cy="170" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="angle" data-axis="radiation" data-grain="5" data-beta="-0.04503363381" data-lo="-0.2655494791" data-hi="0.1754822114" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="230.113" y1="182" x2="340.371" y2="182"/>
+<path d="M 230.113 179 V 185 M 340.371 179 V 185" fill="none"/>
+<rect x="281.242" y="178" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="angle" data-axis="temperature_seasonality" data-grain="1" data-beta="-0.06674213455" data-lo="-0.2113491978" data-hi="0.07786492873" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="243.663" y1="210" x2="315.966" y2="210"/>
+<path d="M 243.663 207 V 213 M 315.966 207 V 213" fill="none"/>
+<circle cx="279.814" cy="210" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="angle" data-axis="temperature_seasonality" data-grain="5" data-beta="0.1759818049" data-lo="-0.02918667966" data-hi="0.3811502894" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="289.203" y1="222" x2="391.788" y2="222"/>
+<path d="M 289.203 219 V 225 M 391.788 219 V 225" fill="none"/>
+<rect x="336.495" y="218" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="angle" data-axis="precipitation_seasonality" data-grain="1" data-beta="-0.04716956724" data-lo="-0.1570294127" data-hi="0.06269027818" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="257.243" y1="250" x2="312.173" y2="250"/>
+<path d="M 257.243 247 V 253 M 312.173 247 V 253" fill="none"/>
+<circle cx="284.708" cy="250" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="angle" data-axis="precipitation_seasonality" data-grain="5" data-beta="-0.01049429647" data-lo="-0.1681931302" data-hi="0.1472045373" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="254.452" y1="262" x2="333.301" y2="262"/>
+<path d="M 254.452 259 V 265 M 333.301 259 V 265" fill="none"/>
+<rect x="289.876" y="258" width="8" height="8" fill="white"/>
+</g>
+<text x="446" y="64" font-weight="bold" font-size="17">B  Chroma</text>
+<line x1="458.500" y1="78" x2="458.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="458.500" y="303" text-anchor="middle" font-size="12.5">−0.4</text>
+<line x1="508.500" y1="78" x2="508.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="508.500" y="303" text-anchor="middle" font-size="12.5">−0.2</text>
+<line x1="558.500" y1="78" x2="558.500" y2="280" stroke="#777777" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="558.500" y="303" text-anchor="middle" font-size="12.5">0</text>
+<line x1="608.500" y1="78" x2="608.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="608.500" y="303" text-anchor="middle" font-size="12.5">0.2</text>
+<line x1="658.500" y1="78" x2="658.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="658.500" y="303" text-anchor="middle" font-size="12.5">0.4</text>
+<line x1="446.000" y1="281" x2="671.000" y2="281" stroke="#777777" stroke-width="1"/>
+<g data-trait="chroma" data-axis="annual_rain" data-grain="1" data-beta="0.02697822499" data-lo="-0.09207935627" data-hi="0.1460358062" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="535.480" y1="90" x2="595.009" y2="90"/>
+<path d="M 535.480 87 V 93 M 595.009 87 V 93" fill="none"/>
+<circle cx="565.245" cy="90" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="chroma" data-axis="annual_rain" data-grain="5" data-beta="0.08276464203" data-lo="-0.08803715453" data-hi="0.2535664386" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="536.491" y1="102" x2="621.892" y2="102"/>
+<path d="M 536.491 99 V 105 M 621.892 99 V 105" fill="none"/>
+<rect x="575.191" y="98" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="chroma" data-axis="mean_temperature" data-grain="1" data-beta="-0.0481009772" data-lo="-0.203539637" data-hi="0.1073376826" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="507.615" y1="130" x2="585.334" y2="130"/>
+<path d="M 507.615 127 V 133 M 585.334 127 V 133" fill="none"/>
+<circle cx="546.475" cy="130" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="chroma" data-axis="mean_temperature" data-grain="5" data-beta="-0.158315231" data-lo="-0.3955647398" data-hi="0.07893427786" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="459.609" y1="142" x2="578.234" y2="142"/>
+<path d="M 459.609 139 V 145 M 578.234 139 V 145" fill="none"/>
+<rect x="514.921" y="138" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="chroma" data-axis="radiation" data-grain="1" data-beta="-0.09062426421" data-lo="-0.2465428759" data-hi="0.0652943475" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="496.864" y1="170" x2="574.824" y2="170"/>
+<path d="M 496.864 167 V 173 M 574.824 167 V 173" fill="none"/>
+<circle cx="535.844" cy="170" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="chroma" data-axis="radiation" data-grain="5" data-beta="-0.1228547745" data-lo="-0.3265473697" data-hi="0.08083782076" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="476.863" y1="182" x2="578.709" y2="182"/>
+<path d="M 476.863 179 V 185 M 578.709 179 V 185" fill="none"/>
+<rect x="523.786" y="178" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="chroma" data-axis="temperature_seasonality" data-grain="1" data-beta="0.1095706457" data-lo="-0.0409696567" data-hi="0.2601109482" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="548.258" y1="210" x2="623.528" y2="210"/>
+<path d="M 548.258 207 V 213 M 623.528 207 V 213" fill="none"/>
+<circle cx="585.893" cy="210" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="chroma" data-axis="temperature_seasonality" data-grain="5" data-beta="-0.08910779977" data-lo="-0.2838439245" data-hi="0.105628325" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="487.539" y1="222" x2="584.907" y2="222"/>
+<path d="M 487.539 219 V 225 M 584.907 219 V 225" fill="none"/>
+<rect x="532.223" y="218" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="chroma" data-axis="precipitation_seasonality" data-grain="1" data-beta="0.2059427094" data-lo="0.08984952505" data-hi="0.3220358937" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="580.962" y1="250" x2="639.009" y2="250"/>
+<path d="M 580.962 247 V 253 M 639.009 247 V 253" fill="none"/>
+<circle cx="609.986" cy="250" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="chroma" data-axis="precipitation_seasonality" data-grain="5" data-beta="0.2262874982" data-lo="0.06330104032" data-hi="0.389273956" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="574.325" y1="262" x2="655.818" y2="262"/>
+<path d="M 574.325 259 V 265 M 655.818 259 V 265" fill="none"/>
+<rect x="611.072" y="258" width="8" height="8" fill="white"/>
+</g>
+<text x="708" y="64" font-weight="bold" font-size="17">C  Outline aspect ratio</text>
+<line x1="720.500" y1="78" x2="720.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="720.500" y="303" text-anchor="middle" font-size="12.5">−0.4</text>
+<line x1="770.500" y1="78" x2="770.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="770.500" y="303" text-anchor="middle" font-size="12.5">−0.2</text>
+<line x1="820.500" y1="78" x2="820.500" y2="280" stroke="#777777" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="820.500" y="303" text-anchor="middle" font-size="12.5">0</text>
+<line x1="870.500" y1="78" x2="870.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="870.500" y="303" text-anchor="middle" font-size="12.5">0.2</text>
+<line x1="920.500" y1="78" x2="920.500" y2="280" stroke="#e5e5e5" stroke-width="1"/>
+<text x="920.500" y="303" text-anchor="middle" font-size="12.5">0.4</text>
+<line x1="708.000" y1="281" x2="933.000" y2="281" stroke="#777777" stroke-width="1"/>
+<g data-trait="outline" data-axis="annual_rain" data-grain="1" data-beta="0.0631162162" data-lo="-0.04566277832" data-hi="0.1718952107" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="809.084" y1="90" x2="863.474" y2="90"/>
+<path d="M 809.084 87 V 93 M 863.474 87 V 93" fill="none"/>
+<circle cx="836.279" cy="90" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="outline" data-axis="annual_rain" data-grain="5" data-beta="0.09533229501" data-lo="-0.1429552001" data-hi="0.3336197901" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="784.761" y1="102" x2="903.905" y2="102"/>
+<path d="M 784.761 99 V 105 M 903.905 99 V 105" fill="none"/>
+<rect x="840.333" y="98" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="outline" data-axis="mean_temperature" data-grain="1" data-beta="0.04935466439" data-lo="-0.1066051498" data-hi="0.2053144786" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="793.849" y1="130" x2="871.829" y2="130"/>
+<path d="M 793.849 127 V 133 M 871.829 127 V 133" fill="none"/>
+<circle cx="832.839" cy="130" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="outline" data-axis="mean_temperature" data-grain="5" data-beta="0.01761135071" data-lo="-0.3049205492" data-hi="0.3401432506" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="744.270" y1="142" x2="905.536" y2="142"/>
+<path d="M 744.270 139 V 145 M 905.536 139 V 145" fill="none"/>
+<rect x="820.903" y="138" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="outline" data-axis="radiation" data-grain="1" data-beta="-0.04643466653" data-lo="-0.1968828302" data-hi="0.1040134972" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="771.279" y1="170" x2="846.503" y2="170"/>
+<path d="M 771.279 167 V 173 M 846.503 167 V 173" fill="none"/>
+<circle cx="808.891" cy="170" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="outline" data-axis="radiation" data-grain="5" data-beta="-0.05440766341" data-lo="-0.3333459651" data-hi="0.2245306383" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="737.164" y1="182" x2="876.633" y2="182"/>
+<path d="M 737.164 179 V 185 M 876.633 179 V 185" fill="none"/>
+<rect x="802.898" y="178" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="outline" data-axis="temperature_seasonality" data-grain="1" data-beta="0.1218246531" data-lo="-0.02095704269" data-hi="0.264606349" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="815.261" y1="210" x2="886.652" y2="210"/>
+<path d="M 815.261 207 V 213 M 886.652 207 V 213" fill="none"/>
+<circle cx="850.956" cy="210" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="outline" data-axis="temperature_seasonality" data-grain="5" data-beta="-0.04479778037" data-lo="-0.3131871697" data-hi="0.223591609" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="742.203" y1="222" x2="876.398" y2="222"/>
+<path d="M 742.203 219 V 225 M 876.398 219 V 225" fill="none"/>
+<rect x="805.301" y="218" width="8" height="8" fill="white"/>
+</g>
+<g data-trait="outline" data-axis="precipitation_seasonality" data-grain="1" data-beta="0.04860552935" data-lo="-0.05614221087" data-hi="0.1533532696" stroke="#2166AC" stroke-width="1.8" stroke-linecap="round">
+<line x1="806.464" y1="250" x2="858.838" y2="250"/>
+<path d="M 806.464 247 V 253 M 858.838 247 V 253" fill="none"/>
+<circle cx="832.651" cy="250" r="4.3" fill="#2166AC"/>
+</g>
+<g data-trait="outline" data-axis="precipitation_seasonality" data-grain="5" data-beta="0.1477695154" data-lo="-0.06930630301" data-hi="0.3648453337" stroke="#B35806" stroke-width="1.8" stroke-linecap="round">
+<line x1="803.173" y1="262" x2="911.711" y2="262"/>
+<path d="M 803.173 259 V 265 M 911.711 259 V 265" fill="none"/>
+<rect x="853.442" y="258" width="8" height="8" fill="white"/>
+</g>
+<text x="558" y="335" text-anchor="middle" font-size="15">Standardized partial coefficient (β)</text>
+<text x="18" y="362" font-size="12.5">Conditional pointwise 95% intervals; historical Holm correction: 0/30 supported. Shared observations, different taxon sets.</text>
+</g>
+</svg>
