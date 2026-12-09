@@ -22,7 +22,8 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None, audit_output=None):
+def main(block_output=None, audit_output=None, grain_audit_output=None):
+    assert grain_audit_output is None or (block_output is None and audit_output is None)
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -54,6 +55,10 @@ def main(block_output=None, audit_output=None):
     for v in VARIABLES:native[v]=sites[v].to_numpy()
     native=native.loc[np.isfinite(native[list(VARIABLES)+list(PHENOTYPE)]).all(axis=1)].copy()
     assert (len(native),native.accepted_key.nunique())==(157822,242)
+    if grain_audit_output is not None:
+        from analysis.v5.v143_grain_support_audit import evaluate
+        evaluate(native,grain_audit_output)
+        return
     prepare_frame(native,OUT,block_output=block_output)
     if audit_output is not None:
         from analysis.v5.v143_part1_design_audit import audit
@@ -73,5 +78,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--block-output",type=Path)
     p.add_argument("--audit-output",type=Path)
+    p.add_argument('--grain-audit-output',type=Path)
     a=p.parse_args()
-    main(a.block_output,a.audit_output)
+    main(a.block_output,a.audit_output,a.grain_audit_output)
