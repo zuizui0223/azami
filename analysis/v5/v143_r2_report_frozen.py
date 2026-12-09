@@ -52,14 +52,21 @@ def main():
                             (1,"chroma","precipitation_seasonality"),(5,"chroma","precipitation_seasonality"),
                             (1,"angle","radiation")},"Pointwise support inventory drift")
     print("FROZEN_R2_REPORT_VERIFIED 30 rows; point/interval/variance errors:",diffs)
-    print("Grain | Trait | Climate | beta | Original 95% | Matérn pointwise 95%")
-    for d in (1,5):
-        for t in TRAITS:
-            for a in AXES:
-                r=model[d,t,a]
-                print(f'{d} | {t} | {a} | {float(r["beta"]):+.6f} | '
-                      f'[{float(r["original_bootstrap_lo"]):+.6f}, {float(r["original_bootstrap_hi"]):+.6f}] | '
-                      f'[{float(r["conditional_model_lo"]):+.6f}, {float(r["conditional_model_hi"]):+.6f}]')
+    print("One regional analysis: 1° finer-support primary display; 5° coarse-support sensitivity.")
+    print("Trait | Climate | 1° beta and Matérn 95% | 5° beta and Matérn 95% | 1° original 95% | 5° original 95%")
+    def model_cell(r):
+        return (f'{float(r["beta"]):+.6f} '
+                f'[{float(r["conditional_model_lo"]):+.6f}, {float(r["conditional_model_hi"]):+.6f}]')
+    def bootstrap_cell(r):
+        return f'[{float(r["original_bootstrap_lo"]):+.6f}, {float(r["original_bootstrap_hi"]):+.6f}]'
+    pairs=0
+    for t in TRAITS:
+        for a in AXES:
+            fine,coarse=model[1,t,a],model[5,t,a]
+            print(f"{t} | {a} | {model_cell(fine)} | {model_cell(coarse)} | {bootstrap_cell(fine)} | {bootstrap_cell(coarse)}")
+            pairs+=1
+    require(pairs==15,"Paired display row inventory drift")
+    print("Different eligible taxon cohorts; not independent replicates or a pure scale-effect contrast.")
     print("Historical Holm30: 0/30 supported; rain-angle geographic-block intervals include zero.")
     print("Pointwise 5/30, including the 1-degree radiation-angle exception; exploratory only.")
     print("No new inference, data restore, bootstrap or covariance fit.")
