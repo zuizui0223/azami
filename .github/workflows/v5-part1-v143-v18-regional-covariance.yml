@@ -34,7 +34,7 @@ jobs:
       - name: Verify projection and Vecchia covariance algebra before private data access
         run: python -m analysis.v5.part1_v143_v18_regional_covariance --self-test
       - name: Restore and verify original S1 archive and exact historical receipt
-        if: github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r2-real-replay-20261209]')))
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
@@ -79,14 +79,14 @@ jobs:
             --metadata analysis/v4/environment_source_metadata.json \
             --output work/bio18_geo/private/decoded
       - name: Reproduce frozen regional R2 then fit regional covariance models
-        if: github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r2-real-replay-20261209]')))
         run: |
           python -m analysis.v5.part1_v143_v18_regional_covariance \
             --source work/bio18_geo/private/decoded/observations.csv.gz \
             --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
             --out work/bio18_geo/public/part1_v143_v18_regional_covariance
       - name: Check output inventory and delete private inputs
-        if: github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r2-real-replay-20261209]')))
         run: |
           python - <<'PY'
           import json,shutil
@@ -96,8 +96,16 @@ jobs:
           assert json.loads((out/"receipt.json").read_text())["status"]=="FROZEN_REGIONAL_PROJECTION_COVARIANCE_COMPLETE"
           shutil.rmtree("work/bio18_geo/private")
           PY
+      - name: Compare all 30 estimates and intervals with the frozen successful run
+        id: equivalence
+        if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r2-real-replay-20261209]')))
+        run: |
+          test "$(git hash-object analysis/v5/r2_replay_reference_20261209.csv)" = 436ed577e38f00481439bc5a2164d56da47a1888
+          python -m analysis.v5.verify_v143_r2_real_replay \
+            --reference analysis/v5/r2_replay_reference_20261209.csv \
+            --output work/bio18_geo/public/part1_v143_v18_regional_covariance
       - name: Publish aggregate results only
-        if: success() && github.event_name == 'workflow_dispatch'
+        if: success() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r2-real-replay-20261209]')))
         uses: actions/upload-artifact@v4
         with:
           name: v5-part1-v143-v18-regional-covariance
