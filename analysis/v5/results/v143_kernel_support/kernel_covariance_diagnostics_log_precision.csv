@@ -1,0 +1,4 @@
+trait,fitted_gp_scale_km,estimated_nugget,taxon_intercept_variance,taxon_slope_variance,section_intercept_variance,section_slope_variance,spatial_gp_nominal_variance,converged,objective,iterations,evaluations,covariance_evaluations,clusters,start_objective_gap,both_starts_converged,boundaries
+angle,441.3256619,0.2312154662,0.06220767003,1.922623004e-07,2.950539018e-07,1.922623004e-07,0.02531126416,True,-473.331104,26,385,165,12,1.034711116e-05,True,2
+chroma,318.8556247,0.2560535701,0.2998810176,0.003382271807,0.05487213604,0.006227153871,0.04956383922,True,-165.7364819,12,245,106,12,1.274766424e-06,True,0
+outline,343.0988675,0.1629329829,0.007116253644,1.354834546e-07,0.004672270932,1.354834546e-07,0.01259848268,True,-1061.340915,27,399,172,12,1.098738663e-05,True,2

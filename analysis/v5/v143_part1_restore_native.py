@@ -22,7 +22,8 @@ from analysis.v5.v143_part1_processed_inputs import prepare_frame
 
 PRIVATE=Path("work/submission/private")
 OUT=Path("work/v143_part1_private_inputs")
-def main(block_output=None, design_output=None, single_scale_output=None, adaptive_output=None):
+def main(block_output=None, design_output=None, single_scale_output=None, adaptive_output=None,bridge_output=None):
+    assert bridge_output is None or adaptive_output is not None
     photos=source_photos(decrypt_checked(
         (PRIVATE/"original-metadata.aesgcm").read_bytes(),os.environ["AZAMI_METADATA_KEY"],
         ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD))
@@ -60,7 +61,7 @@ def main(block_output=None, design_output=None, single_scale_output=None, adapti
     else:
         assert block_output is None and design_output is None and single_scale_output is None
         from analysis.v5.v143_adaptive_regions import evaluate
-        evaluate(native,names,adaptive_output,PRIVATE/"adaptive_regions.csv")
+        evaluate(native,names,adaptive_output,PRIVATE/"adaptive_regions.csv",bridge_output=bridge_output)
     if design_output is not None:
         from analysis.v5.v143_equalarea_taxonomy import evaluate
         evaluate(native,names,design_output)
@@ -84,5 +85,6 @@ if __name__=="__main__":
     p.add_argument("--design-output",type=Path)
     p.add_argument('--single-scale-output',type=Path)
     p.add_argument('--adaptive-output',type=Path)
+    p.add_argument('--bridge-output',type=Path)
     a=p.parse_args()
-    main(a.block_output,a.design_output,a.single_scale_output,a.adaptive_output)
+    main(a.block_output,a.design_output,a.single_scale_output,a.adaptive_output,a.bridge_output)

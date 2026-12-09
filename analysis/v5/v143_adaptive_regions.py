@@ -67,7 +67,7 @@ def partitions(ix,iy,users,u):
         assert len(joined)==len(np.unique(joined))
     return leaves
 
-def evaluate(frame,names,output,private_table):
+def evaluate(frame,names,output,private_table,bridge_output=None):
     selftest()
     assert (len(frame),frame.accepted_key.nunique())==(157822,242)
     assert frame.obs_id.is_unique
@@ -139,6 +139,9 @@ def evaluate(frame,names,output,private_table):
     # Covariance runner consumes this only inside the private working directory.
     z[["accepted_key","latitude","longitude","section",*old.XC,*old.YC]].to_csv(private_table,index=False)
     (output/"standardization.json").write_text(json.dumps(sc,indent=2)+"\n")
+    if bridge_output is not None:
+        from analysis.v5.v143_kernel_bridge import evaluate_bridge
+        evaluate_bridge(f,c,use,names,bridge_output,Path(private_table).parent)
 
 def selftest():
     # Two replicated children within one root, each at a different fine cell.
