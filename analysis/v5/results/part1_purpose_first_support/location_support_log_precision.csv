@@ -1,0 +1,5 @@
+cohort,candidate_taxa,records,distinct_taxon_locations,taxa_one_location,taxa_two_locations,taxa_multiple_locations,taxa_nonconstant_climate,taxa_rank5_climate,repeated_coordinate_records,median_locations,median_records,p10_locations,p90_locations,max_same_coordinate_climate_deviation,vary_annual_rain,vary_mean_temperature,vary_radiation,vary_temperature_seasonality,vary_precipitation_seasonality,histogram_intersection,within_mass_in_shared_display_cells,among_mass_in_shared_display_cells
+joint,242,157822,155664,36,17,206,201,159,2158,16.5,16.5,1,539.8,4.547473509e-13,201,200,201,201,200,0.1568024956,0.9999075358,0.6853028753
+angle,242,170064,167655,35,17,207,203,160,2409,18,18,1,610,4.547473509e-13,203,202,203,203,202,0.1558920076,0.9999079825,0.6852393734
+chroma,242,186436,183712,34,14,208,205,163,2724,18,18,1,747.1,4.547473509e-13,205,204,205,205,204,0.1584352138,0.9999084249,0.6855085166
+outline,242,176047,173483,33,17,209,205,163,2564,17.5,18,1,656.3,4.547473509e-13,205,205,205,205,204,0.1575368494,0.9999088631,0.6854044745
