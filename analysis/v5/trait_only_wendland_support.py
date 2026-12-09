@@ -93,6 +93,17 @@ def predict(train,held,ratio,scale,mu):
         nearest.append(chord_to_arc(ds[:,0]*P.EARTH))
     return np.concatenate(out),np.concatenate(nearest)
 
+def win_counts(challenger,reference):
+    # Distinguish roundoff ties from genuine numerical improvements, in raw
+    # trait squared units. This is a numerical tolerance, not an ecological
+    # threshold or a relaxed RMSE/replay tolerance.
+    a,b=np.asarray(challenger,float),np.asarray(reference,float)
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        return dict(strict=np.nan,clear=np.nan,ties=np.nan)
+    tol=64*np.finfo(float).eps*np.maximum(1.,np.maximum(abs(a),abs(b)))
+    d=b-a
+    return dict(strict=int((d>0).sum()),clear=int((d>tol).sum()),ties=int((abs(d)<=tol).sum()))
+
 def paired_cv(train,held,old,md,wd,wdet,unit):
     rows=[];nrec=0
     for i,(t,h) in enumerate(zip(train,held,strict=True)):
@@ -108,13 +119,14 @@ def paired_cv(train,held,old,md,wd,wdet,unit):
             w=P.loc_mean(w,h["inv"])
             np.testing.assert_allclose(P.loc_mean(d,h["inv"]),dist,atol=1e-10)
         else:w=np.full(len(y),np.nan)
-        vals=[np.mean((y-v)**2)*unit**2 for v in (base,mm,m,wm,w)]
+        vals=[np.mean((y-v)**2*unit**2) for v in (base,mm,m,wm,w)]
         rows.append(vals+[len(y),np.mean(np.abs(y-m))*unit,np.mean(np.abs(y-w))*unit,
                           np.mean(np.abs(y-base))*unit,np.median(dist),
                           np.mean(dist<wd["support_great_circle_km"]) if wd["finite_support_within_sphere"] else 1.])
         nrec+=len(h["y"])
     a=np.asarray(rows);mass=a[:,5]
     b,mg,m,wg,w=a[:,:5].mean(0)
+    mc=win_counts(a[:,2],a[:,0]);wc=win_counts(a[:,4],a[:,0]);wmc=win_counts(a[:,4],a[:,2])
     return dict(taxa=len(a),held_records=nrec,held_locations=int(mass.sum()),
         rmse_taxon_equal_mean=np.sqrt(b),rmse_matern_gls=np.sqrt(mg),rmse_matern=np.sqrt(m),
         rmse_wendland_gls=np.sqrt(wg),rmse_wendland=np.sqrt(w),
@@ -123,15 +135,21 @@ def paired_cv(train,held,old,md,wd,wdet,unit):
         wendland_skill_vs_matern=1-w/m,
         matern_location_weighted_skill=1-np.average(a[:,2],weights=mass)/np.average(a[:,0],weights=mass),
         wendland_location_weighted_skill=1-np.average(a[:,4],weights=mass)/np.average(a[:,0],weights=mass),
-        fraction_taxa_wendland_better_than_matern=np.mean(a[:,4]<a[:,2]) if wd["converged"] else np.nan,
-        fraction_taxa_matern_better_than_mean=np.mean(a[:,2]<a[:,0]),
-        fraction_taxa_wendland_better_than_mean=np.mean(a[:,4]<a[:,0]) if wd["converged"] else np.nan,
+        fraction_taxa_wendland_better_than_matern=wmc["clear"]/len(a),
+        fraction_taxa_matern_better_than_mean=mc["clear"]/len(a),
+        fraction_taxa_wendland_better_than_mean=wc["clear"]/len(a),
+        matern_strict_win_count=mc["strict"],matern_clear_win_count=mc["clear"],matern_numerical_ties=mc["ties"],
+        wendland_strict_win_count=wc["strict"],wendland_clear_win_count=wc["clear"],wendland_numerical_ties=wc["ties"],
+        wendland_vs_matern_strict_win_count=wmc["strict"],wendland_vs_matern_clear_win_count=wmc["clear"],
+        wendland_vs_matern_numerical_ties=wmc["ties"],
         mae_matern=a[:,6].mean(),mae_wendland=a[:,7].mean(),mae_baseline=a[:,8].mean(),
         median_taxon_median_nearest_km=np.median(a[:,9]),
         mean_taxon_fraction_held_locations_with_neighbour_in_wendland_support=a[:,10].mean())
 
 def selftest():
     P.selftest()
+    w=win_counts([1.,1.-1e-16,.8,1.2],[1.,1.,1.,1.])
+    assert w==dict(strict=2,clear=1,ties=2)
     scale=20.
     np.testing.assert_allclose(wendland(np.array([0.,P.PRACTICAL*scale,SUPPORT_MULT*scale,2*SUPPORT_MULT*scale]),scale),[1.,.1,0.,0.],atol=1e-12)
     pts,inv,n=P.points_and_ids(np.array([[0.,0.],[0.,.1],[0.,.2],[0.,.3],[0.,1.]]))
@@ -154,6 +172,14 @@ def main():
     ref=pd.read_csv(REFERENCE/"spatial_parameters_log_precision.csv").set_index(["trait","scope"],verify_integrity=True)
     cv=pd.read_csv(REFERENCE/"location_holdout_log_precision.csv").set_index("trait",verify_integrity=True)
     assert len(ref)==6 and len(cv)==3
+    exact=json.loads((REFERENCE/"matern_original_json_precision.json").read_text())
+    assert exact["run"]==48232511497 and exact["job"]==148059595130
+    assert set(exact["fit"])=={t+"/"+s for t in P.TRAITS for s in ("full","training")}
+    assert set(exact["holdout"])==set(P.TRAITS)
+    # Cross-check exact JSON log against the already archived printed tables.
+    for (trait,scope),old in ref.iterrows():
+        for name in ("ratio","scale_chord_km","nugget","reml_objective","spatial_share"):
+            np.testing.assert_allclose(exact["fit"][trait+"/"+scope][name],old[name],rtol=2e-9,atol=1e-10)
     joint,prov=P.load_source(a.source,a.receipt,P.B.EXTRA)
     assert len(joint)==157822 and joint.accepted_key.nunique()==242
     roster=set(joint.accepted_key);del joint
@@ -174,7 +200,9 @@ def main():
             groups=[dict(y=(g["y"]-center)/unit,points=g["points"],inv=g["inv"]) for g in raw]
             train=[P.subset(g,np.ones(len(g["y"]),bool) if scope=="full" else r["keep"]) for g,r in zip(groups,raw,strict=True)]
             T=P.prepare(train,P.SEED+10000*k)
-            old=ref.loc[(trait,scope)]
+            old=ref.loc[(trait,scope)].copy()
+            for name,value in exact["fit"][trait+"/"+scope].items():
+                if name in old.index:old[name]=value
             assert int(old.records)==len(all_y) and int(old.contributing_taxa)==len(T)
             md=P.evaluate(T,float(old.ratio),float(old.scale_chord_km))
             np.testing.assert_allclose([unit,md["objective"],md["nugget"],md["df"]],
@@ -188,11 +216,19 @@ def main():
             if scope=="training":
                 held=[P.subset(g,~r["keep"]) for g,r in zip(groups,raw,strict=True)]
                 v=paired_cv(train,held,old,md,wd,wdet,unit);c=cv.loc[trait]
+                ec=exact["holdout"][trait]
                 assert (v["taxa"],v["held_records"],v["held_locations"])==(int(c.taxa),int(c.held_records),int(c.held_locations))
+                archived=int(round(ec["fraction_taxa_improved"]*v["taxa"]))
+                np.testing.assert_allclose(archived/v["taxa"],c.fraction_taxa_improved,atol=1e-9,rtol=0)
+                # Original strict count must fall within the roundoff-ambiguous
+                # interval of the exact-parameter replay, not an arbitrary +/-1.
+                assert v["matern_clear_win_count"]<=archived<=v["matern_clear_win_count"]+v["matern_numerical_ties"],"MATERN_WIN_COUNT_OUTSIDE_NUMERICAL_TIES"
+                v["archived_matern_strict_win_count"]=archived
+                print("MATERN_WIN_REPLAY",trait,archived,v["matern_strict_win_count"],v["matern_clear_win_count"],v["matern_numerical_ties"],flush=True)
                 for x,y in (("rmse_taxon_equal_mean","rmse_taxon_equal_mean"),("rmse_matern_gls","rmse_taxon_gls"),
                     ("rmse_matern","rmse_gp"),("matern_skill_vs_mean","mse_skill_vs_equal_mean"),
                     ("matern_location_weighted_skill","location_weighted_mse_skill"),
-                    ("fraction_taxa_matern_better_than_mean","fraction_taxa_improved"),("mae_matern","mae_gp"),
+                    ("mae_matern","mae_gp"),
                     ("mae_baseline","mae_baseline"),("median_taxon_median_nearest_km","median_taxon_median_nearest_km")):
                     np.testing.assert_allclose(v[x],c[y],rtol=2e-7,atol=2e-8)
                 validation.append(dict(trait=trait,**v))
@@ -208,6 +244,8 @@ def main():
         roster=242,climate_used_in_fit=False,old_matern_parameters_replayed=6,old_holdout_replayed=3,
         covariance="Wendland C2 phi_3,1 on Euclidean chord distances in R3; matched latent correlation .1 parameterization and bounds",
         support_multiplier=float(SUPPORT_MULT),neighbors=P.M,extra_fixed_short_scale_start=True,
+        matern_parameter_source="original unrounded FIT/VALIDATION JSON log of run 48232511497, cross-checked against archived tables",
+        win_count_policy="exact-parameter replay; same elementwise squared-error arithmetic as original; numerical ties 64 machine eps * max(1,abs(raw-unit MSEs)); archive strict count, replay strict count, clear count and tie count; old strict count must be in [clear,clear+ties]; continuous replay tolerances unchanged",
         validation="same exact coordinate splits, same observations, same shared-intercept REML and local 15-neighbour approximation; archived Matern fitted parameters replayed, not reoptimized",
         limitations="Fixed support is a covariance-model cutoff, not a verified population boundary or optimal cell radius. Small held-out interpolation gains not a regional-mean or observer validation. One pooled kernel per trait, record-weighted REML, same-source exploratory comparison, no uncertainty intervals or climate-response fits. No selection of kernel by environmental association."
         ),indent=2)+"\n")
