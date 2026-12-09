@@ -39,6 +39,8 @@ jobs:
           python -m pip install --disable-pip-version-check ruff
           python -m ruff check --select F821 analysis/v5/part2_bee_discontinuity_transfer.py
           python -m analysis.v5.part2_bee_discontinuity_transfer --self-test
+      - name: Validate published bee grid and species universe before private restoration
+        run: python -m analysis.v5.part2_bee_discontinuity_transfer --source-only
       - name: Acquire and validate public RESOLVE ecoregions before outcomes
         run: python -m analysis.v5.v19_resolve_context --acquire work/submission/private/resolve2017 --require-source
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
