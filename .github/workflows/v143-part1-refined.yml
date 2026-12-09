@@ -2,7 +2,7 @@ name: V14.3 Part I refined workflow
 on:
   push:
     branches: [analysis/v143-workflow-refinement-20261209]
-    paths: ['.github/workflows/v143-part1-refined.yml','analysis/v5/v143_part1_refined_workflow.py','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_restore_native.py','analysis/v5/v143_part1_design_audit.py','analysis/v5/v143_part1_frozen_contract.json','analysis/v5/taxonomy/section_regional_explicit_v3.csv']
+    paths: ['.github/workflows/v143-part1-refined.yml','analysis/v5/v143_part1_refined_workflow.py','analysis/v5/v143_part1_processed_inputs.py','analysis/v5/v143_part1_restore_native.py','analysis/v5/v143_part1_design_audit.py','analysis/v5/v143_part1_frozen_contract.json','analysis/v5/taxonomy/section_regional_explicit_v3.csv','analysis/v5/v143_r2_report_frozen.py','analysis/v5/results/v143_regional_covariance_sensitivity/r2_regional_intervals_log_precision.csv','analysis/v5/results/native_seasonality/v5_signed_pairs_seasonal.csv','manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  report:
+    # Routine reporting: immutable aggregate tables, no credentials or model fitting.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify all 30 coefficients and the 15-row manuscript handoff
+        run: python -m analysis.v5.v143_r2_report_frozen --check
   climate_fit:
+    # Expensive historical Part I replay remains available only on explicit dispatch.
+    needs: report
+    if: github.event_name == 'workflow_dispatch'
     # GitHub restricts draft-release asset GETs to push-capable tokens. Match
     # the existing S2 source-recovery job; this job makes no repository or
     # release mutations and never changes the draft's visibility.
