@@ -1,0 +1,26 @@
+# V14.3 result-to-evidence routing (2026-12-09 JST)
+
+The integrated design is complete. This is a reporting layer, not a new scientific lock. Preserve V14.3 and the December 7 families; do not reopen scales, rosters, thresholds, outcomes or statistical models. Part II is retained, not rerun. Main, the working Word manuscript and poster are untouched.
+
+| Manuscript result | Fixed reporting route | Supplementary role |
+|---|---|---|
+| R1, structure of native phenotype variation | A: all-reference within/between trace; original analogue permutations; B/C: direction-neutral distance and geographical-control results | All section sensitivities, all endpoint families, all six PR189 direct hierarchy contrasts |
+| R2, signed climate/trait associations | All 30 original all-cell within-pair coefficients, original pointwise intervals, December 7 intervals and Holm30, and fixed-support geographic-block intervals on the same rows | Alternative scopes/specifications. Neither block P values nor a new multiplicity family were calculated |
+| R3, phenotype space in novel climates | Existing V14.3 crosswalk and direct trait/climate hypervolume evidence | Occupied climate volume and trait overlap are distinct quantities; no equivalence or ancestral genetic inference |
+| R4, phenotype redistribution | Existing V14.3 crosswalk and direct marginal/conditional inference record | Native-analogue vs novel introduced cells are observational comparisons; no demonstrated selection or historical change |
+
+For R1, the original permutation excess is unadjusted for geography. The geography-polynomial binary contrast and matched-analogue distance contrast assess related questions on the same data, not independent confirmations. The C distance slope and axis/context slopes give continuous associations and their environmental dimensions. Preserve all nulls and both grains. A describes regional phenotype variance, not genetic variance. PR189 does not support a common-unit hierarchy difference and does not prove equality.
+
+For R2, the original 499-draw interval and the later 19,999-draw conditional node-bootstrap interval are different uncertainty summaries of the same estimate. The crossed block sensitivity is a third interval, with 1,999 draws; it is not a corrected significance test. Keep all 30 rows, including non-water predictors. In the global December 7 family none passes Holm30. The two water-related directions remain exploratory; the block sensitivity preserves pointwise support for BIO15-chroma but not annual rain-angle. Do not label all four water coefficients significant. Do not substitute the conditional mapped-section result for the global target.
+
+## Reproduce the reporting layer
+Use the three archive filenames and checksums in [V143_DESIGN_EVIDENCE_CHECKPOINT_20261209.md](V143_DESIGN_EVIDENCE_CHECKPOINT_20261209.md).
+
+    python analysis/v5/v143_verify_design_evidence.py ARCHIVE_DIRECTORY
+    python analysis/v5/v143_render_part1_evidence.py ARCHIVE_DIRECTORY > V143_PART1_EVIDENCE_REPORT.md
+
+The new renderer was executed on the three actual SHA256/CRC-checked aggregate ZIPs. It generated a 15,724-byte Markdown report with 4 trace rows, 4 original permutation rows, 56 B/C primary rows, all 30 signed primary rows with their three interval columns, 6 hierarchical contrasts and 16 family-inventory rows. All 30 signed estimates agree across the three original/supporting tables. Renderer Git blob 6f4acb31ebe670ff63ab5dbc9f3bfae1f32d749c; local generated report SHA256 a192672346480fc1c5c7ed71b60a71c8f9a5ed713aeb6750cc0183d486aaafd7. The generated report is a local aggregate output; the renderer is committed. No source records or manuscript binary exported.
+
+References: [integrated design](../../manuscripts/v5_two_part_20261126/V143_INTEGRATED_DESIGN_20261209_JA.md), [V14.3 crosswalk](../../manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md), [December 7 frozen design and results](https://github.com/zuizui0223/azami/blob/10629c2b61bb35bfcc1e9cd089ea9151f7cca9f7/analysis/v5/results/part1_final_frozen/RESULTS_JA.md), [Part II controlling record](../../manuscripts/v5_two_part_20261126/CURRENT_INTEGRATION_STATUS_20261201.md).
+
+Stop after the report reproduces the frozen evidence. Further ecological analysis is outside this reporting refinement.
