@@ -1,0 +1,19 @@
+# Part II R4 — distinct preceding evidence and current decision (2026-12-10 JST)
+
+This is not a new outcome or a claim that PR241 has completed. PR234 established an equal-region native-calibrated low-chroma contrast, with substantial geographical heterogeneity. PR237 found no consistently transferable seasonal-climate gain for both species in the original-point spatial model. PR239 provides additional signed associations, not a localization of frequency changes in climatic nonoverlap.
+
+Actual PR239 run48501502501 archives reopened locally, CA16379189710 SHA256 3ee0c1ba14558c0ba052a07154479b4769be918ce3e59559e364d9cba41b4f2a, CV16379953934 SHA256 d04e161db0f6e6f05091dfb035dc17138e3e63f176987654cdb9ac9cb4c5bcb0; SHA and all14 CRC members pass. Read 324 coefficient rows (all endpoints), 352 variance-component rows, 60 mean-component rows, 72 climate mean-split rows, 8 replay rows and12 support rows. Maximum reported coefficient replay error2.75e-13, zero reported deletion-fit failures; independently checked mean-split identity to1.12e-16. This is aggregate inspection, not an independent source refit.
+
+Introduced-range seasonal precipitation-deviation/chroma coefficients (same S1 SD scaling, PR237 point-level field, regularized cross-sectional association):
+| species | observer estimate [two-way conditional interval] | record estimate [two-way conditional interval] |
+|---|---|---|
+|CA|+.134716 [.065629,.203802]|+.106852 [.045913,.167791]|
+|CV|+.160628 [.040996,.280259]|+.163695 [.025071,.302319]|
+
+These four coefficients pass the original PR239 direction criteria (block and two-way interval direction, geographic deletion signs). The range contrast is resolved positively in CA (+.217664 [.108358,.326971] observer, +.151699 [.019080,.284319] record) but unresolved in CV (+.019149 [-.191996,.230294], +.074788 [-.175460,.325036]). Thus a positive within-introduced seasonal association is not a common introduced-minus-native effect. Precipitation deviation is monthly minus annual mean precipitation, not BIO15 seasonality or dryness. Annual precipitation/chroma is also positive in introduced ranges under both weights and both species; do not promote a seasonal-only mechanism. All coefficients remain in original archive. No multiplicity-adjusted finding or independent taxon interaction. S1 and S2 source records overlap.
+
+A modeled mean contrast does not explain the low-chroma tail frequency: PR239 seasonal fitted mean chroma component difference CA -.290387 observer/-.449297 record, CV +.104776/-.053216, against observed mean chroma difference CA -.014324/+.008496, CV+.162971/+.219426. Other fitted components offset the seasonal component, and coefficient/composition decomposition is model-conditional. These do not identify causal contributions to observed frequency or historical selection.
+
+PR240 independently tests the specific low-chroma endpoint with fixed-location monthly timing and a parametric frequency model. As of this check its run48502548334 is in progress. PR241 asks the distinct distributional question directly, without a parametric phenotype response model: climate common and excess mass, all 13 endpoints and joint trait TV, same full source and supported 215 comparison units, original A/PR234 replay. It can distinguish a frequency difference concentrated in excess mass from one also present in shared climate. Neither comparison identifies ancestral phenotypes or adaptation. A's annual3 and photographed-month3 use different climate representations, not a controlled causal effect of time resolution.
+
+Run48502793503 has started and passed installation and synthetic partition/mixture checks; original source restoration in progress at this check. No empirical partition estimates yet. Keep R3/R4 and manuscripts unchanged. Do not launch additional models, reinterpret PR239 effects as a tail-frequency explanation, or claim closure until the fixed comparison and its gates are reviewed.
