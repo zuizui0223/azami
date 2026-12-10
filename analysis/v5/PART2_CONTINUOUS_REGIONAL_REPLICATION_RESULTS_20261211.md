@@ -1,0 +1,23 @@
+# Geographic repeatability of continuous chroma redistribution (2026-12-11)
+
+Author continuation after completed continuous multivariate transport. Retrospective aggregate audit, no additional fit or private-record access in this step. Actual PR234 ZIP16377071557 SHA256 02615e39ee78e2e775d924c4cf0e9a2370cae81139a21614944c73bd2bb866a2 and PR243 ZIP16386221015 SHA256 a1abe903f072fad54748e1b3ff971c64a83d937b6745fbe13f2887b872699ec3 independently opened and all12 CRCs passed. Exact 7839/61920 source rows. Executed local script, identical remote Git blob8fadd45baf8a0920e9d9f2cb68fc0eee6aa14fb0 at c84b7b05. Joined all201 record-weight TDWG3 continuous chroma means to all402 annual3 represented-floor full high/low chroma transport endpoints. All direct means, original high/low frequencies and residual identities replay within 1e-9. 201 regional rows,8 scope summaries,131 target-region or broad geographic omission rows. Historical eligibility roster retained (original depth/sampling eligibility, no new observer weighting or matching). No new source fit, no new trait thresholds. Actual original reference for introduced is full contemporary native; native control reference excludes each target native region. TDWG1 code7 is North America. No independent introduction, time series, p-value, causal or ancestry inference.
+
+## Location shift and annual conditional frequency direction
+Positive mean = target-minus-reference continuous chroma mean >1e-9 on native SD scale. Positive high residual = old actual high-tail frequency minus upper transported reference >1e-9; negative low residual = upper low-tail residual < -1e-9. These tail endpoints are corroborating diagnostics, NOT a climate-conditioned continuous mean. Fixed represented climate floor >=1e-4 native peak; bounds are plug-in missing-mass bounds, not statistical intervals.
+
+|Species/scope|Regions|Target records|Positive continuous mean|Positive high residual|Both|Both + negative low residual|Equal-region mean|Record-weighted regional mean|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|CA all intro|50|40471|23|26|16|16|-.004064|+.009124|
+|CA North America|46|39532|22|26|16|16|+.001077|+.010302|
+|CA other|4|939|1|0|0|0|-.063190|-.040445|
+|CA native LOO|40|45573|15|15|11|10|-.023289|+.003951|
+|CV all intro|74|43899|56|52|47|42|+.148718|+.164611|
+|CV North America|57|35950|46|48|44|39|+.189980|+.196065|
+|CV other|17|7949|10|4|3|3|+.010368|+.022358|
+|CV native LOO|37|30392|22|19|16|15|-.007392|-.000029|
+
+CV both positive mean and high residual holds in 44/57 North American regions and 3/17 other regions, corresponding to85.6662% and12.6934% of their supported records. All introduced 47/74,72.4527% of supported records. All three directions 42/74 (39/57 North America). Native LOO 16/37 both and15/37 all three. Geographic concentration evident: North America accounts for35950/43899=81.89% of the supported introduced record roster. All regional counts are descriptive, uneven and spatially correlated; no statement that every record in positive-mean region has increased chroma.
+
+Equal-region annual high-tail residual calibrated by subtracting corresponding native LOO mean bounds: CV all introduced [+1.5618,+8.0253] pp; North America [+5.7924,+8.5673]; other [-12.6233,+6.2082]. CA all [-1.4835,+4.4418] pp. This only bounds integrated fixed-tail prediction discrepancies, not continuous mean responses or causal source changes. All74 single TDWG3 omissions CV retain positive equal-region mean +.143709 to+.154149; record-count weighted +.141602 to+.178463. Corresponding calibrated high residual lower bounds +1.3502 to+2.6460 pp. No single fine region drives result; dropping North America reduces continuous mean to+.010368 and leaves high-tail residual unresolved. Equal-broad-category mean CV+.051639 (5 TDWG1 categories, one has a single TDWG3 group; interpret cautiously); CA-.031056. Native donor mix, actual introduction history, photographic/sex/stage alternatives remain unresolved. CV direction is geographically concentrated, not universal across continents. No Part I/main/manuscript changes.
+
+Next distinct direct analysis: on exactly the201 existing groups compute continuous trait means on identical common annual PC3 density (both all shared mass and represented-density sensitivities), with raw record weights and reweighted-record ESS diagnostics. Replay PR234 means and PR243 annual overlap. This tests whether the observed regional mean contrast remains after shared climate standardization, not simply whether the old high-chroma tail residual is positive. Do not conflate with whole-range D1 availability standardization.
