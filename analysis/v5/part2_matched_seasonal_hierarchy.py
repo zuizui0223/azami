@@ -104,7 +104,6 @@ def within(z,c,w):
 
 def block_stats(z,c,block,w,union):
     stats=[]
-    # Fixed cells must be nested in 20-degree blocks, not cut by resampling.
     _,ix=np.unique(c,axis=0,return_inverse=True)
     assert len(np.unique(np.column_stack([ix,block]),axis=0))==len(np.unique(ix))
     for b in union:
@@ -112,22 +111,91 @@ def block_stats(z,c,block,w,union):
         if not ok.any():
             stats.append((0.,np.zeros(P),np.zeros((P,P)),np.zeros((P,P))))
         else:
-            stats.append((v.sum(),v@a,(a*v[:,None]).T@a,within(a,c[ok],v)))
+            _,ii=np.unique(c[ok],axis=0,return_inverse=True)
+            mass=np.bincount(ii,weights=v)
+            mean=(v@a)/v.sum()
+            cm=np.column_stack([np.bincount(ii,weights=v*a[:,k]) for k in range(P)])/mass[:,None]
+            d=cm-mean
+            regional=(d*mass[:,None]).T@d
+            q=a-cm[ii]
+            local=(q*v[:,None]).T@q
+            zz=a-mean
+            np.testing.assert_allclose(regional+local,(zz*v[:,None]).T@zz,atol=1e-10,rtol=1e-10)
+            stats.append((v.sum(),mean,regional,local))
     return [np.stack([a[i] for a in stats]) for i in range(4)]
 
 def covariances(s,W):
-    mass,first,second,local=s
+    mass,mean,regional,local=s
     den=W@mass
-    good=den>0
-    den=np.where(good,den,np.nan)
-    mu=W@first/den[:,None]
-    T=(W@second.reshape(len(mass),-1)).reshape(-1,P,P)/den[:,None,None]-np.einsum("bi,bj->bij",mu,mu)
-    L=(W@local.reshape(len(mass),-1)).reshape(-1,P,P)/den[:,None,None]
-    return T-L,L
+    R=np.full((len(W),P,P),np.nan);L=R.copy()
+    # Direct nonnegative within-block cell covariance plus block-mean covariance.
+    # Mathematically identical to total minus within, without subtracting large moments.
+    for i,row in enumerate(W):
+        if den[i]<=0:continue
+        w=row*mass/den[i]
+        q=mean-w@mean
+        R[i]=np.einsum("b,bij->ij",row,regional)/den[i]+(q*w[:,None]).T@q
+        L[i]=np.einsum("b,bij->ij",row,local)/den[i]
+    return R,L
+
+def factor(C):
+    C=(C+C.T)/2
+    d=np.diag(C)
+    if d.min()<-1e-12:raise ValueError("NEGATIVE_COVARIANCE_DIAGONAL")
+    sd=np.sqrt(np.maximum(d,0))
+    # Preserve every positive-variance axis, use unit correlation for stable factorization.
+    keep=sd>0
+    F=np.zeros((P,P))
+    if not keep.any():return F
+    q=C[np.ix_(keep,keep)]/sd[keep,None]/sd[None,keep]
+    e,V=np.linalg.eigh((q+q.T)/2)
+    if e.min()<-1e-10*max(1,e.max()):raise ValueError("MATERIAL_NON_PSD_COVARIANCE")
+    F[:len(e),keep]=(np.sqrt(np.maximum(e,0))[:,None]*V.T)*sd[None,keep]
+    return F
+
+def nuisance_basis(F):
+    N=F[:,NX:NX+NC]
+    sd=np.linalg.norm(N,axis=0);good=sd>1e-12
+    if not good.any():return np.empty((P,0)),np.zeros((NC,P))
+    U,s,Vt=np.linalg.svd(N[:,good]/sd[good],full_matrices=False)
+    keep=s*s>TOL*max(1,s[0]*s[0])
+    inv=np.zeros((NC,P))
+    inv[good]=(Vt[keep].T/s[keep])@U[:,keep].T/sd[good,None]
+    return U[:,keep],inv
+
+def stable_fit(C,full=False):
+    F=factor(C);U,Ni=nuisance_basis(F)
+    X=F[:,:NX];Y=F[:,-NY:]
+    Xr=X-U@(U.T@X);Yr=Y-U@(U.T@Y)
+    yvar=np.sum(Yr*Yr,axis=0)
+    beta=np.full((3,6,3),np.nan);r2=np.full((3,4),np.nan)
+    trans=(np.vstack([np.eye(3),np.zeros((3,3))]),np.vstack([np.eye(3),np.eye(3)]),np.eye(6))
+    out=[np.vstack([np.zeros((NX,NY)),Ni@Y])]
+    if (yvar<=1e-12).any():return beta,r2,out
+    for j,T in enumerate(trans):
+        A=Xr@T;sd=np.linalg.norm(A,axis=0)
+        if (sd<=1e-10).any():continue
+        u,s,vt=np.linalg.svd(A/sd,full_matrices=False)
+        if s[-1]*s[-1]<=TOL*max(1,s[0]*s[0]):continue
+        projection=u.T@Yr
+        b=((vt.T/s)@projection)/sd[:,None]
+        explained=np.sum(projection*projection,axis=0)
+        if np.max(explained-yvar)>1e-8:raise ValueError("STABLE_VARIANCE_IDENTITY")
+        beta[j,:len(b)]=b
+        r2[j]=np.r_[explained.sum()/yvar.sum(),explained/yvar]
+        bc=T@b
+        out.append(np.vstack([bc,Ni@(Y-X@bc)]))
+    if np.isfinite(r2).all():
+        assert np.all(r2[2]>=r2[0]-1e-8) and np.all(r2[2]>=r2[1]-1e-8)
+    return beta,r2,out
 
 def fit_safe(C):
-    if not np.isfinite(C).all():return np.full((3,6,3),np.nan),np.full((3,4),np.nan)
-    return fit_cov(C)
+    if not np.isfinite(C).all():return np.full((3,6,3),np.nan),np.full((3,4),np.nan),"no_mass"
+    try:
+        b,r,_=stable_fit(C)
+        return b,r,"ok"
+    except (ValueError,np.linalg.LinAlgError) as e:
+        return np.full((3,6,3),np.nan),np.full((3,4),np.nan),str(e)
 
 def interval(a,blocks):
     a=np.asarray(a);v=a[1:][np.isfinite(a[1:])]
@@ -142,7 +210,7 @@ def estimates(f,z):
     rg=f.range_state.to_numpy();union=np.unique(block)
     rng=np.random.default_rng(SEED)
     W=np.vstack([np.ones(len(union)),rng.multinomial(len(union),np.full(len(union),1/len(union)),size=BOOT)])
-    out={k:[] for k in ("slopes","variance","support")}
+    out={k:[] for k in ("slopes","variance","support","numerical_audit")}
     for degree in (1,5):
         c=cells(geo,degree)
         for weight in WEIGHTS:
@@ -156,6 +224,22 @@ def estimates(f,z):
                 vals=[]
                 for level,C in zip(LEVELS,cv):
                     fit=[fit_safe(v) for v in C]
+                    statuses=[a[2] for a in fit]
+                    old_status="ok";agreement_beta=np.nan;agreement_r2=np.nan
+                    try:
+                        ob,orr=fit_cov(C[0]);nbeta,nr=fit[0][:2]
+                        if np.isfinite(ob).any() and np.isfinite(nbeta).any():
+                            use=np.isfinite(ob)&np.isfinite(nbeta)
+                            if use.any():agreement_beta=float(np.max(abs(ob[use]-nbeta[use])))
+                        use=np.isfinite(orr)&np.isfinite(nr)
+                        if use.any():agreement_r2=float(np.max(abs(orr[use]-nr[use])))
+                    except (ValueError,np.linalg.LinAlgError,AssertionError) as e:old_status=str(e) or "assertion"
+                    out["numerical_audit"].append(dict(degree=degree,weight=weight,range_state=state,level=level,
+                        point_status=statuses[0],bootstrap_numerical_failures=sum(k not in ("ok","no_mass") for k in statuses[1:]),
+                        bootstrap_no_mass=statuses[1:].count("no_mass"),failure_reasons=";".join(sorted(set(statuses)-{"ok","no_mass"})),
+                        original_point_status=old_status,original_point_max_beta_difference=agreement_beta,
+                        original_point_max_r2_difference=agreement_r2))
+                    if statuses[0]!="ok":print("POINT_NUMERICAL_GATE",degree,weight,state,level,statuses[0],flush=True)
                     beta=np.stack([a[0] for a in fit]);r2=np.stack([a[1] for a in fit])
                     vals.append((beta,r2))
                     out["support"].append(dict(degree=degree,weight=weight,range_state=state,level=level,
@@ -178,23 +262,13 @@ def estimates(f,z):
     return out
 
 def full_coefficients(C):
-    beta,r2=fit_cov(C)
-    if not np.isfinite(r2).all():raise ValueError("focal predictor rank")
-    N=C[NX:NX+NC,NX:NX+NC]
-    Ni=standard_pinv(N)
-    ny=C[NX:NX+NC,-3:]
-    nx=C[NX:NX+NC,:NX]
-    trans=(np.vstack([np.eye(3),np.zeros((3,3))]),np.vstack([np.eye(3),np.eye(3)]),np.eye(6))
-    out=[np.vstack([np.zeros((NX,NY)),Ni@ny])]
-    for k,T in enumerate(trans):
-        b=T@beta[k,:T.shape[1]]
-        out.append(np.vstack([b,Ni@(ny-nx@b)]))
+    beta,r2,out=stable_fit(C,True)
+    if not np.isfinite(r2).all() or len(out)!=4:raise ValueError("focal predictor rank")
     return np.stack(out)
 
 def score_cov(C,coef):
-    y=C[-3:,-3:];X=C[:-3,:-3];xy=C[:-3,-3:]
-    v=np.stack([np.diag(y-2*b.T@xy+b.T@X@b) for b in coef])
-    if v.min()<-1e-8:raise ValueError("negative squared loss")
+    F=factor(C)
+    v=np.stack([np.sum((F[:,-3:]-F[:,:-3]@b)**2,axis=0) for b in coef])
     return np.column_stack([v.sum(1),v])
 
 def holdouts(f,z):
@@ -248,11 +322,25 @@ def self_test():
     rng=np.random.default_rng(7);z=rng.normal(size=(200,P));z[:,-3:]=z[:,3:6]+.2*rng.normal(size=(200,3))
     c=np.column_stack([np.repeat(np.arange(20),10),np.zeros(200)]);block=c[:,0]//5;w=np.ones(200)/200
     C=within(z,c,w);coef=full_coefficients(C);loss=score_cov(C,coef)
-    beta,r2=fit_cov(C);assert loss[3,0]<loss[1,0] and np.all(r2[2,1:]>.85)
+    beta,r2=fit_cov(C);bb,rr,_=stable_fit(C);np.testing.assert_allclose(bb,beta,atol=1e-10,equal_nan=True);np.testing.assert_allclose(rr,r2,atol=1e-10,equal_nan=True);assert loss[3,0]<loss[1,0] and np.all(r2[2,1:]>.85)
     cov=covariances(block_stats(z,c,block,w,np.unique(block)),np.ones((1,4)))
     np.testing.assert_allclose(cov[1][0],C,atol=1e-12)
     np.testing.assert_allclose(cov[0][0]+C,np.cov(z,rowvar=False,bias=True),atol=1e-12)
-    print("PASS S1 identical estimator, block covariance and contrast loss")
+    # Near-collinear nuisance and very small geographic variance.
+    z[:,7]=z[:,6]+1e-5*rng.normal(size=len(z))
+    z[:,8]*=1e-7
+    z[:,-3:]=z[:,3:6]+.2*rng.normal(size=(200,3))
+    C=within(z,c,w);bb,rr,_=stable_fit(C)
+    assert np.isfinite(rr).all() and np.all((rr>=0)&(rr<=1+1e-10))
+    # Verify stable score against direct centered-row residuals.
+    coef=full_coefficients(C)
+    direct=[]
+    for b in coef:
+        e=z[:,-3:]-z[:,:-3]@b
+        d=e-e.reshape(20,10,3).mean(1).repeat(10,axis=0)
+        direct.append(np.mean(d*d,axis=0))
+    np.testing.assert_allclose(score_cov(C,coef)[:,1:],direct,atol=1e-9,rtol=1e-7)
+    print("PASS identical well-conditioned estimator, near-collinear projection, block covariance and direct centered contrast loss")
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--species",choices=("arvense","vulgare"));ap.add_argument("--self-test",action="store_true");a=ap.parse_args()
@@ -275,5 +363,5 @@ def main():
         if k=="heldout_scores":print(d[(d.degree==1)&(d.weight=="record")&(d.trait=="joint")].to_string(index=False),flush=True)
         if k=="slopes":print(d[(d.degree==1)&(d.weight=="record")&(d.level=="within_cell")&(d.axis=="deviation_prec")&(d.trait=="angle")].to_string(index=False),flush=True)
     (OUT/"receipt.json").write_text(json.dumps(dict(status="COMPLETE",species=sp,counts=[len(sn),len(si)],S1_scale=[v.tolist() for v in SC],
-        bootstrap=BOOT,source_S1_artifact=16376480521,aggregate_only=True,estimand="matched cross-sectional covariance and heldout centered within-cell contrast prediction"),indent=2)+"\n")
+        bootstrap=BOOT,source_S1_artifact=16376480521,numerical_repair="direct centered block moments and correlation-factor/SVD residualization; unchanged focal and nuisance rank cutoffs; all numerical gate failures recorded",aggregate_only=True,estimand="matched cross-sectional covariance and heldout centered within-cell contrast prediction"),indent=2)+"\n")
 if __name__=="__main__":main()
