@@ -7,6 +7,7 @@ dates, not introduction dates. Preserve all verbatim dates and citations.
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -36,15 +37,31 @@ def norm(value):
 
 
 def read_table(path, required):
-    with path.open(encoding="utf-8-sig", newline="") as f:
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+        encoding = "utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"
+        assert text.encode(encoding) == raw
+    except UnicodeDecodeError:
+        # Reversible single-byte mapping, not a claim about the author's
+        # intended encoding. No replacement characters or silent byte loss.
+        text = raw.decode("latin-1")
+        assert text.encode("latin-1") == raw
+        encoding = "latin-1-byte-preserving-unverified"
+    with io.StringIO(text, newline="") as f:
         first = f.readline()
         f.seek(0)
         choices = [d for d in (";", ",", "\t")
                    if required.issubset(set(next(csv.reader([first], delimiter=d))))]
         if len(choices) != 1:
             raise ValueError("Unexpected public source schema: " + path.name)
-        r = csv.DictReader(f, delimiter=choices[0])
-        return r.fieldnames, list(r)
+        r = csv.DictReader(f, delimiter=choices[0], strict=True)
+        if len(r.fieldnames) != len(set(r.fieldnames)):
+            raise ValueError("Duplicate source fields: " + path.name)
+        rows = list(r)
+        if any(None in row or any(v is None for v in row.values()) for row in rows):
+            raise ValueError("Ragged source row: " + path.name)
+        return r.fieldnames, rows, encoding
 
 
 def fetch(directory, key):
@@ -56,8 +73,9 @@ def fetch(directory, key):
     actual = hashlib.md5(path.read_bytes()).hexdigest()
     if actual != digest:
         raise ValueError("Published checksum mismatch: " + name)
-    fields, rows = read_table(path, REQUIRED[key])
-    return fields, rows, {"file": name, "md5": actual, "rows": len(rows)}
+    fields, rows, encoding = read_table(path, REQUIRED[key])
+    print(f"Verified {name}: {len(rows)} rows, {encoding}", flush=True)
+    return fields, rows, {"file": name, "md5": actual, "rows": len(rows), "decode": encoding}
 
 
 def select(main, tax, loc):
@@ -126,7 +144,12 @@ def self_test():
     d, c, t, l = select(main, tax, loc)
     assert len(d) == 2 and len(c) == 1 and len(t) == 3 and len(l) == 2
     assert describe(d)["cirsium vulgare"]["records"] == 1
-    print("PASS: strict focal names, separate alternate-name audit, documented-year summary")
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "test.csv"
+        path.write_bytes(b"taxon;citation\nCirsium arvense;Ram\xf3n\n")
+        fields, rows, encoding = read_table(path, {"taxon", "citation"})
+        assert rows[0]["citation"] == "Ram\u00f3n" and encoding.startswith("latin-1")
+    print("PASS: strict focal names, separate alternate-name audit, documented-year summary, reversible decoding")
 
 
 def run(output):
