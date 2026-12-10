@@ -1,0 +1,40 @@
+name: Azami continuous geographic breadth bounds
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-continuous-geographic-bounds.yml'
+      - 'analysis/v5/itv_azami_continuous_geographic_bounds.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3'
+      - run: python -m analysis.v5.itv_azami_continuous_geographic_bounds --self-test
+      - name: Verify completed aggregate sources and derive continuous trait bounds
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16362914964/zip > work/continuous_B.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/16404293462/zip > work/geography.zip
+          python -m analysis.v5.itv_azami_continuous_geographic_bounds --b work/continuous_B.zip --g work/geography.zip --out work/continuous_geo_bounds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-continuous-geographic-bounds
+          path: work/continuous_geo_bounds/
+          if-no-files-found: error
+          retention-days: 30
