@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from analysis.v4.native_introduced_opportunity import (
-    decrypt_checked, ORIGINAL_SHA, ORIGINAL_SEALED_SHA, ORIGINAL_AAD,
+    decrypt_checked, ORIGINAL_SHA, ORIGINAL_SEALED_SHA, ORIGINAL_AAD, source_photos,
 )
 from analysis.v5 import part2_unconditioned_niche_phenotype as U
 
@@ -83,6 +83,32 @@ def counts(f,p,flags,meta):
     assert result["archived_open_candidate_photos"]<=result["url_present_photos"]
     return result
 
+def validate_source_linkage(cohort, expected, photos):
+    """Check exact source photo/observation keys, not an omitted derived column.
+    expected is a private subset from the original authenticated census loader.
+    Return its per-observation photo counts, never raw keys in artifacts.
+    """
+    if not cohort.obs_id.is_unique or not expected.photo_id.is_unique or not photos.photo_id.is_unique:
+        raise ValueError("AUDIT_LINKAGE_NONUNIQUE_KEYS")
+    ids=set(cohort.obs_id)
+    if set(expected.obs_id)!=ids or set(photos.obs_id)!=ids:
+        raise ValueError("AUDIT_LINKAGE_OBSERVATION_COVERAGE")
+    a=expected[["obs_id","photo_id"]].sort_values(["obs_id","photo_id"]).reset_index(drop=True)
+    b=photos[["obs_id","photo_id"]].sort_values(["obs_id","photo_id"]).reset_index(drop=True)
+    if not a.equals(b):
+        raise ValueError("AUDIT_LINKAGE_PHOTO_PAIR_MISMATCH")
+    owners=expected[["obs_id","user_id"]].drop_duplicates()
+    actual=cohort[["obs_id","user_id"]].astype(str)
+    if not owners.obs_id.is_unique:
+        raise ValueError("AUDIT_LINKAGE_AMBIGUOUS_OBSERVER")
+    check=actual.merge(owners.astype(str),on="obs_id",how="left",validate="one_to_one",suffixes=("_cohort","_archive"))
+    if not check.user_id_cohort.eq(check.user_id_archive).all():
+        raise ValueError("AUDIT_LINKAGE_OBSERVER_MISMATCH")
+    n=expected.groupby("obs_id",sort=False).size()
+    if int(n.sum())!=len(photos):
+        raise ValueError("AUDIT_LINKAGE_COUNT_MISMATCH")
+    return n
+
 def self_test():
     f=pd.DataFrame(dict(obs_id=["1","2","3"],user_id=["a","b","c"],
          tdwg1=["1"]*3,tdwg_level3_code=["X"]*3))
@@ -94,6 +120,20 @@ def self_test():
     assert z["no_photo_link_observations"]==1
     assert z["archived_open_candidate_photos"]==2 and z["archived_open_candidate_any_observations"]==2
     assert z["archived_open_candidate_all_observations"]==1
+    base=f.iloc[:2].copy()
+    expected=p[["obs_id","photo_id"]].copy()
+    expected["user_id"]=expected.obs_id.map({"1":"a","2":"b"})
+    assert validate_source_linkage(base,expected,p).to_dict()=={"1":2,"2":1}
+    # Same total and observation coverage, but a photo is attached to the wrong observation.
+    bad=p.copy();bad.loc[1,"obs_id"]="2"
+    for test_base,test_p,error in ((base,bad,"AUDIT_LINKAGE_PHOTO_PAIR_MISMATCH"),
+                                    (base.assign(user_id=["z","b"]),p,"AUDIT_LINKAGE_OBSERVER_MISMATCH")):
+        try:
+            validate_source_linkage(test_base,expected,test_p)
+        except ValueError as exc:
+            assert str(exc)==error
+        else:
+            raise AssertionError("source identity mismatch not rejected")
     f=pd.DataFrame({"obs_id":np.arange(500).astype(str),"user_id":np.repeat(np.arange(250),2).astype(str)})
     a=select(f,SEED);b=select(f.sample(frac=1,random_state=23),SEED)
     assert a==b and f[f.obs_id.isin(a)].user_id.nunique()==100
@@ -125,6 +165,12 @@ def main():
     del wild,frames,land,auth,measured
     blob=decrypt_checked((PRIVATE/"original-metadata.aesgcm").read_bytes(),
         os.environ["AZAMI_METADATA_KEY"],ORIGINAL_SEALED_SHA,ORIGINAL_SHA,ORIGINAL_AAD)
+    # The original all-wild export deliberately omits source_photo_count.
+    # Reconstruct the expected keys/counts from the authenticated ORIGINAL census
+    # loader (its full-census and unique-photo gates remain intact).
+    source=source_photos(blob)
+    expected=source.loc[source.obs_id.isin(ids),["obs_id","photo_id","user_id"]].copy()
+    del source
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         with z.open("photo_metadata_merged.csv") as f:
             header=pd.read_csv(f,nrows=0).columns.tolist()
@@ -137,12 +183,15 @@ def main():
                 if len(sub):parts.append(sub.copy())
     del blob
     photos=pd.concat(parts,ignore_index=True);del parts
-    assert photos.photo_id.is_unique and set(photos.obs_id)==ids
+    source_counts=validate_source_linkage(cohort,expected,photos)
+    del expected
+    # Counts derived from the original loader, not from a projected analysis table.
     out=[];fields=[];private=[];sample_users=[]
     for index,((sp,ra),f) in enumerate(cohort.groupby(["taxon_name","range_state"],sort=True)):
         meta=dict(species=sp,range_state=ra)
         p=photos[photos.obs_id.isin(set(f.obs_id))].copy()
-        assert len(p)==int(f.source_photo_count.sum())
+        if len(p)!=int(source_counts.reindex(f.obs_id).sum()):
+            raise ValueError("AUDIT_LINKAGE_STRATUM_COUNT_MISMATCH")
         inventory_fields(p,"original_photo_metadata",fields,sp,ra)
         m=raw[raw.obs_id.isin(set(f.obs_id))]
         assert len(m)==len(f)
@@ -164,6 +213,7 @@ def main():
         sample_rule="uniform observer then uniform eligible observation; fixed 100 per species/range; no replacement",
         seed=SEED,archived_candidate_licenses=sorted(LIC),source_photo_link_not_contributing_head=True,
         no_current_license_verification=True,no_image_download=True,no_independent_labels=True,
+        exact_source_photo_pair_and_observer_replay=True,
         exact_head_contributor_archive_not_restored_by_this_run=True,aggregate_only=True))
     print(d.to_string(index=False),flush=True)
     print("READINESS ONLY: no image annotation, head linkage validation or measurement correction",flush=True)
