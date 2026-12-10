@@ -1,0 +1,35 @@
+name: ITV independent niche target audit
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-independent-niche-target-audit.yml'
+      - 'analysis/v5/itv_independent_niche_target_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [native, treegoer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'pyarrow<23' requests
+      - run: python -m analysis.v5.itv_independent_niche_target_audit --self-test
+      - run: python -m analysis.v5.itv_independent_niche_target_audit --source ${{ matrix.source }} --out work/itv_target/${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: itv-independent-niche-target-${{ matrix.source }}
+          path: work/itv_target/${{ matrix.source }}/
+          if-no-files-found: warn
+          retention-days: 30
