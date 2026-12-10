@@ -258,7 +258,7 @@ def run(country):
 
 def self_test():
     assert rarefy(Counter({"a":40}))==1.
-    assert rarefy(Counter({i:1 for i in range(40)}))==30.
+    assert math.isclose(rarefy(Counter({i:1 for i in range(40)})),30.,rel_tol=0.,abs_tol=1e-10)
     assert rarefy(Counter({"a":29})) is None
     r=dict(key=1,datasetKey="a",speciesKey=123,species="Cirsium arvense",countryCode="US",year=1900,
            month=7,day=1,decimalLatitude=40.,decimalLongitude=-80.,basisOfRecord="PRESERVED_SPECIMEN",occurrenceStatus="PRESENT")
