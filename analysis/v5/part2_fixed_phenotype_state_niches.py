@@ -142,8 +142,12 @@ def finish(c):
         common_ESS8_mean_delta=c["supported_delta"]/c["common_supported"] if c["common_supported"]>0 else np.nan,
         joint_reconstruction_L1_error=error,four_mixture_available=c["four_available"])
     if c["four_available"]:
+        # A state absent in BOTH arms has zero mixture weight; do not pass 0/0
+        # to the original soft-state weight-ratio diagnostics.
+        occupied=(c["t"][0]>0)|(c["t"][1]>0)
+        t0,t1=(t[occupied] for t in c["t"])
         r.update(P.decomposition((a["p"],c["swapped"][0],c["swapped"][1],b["p"]),
-            (W[0],c["swapped_within"][0],c["swapped_within"][1],W[1]),c["coords"],*c["t"]))
+            (W[0],c["swapped_within"][0],c["swapped_within"][1],W[1]),c["coords"],t0,t1))
     return r
 
 def compute(L0,L1,y0,y1,u0,u1,B0,B1,cut):
