@@ -124,7 +124,10 @@ def crossfit(sp,domain,si,hexes,response,d,out):
     v=d["features"];pred=d["pred"];eligible=d["valid"]
     block=R.block(si);reg=si.tdwg1.astype(str).to_numpy()
     user=si.user_id.astype(str).to_numpy()
-    fitted=np.full((len(si),len(MODELS),response.shape[1]),np.nan)
+    # Only retain per-target scores and three signed means; avoid retaining
+    # four full 512-coordinate predictions for every record.
+    loss=np.full((len(si),len(MODELS),4),np.nan)
+    fit_means=np.full((len(si),len(MODELS),3),np.nan)
     passed=np.zeros(len(si),bool)
     for region in sorted(set(reg)):
         test=eligible&(reg==region)
@@ -144,18 +147,17 @@ def crossfit(sp,domain,si,hexes,response,d,out):
             out["folds"].append(dict(**meta,status="insufficient_training_support"));continue
         assert not (set(hexes[tr])&set(hexes[test]) or set(block[tr])&set(block[test]) or set(user[tr])&set(user[test]))
         res=response[tr]-pred[tr]
-        fitted[ie,0]=pred[ie]
+        actual=response[ie]
+        hat=pred[ie]
+        loss[ie,0]=scores(actual,hat);fit_means[ie,0]=hat[:,2*M:]
         for j,cols in enumerate((np.arange(16),np.r_[0:16,16],np.r_[0:16,17]),start=1):
-            fitted[ie,j]=pred[ie]+ridge(v[tr][:,cols],res,v[test][:,cols],w)
+            hat=pred[ie]+ridge(v[tr][:,cols],res,v[test][:,cols],w)
+            loss[ie,j]=scores(actual,hat);fit_means[ie,j]=hat[:,2*M:]
         passed[ie]=True
         out["folds"].append(dict(**meta,status="evaluated"))
-    loss=np.full((len(si),len(MODELS),4),np.nan)
-    for j in range(len(MODELS)):
-        loss[passed,j]=scores(response[passed],fitted[passed,j])
     assert np.isfinite(loss[passed]).all()
     np.testing.assert_allclose(loss[passed,:,0],loss[passed,:,1:3].mean(2),atol=1e-12)
-    d.update(passed=passed,loss=loss,fit_means=fitted[:,:,2*M:])
-    # No need to keep all held-out embedding predictions after scoring.
+    d.update(passed=passed,loss=loss,fit_means=fit_means)
 
 def summaries(sp,domain,si,lab,hexes,response,d,out,seed,common=None):
     block=R.block(si);user=si.user_id.astype(str).to_numpy()
