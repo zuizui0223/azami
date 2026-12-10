@@ -1,0 +1,55 @@
+name: ITV native polygon benchmark
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-native-polygon-benchmark.yml'
+      - 'analysis/v5/itv_native_polygon_benchmark.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'pyarrow<23' requests
+      - run: python -m analysis.v5.itv_native_polygon_benchmark --self-test
+      - run: python -m analysis.v5.itv_native_polygon_benchmark --out work/itv_native_benchmark
+      - name: Verify aggregate inventory and all score identities
+        run: |
+          python - <<'PY'
+          import json,math,csv
+          from pathlib import Path
+          p=Path("work/itv_native_benchmark")
+          r=json.loads((p/"receipt.json").read_text())
+          assert r["aggregate_only"] and r["initial_matches"]==59 and r["raw_only_matches"]==23
+          assert not r["occurrence_only"] and not r["availability_corrected"]
+          done=[v for v in r["endpoints"] if v["status"]=="COMPLETE"]
+          assert r["score_rows"]==28*len(done)
+          if done:
+              rows=list(csv.DictReader((p/"scores.csv").open()))
+              assert len(rows)==r["score_rows"]
+              keys={(s["target"],s["metric"],s["weight"],s["simpler"],s["complex"]) for s in rows}
+              assert len(keys)==len(rows)
+              assert not {"name","taxon_name","latitude","longitude","individual_id","dataset_id","family"}&set(rows[0])
+              for s in rows:
+                  assert int(s["taxa"])>=25 and int(s["families"])>=5
+                  assert math.isclose(float(s["gain"]),float(s["simpler_loss"])-float(s["complex_loss"]),abs_tol=1e-9,rel_tol=1e-8)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: itv-native-polygon-benchmark
+          path: work/itv_native_benchmark/
+          if-no-files-found: warn
+          retention-days: 30
