@@ -173,6 +173,33 @@ def common_summary(z):
         rows.append(row)
     return pd.DataFrame(rows)
 
+def delete_continent(d,comparison):
+    # Keep exactly the original supported joint bins. If a deletion loses
+    # any bin's support, report it as unavailable rather than changing the
+    # estimand or averaging the surviving bins.
+    key=["species","weight","subset","support","geo_band","annual_band"]
+    base=comparison[(comparison.scale=="geo_annual")&(comparison.status=="common_support_descriptive")][key]
+    if base.empty:return pd.DataFrame(columns=key[:4]+["omitted_continent","original_bins","retained_bins","delta_TV","delta_split_crossproduct","status"])
+    result=[]
+    for sp,g in d.groupby("species",sort=True):
+        original=base[base.species==sp]
+        if original.empty:continue
+        for continent in sorted(set(g.continent_a)|set(g.continent_b)):
+            q=g[(g.continent_a!=continent)&(g.continent_b!=continent)]
+            if q.empty:continue
+            a=compare(summary(q))
+            a=a[a.scale=="geo_annual"][key+["status","delta_mean_TV","delta_mean_split_crossproduct"]]
+            check=original.merge(a,on=key,how="left",validate="one_to_one")
+            for k,z in check.groupby(key[:4],sort=True):
+                ok=z.status=="common_support_descriptive"
+                good=bool(ok.all())
+                result.append(dict(zip(key[:4],k),omitted_continent=continent,
+                    original_bins=len(z),retained_bins=int(ok.sum()),
+                    delta_TV=float(z.delta_mean_TV.mean()) if good else np.nan,
+                    delta_split_crossproduct=float(z.delta_mean_split_crossproduct.mean()) if good else np.nan,
+                    status="same_bins_descriptive" if good else "insufficient_same_bins"))
+    return pd.DataFrame(result)
+
 def self_test():
     G.self_test()
     rng=np.random.default_rng(42);y=rng.normal(size=(16,3));w=np.ones(16)/16
@@ -218,6 +245,7 @@ def main():
     ss=summary(d);ss.to_csv(OUT/"pair_summary.csv",index=False)
     cc=compare(ss);cc.to_csv(OUT/"within_range_comparison.csv",index=False)
     cs=common_summary(cc);cs.to_csv(OUT/"common_bins_summary.csv",index=False)
+    delete_continent(d,cc).to_csv(OUT/"delete_continent.csv",index=False)
     T.receipt("receipt",dict(status="COMPLETE",cohort=total,region_unit="TDWG3 botanical polygons",
         no_geographic_grid_aggregation=True,full_raw_observations=True,
         weights=["record","observer","depth16"],depth_per_half=HALF,depth_replicates=REPS,
