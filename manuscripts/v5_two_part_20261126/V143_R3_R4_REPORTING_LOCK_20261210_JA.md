@@ -39,7 +39,7 @@
 
 固定depth16の移入地域（CA50/CV74）すべてでtrait>annual, trait>monthly。比較対象の在来leave-region-out（CA40/CV37）にも概ね同方向。depth16 native trait>annual CA38/40 CV36/37、trait>monthly CA35/40 CV27/37。標本深度を揃えても順序が残るという記述結果で、独立124試験ではない。絶対overlapはdepthで大きく異なり、等価性や導入起因の変化を証明しない。気候も形質も観測分布であって背景補正ニッチではない。全域の比較にsampling CIなし。
 
-**3. PR218 B：連続形質近傍での気候分散分解。** 8ソフト参照点より直接的な全観察lattice partitionを採用（PR228は地理構造感度）。全域annual5でwithin >99%（全8種×range×weight）、monthly3でwithin 95.07–98.73%。固定native尺度のcovariance traceで導入域−在来域の差を分解：
+**3. PR218 B：連続形質近傍での気候分散分解。** 8ソフト参照点より直接的な全観察lattice partitionを採用（PR228は地理構造感度）。全域annual5でwithin >99%（全8通りのspecies×range×weight）、monthly3でwithin 95.07–98.73%。固定native尺度のcovariance traceで導入域−在来域の差を分解：
 
 | Species | Climate | Weight | Total difference | Within difference | Between difference |
 |---|---|---|---:|---:|---:|
