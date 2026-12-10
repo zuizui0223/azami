@@ -219,7 +219,7 @@ def evaluate(f,sp):
             records.append(dict(species=sp,grid=grid,scope=scope,metric=k,estimate=v,lo=lo,hi=hi,
                 interval_status="conditional_block_multiplier" if interval_ok else "descriptive_only",
                 common_strata=nb,native_supported_blocks=nN,introduced_supported_blocks=nI,
-                valid_bootstrap=len(boot),loo_valid=len(vals_loo),loo_total=len(np.unique(block[keep])) if vals_loo else 0,
+                valid_bootstrap=len(boot),loo_valid=len(vals_loo),loo_total=len(np.unique(block[keep])) if scope in ("common_standardized_pooled","common_standardized_local") and k=="signed_mmd2_joint" else 0,
                 loo_min=float(min(vals_loo)) if vals_loo else None,loo_max=float(max(vals_loo)) if vals_loo else None))
         maxpool=max(obs["common_standardized_pooled"]["climate_mean_max_h"+str(j)] for j in (0,1)) if nb else None
         maxrms=max(obs["common_standardized_local"]["climate_mean_rms_h"+str(j)] for j in (0,1)) if nb else None
@@ -266,7 +266,7 @@ def main():
     for name,df in (("effects",e),("support",s),("hypervolume",h),("diagnostics",d)):
         df.to_csv(OUT/(name+".csv"),index=False)
     a=dict(species=sp,source_marks=len(marks),effect_rows=len(e),support_rows=len(s),hypervolume_rows=len(h),
-        diagnostics=d.to_dict("records"),scope="observed coarsened climate common support; not causal or fitness inference")
+        diagnostics=json.loads(d.to_json(orient="records")),scope="observed coarsened climate common support; not causal or fitness inference")
     (OUT/"summary.json").write_text(json.dumps(a,indent=2,allow_nan=False)+"\n")
     print(json.dumps(a,allow_nan=False),flush=True)
 if __name__=="__main__":main()
