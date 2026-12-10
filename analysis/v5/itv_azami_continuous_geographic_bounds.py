@@ -67,22 +67,22 @@ def main(bfile,gfile,out):
             np.testing.assert_allclose(a,np.broadcast_to(a[0],a.shape),rtol=0,atol=TOL)
             latent,kernel,br=a[0]
             v=latent-kernel
-            np.testing.assert_allclose(zz.total,v,rtol=0,atol=TOL)
+            np.testing.assert_allclose(zz["total"],v,rtol=0,atol=TOL)
             proof.append(dict(species=sp,geography=geo,range_state=name,raw_total=float(v),
               smoothed_total=float(latent),kernel=float(kernel),geography_centroid_trace=float(br),
-              max_total_replay_error=float(abs(zz.total-v).max())))
+              max_total_replay_error=float(abs(zz["total"]-v).max())))
             arm[name]=(zz,br)
         for subset in arm["native"][0].index:
             r=dict(species=sp,geography=geo,subset=subset)
             for name,(zz,br) in arm.items():
                 z=zz.loc[subset]
-                lo,hi,wl,wh=bound(z.total,z.between,br)
-                r.update({name+"_total":float(z.total),name+"_within_trait":float(z.within),
-                    name+"_between_trait":float(z.between),name+"_between_region_unconditional":float(br),
+                lo,hi,wl,wh=bound(z["total"],z["between"],br)
+                r.update({name+"_total":float(z["total"]),name+"_within_trait":float(z["within"]),
+                    name+"_between_trait":float(z["between"]),name+"_between_region_unconditional":float(br),
                     name+"_conditional_geography_lower":lo,name+"_conditional_geography_upper":hi,
                     name+"_within_region_trait_lower":wl,name+"_within_region_trait_upper":wh,
-                    name+"_conditional_geography_share_lower":lo/z.within,
-                    name+"_conditional_geography_share_upper":hi/z.within})
+                    name+"_conditional_geography_share_lower":lo/z["within"],
+                    name+"_conditional_geography_share_upper":hi/z["within"]})
             r["delta_conditional_geography_lower"]=r["introduced_conditional_geography_lower"]-r["native_conditional_geography_upper"]
             r["delta_conditional_geography_upper"]=r["introduced_conditional_geography_upper"]-r["native_conditional_geography_lower"]
             r["delta_within_trait_region_lower"]=r["introduced_within_region_trait_lower"]-r["native_within_region_trait_upper"]
