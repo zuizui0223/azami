@@ -1,0 +1,31 @@
+name: Part II - public introduction chronology inventory
+on:
+  push:
+    branches: [manuscript/part2-climate-phenotype-integration-20261210]
+    paths:
+      - 'analysis/v5/part2_public_first_records_inventory.py'
+      - '.github/workflows/part2-public-first-records-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify focal-name and location selection contracts
+        run: python analysis/v5/part2_public_first_records_inventory.py --self-test
+      - name: Retrieve published FirstRecords v4.0 checksummed public data
+        run: python analysis/v5/part2_public_first_records_inventory.py --output work/public_first_records
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-public-first-records-focal-inventory
+          path: work/public_first_records/
+          if-no-files-found: error
+          retention-days: 30

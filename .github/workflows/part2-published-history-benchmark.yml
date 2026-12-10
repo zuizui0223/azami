@@ -1,0 +1,29 @@
+name: Part II - published historical benchmark source inventory
+on:
+  push:
+    branches: [manuscript/part2-climate-phenotype-integration-20261210]
+    paths:
+      - 'analysis/v5/part2_published_history_benchmark.py'
+      - '.github/workflows/part2-published-history-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit published public supplementary source tables
+        run: python analysis/v5/part2_published_history_benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-published-history-benchmark-inventory
+          path: work/public_invasion_history_benchmark/
+          if-no-files-found: error
+          retention-days: 30
