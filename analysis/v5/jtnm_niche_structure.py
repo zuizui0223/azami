@@ -7,7 +7,7 @@ import pandas as pd
 SHA='ae5525166c3ffd2b64200ba7ba9014a644d5f1ad3cfbdc1b598a215e07597b86'
 KEY=['species','comparison','scale','region','continent']
 SPEC=['species','comparison','scale','weight','domain','bandwidth']
-COLS=['climate_TV','trait_TV','conditional_climate_TV','matched_climate_TV','conditional_shift_lower_bound','climate_cancellation_TV','climate_alignment_ratio','conditional_trait_TV','matched_trait_TV','trait_cancellation_TV','balanced_joint_TV','ITV_trace_ratio','climate_trace_ratio']
+COLS=['climate_TV','trait_TV','conditional_climate_TV','matched_climate_TV','conditional_shift_lower_bound','climate_cancellation_TV','climate_alignment_ratio','conditional_trait_TV','matched_trait_TV','trait_cancellation_TV','balanced_joint_TV','ITV_trace_ratio','climate_trace_ratio','reference_niche_specialization_upper','target_niche_specialization_upper','conditional_shift_heterogeneity_upper']
 
 def derive(d):
     a=d.copy();alpha=a.trait_common_mass
@@ -22,6 +22,10 @@ def derive(d):
     a['trait_cancellation_TV']=a.conditional_trait_TV-a.matched_trait_TV
     a['ITV_trace_ratio']=a.target_ITV_trace/a.reference_ITV_trace
     a['climate_trace_ratio']=a.target_climate_trace/a.reference_climate_trace
+    assert min(a.reference_MI_bits.min(),a.target_MI_bits.min())>=-1e-10
+    a['reference_niche_specialization_upper']=np.minimum(1,np.sqrt(np.maximum(a.reference_MI_bits,0)*np.log(2)/2))
+    a['target_niche_specialization_upper']=np.minimum(1,np.sqrt(np.maximum(a.target_MI_bits,0)*np.log(2)/2))
+    a['conditional_shift_heterogeneity_upper']=np.minimum(2,(a.reference_niche_specialization_upper+a.target_niche_specialization_upper)/np.sqrt(alpha))
     assert (a.conditional_shift_lower_bound<=a.conditional_climate_TV+1e-10).all()
     assert min(a.climate_cancellation_TV.min(),a.trait_cancellation_TV.min())>=-1e-10
     return a
@@ -34,7 +38,17 @@ def selftest():
     tv=lambda x,y:np.abs(x-y).sum()/2
     cond=sum(m[i]/alpha*tv(p[i]/pt[i],q[i]/qt[i]) for i in np.flatnonzero(m))
     assert (tv(p.sum(0),q.sum(0))<=1-alpha+alpha*cond+1e-12)
-    print('PASS common-phenotype mixture bound')
+    # Pinsker + Jensen under a common phenotype mixture.
+    p=np.array([[.4,.1],[.1,.4]]);q=np.array([[.1,.2],[.2,.5]])
+    def calc(x):
+        w=x.sum(1);e=x.sum(0);k=x/w[:,None]
+        mi=np.sum(x*np.log(x/np.outer(w,e)))
+        assert sum(w[i]*tv(k[i],e) for i in range(len(w)))<=np.sqrt(mi/2)+1e-12
+        return w,e,k,np.sqrt(mi/2)
+    w,e,k,u=calc(p);v,f,l,b=calc(q);m=np.minimum(w,v);alpha=m.sum();m/=alpha
+    heterogeneity=sum(m[i]*tv(l[i]-k[i],f-e) for i in range(len(m)))
+    assert heterogeneity<=(u+b)/np.sqrt(alpha)+1e-12
+    print('PASS common-phenotype mixture and Pinsker-Jensen bounds')
 
 def run(src,out):
     assert hashlib.sha256(src.read_bytes()).hexdigest()==SHA
