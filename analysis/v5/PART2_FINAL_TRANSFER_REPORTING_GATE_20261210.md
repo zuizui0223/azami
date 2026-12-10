@@ -1,0 +1,26 @@
+# D1 background-corrected compositional constraint and final reporting decision gate — 2026-12-10 JST
+
+While the final fixed spatial transfer D2 run 48483693214 executes, reopened actual aggregate archives A16363638749 (SHA256 ccac0c789d45929a450bc61c9acae19c936fd1442e47b3db16981947a3472e0f), B16362914964 (73d9c9b1bf14fc9b680a849d3caa2f531ef8a1a82649720564958d5c7091ffb3), C16369150226 (ac6a6d5b601f0956d17a3cb61cfa12029a34cd22532f2f978f629e66d717d6dc), D1 16369897679 (babc3757649f075fe21f65f9022076b9c48c01aa2e9fb2135d5c1ff6c7219143) in the current local container; all CRCs pass. D1 has 1188 comparison rows, 227 descriptive, 666 insufficient background points, 276 insufficient observations, 19 insufficient standardized ESS. No new source fitting.
+
+## Additional arithmetic and interpretation
+For the availability-standardized joint distribution, the common-kernel contraction argument remains valid using the **new** trait marginal, not the raw C trait marginal. If alpha is the shared background-standardized smoothed trait probability mass and O_E is the background-standardized climate overlap, the matched climate TV is at least max(0,1-O_E/alpha). This is a deterministic property of the selected empirical density, not a confidence bound or new significance test. All 227 descriptive rows satisfy the archived lower bound. Pooled comparisons:
+
+| species/background/weight | alpha | minimum matched annual TV | actual matched annual TV | actual matched minus background-only TV |
+|---|---:|---:|---:|---:|
+|CA 200km record|.945462|.495931|.522793|-.000630|
+|CA 200km observer|.943938|.489833|.518201|-.000233|
+|CA WCVP record|.947052|.501608|.527472|-.000525|
+|CA WCVP observer|.944161|.497543|.525477|-.000124|
+|CV 200km record|.930202|.272862|.324616|+.001001|
+|CV 200km observer|.938911|.285781|.330617|+.001205|
+|CV WCVP record|.931253|.298524|.347984|+.001236|
+|CV WCVP observer|.940810|.308303|.350684|+.001440|
+
+Native disjoint observer halves, 200km record: matched climate TV CA .042754/CV .046165, compared with introduced whole range .522793/.324616. This is a sampling-repeatability calibration, not a randomized null for invasion. Joint retained original probability mass after both standardizations CA native/introduced .355575/.392816; CV .301859/.564019. Thus the inference concerns a reweighted common reference, not full support or all native/introduced individuals. Do not equate the decline in TV after background correction with a causal percentage of niche shift explained.
+
+Same all-four-specification TDWG3 roster, primary 200km record: every one of 6 CA and 8 CV introduced regions has positive conditional TV lower bound (.035805 minimum CA, .107539 CV). Mean lower bounds .471668/.280906; mean directly matched TV .554575/.371060. Actual residual ranges .330940-.740338 CA and .196869-.648754 CV. In these 14 groups, background standardization relative to analogue-only TV reduces TV in each region (CA delta -.449814 to -.016466; CV -.586545 to -.057636); mean deltas -.225279/-.335627. Subsequent trait standardization mean delta +.000023/+.000350, maximum absolute delta .004195/.004670. Native leave-out 12 CA/9 CV also show background effects, mean trait delta +.000674/+.011231, maximum absolute .011138/.100980. The latter prevents a universal claim that trait adjustment is always negligible. Regional sample selection from background point gate, 8/14 introduced limited coverage, no matched origin history or species-difference test.
+
+## Reporting gate, frozen before D2 outcome
+R3 candidate: extensive observed floral repertoire sharing despite climatic displacement, including entire unselected cohort and regional/depth sensitivities. R4 candidate: observed climate variability predominantly within smoothed phenotype neighborhoods; common-composition climate differences persist after common-availability standardization. Retain C and D1 separately, avoid describing raw observed displacement as ecological niche expansion. Current numerical evidence uses three image-derived axes, not a complete floral or physiological phenotype. The mixture comparison is not a causal partition of invasion success. R1/R2 remain the adopted Part I analyses, with prior nulls and exploratory/multiplicity boundaries unchanged.
+
+D2 decision: compare M_N versus U_N as native-only transfer, M_R versus M_N as incremental independent recipient mark-calibration information, and U_I versus U_N as recipient-specific unmarked calibration benchmark. Require comparisons on identical supported test records, distinguish area and nonfocal effort proxy, record and observer weights. Positive, near-zero, adverse or unsupported results will all be reported. No selection of a favorable fold/anchor/background or additional model family. Mixture improvement could reflect flexible response model, and recipient composition calibration is not native-only forecasting. The observed-distribution A–D1 conclusion does not depend on successful D2. Do not claim marked SDM predictive advantage unless actual holdout evidence supports it. This is a reporting proposal, not a change to the author's manuscript. D2 empirical step in progress; no result at checkpoint, no new workflow or main/manuscript edit.
