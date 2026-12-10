@@ -24,7 +24,7 @@ def load(name,sha,member,field):
     with ZipFile(p) as z:
         assert z.testzip() is None
         r=json.loads(z.read("receipt.json"));assert r["status"]=="COMPLETE" and r[field]==161089
-        return pd.read_csv(z.open(member),dtype={"region":str,"continent":str})
+        return pd.read_csv(z.open(member+".csv"),dtype={"region":str,"continent":str})
 
 def arm(e,y):
     assert len(e)==len(y)>0 and np.isfinite(e).all() and np.isfinite(y).all()
@@ -141,7 +141,7 @@ def selftest():
     close([z["positive_conditional_mass"] for z in out],np.tile([1.,0.,1.],3))
     print("PASS exact signed continuous moments, identical and known-shift comparisons",flush=True)
 
-def main():
+def benchmarks():
     old=load("regional234.zip","02615e39ee78e2e775d924c4cf0e9a2370cae81139a21614944c73bd2bb866a2","regional","cohort")
     prev=load("regional243.zip","a1abe903f072fad54748e1b3ff971c64a83d937b6745fbe13f2887b872699ec3","effects","source")
     assert len(old)==7839 and len(prev)==61920
@@ -152,6 +152,10 @@ def main():
               prev.endpoint.eq("high_chroma")&prev.floor.eq("represented")&prev.functional.eq("full")].copy()
     assert len(prev)==201 and not prev.duplicated(KEY).any() and set(map(tuple,prev[KEY].to_numpy()))==selected
     old=old.set_index(KEY);prev=prev.set_index(KEY)
+    return selected,old,prev
+
+def main():
+    selected,old,prev=benchmarks()
     auth=A.authority_source((A.ROOT/"private/authority350.zip").read_bytes())
     wild=pd.read_csv(A.ROOT/"private/focal_wild.csv.gz",dtype={"obs_id":str,"user_id":str},low_memory=False)
     assert len(wild)==297622 and wild.obs_id.is_unique
@@ -185,4 +189,7 @@ def main():
 
 if __name__=="__main__":
     if "--self-test" in sys.argv:selftest()
+    elif "--check-benchmarks" in sys.argv:
+        selected,old,prev=benchmarks()
+        print("PASS verified archive member names, checksums, and complete benchmark roster",len(selected),len(old),len(prev),flush=True)
     else:main()
