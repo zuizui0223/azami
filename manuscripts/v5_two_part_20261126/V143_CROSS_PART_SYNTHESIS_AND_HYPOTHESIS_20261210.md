@@ -1,0 +1,66 @@
+# Cross-part synthesis — climatic occupancy and floral phenotype repertoire
+2026-12-10 JST | Editorial candidate for author review
+
+This is an additive synthesis of already verified analyses, not a new fit, a replacement of R1–R4, or an extension of outcome search. Preserve the [R3/R4 reporting lock](V143_R3_R4_REPORTING_LOCK_20261210_JA.md), figure numbering, fixed supports, all unfavorable results, and the adopted Part I modules. The proposed term "phenotypic repertoire" means the contemporary distribution of measured floral appearance; it is not a genetic reservoir or an inferred functional niche.
+
+## One overarching question
+
+How tightly is climatic occupancy coupled to the multivariate distribution of floral phenotypes, both across native thistle taxa and between geographically displaced ranges of the same species?
+
+Do not ask whether introduction necessarily causes convergence or divergence. In the focal cases, displacement and expansion of climatic occupancy, sharing of observed phenotypic space, and redistribution of probability within that space are separable properties. A high-overlap distribution need not be identical, and a weak conditional-mean relationship need not imply independence. In particular, climate can predict relative occurrence intensity without predicting the phenotype conditional on occurrence. This is the empirical asymmetry, not a demonstration that pre-existing variation enables establishment.
+
+## Evidence hierarchy (main text vs supplementary context)
+
+| Module | Fixed finding | Defensible contribution |
+|---|---|---|
+| R1 | 157,822 native observations/242 taxa; within-taxon trace 70.5% [66.6,74.2]; among-taxon climate affinity–trait overlap standardized beta .0372 [.0197,.0546]; local common slope .0225 [-.0727,.1178] | A species mean omits much observed diversity; weak, not universal, climatic organization. Different supports do not identify a between-level effect difference. |
+| R2 | Seasonality–chroma +.206/+ .226 at 1°/5°; positive pointwise intervals, Holm30 none | Candidate trait-specific association, not drought mechanism or explanation of R4. |
+| R3 geometry | CA/CV core-exterior directional trait HDR sharing .983080/.815296; introduced/native climate volume ratio .911608/2.158066 (CA interval includes 1; CV 97.5% interval [1.072585,3.466215]) | Climatic displacement with extensive phenotype sharing; only CV supports geometric climate expansion under this estimator. |
+| R3 distributions | CA annual3/month3/trait3 overlap .248017/.504267/.954772; CV .380468/.496316/.937607; order holds across 124 fixed-depth introduced regions and most native leave-region-out comparisons | Asymmetry is not an introduction-specific effect; absolute overlap falls under fixed depth. |
+| R3 conditional climate | Annual5 within-phenotype-neighborhood trace >99%; photographed-month3 95.07–98.73%; at least 98.4% of each of 12 positive range trace differences within neighborhoods | Describes conditional-mean variance structure, not tolerance of individuals, functional redundancy, or absence of higher-moment association. |
+| R4 | Local/pooled TV .250/.103 CA, .331/.098 CV; CV low chroma -.053298, two-way CI [-.122939,.016342]; CA +.005506 uncertain | Shared phenotype space can exhibit local density differences. Local>=pooled is convexity; finite-sample bias and sparse strata preclude a regional biological-shift test. No universal signed response. |
+
+## Additional distinctions that materially change the synthesis
+
+1. **Repertoire breadth versus invasion advantage.** PR219 holds library size at 32 unique observers and records, comparing four versus one native geographic block. Uniform-anchor introduced joint logscore gain CA .021246 [.005294,.039346], CV .015228 [.002472,.028642]. Nearest-climate anchor CA .003184 [-.025279,.036889], CV -.017779 [-.046234,.009768]. Both core-exterior log gains uncertain; native pseudo-introduction log gains uncertain. A moment-matched Gaussian from the geographically dispersed library outperforms that library's KDE in all 16 fixed cases. Thus geographically distributed sampling can improve a particular predictive benchmark, not necessarily novel-climate transfer, and does not demonstrate a special invasion advantage or a necessary multimodal phenotype distribution.
+
+2. **Whole-range composition versus local climate-related redistribution.** PR221 unconditional region-minus-native comparisons show negative low-chroma and high projected-outline frequency differences in both independent observer halves of all six multi-block species-destination rows (CA Australasia/North America; CV Africa/Australasia/North America/South America). Retain CV Pacific one-block exception for low chroma (+2.271 pp). The shared native comparator and geographic sampling preclude independent origin counts or a new sign test. Under its distinct local core95 contrast, leave-destination/observer-out common joint shifts perform worse than the no-shift baseline (embedding gain CA -.014679348, CV -.006509638). Only two eligible destinations per species; no intervals; climate-conditioned donor support zero. PR220 likewise fails to support positive cross-destination climate-distance/trait-distance correspondence (CV -.00055463 [-.00209520,.00092610]; CA only one eligible destination pair). Do not conflate unconditional regional frequency shifts with repeatable selection associated with climatic peripherality.
+
+3. **Spatial and seasonal composition versus recent temporal displacement.** The verified PR229 hierarchy retains 100,865 records on disjoint-observer geographic/month support. The region-plus-month component is a majority of signed between-stratum joint phenotype dispersion in all eight specifications (67.92–101.68%; fractions may exceed 100% with a negative signed period term). Introduced observer-weighted region/month/period fractions CA 34.11/52.38/13.51%, CV 80.11/21.56/-1.68%. All pooled absolute mean differences between 2018–2021 and 2022–2025 <.06 native SD. This is not stability of individual traits through time or a historical trajectory; phase, observation, and fixed-climatology sampling composition remain unresolved.
+
+4. **External benchmark, not revalidation.** Rönnfeldt et al. (2026), doi:10.1038/s41467-025-68023-6, official workbook verified in PR229. CV analog expansion Pacific .2675 and South America .1925 coexists with our regional trait density overlaps .829201 and .943186. Definitions, native references, availability and source occurrence overlap differ; Pacific has 82 records. All six broad region orderings hold under observer and fixed-depth weights, descriptively. No residence ages available for focal CV rows; CA absent. No historical causal inference.
+
+5. **Contrasting predictive directions.** PR225/226 annual climate improves native-to-introduced relative record intensity compared with area-only, but does not improve conditional phenotype prediction over unconditional marks; PR223 photographed-month frequencies within CV show limited held-out gain without improvement in overall signed range shifts. PR222 fixed-scale climate-blind local field predictions fail to improve broad-region baseline (24/24 negative gains); PR224/227 climate-matched comparison fails common support. None is a proof of climate independence, and finer-scale outcome search is closed under current data.
+
+## Candidate interpretation: repertoire sharing, not a newly demonstrated mechanism
+
+The "phenotypic repertoire hypothesis" can be retained as a future causal hypothesis, not the paper's established conclusion: broader pre-existing biological trait variation could permit occupancy of more environments without requiring novel trait states. That prediction is not uniquely implied by the observations. At least three explanations remain compatible: (i) unmeasured vegetative, physiological or life-history traits determine climatic occupancy while floral appearance is broadly shared; (ii) historical population composition, plasticity or local ecological interactions alter frequency within a shared repertoire; (iii) measurement error, incomplete phenotype dimensions, sampling and smoothing inflate overlap or attenuate conditional-mean associations. No inference about their relative contributions is warranted.
+
+A genuine causal test requires independently validated floral traits, independently measured exposure and performance, and appropriately replicated source/introduced populations. Prediction 1: source-population trait diversity improves survival/reproduction under novel conditions after controlling demographic and environmental composition; PR219 only tests predictive density, not performance. Prediction 2: common-garden or reciprocal environments distinguish persistent genetic differences from plastic shifts; contemporary photographs cannot. Prediction 3: independent calibrated measurements preserve the climate–phenotype asymmetry under matched sampling; this is the immediate measurement gate, before further climatic model search. Historical dated specimens or source-compatible genetic data would separately address chronology. These are proposed future tests, not new analyses executed here.
+
+## Candidate integrated abstract (English; 166 words, not journal-formatted)
+
+Geographic differences in climatic occupancy need not be accompanied by equivalent phenotypic differentiation. We examined photographic capitulum orientation, chroma and outline across 242 native thistle taxa and compared contemporary native and introduced ranges of two widespread species. Within-taxon variation comprised 70.5% of standardized observed trait variance, while whole-range climatic affinity was only weakly associated with phenotypic resemblance. In the two focal species, observed native–introduced floral density overlap (93.8–95.5%) exceeded overlap in matched-dimensional annual climatic distributions (24.8–38.0%) and photographed-month climatic distributions (49.6–50.4%). More than 99% of observed annual climatic covariance trace occurred within continuous phenotype neighborhoods. Local contrasts in phenotype density were larger than pooled contrasts, but no uniform directional redistribution was established. Annual climate improved relative occurrence prediction without improving conditional phenotype prediction under the tested transfer models. Thus climatic occupancy, repertoire sharing and local phenotype composition represent distinct properties of geographic variation. These observational patterns motivate tests of how pre-existing trait diversity contributes to environmental occupancy without identifying genetic adaptation or invasion success.
+
+## Candidate title
+
+Climatic displacement and broad sharing of floral phenotype space across thistles
+
+Alternative (emphasizing the two-part structure): Climatic occupancy and floral phenotype diversity across native and introduced thistle ranges
+
+## Author decision and priority
+
+Adopt the conceptual bridge without renumbering Results or adding a claim of adaptive causality. Preserve R1–R4 locked methods and figure panels. Use PR219/221 and recent temporal/external benchmark as supplementary interpretation, not newly selected headline endpoints. Independent image measurement audit and source/phenology validation are the next scientific gates; do not reopen annual climate model search or tune supports. Main, private manuscript, original results and rendered figures unchanged by this editorial file.
+
+## Pinned sources
+
+- [Part I adopted integrated text](https://github.com/zuizui0223/azami/blob/1d033be6433087f351a61abba470b4ad5b42d1cb/manuscripts/v5_two_part_20261126/V143_PART1_INTEGRATED_TEXT_20261209.md)
+- [Part II integrated text, locked](https://github.com/zuizui0223/azami/blob/7396fd66244152e03789453668be8c7f5f618ab9/manuscripts/v5_two_part_20261126/V143_PART2_INTEGRATED_TEXT_20261210.md)
+- [Part II reporting lock](https://github.com/zuizui0223/azami/blob/7396fd66244152e03789453668be8c7f5f618ab9/manuscripts/v5_two_part_20261126/V143_R3_R4_REPORTING_LOCK_20261210_JA.md)
+- [PR219 breadth](https://github.com/zuizui0223/azami/blob/aa4972cb1fd00212932ebfca3ab26aba811c78c7/analysis/v5/PART2_NATIVE_REPERTOIRE_BREADTH_RESULTS_20261210.md)
+- [PR220 cross-destination resemblance](https://github.com/zuizui0223/azami/blob/c29b5bc8ca83b15274d932b9699eb72ad8e360b0/analysis/v5/PART2_CROSS_INTRODUCED_RESEMBLANCE_RESULTS_20261210.md)
+- [PR221 signed redistribution](https://github.com/zuizui0223/azami/blob/e362670598c05c05b385c83d8745d0f7efeb7cda/analysis/v5/PART2_SIGNED_REASSEMBLY_REPEATABILITY_RESULTS_20261210.md)
+- [PR222 spatial atlas](https://github.com/zuizui0223/azami/blob/95bef5ee1e50bb9bed148871e8098669e965d711/analysis/v5/PART2_CLIMATE_BLIND_SPATIAL_ATLAS_RESULTS_20261210.md)
+- [Recent temporal hierarchy](https://github.com/zuizui0223/azami/blob/7396fd66244152e03789453668be8c7f5f618ab9/analysis/v5/PART2_RECENT_TEMPORAL_HIERARCHY_RESULTS_20261210.md)
+- [Published niche benchmark](https://github.com/zuizui0223/azami/blob/7396fd66244152e03789453668be8c7f5f618ab9/analysis/v5/PART2_PUBLISHED_HISTORY_BENCHMARK_RESULTS_20261210.md)
+- [Integration evidence ledger](https://github.com/zuizui0223/azami/blob/7396fd66244152e03789453668be8c7f5f618ab9/manuscripts/v5_two_part_20261126/V143_PART2_INTEGRATION_NOTE_20261210_JA.md)
