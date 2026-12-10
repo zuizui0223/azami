@@ -1,0 +1,118 @@
+name: Part II R4 - exact attribution of the supported CV raw rank association
+on:
+  push:
+    branches: [analysis/v19-continuous-probability-part2-20261209]
+    paths: ['analysis/v5/part2_raw_r_rank_attribution.R','.github/workflows/part2-raw-r-rank-attribution.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-part2-raw-r-rank-attribution-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib openpyxl
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::hypervolume@3.1.7
+          dependencies: 'c("Depends", "Imports", "LinkingTo")'
+      - name: Verify exact Shapley rank and synchronized slope identities
+        run: Rscript analysis/v5/part2_raw_r_rank_attribution.R --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Restore CV raw input on identical native standardization
+        run: python -m analysis.v5.part2_raw_r_hypervolume --species vulgare
+      - name: Restore verified prior raw R aggregate
+        run: |
+          mkdir -p work/raw_r_baseline
+          gh api repos/zuizui0223/azami/actions/artifacts/16304550107/zip > work/raw_r_baseline.zip
+          echo 'a9e3cb25712a4ef49a782894ce5fa64e884a16259f36ce0c5b528ad521e5327d  work/raw_r_baseline.zip' | sha256sum -c -
+          unzip -q work/raw_r_baseline.zip -d work/raw_r_baseline
+      - name: Restore verified log decomposition aggregate
+        run: |
+          mkdir -p work/raw_r_components
+          gh api repos/zuizui0223/azami/actions/artifacts/16350416405/zip > work/raw_r_components.zip
+          echo '454ea2ecb5f95c00eb268ad9ad2289d49b1b46d44b1b06dd97ab0e244b44cdc8  work/raw_r_components.zip' | sha256sum -c -
+          unzip -q work/raw_r_components.zip -d work/raw_r_components
+      - name: Attribute the exact original rank slope, not a changed-scale slope
+        run: Rscript analysis/v5/part2_raw_r_rank_attribution.R
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-raw-r-rank-attribution
+          path: work/submission/part2_raw_r_rank_attribution/
+          if-no-files-found: error
+          retention-days: 30
