@@ -19,6 +19,9 @@ jobs:
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: support-src
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONPATH: .
@@ -28,6 +31,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a1272dbebde1335b8b9f268603347fe8e5983d40
+          path: support-src
+          persist-credentials: false
+      - name: Pin historical restore code and copy frozen support module
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a1272dbebde1335b8b9f268603347fe8e5983d40
+          test "$(git hash-object analysis/v5/provenance/native_39408603488_preseal_receipt_from_log.json)" = 5c05e0e2a71537b9c9e002cd3364ee366fced06a
+          test "$(git hash-object analysis/v5/taxonomy/section_regional_explicit_v3.csv)" = ae68ade909e89b2284a8e42234576d3a28d7b410
+          cp ../analysis/v5/itv_niche_support.py analysis/v5/itv_niche_support.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -116,6 +131,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: v5-itv-niche-support
-          path: work/bio18_geo/public/itv_niche_support/
+          path: support-src/work/bio18_geo/public/itv_niche_support/
           if-no-files-found: error
           retention-days: 30
