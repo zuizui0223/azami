@@ -1,0 +1,39 @@
+name: Azami annual common-distance comparison
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-annual-common-distance.yml'
+      - 'analysis/v5/itv_azami_annual_common_distance.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'scipy<2'
+      - run: python -m analysis.v5.itv_azami_annual_common_distance --self-test
+      - name: Verify original aggregate and compare matched climate distances
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16394273510/zip > work/annual_regions.zip
+          python -m analysis.v5.itv_azami_annual_common_distance --archive work/annual_regions.zip --out work/annual_common_distance
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-annual-common-distance
+          path: work/annual_common_distance/
+          if-no-files-found: error
+          retention-days: 30
