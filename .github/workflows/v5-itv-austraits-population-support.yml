@@ -1,0 +1,30 @@
+name: ITV AusTraits local population support
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-austraits-population-support.yml'
+      - 'analysis/v5/itv_austraits_population_support.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'pyarrow<23' requests
+      - run: python -m analysis.v5.itv_austraits_population_support --self-test
+      - run: python -m analysis.v5.itv_austraits_population_support --out work/austraits_population_support
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itv-austraits-population-support
+          path: work/austraits_population_support/
+          if-no-files-found: error
+          retention-days: 30
