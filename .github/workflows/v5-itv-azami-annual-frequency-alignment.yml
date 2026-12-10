@@ -1,0 +1,39 @@
+name: Azami annual frequency alignment
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-annual-frequency-alignment.yml'
+      - 'analysis/v5/itv_azami_annual_frequency_alignment.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'scipy<2'
+      - run: python -m analysis.v5.itv_azami_annual_frequency_alignment --self-test
+      - name: Reopen verified aggregate and compare all regional frequency directions
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16398380906/zip > work/frequencies.zip
+          python -m analysis.v5.itv_azami_annual_frequency_alignment --archive work/frequencies.zip --out work/frequency_alignment
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-annual-frequency-alignment
+          path: work/frequency_alignment/
+          if-no-files-found: error
+          retention-days: 30
