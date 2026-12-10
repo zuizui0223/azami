@@ -82,7 +82,7 @@ def select(main, tax, loc):
     # The standardized main taxon name is the strict primary selector. Keep
     # potentially related alternate names/IDs separately for manual review.
     direct = [r for r in main if norm(r["taxon"]) in FOCAL]
-    direct_ids = {r["taxonID"] for r in direct}
+    direct_ids = {r["taxonID"] for r in direct} - {""}
     tax_matches = [
         r for r in tax if r["taxonID"] in direct_ids or
         any(norm(r.get(k)) in FOCAL | CANDIDATE
@@ -91,18 +91,40 @@ def select(main, tax, loc):
     alternate_ids = {r["taxonID"] for r in tax_matches} - direct_ids - {""}
     candidates = [r for r in main if norm(r["taxon"]) not in FOCAL and
                   (r["taxonID"] in alternate_ids or norm(r["taxon"]) in CANDIDATE)]
-    locations = [r for r in loc if r["locationID"] in
+    locations = [r for r in loc if r["locationID"] and r["locationID"] in
                  {x["locationID"] for x in direct + candidates}]
     if {norm(r["taxon"]) for r in direct} != FOCAL:
         raise ValueError("Missing at least one strict standardized focal name")
-    if any(not r["taxonID"] or not r["locationID"] for r in direct):
-        raise ValueError("Blank key in strict focal records")
-    if not direct_ids.issubset({r["taxonID"] for r in tax_matches}):
-        raise ValueError("Unmatched focal taxonID")
-    if not {r["locationID"] for r in direct}.issubset(
-            {r["locationID"] for r in locations}):
-        raise ValueError("Unmatched focal locationID")
     return direct, candidates, tax_matches, locations
+
+
+def link_audit(rows, tax, loc):
+    taxids = {r["taxonID"] for r in tax if r["taxonID"]}
+    location_map = {}
+    for r in loc:
+        if r["locationID"]:
+            location_map.setdefault(r["locationID"], set()).add(
+                (r.get("location", ""), r.get("region", ""), r.get("continent", "")))
+    ans = []
+    for idx, r in enumerate(rows):
+        t = r["taxonID"]
+        l = r["locationID"]
+        locs = location_map.get(l, set())
+        tf = "blank" if not t else "matched" if t in taxids else "unmatched"
+        lf = "blank" if not l else "unmatched" if not locs else "ambiguous" if len(locs) > 1 else "matched"
+        a = dict(row_index=idx, taxon=r["taxon"], taxonID=t, locationID=l,
+                 verbatimLocation=r.get("verbatimLocation", ""),
+                 source_location=r.get("location", ""),
+                 firstRecordEvent=r["firstRecordEvent"],
+                 verbatimFirstRecordEvent=r.get("verbatimFirstRecordEvent", ""),
+                 confidenceFirstRecordEvent=r["confidenceFirstRecordEvent"],
+                 taxon_link=tf, location_link=lf,
+                 linkage_status="linked" if tf == lf == "matched" else "unresolved")
+        # No geographic imputation from text or country names.
+        a["location_table_region"] = next(iter(locs))[1] if lf == "matched" else ""
+        a["location_table_continent"] = next(iter(locs))[2] if lf == "matched" else ""
+        ans.append(a)
+    return ans
 
 
 def describe(rows):
@@ -144,6 +166,9 @@ def self_test():
     d, c, t, l = select(main, tax, loc)
     assert len(d) == 2 and len(c) == 1 and len(t) == 3 and len(l) == 2
     assert describe(d)["cirsium vulgare"]["records"] == 1
+    z = link_audit(d + [dict(d[0], locationID="")], t, l)
+    assert [r["linkage_status"] for r in z] == ["linked", "linked", "unresolved"]
+    assert z[-1]["location_link"] == "blank"
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "test.csv"
         path.write_bytes(b"taxon;citation\nCirsium arvense;Ram\xf3n\n")
@@ -161,12 +186,25 @@ def run(output):
         write_csv(output / "alternate_name_candidates.csv", src["main"][0], candidates)
         write_csv(output / "focal_taxonomy.csv", src["taxonomy"][0], tax)
         write_csv(output / "focal_locations.csv", src["location"][0], loc)
+        audit = link_audit(direct, tax, loc)
+        write_csv(output / "linkage_audit.csv", list(audit[0]), audit)
+        linked = [r for r, a in zip(direct, audit) if a["linkage_status"] == "linked"]
+        unresolved = [r for r, a in zip(direct, audit) if a["linkage_status"] != "linked"]
+        write_csv(output / "linked_focal_records.csv", src["main"][0], linked)
+        write_csv(output / "unresolved_focal_records.csv", src["main"][0], unresolved)
+        assert len(linked) + len(unresolved) == len(direct)
         receipt = {
             "status": "PUBLIC_SOURCE_INVENTORY_ONLY",
             "source": "Seebens & Renard Truong (2026), FirstRecords v4.0",
             "doi": "10.5281/zenodo.18759840",
             "files": [src[k][2] for k in FILES],
             "strict_focal": describe(direct),
+            "linked_focal": describe(linked),
+            "unresolved_focal": describe(unresolved),
+            "linkage_status_counts": {k: sum(a["linkage_status"] == k for a in audit) for k in ("linked", "unresolved")},
+            "blank_taxon_id": sum(a["taxon_link"] == "blank" for a in audit),
+            "blank_location_id": sum(a["location_link"] == "blank" for a in audit),
+            "unresolved_are_not_spatial_analysis_ready": True,
             "alternate_name_candidates_not_merged": len(candidates),
             "historical_source_assignment": False, "TDWG_match": False,
             "arrival_or_establishment_date_inferred": False,
