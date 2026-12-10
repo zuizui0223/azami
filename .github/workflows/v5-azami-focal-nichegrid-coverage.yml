@@ -1,0 +1,49 @@
+name: Azami focal NicheGrid reference coverage
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-azami-focal-nichegrid-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Check only two focal thistles in pinned public native range summary
+        run: |
+          python - <<'PY'
+          import csv,hashlib,io,json
+          from pathlib import Path
+          import requests
+          url="https://zenodo.org/records/23901323/files/species_native.csv?download=1"
+          raw=requests.get(url,timeout=(15,120)).content
+          assert hashlib.md5(raw).hexdigest()=="03be69c3abb36616594f26ceec6956a7"
+          assert hashlib.sha256(raw).hexdigest()=="67611339b1e5b8d5457f851efc54e12494af540509de121282b07a279545eac1"
+          rows=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+          assert len(rows)==46304
+          focal=("Cirsium arvense","Cirsium vulgare")
+          fields=("scientific_name","species_id","group","tier","range_status","has_introduced_niche","n_cells","land_km2")
+          out=[]
+          for name in focal:
+              hit=[r for r in rows if r["scientific_name"].strip()==name]
+              assert len(hit)<=1
+              out.append(dict(name=name,exact_match=bool(hit),metadata={k:hit[0][k] for k in fields} if hit else None))
+          rec=dict(status="COMPLETE_FOCAL_COVERAGE_ONLY",data_record=23901323,exact_names_only=True,
+                   source_rows=len(rows),focal=out,effect_estimates=False,external_trait_analysis=False)
+          Path("out").mkdir()
+          Path("out/receipt.json").write_text(json.dumps(rec,indent=2)+"\n")
+          print("AZAMI_FOCAL_NICHEGRID",json.dumps(rec),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-focal-nichegrid-coverage
+          path: out/receipt.json
+          if-no-files-found: error
+          retention-days: 30
