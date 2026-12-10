@@ -138,7 +138,7 @@ def transfer(sp,d,b,v,c):
     if not len(d):
         v=[np.empty((0,2,1)) for _ in TYPES]
     # A destination must contribute >=2 distinct blocks to transfer.
-    good=np.array([len(set(b[d==k]))>=2 for k in d])
+    good=np.array([len(set(b[d==k]))>=2 for k in d],dtype=bool)
     d=d[good];b=b[good];c=c[good];v=[z[good] for z in v]
     n=len(d);roster=np.unique(d)
     if n:
@@ -204,7 +204,7 @@ def transfer(sp,d,b,v,c):
     return out,regional,coverage,align
 
 def full_profiles(f,s,cut,omega,is_native):
-    rep,_=representations(f,s,cut,omega)
+    joint=bins((f[TRAITS].to_numpy(float)-s[0])/s[1],cut)
     d=np.repeat("native",len(f)) if is_native else f.tdwg1.astype(str).to_numpy()
     b=R.block(f);u=f.user_id.to_numpy();h=E.obs_fold(u)
     rows={}
@@ -213,7 +213,7 @@ def full_profiles(f,s,cut,omega,is_native):
         for bb in np.unique(b[d==k]):
             ix=[np.flatnonzero((d==k)&(b==bb)&(h==j)) for j in (0,1)]
             if min(len(set(u[a])) for a in ix)<MIN_USERS:continue
-            prof.append(np.stack([E.weights(u[a])@rep[1][a] for a in ix]))
+            prof.append(np.stack([E.weights(u[a])@joint[a] for a in ix]))
         if prof:rows[k]=(np.mean(prof,axis=0),len(prof))
     return rows
 
@@ -249,7 +249,7 @@ def aggregate_support(sp,raw,d,b):
 
 def self_test():
     rng=np.random.default_rng(5)
-    d=np.repeat(np.array(["a","b","c","d"]),4);b=np.arange(len(d))
+    d=np.repeat(np.array(["a","b","c","d"]),6);b=np.arange(len(d))
     c=np.zeros((len(d),2,2,5))
     z=np.tile(np.array([1.,-1.]),(len(d),2,1))
     v=[z.copy() for _ in TYPES]
