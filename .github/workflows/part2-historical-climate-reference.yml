@@ -1,0 +1,47 @@
+name: Part II - historical climatic occupancy and collecting reference
+on:
+  push:
+    branches: [analysis/part2-historical-herbarium-spread-20261210]
+    paths:
+      - 'analysis/v5/part2_historical_climate_reference.py'
+      - '.github/workflows/part2-historical-climate-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-historical-climate-reference
+  cancel-in-progress: false
+jobs:
+  history_climate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        country: [US, AU]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original source and fixed reference dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'requests>=2.31,<3' 'rasterio>=1.4,<2' 'shapely>=2,<3' 'pyproj>=3.6,<4' 'cryptography>=46,<49' 'statsmodels>=0.14,<1' scikit-learn
+      - name: Verify collecting-reference-only null and numeric identities
+        run: python analysis/v5/part2_historical_climate_reference.py --self-test
+      - name: Replay historical source and evaluate fixed climatology reference
+        run: python analysis/v5/part2_historical_climate_reference.py --country ${{ matrix.country }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-historical-climate-reference-${{ matrix.country }}
+          path: work/public_historical_climate/
+          if-no-files-found: error
+          retention-days: 30
