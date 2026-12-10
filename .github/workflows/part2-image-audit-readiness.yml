@@ -84,6 +84,8 @@ jobs:
                 flush=True)
           PY
       - name: Inventory exact-cohort photo linkage, archived fields and reproducible blinded audit sample
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: python -m analysis.v5.part2_image_audit_readiness
       - uses: actions/upload-artifact@v4
         if: always()
