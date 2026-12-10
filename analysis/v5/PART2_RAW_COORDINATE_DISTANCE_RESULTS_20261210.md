@@ -1,0 +1,35 @@
+# Part II raw-coordinate spatial differentiation — completed results (2026-12-10 JST)
+Run 48456835998 SUCCESS, job148846957751, commit4adbee80. Downloaded and opened actual local artifact16359742366, SHA256 6ab7656e31d359c54408ff906a29b174e8d4cb5831f8aa330ed0d3e62a0b4018 matches API, all 8 CRCs pass, receipt COMPLETE. 161089 records, 16,000,000 proposed pairs (two species x two ranges x two weights x 2M), 15,994,617 retained different-observer pairs. Record draws collectively cover every eligible record in each range; observer draws fewer. 448 raw, 896 local distance rows,224/448 respective comparisons,32 isolation rows. Pair-count identities exact; relative semivariance*range variance matches absolute within8.89e-16, TV+overlap identity1.12e-16. No geographical aggregation or cell weighting for new endpoints. Local fixed trait-space lattice is numerical quadrature. No protected data exported, independent source refit or new p-values.
+
+## Raw observation pairs: absolute versus proportional differentiation
+All four distance bands 10–100,100–900,900–2000,2000–5000 km have common supported observations. For a compact descriptive summary only, use equal weight across these four bands after completion; this is not a predeclared composite hypothesis, exact matched distance, climate balance or independent sampling. Preserve all original bands. Smaller half squared standardized trait distance (gamma) means greater absolute phenotypic similarity. Define r=gamma/V, V whole-range covariance trace on same weights. Symmetric identity:
+delta gamma=(V_I-V_N)*(r_I+r_N)/2+(V_I+V_N)*(r_I-r_N)/2.
+This is arithmetic, not causal variance components; r captures distance-conditioned relative difference including sampling/composition, not an estimated spatial mechanism. Actual local pair dependency remains.
+
+| species/weight | gamma_N | gamma_I | relative_N | relative_I | delta gamma | total-variance term | relative-distance term |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|CA record|3.003442|2.687361|1.001147|1.007740|-.316082|-.334761|+.018679|
+|CA observer|2.924233|2.663280|1.001527|1.005547|-.260952|-.272145|+.011192|
+|CV record|3.008822|3.091955|1.002941|1.015904|+.083133|+.043961|+.039172|
+|CV observer|3.037827|3.153188|1.003541|1.010490|+.115361|+.094001|+.021361|
+
+Identity maximum error9.99e-16. CA absolute gamma lower across all four bands and both weights; raw joint Gaussian similarity higher by .008134/.008644. Its overall variance reduction accounts for most absolute difference, with relative component small and positive on equal-band average. CV absolute gamma higher in all four bands under both weights; joint similarity lower by .006318/.006901. Relative gamma near 1 in those bands for both species/ranges, not a test of no autocorrelation. CA record signed absolute gamma changes chroma -.119991, angle -.075514, outline -.120577; observer -.111950/-.071651/-.077352; CV record +.078582/-.007850/+.012401, observer +.063246/+.008785/+.043330. CA Gaussian marginal chroma similarity change slight negative under record (-.000598) vs positive observer (+.001904); do not equate semivariance and KDE probability overlap.
+The extreme 0–1km bands have few pair draws; >10000km CA native39 pairs vs introduced92107 in record weights (mean km10209/13738), CV native zero. 5000–10000km and CV2000–5000km have marked mean-distance differences. No inferential claim on these bands or strict equal-distance matching.
+
+## Part I-style continuous local distributions
+CA native/introduced53/64 anchors,1593/2488 covered records,1378/2016 disjoint pairs; CV64/64 anchors,2338/2303 covered,2016/2016 pairs. Total8722 distinct observations covered across disjoint species/ranges,5.41% of full source, 245 anchors. Conditional geographic maximin sample, not exhaustive spatial population representation. Split-observer-supported pair counts153/861 and465/666. All pairs reuse endpoints; do not treat them as independent. Fixed original spatial kernel radius1–100 km, h=.5 feature lattice and all seven projections.
+Equal three shared central bands 100–900,900–2000,2000–5000km for compact descriptive comparison:
+| species/weight | all local TV N/I | split-supported TV N/I | signed crossfold discrepancy N/I |
+|---|---|---|---|
+|CA record|.545008/.511171|.516364/.478658|.018843/.005859|
+|CA observer|.582032/.538058|.576967/.506256|.032775/.013243|
+|CV record|.558152/.578294|.551485/.573426|-.012872/-.018439|
+|CV observer|.589011/.597323|.570744/.590412|-.008220/-.023604|
+CA joint local TV lower in all common bands with both weights; split-support differences same direction; split crossproduct lower (near zero contrast in record 100–900km), but depth/radius/geography/climate differ. CV raw local TV generally higher, observer long-distance mixed; split crossproducts negative, not meaningful as negative true squared population distance or reliable independent validation of divergence. CA all-pair mean ESS record8.235/9.030, observer6.506/7.837, CV8.131/8.627 and6.837/7.670. Climate W1 larger in introduced central bands. No exact matching or sampling confidence intervals.
+For all-pair record weighted local TV changes in equal central bands: CA angle -.00892, chroma -.00413, outline -.01500, joint -.03384; CV angle -.00860, chroma +.00966, outline -.00041, joint +.02014. Observer weighted: CA -.04379/-.00584/-.02818/joint-.04397; CV -.01326/-.00778/-.01625/joint+.00831. Do not infer module interaction from joint changes exceeding marginals alone; finite-sample differences and nonlinear TV.
+
+## Isolation from exact coordinates
+All wild occurrence coordinates before trait eligibility (297622). Mean distance to fifth other distinct observation coordinates in raw joint cohort CA native7.386/introduced5.448km, CV8.389/6.431. This may reflect recording density, not actual dispersal. Local >=10-observer anchor dispersion mean CA2.752944/2.256314 (35/56 eligible anchors), CV2.709107/2.892985 (47/56). Isolation5 Spearman with same local dispersion CA-.177871/-.255707, CV-.092160/-.012440. Native CA already negative; introduction-specific decline not established. Radius correlated with isolation5 (~.49-.60), and limited maximin coverage; earlier fixed-cell isolation effects differ by metric. No founder identification.
+
+## Disposition
+New raw analyses support CA lower absolute phenotypic differentiation across distances, rather than a strong change in relative distance-related differentiation. CV not a replication of that pattern. Local TPD gives complementary descriptive support for CA with depth confounding, not proof of evolutionary homogenization. Keep original atlas and module TPD, R3/R4 and all negative/support-failure results. No further model launched. No main/manuscript edits. Additional analyses would require a specific distinct question or independent founder/history/fitness evidence; no claim of convergence or parallel evolution. Local aggregate-only reproducible summary archive contains the original checked ZIP, all-band decomposition, equal-band summaries and script (SHA256 cf19caa61c0d258a46380c31a071a72998c14cb88f4d7489e5dfd84d7f6fe9cf, all six CRCs pass).
