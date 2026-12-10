@@ -1,0 +1,42 @@
+name: Azami conditional repertoire reorganization bounds
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-conditional-reorganization.yml'
+      - 'analysis/v5/itv_azami_conditional_reorganization_bounds.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3'
+      - name: Validate lower-bound identities
+        run: python -m analysis.v5.itv_azami_conditional_reorganization_bounds --self-test
+      - name: Retrieve existing aggregate artifact, verify and evaluate all original draws
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16386221015/zip > work/pr243_aggregate.zip
+          echo 'a1abe903f072fad54748e1b3ff971c64a83d937b6745fbe13f2887b872699ec3  work/pr243_aggregate.zip' | sha256sum -c -
+          python -m analysis.v5.itv_azami_conditional_reorganization_bounds --archive work/pr243_aggregate.zip --out work/conditional_reorganization
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-conditional-reorganization-bounds
+          path: work/conditional_reorganization/
+          if-no-files-found: error
+          retention-days: 30
