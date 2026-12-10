@@ -39,6 +39,10 @@ jobs:
           python -m pip install --disable-pip-version-check ruff
           python -m ruff check --select F821 analysis/v5/part2_geographic_conditional_breadth.py
           python -m analysis.v5.part2_geographic_conditional_breadth --self-test
+      - name: Verify continuous trait field and scalar support calculation
+        run: |
+          python -m ruff check --select F821 analysis/v5/itv_azami_continuous_geographic_niche.py analysis/v5/part2_continuous_geographic_empirical.py
+          python -m analysis.v5.part2_continuous_geographic_empirical --self-test
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
@@ -93,6 +97,12 @@ jobs:
           echo '678661afa97d0eae362dcc216ca4bb5e3afe7644c999cf33e0eb31c79cf42e94  work/submission/private/pr251_reference.zip' | sha256sum -c -
       - name: Partition all fixed joint phenotypes into nested geographic climate variance
         run: python -m analysis.v5.part2_geographic_conditional_breadth
+      - name: Replay earlier continuous variance and compute continuous geographic fields
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16362914964/zip > work/submission/private/continuous_B_reference.zip
+          echo '73d9c9b1bf14fc9b680a849d3caa2f531ef8a1a82649720564958d5c7091ffb3  work/submission/private/continuous_B_reference.zip' | sha256sum -c -
+          python -m analysis.v5.part2_continuous_geographic_empirical
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -114,5 +124,27 @@ jobs:
         with:
           name: part2-geographic-conditional-breadth-aggregate
           path: work/submission/part2_geographic_conditional_breadth/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify continuous population aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('work/submission/continuous_geographic_empirical')
+          assert {x.name for x in p.iterdir()}=={'summary.csv','scalar_curves.csv','receipt.json'}
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['aggregate_only'] and r['source']==161089
+          assert r['summary_rows']==40
+          for n,k in [('summary',r['summary_rows']),('scalar_curves',r['curve_rows'])]:
+              with (p/(n+'.csv')).open() as f:
+                  rows=list(csv.DictReader(f))
+              assert len(rows)==k and k>0
+              assert not {'obs_id','user_id','latitude','longitude','region3_code','region1_code','tdwg1','tdwg_level3_code'}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-continuous-geographic-aggregate
+          path: work/submission/continuous_geographic_empirical/
           if-no-files-found: error
           retention-days: 30
