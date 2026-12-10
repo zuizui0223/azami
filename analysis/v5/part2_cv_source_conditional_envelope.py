@@ -15,7 +15,7 @@ SP="Cirsium vulgare"
 OUT=A.ROOT/"part2_cv_source_conditional_envelope"
 MODES=D.MODES
 PANELS=("all_native_pooled","europe_equal_region","temperate_asia_equal_region",
-        "arbitrary_regional_outer","represented_only_outer")
+        "arbitrary_regional_outer","positive_mixture_outer","represented_only_outer")
 
 def support_envelope(p,h,floor):
     """p donor x cell, h donor x cell. Fixed empirical densities."""
@@ -49,18 +49,18 @@ def envelopes(target,donors,meta):
     rows=[]
     for name,floor in FLOORS.items():
         lo=np.ones((n,*q.shape));hi=np.zeros_like(lo)
-        anyok=np.zeros(q.shape,bool);thin=np.zeros(q.shape,bool)
+        anyok=np.zeros(q.shape,bool);thin=np.zeros(q.shape,bool);n_ok=np.zeros(q.shape,np.int32)
         for source,hs in donors.values():
             sl=C.slices(source,b)
             if sl is None:continue
             si,ti=sl
             p=source.p[si];pos=p>0;ok=pos&(p>=floor*source.p.max())
-            anyok[ti]|=ok;thin[ti]|=pos&~ok
+            anyok[ti]|=ok;thin[ti]|=pos&~ok;n_ok[ti]+=ok
             for j,h in enumerate(hs):
                 s=h[si]
                 lo[(j,*ti)]=np.minimum(lo[(j,*ti)],np.where(ok,s,1.))
                 hi[(j,*ti)]=np.maximum(hi[(j,*ti)],np.where(ok,s,0.))
-        for scenario,support in (("arbitrary_regional_outer",anyok&~thin),("represented_only_outer",anyok)):
+        for scenario,support in (("arbitrary_regional_outer",n_ok==len(donors)),("positive_mixture_outer",anyok&~thin),("represented_only_outer",anyok)):
             covered=[float(c[support].sum()) for c in coefs[:3]]
             for j,e in enumerate(ENDPOINTS):
                 l=np.where(support,lo[j],0.);h=np.where(support,hi[j],1.)
@@ -111,7 +111,7 @@ def test():
         p.append(v.ravel());h.append(w.ravel())
     l,u,lr,ur,_,_=support_envelope(np.array(p),np.array(h),FLOORS["represented"])
     want=bound(obj["q"].ravel(),l,u)
-    r=rows[(rows.scenario=="arbitrary_regional_outer")&(rows.floor=="represented")&(rows.functional=="full")&(rows.endpoint==ENDPOINTS[0])].iloc[0]
+    r=rows[(rows.scenario=="positive_mixture_outer")&(rows.floor=="represented")&(rows.functional=="full")&(rows.endpoint==ENDPOINTS[0])].iloc[0]
     np.testing.assert_allclose([r.predicted_lower,r.predicted_upper],want,atol=TOL)
     print("PASS fixed-density arbitrary mixture outer bounds and streaming alignment",flush=True)
 
@@ -127,7 +127,7 @@ def main():
     selected_i=set(map(tuple,old[old.comparison=="introduced_vs_native"][["region","continent"]].drop_duplicates().to_numpy()))
     check(len(selected_n)==37 and len(selected_i)==74,"fixed regional roster")
     cont=dict(selected_n)
-    eu=tuple(sorted(k for k,p in selected_n if p=="1"));asia=tuple(sorted(k for k,p in selected_n if p=="2"))
+    eu=tuple(sorted(k for k,p in selected_n if p=="1"));asia=tuple(sorted(k for k,p in selected_n if p=="3"))
     check(len(eu)==30 and len(asia)==7,"fixed geographic panel")
     r4=r4[(r4.species==SP)&(r4.scale=="TDWG3")&r4.weight.isin(MODES)]
     r4=r4.set_index(["comparison","region","weight","endpoint"]).target
@@ -205,7 +205,7 @@ def main():
             del donors,global_base,priors,gh
     d=pd.DataFrame(rows)
     k=KEY+["weight","domain","endpoint","floor","functional"]
-    check(len(d)==111*2*2*6*2*4*5 and not d.duplicated(k+["scenario"]).any(),"output roster")
+    check(len(d)==111*2*2*6*2*4*6 and not d.duplicated(k+["scenario"]).any(),"output roster")
     # Original pooled reference comparison is exact on both native and introduced arms.
     cols=["alpha","actual","predicted_lower","predicted_upper","residual_lower","residual_upper","width",
           "supported_full_mass","supported_shared_mass","supported_excess_mass"]
@@ -219,7 +219,9 @@ def main():
         check(d.groupby(k)[v].agg(lambda x:x.max()-x.min()).max()<TOL,"fixed partition")
     outer=d[d.scenario=="arbitrary_regional_outer"].set_index(k)
     strict=d[d.scenario=="represented_only_outer"].set_index(k).reindex(outer.index)
-    check((outer.predicted_lower<=strict.predicted_lower+TOL).all() and (outer.predicted_upper>=strict.predicted_upper-TOL).all(),"nested envelope")
+    mid=d[d.scenario=="positive_mixture_outer"].set_index(k).reindex(outer.index)
+    for wide,narrow in ((outer,mid),(mid,strict)):
+        check((wide.predicted_lower<=narrow.predicted_lower+TOL).all() and (wide.predicted_upper>=narrow.predicted_upper-TOL).all(),"nested envelope")
     sk=["scenario","comparison","weight","domain","endpoint","floor","functional"]
     summ=d.groupby(sk,sort=True)[cols].mean().reset_index()
     counts=d.groupby(sk,sort=True).agg(groups=("region","size"),
@@ -240,7 +242,7 @@ def main():
     rec=dict(status="COMPLETE",species=SP,counts=[n,m],native_regions=37,introduced_regions=74,
         scenarios=PANELS,rows=len(d),summary_rows=len(summ),calibration_rows=len(cal),
         PR234_replay_error=replay,PR243_replay_errors=errors,aggregate_only=True,ancestry_estimated=False,
-        outer_envelope="fixed empirical source densities; unknown positive thin mass; arbitrary pointwise mixture relaxation; not confidence interval")
+        outer_envelope="unrestricted mixture: unknown unless all candidate donors represented; positive-denominator relaxation and represented-only separately; not confidence interval")
     (OUT/"receipt.json").write_text(json.dumps(rec,indent=2,allow_nan=False)+"\n")
     print(cal[(cal.domain=="flowering3")&(cal.endpoint=="low_chroma")&(cal.floor=="represented")&(cal.functional=="covariance")].to_string(index=False),flush=True)
     print(json.dumps(rec),flush=True)
