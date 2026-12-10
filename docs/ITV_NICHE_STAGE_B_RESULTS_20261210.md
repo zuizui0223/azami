@@ -1,0 +1,24 @@
+# ITV niche Stage B — completed predictive diagnostic (2026-12-10 JST)
+
+[Run 48497480272](https://github.com/zuizui0223/azami/actions/runs/48497480272), job 148983251187, source c9f6409d2c501b597995700c147dbca11223ba9a; frozen design aa9dd567, implementation 552e80f6. Source-free tests, authenticated source restoration, empirical calculation, aggregate inventory verification and artifact upload all succeeded. Evidence below is the actual successful job log receipt and six pooled taxon-equal MSE rows; the API reported aggregate artifact 16378480415 (3367 bytes, sha256:94ebfffce2a3834bb43361ac7df6a1b1e4b68a986bf4832d561aff58ece4a5ef). ZIP bytes have not been independently reopened or hashed in this turn; the workflow verified all 72 score rows, keys, gain identities and absence of protected columns before uploading.
+
+## Fixed support and numerical checks
+
+26 taxa, 8 section-or-unmapped taxon groups, 126427 eligible candidate records in 417 blocks and 3371 cells; 24 mapped taxa. Exact Stage A count reconstruction. Minimum training sample across held-out groups: 16 taxa, 7 groups. 96 rarefactions per taxon/half, 16 records each, not 96 independent replicate taxa. Population covariance decomposition maximum raw-scale identity error 7.275957614183426e-11. Fixed standardized ridge penalty .1. Geographically disjoint halves within each taxon, not globally disjoint geographic support across taxa. Observer independence NOT established; authenticated S1 has no user_id and separate restricted metadata was not accessed. No availability correction or external occurrence target.
+
+## Primary three-trait results and predeclared angle/chroma sensitivity
+
+M0: donor climate breadth, geographic spread, log eligible block/cell/record counts. M1: M0 plus total observed trait variance. M2: M0 plus within-cell and among-cell observed trait variance instead of the total. Outcome: held-out target five-axis climate covariance trace using donor-training scale. Positive gain = simpler model loss minus complex model loss (negative means deterioration). Absolute squared loss is in the fold-specific donor-standardized trace units. Paired group resampling (3999 draws) conditions on the fitted predictions, not a full-refit or population confidence interval.
+
+| Traits | Comparison | Simpler MSE | Complex MSE | Gain | Conditional 95% interval | Relative gain |
+|---|---|---:|---:|---:|---|---:|
+| 3 | M1 vs M0 | .7257714478 | .7732616513 | -.0474902035 | [-.1161197048,-.0093679115] | -6.5434% |
+| 3 | M2 vs M1 | .7732616513 | .7903691721 | -.0171075208 | [-.0366889057,.0044825136] | -2.2124% |
+| 3 | M2 vs M0 | .7257714478 | .7903691721 | -.0645977243 | [-.1368224570,-.0098033941] | -8.9006% |
+| angle/chroma | M1 vs M0 | .7257714478 | .7352184218 | -.0094469740 | [-.0389456440,.0193808611] | -1.3016% |
+| angle/chroma | M2 vs M1 | .7352184218 | .7467852647 | -.0115668429 | [-.0443123880,.0527032052] | -1.5733% |
+| angle/chroma | M2 vs M0 | .7257714478 | .7467852647 | -.0210138169 | [-.0566978864,.0558449200] | -2.8954% |
+
+## Interpretation / stop rule
+
+Adding total photographed floral ITV did not improve held-out climate breadth prediction on the frozen cohort; subdividing ITV geographically did not improve pooled MSE either. Three-trait losses worsened versus M0 and their conditional group-resampling intervals exclude zero, but angle/chroma-only deterioration was smaller and all intervals include zero. Do not attribute this specifically to outline measurement error (the sensitivity cannot identify why). Do not claim no ITV effects in nature, functional equivalence, that ITV constrains niche breadth, a genetic mechanism, or an effect on invasion success. Baseline predicts held-out observed climate variance in extant native geographic subsets, not independent environmental expansion. Twenty-six widespread/adequately sampled taxa out of 242 are not representative, eight historical section-or-unmapped groups are not necessarily monophyletic clades, source image marks are incomplete and uncalibrated, regional supports share possible photographers, and conditional resampling does not propagate training or rarefaction uncertainty. Other structural aspects (phenotype-conditioned occupancy distributions, trait covariance) are not directly tested by M2. No post-outcome tuning of ridge, rarefaction, split or support threshold. Stage B is complete; preserve null/adverse result alongside the earlier H3 and Part II standardization/transfer findings. Next distinct research objective: external independent, geo-referenced individual trait plus occurrence datasets with multiple species and explicit range status/availability; Cao Pinna 2025 deposit is an initial magnitude-only benchmark, not a substitute for structured ITV. No R1–R4, main, private manuscript or submission modifications.
