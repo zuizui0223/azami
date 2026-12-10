@@ -14,7 +14,7 @@ DEPTH=32
 DRAWS=32
 MIN_RECORDS=40
 TOL=1e-9
-REPS=('global','relative')
+REPS=('global','relative_traits','relative_both')
 METRICS=('ITV','breadth','within','between','between_fraction','null_fraction',
          'excess_fraction','niche_TV','MI_bits','permuted_TV','TV_excess','split_crossproduct')
 
@@ -107,12 +107,13 @@ def summaries(taxa):
     records=[]
     for t in taxa:
         x,e=t['t'],t['e'];n=len(x);key=t['key']
-        rel,nconst=relative(x);draws=depth_indices(n,key) if n>=MIN_RECORDS else None
+        rel,nconst=relative(x);rel_e,nconst_e=relative(e)
+        draws=depth_indices(n,key) if n>=MIN_RECORDS else None
         for h in H:
-            b=soft(e,h)
-            for rep,z in zip(REPS,(x,rel)):
+            bg=soft(e,h);br=soft(rel_e,h)
+            for rep,z,b in zip(REPS,(x,rel,rel),(bg,bg,br)):
                 a=soft(z,h)
-                meta=dict(taxon=key,records=n,bandwidth=h,representation=rep,constant_trait_axes=nconst)
+                meta=dict(taxon=key,records=n,bandwidth=h,representation=rep,constant_trait_axes=nconst,constant_climate_axes=nconst_e)
                 records.append(dict(**meta,depth='full',valid_depth_draws=0,**metrics(x,e,a,b)))
                 if draws is not None:
                     records.append(dict(**meta,depth='depth32',**depth_metrics(x,e,a,b,draws)))
@@ -127,7 +128,7 @@ def summaries(taxa):
             row=dict(**meta,taxa=len(q),original_records=int(q.records.sum()),
                 singleton_taxa=int((q.records==1).sum()),structure_taxa=len(valid),
                 undefined_structure_taxa=len(q)-len(valid),constant_trait_axis_count=int(q.constant_trait_axes.sum()),
-                valid_depth_draws=int(q.valid_depth_draws.sum()))
+                constant_climate_axis_count=int(q.constant_climate_axes.sum()),valid_depth_draws=int(q.valid_depth_draws.sum()))
             for c in METRICS:
                 v=q[c].dropna();row[c+'_n']=len(v)
                 row[c+'_mean']=float(v.mean()) if len(v) else np.nan
@@ -173,6 +174,15 @@ def selftest():
     np.testing.assert_allclose(m3['between_fraction'],m4['between_fraction'],atol=TOL)
     assert m1['between_fraction']>10*m2['between_fraction']
     assert m3['niche_TV']>m2['niche_TV']
+    # Climate compression hides fine-scale distribution dependence too; relative
+    # climate states change TV but never the continuous breadth or its partition.
+    ey=y*.025;ry,_=relative(y);rey,_=relative(ey)
+    mc=metrics(tiny,ey,soft(rel_tiny,.6),soft(ey,.6))
+    mr=metrics(tiny,ey,soft(rel_tiny,.6),soft(rey,.6))
+    mb=metrics(x,y,soft(rel,.6),soft(ry,.6))
+    np.testing.assert_allclose([mr['between_fraction'],mr['niche_TV']],[mb['between_fraction'],mb['niche_TV']],atol=TOL)
+    np.testing.assert_allclose([mc[k] for k in ('breadth','within','between','between_fraction')],[mr[k] for k in ('breadth','within','between','between_fraction')],atol=TOL)
+    assert mr['niche_TV']>10*mc['niche_TV']
     # Degenerate support is missing, not assigned sharing.
     m0=metrics(x[:1],y[:1],soft(x[:1],.6),soft(y[:1],.6));assert np.isnan(m0['between_fraction'])
     draws=depth_indices(len(x),'test');dr2=depth_indices(len(x),'test')
@@ -180,13 +190,15 @@ def selftest():
     v=depth_metrics(x,y,soft(x,.6),c,draws);assert v['valid_depth_draws']==DRAWS and v['split_crossproduct']>0
     # End-to-end small synthetic cohort and exact output support.
     demo=[dict(key=str(i),t=x[:n],e=y[:n]) for i,n in enumerate([1,5,40,48,56,64,72,80,88,96])]
-    s,r,q=summaries(demo);assert len(s)==12 and len(r)==48 and len(q)==32
+    s,r,q=summaries(demo);assert len(s)==18 and len(r)==72 and len(q)==48
     assert set(s[s.scope=='ge40'].taxa)=={8} and set(s[s.scope=='all_available'].taxa)=={10}
     print(json.dumps(dict(status='PASS',random_pairing_expected=m['null_fraction'],random_pairing_enumerated=float(np.mean(vals)),
         ordinary_scale_between=m1['between_fraction'],compressed_global_between=m2['between_fraction'],
         compressed_relative_between=m3['between_fraction'],ordinary_relative_between=m4['between_fraction'],
         ordinary_scale_TV=m1['niche_TV'],compressed_global_TV=m2['niche_TV'],compressed_relative_TV=m3['niche_TV'],
-        synthetic_summary_rows=len(s),synthetic_correlation_rows=len(r),synthetic_quartile_rows=len(q))),flush=True)
+        compressed_climate_global_TV=mc['niche_TV'],compressed_climate_relative_TV=mr['niche_TV'],
+        uncompressed_both_relative_TV=mb['niche_TV'],synthetic_summary_rows=len(s),
+        synthetic_correlation_rows=len(r),synthetic_quartile_rows=len(q))),flush=True)
 
 
 def execute(source,receipt,out):
