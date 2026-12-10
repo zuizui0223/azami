@@ -176,7 +176,7 @@ def profiles(family,focal,common):
         if x.sum()>0:
             a=norm(x);b=norm(q*x/y)
             p.append(a);std.append(b)
-            g.append(len(x)>0 and x.sum()>=MIN_EVENTS and (x>0).sum()>=MIN_CELLS and ess(q)>=MIN_CELLS and ess(b)>=MIN_CELLS)
+            g.append(bool(len(x)>0 and x.sum()>=MIN_EVENTS and (x>0).sum()>=MIN_CELLS and ess(q)>=MIN_CELLS and ess(b)>=MIN_CELLS))
         else:
             p.append(None);std.append(None);g.append(False)
     return e,q,p,std,g
@@ -212,6 +212,16 @@ def evaluate(country,events,ids,starts,family,x,pos,desc,valid,mu,sd):
                     common_focal_cells=int((focal[i,common]>0).sum()),common_reference_cells=int(common.sum())))
                 if len(z):effects.append(dict(**info,profile="point_raw",**moments(z,np.ones(len(z)),mu,sd)))
                 if focal[i,valid].sum():effects.append(dict(**info,profile="cell_raw_full",**moments(desc[valid],focal[i,valid],mu,sd)))
+            # Full-frame cell comparison without standardization, separately labelled.
+            z=desc[valid];k=np.exp(-cdist((z-mu)/sd,(z-mu)/sd,"sqeuclidean")/(2*H*H))
+            mass=[norm(v) if v.sum()>0 else None for v in focal[:,valid]]
+            for a,b,label in [(i,i+1,"adjacent") for i in range(len(starts)-1)]+[(0,len(starts)-1,"first_last")]:
+                u,v=mass[a],mass[b]
+                if u is None or v is None:continue
+                comparisons.append(dict(taxon=sp,quality=quality,profile="cell_raw_full",comparison=label,
+                    first_start=starts[a],second_start=starts[b],mmd2=discrepancy(u,v,k),
+                    geographic_mass_overlap=float(np.minimum(u,v).sum()),
+                    trace_difference=moments(z,v,mu,sd)["trace_standardized"]-moments(z,u,mu,sd)["trace_standardized"]))
             if not common.any():
                 gates.append(dict(taxon=sp,quality=quality,status="no_common_frame",common_reference_cells=0))
                 continue
@@ -234,16 +244,6 @@ def evaluate(country,events,ids,starts,family,x,pos,desc,valid,mu,sd):
                         first_start=starts[a],second_start=starts[b],mmd2=discrepancy(u,v,K),
                         geographic_mass_overlap=float(np.minimum(u,v).sum()),
                         trace_difference=moments(Z,v,mu,sd)["trace_standardized"]-moments(Z,u,mu,sd)["trace_standardized"]))
-            # Full-frame cell comparison without standardization, separately labelled.
-            z=desc[valid];k=np.exp(-cdist((z-mu)/sd,(z-mu)/sd,"sqeuclidean")/(2*H*H))
-            mass=[norm(v) if v.sum()>0 else None for v in focal[:,valid]]
-            for a,b,label in [(i,i+1,"adjacent") for i in range(len(starts)-1)]+[(0,len(starts)-1,"first_last")]:
-                u,v=mass[a],mass[b]
-                if u is None or v is None:continue
-                comparisons.append(dict(taxon=sp,quality=quality,profile="cell_raw_full",comparison=label,
-                    first_start=starts[a],second_start=starts[b],mmd2=discrepancy(u,v,k),
-                    geographic_mass_overlap=float(np.minimum(u,v).sum()),
-                    trace_difference=moments(z,v,mu,sd)["trace_standardized"]-moments(z,u,mu,sd)["trace_standardized"]))
     return effects,comparisons,support,gates
 
 def self_test():
