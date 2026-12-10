@@ -2,7 +2,7 @@ name: Part II original climate geographic attribution
 on:
   push:
     branches: [analysis/part2-original-climate-geographic-attribution-20261210]
-    paths: ['.github/workflows/part2-original-climate-geographic-attribution.yml','analysis/v5/part2_original_climate_geographic_attribution.py']
+    paths: ['.github/workflows/part2-original-climate-geographic-attribution.yml','analysis/v5/part2_original_climate_geographic_attribution.py','analysis/v5/part2_continuous_original_climate_alignment.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,10 @@ jobs:
           python -m pip install --disable-pip-version-check ruff
           python -m ruff check --select F821 analysis/v5/part2_original_climate_geographic_attribution.py
           python -m analysis.v5.part2_original_climate_geographic_attribution --self-test
+      - name: Verify continuous original-variable covariance and signed projection
+        run: |
+          python -m ruff check --select F821 analysis/v5/part2_continuous_original_climate_alignment.py
+          python -m analysis.v5.part2_continuous_original_climate_alignment --self-test
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
@@ -93,6 +97,12 @@ jobs:
           echo 'ee63265deb1fde4f6800965f58bc6884eb9d4532de7b1097a197b6ecca567423  work/submission/private/pr253_reference.zip' | sha256sum -c -
       - name: Compute original climate covariance and exact PC attribution
         run: python -m analysis.v5.part2_original_climate_geographic_attribution
+      - name: Retrieve immutable continuous geographic benchmark
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16406393991/zip > work/submission/private/continuous_geographic_reference.zip
+          echo 'b4a2167948ad3d20b586f33cbc08219b24471f671d32e0c5cffa0825a7dc3a6e  work/submission/private/continuous_geographic_reference.zip' | sha256sum -c -
+      - name: Compute continuous original-variable density and breadth alignment
+        run: python -m analysis.v5.part2_continuous_original_climate_alignment
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -115,5 +125,27 @@ jobs:
         with:
           name: part2-original-climate-geographic-attribution-aggregate
           path: work/submission/part2_original_climate_geographic_attribution/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify continuous aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('work/submission/continuous_original_climate_alignment')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['source']==161089 and r['aggregate_only']
+          assert r['rows']['summary']==648 and r['rows']['attribution']==4392 and r['rows']['latent_replay']==72
+          assert set(r['rows'])=={'summary','curves','attribution','latent_replay'}
+          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in r['rows']}|{'receipt.json'}
+          for n,k in r['rows'].items():
+              rows=list(csv.DictReader((p/(n+'.csv')).open()))
+              assert len(rows)==k
+              assert not {'obs_id','user_id','latitude','longitude','region1_code','region3_code','tdwg1','tdwg_level3_code'}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-continuous-original-climate-alignment-aggregate
+          path: work/submission/continuous_original_climate_alignment/
           if-no-files-found: error
           retention-days: 30
