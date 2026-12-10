@@ -1,0 +1,7 @@
+species,non_native_region,native_region_ID,main_native_climate,p_D_shift,p_D_cons,similarity,stand_unfilling,stand_stability,stand_expansion,ecospat_unfilling,ecospat_stability,ecospat_expansion,rel_abandonment,rel_unfilling,rel_stability,rel_expansion,rel_pioneering,years_since_intro,lat_dist
+Cirsium vulgare,africa,europe,C,.8626,.1266,neither,.3868,.5740,.0392,.4026,.9361,.0639,.2843,.2768,.4108,.0280,0,NA,NA
+Cirsium vulgare,temperate_asia,europe,C,.9525,.0375,conservatism,.0387,.9552,.0061,.0389,.9936,.0064,.0002,.0387,.9550,.0061,0,NA,NA
+Cirsium vulgare,australasia,europe,C,.9234,.0666,neither,.0756,.9082,.0162,.0768,.9825,.0175,.1263,.0660,.7929,.0141,.0007,NA,NA
+Cirsium vulgare,northern_america,europe,C,.9259,.0666,neither,.0044,.9772,.0183,.0045,.9816,.0184,.0001,.0044,.9770,.0183,.0002,NA,NA
+Cirsium vulgare,pacific_islands,europe,C,.8177,.1807,neither,.5451,.1874,.2675,.7442,.4120,.5880,.7678,.1216,.0418,.0597,.0090,NA,NA
+Cirsium vulgare,southern_america,europe,C,.8285,.1774,neither,.0754,.7321,.1925,.0933,.7918,.2082,.0001,.0753,.7314,.1923,.0009,NA,NA
