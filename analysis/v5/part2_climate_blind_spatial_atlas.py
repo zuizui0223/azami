@@ -210,14 +210,19 @@ def plot_maps(sp,rows,land):
         fig.legend(handles=legend,loc="lower center",bbox_to_anchor=(.5,.055),ncol=2,frameon=False)
         fig.text(.5,.026,"Observed 5° support only | climate-free 900 km compact kernel | grey land = no displayed estimate",
                  ha="center",fontsize=8)
-        fig.subplots_adjust(top=.90,bottom=.12,hspace=.42,wspace=.20)
+        fig.subplots_adjust(top=.90,bottom=.12,hspace=.42,wspace=.20,**({"left":.06,"right":.88} if name=="frequency_fields.png" else {}))
+        if name=="frequency_fields.png":
+            fig.canvas.draw()
+            cax=fig.axes[-1]
+            assert not any(ax.get_position().overlaps(cax.get_position()) for ax in axs.ravel()), "frequency colorbar overlaps map"
         fig.savefig(OUT/name,dpi=185,facecolor="white",bbox_inches="tight")
         plt.close(fig)
     fig,axs=plt.subplots(3,3,figsize=(14,8.5))
     for j,t in enumerate(TRAITS):
         for k,cat in enumerate(("low","middle","high")):
             sm=draw(axs[j,k],lambda x,j=j,k=k:x["marginal"][3*j+k],t.title()+" · "+cat,"viridis",0,1)
-    cb=fig.colorbar(sm,ax=axs.ravel().tolist(),location="right",shrink=.68,pad=.02)
+    cax=fig.add_axes([.91,.28,.013,.45])
+    cb=fig.colorbar(sm,cax=cax,orientation="vertical")
     cb.set_label("Observed phenotype probability")
     finish(fig,axs,"frequency_fields.png","marginal phenotype frequency")
     fig,axs=plt.subplots(2,3,figsize=(14,6))
