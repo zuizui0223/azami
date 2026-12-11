@@ -13,7 +13,7 @@ concurrency:
 jobs:
   unified:
     permissions:
-      contents: read
+      contents: write # Author-approved job-only access to existing draft-release inputs.
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
