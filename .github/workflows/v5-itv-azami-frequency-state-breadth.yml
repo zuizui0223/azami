@@ -1,0 +1,39 @@
+name: Azami hard-state frequency and climatic breadth
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-frequency-state-breadth.yml'
+      - 'analysis/v5/itv_azami_frequency_state_breadth.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'scipy<2'
+      - run: python -m analysis.v5.itv_azami_frequency_state_breadth --self-test
+      - name: Verify original aggregate and cross-tabulate frequency and breadth directions
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16402494569/zip > work/pr251.zip
+          python -m analysis.v5.itv_azami_frequency_state_breadth --archive work/pr251.zip --out work/frequency_state_breadth
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-frequency-state-breadth
+          path: work/frequency_state_breadth/
+          if-no-files-found: error
+          retention-days: 30

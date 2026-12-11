@@ -1,0 +1,21 @@
+# ITV and climatic breadth within identical regions — checkpoint (2026-12-11 JST)
+
+Continuation of verified joint recorded ITV restriction (9c0e1f2b). Author explicitly wants more concrete ITV–niche relationship, not additional manuscript integration or prediction optimization. Next question: persistence of observed climatic breadth within the same regional units, rather than only in a pooled range. Original S2 only, same161089 observations, three recorded floral traits, five recorded annual climatic variables, native scales, equal-record raw and original two PC3-derived common-availability measures. No S1/external taxa, observer/month balancing, new model search, Part I/main/manuscript edits.
+
+## Completed preflight and local numerical verification
+Reopened actual prior joint-window artifact16492822572 SHA256 4362dc2a23dd7651d87ba130867d08900d00c28969b6bc4ae1f321bec6d5af4f and original regional roster artifact16377071557 SHA256 02615e39ee78e2e775d924c4cf0e9a2370cae81139a21614944c73bd2bb866a2. Both archive receipts COMPLETE161089, all11 CRCs pass. Original fixed201-region roster, 972 strict recorded-window arm comparisons. Prior central 200km box ±.25 SD in three traits:
+|Species/range|Actual positive-weight records|Whole-range ESS|Upper bound of number of regions with ESS>=20|Upper bound at ESS>=50|
+|---|---:|---:|---:|---:|
+|CA native|598|394.568592|29|11|
+|CA introduced|618|495.847229|30|12|
+|CV native|290|162.489501|14|5|
+|CV introduced|403|337.832758|20|8|
+
+Bounds are floor(positive record count / ESS floor), since ESS cannot exceed the number of positive-weight records and regions are disjoint; also bounded by the inherited roster count. They are not empirical local support estimates. Actual support may be substantially lower. Prior pooled breadth retention and between-region BIO15 component remain valid distinct estimands.
+
+Executed local within_region_core.py SHA256 64285ae79d3073cdfdd03baa2f53bd047612db10491057f7c3e8b6ad76533059, Git blob eb4d45d61b6e4361b4b355ff29980a420e5a7cc6 exactly matches committed core b679d4a7. Direct weighted within-region variance max error 4.440892098500626e-16; exact total variance, identical-arm fixed geography, geographic-only and within-region sorting examples, empty support pass. No actual regional outcome inferred from synthetic examples.
+
+## Fixed empirical analysis
+[Design25e80778](https://github.com/zuizui0223/azami/blob/25e8077871322d6169b5bbdfe41ea9e26b98dec7/analysis/v5/ITV_WITHIN_REGION_WINDOW_BREADTH_DESIGN_20261211.md), implementation104f33ee, workflow152b1f3c. Strict original recorded-value boxes, all27 fixed centers x3 widths, no trait KDE. Compare each of original201 TDWG3 regions to its own unrestricted observations. ESS20 primary, ESS50 support sensitivity; fixed identical-region comparisons under equal region and normalized shared regional mass weights. Compute separate within- and between-region variance for all recorded traits/climate axes. Reconstruct all972 previous strict-window outputs and12 full moments, retain all unsupported slots. Same-region same-center width sequences require all three widths on same support; report regional medians and equal-region averages. Pair-dispersion normalization is only finite-depth sensitivity under appropriate assumptions, not correction of spatial or biological dependence. Expected 48843 local rows,7776 standardized comparisons,972 window replays,12 full replays,48 width summaries. Aggregate only, no raw identifiers or coordinates. No p values or causal inference.
+
+[Run48729761785](https://github.com/zuizui0223/azami/actions/runs/48729761785), job149795943781. Dependency and numerical-contract steps SUCCESS, original authorized restoration in progress at last check. New regional empirical output not yet available. Original authorization/cleanup unchanged, stop on refusal. No duplicate workflow, no new outcome-driven thresholds. Important: a narrow window with few records may restrict geographic coverage; compare on shared eligible regions and report coverage, do not imply complete species-range representativeness. Do not equate conditional breadth with physiological tolerance or low measured ITV with dispensability of biological trait variation.

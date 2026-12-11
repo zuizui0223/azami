@@ -1,0 +1,138 @@
+name: ITV niche independent support audit
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-niche-support.yml'
+      - 'analysis/v5/itv_niche_support.py'
+      - 'analysis/v5/itv_niche_support_source_only.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v5-itv-niche-support-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: support-src
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a1272dbebde1335b8b9f268603347fe8e5983d40
+          path: support-src
+          persist-credentials: false
+      - name: Pin historical restore code and copy frozen support module
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = a1272dbebde1335b8b9f268603347fe8e5983d40
+          test "$(git hash-object analysis/v5/provenance/native_39408603488_preseal_receipt_from_log.json)" = 5c05e0e2a71537b9c9e002cd3364ee366fced06a
+          test "$(git hash-object analysis/v5/taxonomy/section_regional_explicit_v3.csv)" = ae68ade909e89b2284a8e42234576d3a28d7b410
+          cp ../analysis/v5/itv_niche_support.py analysis/v5/itv_niche_support.py
+          cp ../analysis/v5/itv_niche_support_source_only.py analysis/v5/itv_niche_support_source_only.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source restore dependencies
+        run: |
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' pytest biopython requests
+      - name: Test frozen spatial support and observer split
+        run: python -m analysis.v5.itv_niche_support --self-test
+      - name: Restore and verify original S1 archive and exact historical receipt
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public
+          gh run download 39408603488 --repo zuizui0223/azami --name v4-native-observation-input-encrypted --dir work/bio18_geo/private
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root = Path("work/bio18_geo")
+          preseal = Path("analysis/v5/provenance/native_39408603488_preseal_receipt_from_log.json")
+          receipt = json.loads(preseal.read_text())
+          assert receipt["native_observations"] == 313350
+          assert receipt["prepared_table_sha256"] == "8ceed49e4ac73b31f9a5c726ca84f4198bfc3c51e9ee43303e29524e915a5c29"
+          assert len(receipt["endpoints"]) == 27
+          sealed = (root/"private/native-observation-measurements.csv.gz.aesgcm").read_bytes()
+          # The original replay producer appended these fields in this exact order.
+          receipt["encrypted_table_sha256"] = hashlib.sha256(sealed).hexdigest()
+          receipt["encrypted_table_aad"] = "azami-v4-prepared-observations-v1"
+          receipt["github_commit"] = "e6be824ffe7c37a5711c1430d0671d6e85de2bf7"
+          raw = (json.dumps(receipt, indent=2)+"\n").encode()
+          reconstructed_sha = hashlib.sha256(raw).hexdigest()
+          expected = "246a5ea9643617c6dc766e0b8d27a444a5496afe150d7768032740cf6a53f0a6"
+          if reconstructed_sha != expected:
+              raise SystemExit("HISTORICAL_RECEIPT_HASH_MISMATCH: "+reconstructed_sha)
+          (root/"receipt/measurement_receipt.json").write_bytes(raw)
+          print("PASS byte-identical historical receipt", reconstructed_sha, flush=True)
+          try:
+              clear = AESGCM(bytes.fromhex(os.environ["AZAMI_METADATA_KEY"])).decrypt(
+                  sealed[:12], sealed[12:], receipt["encrypted_table_aad"].encode())
+          except Exception:
+              raise SystemExit("ORIGINAL_S1_AUTHENTICATION_FAILED") from None
+          assert hashlib.sha256(clear).hexdigest() == receipt["prepared_table_sha256"]
+          (root/"private/native-original.csv.gz").write_bytes(clear)
+          print("PASS original decrypted input SHA256", receipt["prepared_table_sha256"], flush=True)
+          PY
+          test "$(git hash-object analysis/v4/environment_source_metadata.json)" = c5896914f051bb7706d6be1ffeebe8a55dd1fdc1
+          python -m analysis.v4.decode_environment \
+            --table work/bio18_geo/private/native-original.csv.gz \
+            --receipt work/bio18_geo/receipt/measurement_receipt.json \
+            --metadata analysis/v4/environment_source_metadata.json \
+            --output work/bio18_geo/private/decoded
+      - name: Audit geographic support using authenticated S1 table only
+        run: |
+          python -m analysis.v5.itv_niche_support_source_only \
+            --source work/bio18_geo/private/decoded/observations.csv.gz \
+            --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
+            --out work/bio18_geo/public/itv_niche_support
+      - name: Remove private source
+        if: always()
+        run: rm -rf work/bio18_geo/private
+      - name: Verify aggregate output inventory
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/bio18_geo/public/itv_niche_support")
+          assert {x.name for x in p.iterdir()}=={"receipt.json"}
+          r=json.loads((p/"receipt.json").read_text())
+          assert r["status"]=="COMPLETE_SUPPORT_AUDIT" and r["aggregate_only"] and not r["effect_estimates"]
+          assert (r["original_records"],r["original_taxa"])==(157822,242)
+          a=r["support"][0]
+          assert a["mode"]=="geography" and 0<=a["taxa_both"]<=242
+          assert all(s["gate"]==(s["taxa_both"]>=25) for s in r["support"])
+          if r["known_observer_records"]:
+              assert len(r["support"])==2
+              b=r["support"][1]
+              assert b["mode"]=="geo_observer" and 0<=b["taxa_both"]<=a["taxa_both"]
+              assert b["eligible_taxa_with_shared_known_observers"]==0
+          else:
+              assert len(r["support"])==1
+              assert a["eligible_taxa_with_shared_known_observers"] is None
+              assert r["observer_sensitivity_status"]=="OBSERVER_METADATA_UNAVAILABLE"
+          PY
+      - name: Publish aggregate results only
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-itv-niche-support
+          path: support-src/work/bio18_geo/public/itv_niche_support/
+          if-no-files-found: error
+          retention-days: 30

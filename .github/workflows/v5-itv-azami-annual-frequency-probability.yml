@@ -1,0 +1,39 @@
+name: Azami annual frequency and probability
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-annual-frequency-probability.yml'
+      - 'analysis/v5/itv_azami_annual_frequency_probability.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3'
+      - run: python -m analysis.v5.itv_azami_annual_frequency_probability --self-test
+      - name: Verify aggregate and reconstruct frequency tables
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16386221015/zip > work/transport.zip
+          python -m analysis.v5.itv_azami_annual_frequency_probability --archive work/transport.zip --out work/frequency_probability
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-annual-frequency-probability
+          path: work/frequency_probability/
+          if-no-files-found: error
+          retention-days: 30

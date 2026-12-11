@@ -1,0 +1,39 @@
+name: Azami annual regional pattern
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-annual-regional-pattern.yml'
+      - 'analysis/v5/itv_azami_annual_regional_pattern.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' 'scipy<2'
+      - name: Evaluate all annual record-weight regional contrasts
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          gh api repos/zuizui0223/azami/actions/artifacts/16363638749/zip > work/A.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/16386221015/zip > work/T.zip
+          python -m analysis.v5.itv_azami_annual_regional_pattern --root work --out work/annual_regional_pattern
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-annual-regional-pattern
+          path: work/annual_regional_pattern/
+          if-no-files-found: error
+          retention-days: 30

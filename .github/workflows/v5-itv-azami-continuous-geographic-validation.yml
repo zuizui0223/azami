@@ -1,0 +1,33 @@
+name: Azami continuous geographic niche synthetic validation
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-azami-continuous-geographic-validation.yml'
+      - 'analysis/v5/itv_azami_continuous_geographic_niche.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'scipy<2'
+      - name: Validate continuous single and joint phenotype kernels and geography identities without source access
+        run: python -m analysis.v5.itv_azami_continuous_geographic_niche --self-test --receipt work/continuous_geo_validation/receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azami-continuous-geo-synthetic-validation
+          path: work/continuous_geo_validation/receipt.json
+          if-no-files-found: error
+          retention-days: 30

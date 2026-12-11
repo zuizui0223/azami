@@ -1,0 +1,36 @@
+# Joint observed ITV restriction and climatic breadth — verified completion (2026-12-11)
+
+## Execution
+Frozen design27360ec4, core e8b77666, runner272443ea, workflow4f5e4520. [Run48726552989](https://github.com/zuizui0223/azami/actions/runs/48726552989), job149785340724 completed SUCCESS, original source restoration, numerical tests, immutable replays, private cleanup and inventory passed. Actual aggregate16492822572 downloaded, SHA256 4362dc2a23dd7651d87ba130867d08900d00c28969b6bc4ae1f321bec6d5af4f. All5 CRCs pass. Reopened actual PR253 continuous aggregate16406393991 (SHA256 b4a2167948ad3d20b586f33cbc08219b24471f671d32e0c5cffa0825a7dc3a6e) and PR255 original climate covariance16408327628 (4aa3992e0f36a28879fa396840e7980b967a8278f17ff5734e1deee15a802c5c). All15 CRCs across three archives pass. COMPLETE161089 observations,2916 arm windows/2893 supported,14580 axis rows,1458 paired comparisons/1440 supported,12 replays. Independently audited fixed window rosters, support, full original geographic variance, original joint overlap, shared window mass and trait variance, restricted variance and signed geography identities. Max serialized error2.9638514e-12. Executed audit_joint_windows.py SHA256 ef5a19a261c5b4743908d3cd4d84be81d55eef551f669eebc032a98c775107a0; second execution all eight derived output files byte-identical. Local audit bundle SHA256 4f932ea4a449497632211714ff49947207a87bbaadf9d905c0dfe03d1a4636c0; ten members CRC pass. No independent raw refit in aggregate audit.
+
+## 1. Direct simultaneous restriction of the three recorded traits
+Strict recorded values within native standardized box centered at (0,0,0), halfwidth .25, original 200km common-availability record measures. No trait kernel in this restriction. ITV is trace of recorded three-trait covariance; climatic breadth is trace of five original standardized annual climate variables. Each ratio is relative to the corresponding unrestricted arm/measure.
+
+|Species/range|Actual records|Record ESS|Retained probability mass|ITV retained %|Climate trace retained %|
+|---|---:|---:|---:|---:|---:|
+|CA native|598|394.57|.013753|2.094|100.406|
+|CA introduced|618|495.85|.015959|2.348|113.999|
+|CV native|290|162.49|.010253|2.116|119.919|
+|CV introduced|403|337.83|.008858|1.930|107.114|
+
+The selected probability mass is small. These are actual observed subset distributions, not interventions lowering biological ITV. Own recorded windows do not ensure identical within-box trait probability distributions across arms. Climate variance can increase on selection; it is not proportional to retained records or niche area.
+
+CV introduced, 200km, equal-center medians across all27 fixed centers:
+|Halfwidth|ITV retained %|Climate trace retained %|BIO15 variance retained %|
+|---|---:|---:|---:|
+|1|24.1792|103.3834|101.7844|
+|.5|7.3749|103.6394|101.9022|
+|.25|1.9305|99.8335|98.5155|
+
+All27 supported at all widths. Narrowest raw boxes in this arm retain 1.746–2.135% of full ITV and83.413–116.827% of full climate trace. Both other measures retain all27 CV introduced boxes, but native and CA narrow box support varies. All six species/range/background medians for each species are available in window_summary.csv. Across CV introduced three background measures, all27 centers supported at all widths; climate retention across centers is variable, not exact equivalence. Median paired narrow-minus-wide climate trace ratio differences raw -.02383, 200km -.03058, full -.03512, whereas median ITV trace ratio differences -.22596,-.22218,-.22281. No sampling CIs, independence of overlapping boxes or causal elasticity.
+
+## 2. Explicit smoothing distinction
+The identical shared smoothed central box under CV 200km retains2.00% common probability; its smoothed trait trace ratios are .033317/.031747 (N/I), but the actual reweighted recorded trait trace ratios are .220816/.212066. Only .067075/.063938 of contributing record probability is actually inside the strict box. Climate trace ratios1.050619/1.062006. Thus earlier scalar and joint lattice restrictions must not be described as equivalent to strict raw ITV restrictions. New own-recorded restriction independently shows the same qualitative climate breadth retention without using a trait kernel; it is not exact between-arm trait matching.
+
+## 3. What supports the remaining climate breadth?
+CV raw recorded central box, 200km background, BIO15 variance native1.446111 and introduced6.688172 (ratio4.624938), difference5.242062. Exact signed partition of the restricted recorded climate distribution: within TDWG3 -.029301, among TDWG3 within TDWG1 +5.101984, among TDWG1 +.169379. Intermediate geography accounts arithmetically for97.33% of net difference. Full WCVP ratio5.236324, intermediate difference5.873462 of total5.993143; unadjusted ratio5.997107. This partition is after integrating the window weight and is not the earlier conditional per-lattice-point variance decomposition. In central CV introduced, between-region fraction of BIO15 variance .944318 (native .722210); corresponding all-five-axis trace fractions .858167/.734173. Within-region five-axis trace retains97.42% of its own unrestricted component in introduced central box, and89.31% approximately in native (exact .903085 =90.31%). Use exact .903085. Across all27 narrow introduced boxes, median between-region fraction of BIO15 .942037, all-five-axis trace .8746; median retained within-region trace .7889 and retained between-region trace1.0318. These are aggregated within-region components, not individual region-specific matched estimates.
+
+All1440 supported paired windows across both species, measures, centers, and widths have positive introduced-minus-native BIO15 variance. Strict recorded subset468/486 supported, all468 positive. All18 unsupported pair slots at halfwidth .25 are retained; no substitution or threshold relaxation. In CV 200km strict narrow boxes23/27 paired supported, ratios3.750–10.396, median5.865. Intermediate geography share of BIO15 difference .77827–1.05793 (median .93076); full WCVP23/27 ratio4.162–11.066, median6.691, intermediate share .805–1.02545. Values above1 arise from negative other components. No independence across boxes/backgrounds/species, formal significance, or physiological conclusions.
+
+## Disposition
+The measured floral ITV amount and recorded climatic covariance breadth are not tightly coupled by partition among these three phenotype axes. Stronger than the previous scalar-smoothed evidence: narrow strict recorded three-trait subsets still span much of each range's observed climate variation, and the additional CV BIO15 breadth largely lies between geographical regions. This documents coexistence of low measured ITV and wide observed climate distributions, not dispensability of floral ITV for survival or establishment, proof of unchanged genetic traits, or a counterfactual causal effect. Remaining issue: whether a comparable relationship holds within the same geographic units under shared region weights and adequate local support; current pooled within-region components do not identify each regional relationship. Do not infer that no trait functions matter, that all forms of ITV are redundant, or that BIO15 is drought stress. No additional model search, Part I, S1, observer/month balancing, main or manuscript modification.

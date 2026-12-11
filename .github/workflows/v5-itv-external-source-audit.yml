@@ -1,0 +1,34 @@
+name: ITV external public source audit
+on:
+  push:
+    branches: [research/itv-niche-structure-20261210]
+    paths:
+      - '.github/workflows/v5-itv-external-source-audit.yml'
+      - 'analysis/v5/itv_external_source_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [dryad, ttt]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy<3' 'pandas<3' requests
+      - name: Audit public source
+        run: python -m analysis.v5.itv_external_source_audit --source ${{ matrix.source }} --out work/external_itv/${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itv-external-${{ matrix.source }}-audit
+          path: work/external_itv/${{ matrix.source }}/
+          if-no-files-found: error
+          retention-days: 30
