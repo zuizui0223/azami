@@ -35,7 +35,7 @@ def sample_extra(frame):
     values=[];receipts=[]
     for name,sha in EXTRA.items():
         meta=source[name];assert meta["download_sha256"]==sha
-        path=folder/(name+"_functional.tif")
+        path=folder/(name+("_functional.zip" if name=="topo_elevation" else "_functional.tif"))
         if not path.exists():
             part=path.with_suffix(".part");part.unlink(missing_ok=True)
             with requests.get(meta["url"],stream=True,timeout=(25,150),
@@ -47,7 +47,8 @@ def sample_extra(frame):
                 assert n==meta["download_bytes"]
             part.replace(path)
         assert V.sha256(path)==sha
-        v,rec=V.sample_grid(path,name,frame)
+        raster=V.open_raster(path,name,folder)
+        v,rec=V.sample_grid(raster,name,frame)
         for k in ("width","height","crs","scale","offset","source_dtype","variable_unit"):
             assert rec[k]==meta[k],(name,k,rec[k],meta[k])
         values.append(v);receipts.append(dict(**rec,source_sha256=sha,url=meta["url"]))
@@ -200,6 +201,17 @@ def analyse(sp,frame,n,y,extra):
 
 def self_test():
     S.self_test()
+    # Regression test for the real archived elevation source's container format.
+    from tempfile import TemporaryDirectory
+    from zipfile import ZipFile
+    from analysis.v4 import s1_s2_extreme_environment as V
+    with TemporaryDirectory() as td:
+        folder=Path(td);archive=folder/"elevation.zip"
+        payload=b"elevation decoder fixture"
+        with ZipFile(archive,"w") as z:z.writestr("wc2.1_30s_elev.tif",payload)
+        raster=V.open_raster(archive,"topo_elevation",folder)
+        assert raster.read_bytes()==payload
+        assert V.open_raster(raster,"chelsa_bio05",folder)==raster
     rng=np.random.default_rng(61211)
     n=600;g=rng.integers(0,15,n);u=rng.integers(0,60,n);t=rng.integers(0,24,n)
     z=rng.normal(size=(n,8));v=dict(zip(AXES,z.T))
