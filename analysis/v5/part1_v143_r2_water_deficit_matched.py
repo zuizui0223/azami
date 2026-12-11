@@ -2,7 +2,7 @@
 from analysis.v5.part1_v143_r2_water_deficit import (
     argparse,gc,hashlib,io,json,Path,ZipFile,np,pd,norm,X,C,H,S,B,h,
     AXES,TRAITS,PR267_SHA,load_prior,date_column,monthly,deficit,
-    selftest,projection,bootstrap,qinterval
+    selftest,projection,bootstrap,qinterval,augment
 )
 
 COVERAGE_SHA="7c7b8fbf0bdf82a758aa0b876fcac6f84102fad52fda7e42664c12723c4f15ce"
