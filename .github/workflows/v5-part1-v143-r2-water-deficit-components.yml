@@ -1,0 +1,124 @@
+name: V14.3 R2 annual and seasonal water-deficit components
+on:
+  push:
+    branches: [analysis/v143-r2-water-deficit-decomposition-20261211]
+    paths:
+      - '.github/workflows/v5-part1-v143-r2-water-deficit-components.yml'
+      - 'analysis/v5/part1_v143_r2_water_deficit_components.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v5-part1-v143-r2-water-deficit-components-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    # Same scope as the authenticated PR192 date-recovery job; no write operations.
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source restore dependencies
+        run: |
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'rasterio>=1.4,<2' 'requests>=2.31,<3' pytest
+      - name: Verify projection and Vecchia covariance algebra before private data access
+        run: python -m analysis.v5.part1_v143_r2_water_deficit_components --self-test
+      - name: Restore and verify original S1 archive and exact historical receipt
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public
+          gh run download 39408603488 --repo zuizui0223/azami --name v4-native-observation-input-encrypted --dir work/bio18_geo/private
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root = Path("work/bio18_geo")
+          preseal = Path("analysis/v5/provenance/native_39408603488_preseal_receipt_from_log.json")
+          receipt = json.loads(preseal.read_text())
+          assert receipt["native_observations"] == 313350
+          assert receipt["prepared_table_sha256"] == "8ceed49e4ac73b31f9a5c726ca84f4198bfc3c51e9ee43303e29524e915a5c29"
+          assert len(receipt["endpoints"]) == 27
+          sealed = (root/"private/native-observation-measurements.csv.gz.aesgcm").read_bytes()
+          # The original replay producer appended these fields in this exact order.
+          receipt["encrypted_table_sha256"] = hashlib.sha256(sealed).hexdigest()
+          receipt["encrypted_table_aad"] = "azami-v4-prepared-observations-v1"
+          receipt["github_commit"] = "e6be824ffe7c37a5711c1430d0671d6e85de2bf7"
+          raw = (json.dumps(receipt, indent=2)+"\n").encode()
+          reconstructed_sha = hashlib.sha256(raw).hexdigest()
+          expected = "246a5ea9643617c6dc766e0b8d27a444a5496afe150d7768032740cf6a53f0a6"
+          if reconstructed_sha != expected:
+              raise SystemExit("HISTORICAL_RECEIPT_HASH_MISMATCH: "+reconstructed_sha)
+          (root/"receipt/measurement_receipt.json").write_bytes(raw)
+          print("PASS byte-identical historical receipt", reconstructed_sha, flush=True)
+          try:
+              clear = AESGCM(bytes.fromhex(os.environ["AZAMI_METADATA_KEY"])).decrypt(
+                  sealed[:12], sealed[12:], receipt["encrypted_table_aad"].encode())
+          except Exception:
+              raise SystemExit("ORIGINAL_S1_AUTHENTICATION_FAILED") from None
+          assert hashlib.sha256(clear).hexdigest() == receipt["prepared_table_sha256"]
+          (root/"private/native-original.csv.gz").write_bytes(clear)
+          print("PASS original decrypted input SHA256", receipt["prepared_table_sha256"], flush=True)
+          PY
+          test "$(git hash-object analysis/v4/environment_source_metadata.json)" = c5896914f051bb7706d6be1ffeebe8a55dd1fdc1
+          python -m analysis.v4.decode_environment \
+            --table work/bio18_geo/private/native-original.csv.gz \
+            --receipt work/bio18_geo/receipt/measurement_receipt.json \
+            --metadata analysis/v4/environment_source_metadata.json \
+            --output work/bio18_geo/private/decoded
+      - name: Verify original PR268 aggregate reference and recover observation dates if necessary
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16482634872/zip > work/bio18_geo/pr268-reference.zip
+          echo 'd321cdac01b5c6492b4ecad9c7387e05b7c5f3fd52c65033e573f5f841eb339a  work/bio18_geo/pr268-reference.zip' | sha256sum -c -
+          if ! python -c 'import pandas as pd,sys; sys.exit(0 if "observed_on" in pd.read_csv("work/bio18_geo/private/decoded/observations.csv.gz",nrows=0).columns else 1)'; then
+            gh api -H 'Accept: application/octet-stream' repos/zuizui0223/azami/releases/assets/658986481 > work/bio18_geo/private/original-metadata.aesgcm
+            echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/bio18_geo/private/original-metadata.aesgcm' | sha256sum -c -
+          fi
+      - name: Re-extract pinned monthly layers and fit exact annual and seasonal components
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python -m analysis.v5.part1_v143_r2_water_deficit_components \
+            --source work/bio18_geo/private/decoded/observations.csv.gz \
+            --receipt work/bio18_geo/private/decoded/measurement_receipt.json \
+            --prior work/bio18_geo/pr268-reference.zip \
+            --metadata work/bio18_geo/private/original-metadata.aesgcm \
+            --climate-dir work/bio18_geo/private/monthly \
+            --out work/bio18_geo/public/part1_v143_r2_water_deficit_components
+      - name: Check output inventory and delete private inputs
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          out=Path("work/bio18_geo/public/part1_v143_r2_water_deficit_components")
+          status=json.loads((out/"receipt.json").read_text())["status"]
+          expected={"coverage.csv","climate_receipt.json","receipt.json"}
+          assert status=="V143_R2_WATER_DEFICIT_COMPONENTS_COMPLETE"
+          expected|={"coefficients.csv","paired_changes.csv","components.csv","support.csv","joint_covariance.csv","climate_structure.csv"}
+          assert {p.name for p in out.iterdir()}==expected
+          shutil.rmtree("work/bio18_geo/private")
+          PY
+      - name: Publish aggregate results only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-part1-v143-r2-water-deficit-components
+          path: work/bio18_geo/public/part1_v143_r2_water_deficit_components/
+          retention-days: 90
+          if-no-files-found: error
