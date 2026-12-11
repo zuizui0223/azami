@@ -1,0 +1,60 @@
+name: JTNM Part II rain interaction - synthetic validation
+on:
+  push:
+    branches: [research/jtnm-joint-coupling-20261210]
+    paths:
+      - '.github/workflows/jtnm-rain-hierarchical-validation.yml'
+      - 'analysis/v5/jtnm_rain_hierarchical/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install verified scientific dependencies
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
+      - name: Verify pinned code and original aggregate references
+        working-directory: analysis/v5/jtnm_rain_hierarchical
+        run: |
+          sha256sum -c <<'EOF'
+          92600d854af72700a7eaf38f5d7858535a715a3ca9883c254f8d752e9d561c0f  rain_hierarchical.py
+          3fcffd5a88c2f2020af88bb54e91248a478f0386ea4e96a85f79b8cf3e289613  run_authorized.py
+          cf0e8d50a6a3ac4e2c511170991338d201f4279ff1f1a4cfa36f71ac9200bfa7  reference_native_climate.csv
+          53b1b15dc2386aa4848558053c268c3d346e0788a0288776da2e313ce1bd5771  reference_raw_moments.csv
+          EOF
+      - name: Test hierarchical solver and adapter without source access
+        working-directory: analysis/v5/jtnm_rain_hierarchical
+        run: |
+          mkdir validation
+          python rain_hierarchical.py --self-test --output validation/solver.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('solver',):
+              receipt=json.loads(Path(f'validation/{name}.json').read_text())
+              assert receipt['status']=='PASS_SYNTHETIC_ONLY'
+              assert receipt['empirical_fit'] is False
+          PY
+      - name: Exercise reusable action without original data
+        uses: ./analysis/v5/jtnm_rain_hierarchical
+        with:
+          mode: validate
+          output-path: analysis/v5/jtnm_rain_hierarchical/validation/adapter.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jtnm-part2-rain-synthetic-validation
+          path: analysis/v5/jtnm_rain_hierarchical/validation/*.json
+          if-no-files-found: error
+          retention-days: 14
