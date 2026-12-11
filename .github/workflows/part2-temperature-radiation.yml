@@ -1,0 +1,110 @@
+name: Part II temperature and radiation functional follow-up
+on:
+  push:
+    branches: [analysis/part2-directional-floral-sorting-20261211]
+    paths: ['.github/workflows/part2-temperature-radiation.yml','analysis/v5/part2_temperature_radiation.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-part2-temperature-radiation
+  cancel-in-progress: false
+jobs:
+  unified:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Verify fixed signed endpoint arithmetic before restoring data
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_temperature_radiation.py
+          python -m analysis.v5.part2_temperature_radiation --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Retrieve and authenticate original aggregate comparison benchmarks
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16377071557/zip > work/submission/private/azami_pr234.zip
+          echo '02615e39ee78e2e775d924c4cf0e9a2370cae81139a21614944c73bd2bb866a2  work/submission/private/azami_pr234.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16418425188/zip > work/submission/private/azami_pr256.zip
+          echo '58be8e243b1f3bb63f4f3ce0ed47e3945ba7c00e0c12cdd6707296a87de28ed9  work/submission/private/azami_pr256.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16386221015/zip > work/submission/private/azami_pr243.zip
+          echo 'a1abe903f072fad54748e1b3ff971c64a83d937b6745fbe13f2887b872699ec3  work/submission/private/azami_pr243.zip' | sha256sum -c -
+      - name: Retrieve verified five-axis and historical thermal source receipts
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16478985002/zip > work/submission/private/azami_pr261.zip
+          echo '9c0b2d929c5ec24ee27ce5a1a360ac006795bc410e621f33661b69afaa7e460c  work/submission/private/azami_pr261.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12546296962/zip > work/submission/private/azami_pr146.zip
+          echo '30d2e9537f470f7925372f16f166ca2ea941ae8e93c35f28ea716f7ad1b30ce5  work/submission/private/azami_pr146.zip' | sha256sum -c -
+      - name: Test fixed temperature-by-radiation association and its direct range contrast
+        run: python -m analysis.v5.part2_temperature_radiation
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: part2-temperature-radiation-aggregate
+          path: work/submission/part2_temperature_radiation/
+          if-no-files-found: error
+          retention-days: 30
