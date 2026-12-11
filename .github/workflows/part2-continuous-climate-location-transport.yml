@@ -1,0 +1,122 @@
+name: Part II continuous climate location and transport
+on:
+  push:
+    branches: [analysis/part2-original-climate-geographic-attribution-20261210]
+    paths: ['.github/workflows/part2-continuous-climate-location-transport.yml','analysis/v5/part2_continuous_climate_location_transport.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-part2-continuous-climate-location-transport
+  cancel-in-progress: false
+jobs:
+  unified:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Verify continuous conditional location and transport identities
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_continuous_climate_location_transport.py
+          python -m analysis.v5.part2_continuous_climate_location_transport --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Retrieve immutable continuous and BIO15 replay benchmarks
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16406393991/zip > work/submission/private/continuous_geographic_reference.zip
+          echo 'b4a2167948ad3d20b586f33cbc08219b24471f671d32e0c5cffa0825a7dc3a6e  work/submission/private/continuous_geographic_reference.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16420715537/zip > work/submission/private/continuous_original_reference.zip
+          echo '871c87a6601f1ec02fabc24f4f1d7cb788c1b663a20c3515b13f3d7d8c492375  work/submission/private/continuous_original_reference.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16422195244/zip > work/submission/private/bio15_frequency_reference.zip
+          echo '4ebadd672bce37951996c29155e0ca98f64dbc9baa27a9aca7f4dfd6575232b9  work/submission/private/bio15_frequency_reference.zip' | sha256sum -c -
+      - name: Estimate all continuous signed locations and conditional trait transports
+        run: python -m analysis.v5.part2_continuous_climate_location_transport
+      - name: Remove private source and temporary data
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('work/submission/continuous_climate_location_transport')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['source']==161089 and r['aggregate_only']
+          assert r['rows']['summary']==90 and r['rows']['transport']==180 and r['rows']['trait_curves']==3535
+          assert set(r['rows'])=={'summary','transport','trait_curves','climate_curves'}
+          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in r['rows']}|{'receipt.json'}
+          for n,k in r['rows'].items():
+              with (p/(n+'.csv')).open() as f:
+                  rows=list(csv.DictReader(f))
+              assert len(rows)==k and k>0
+              assert not {'obs_id','user_id','latitude','longitude','region1_code','region3_code','tdwg1','tdwg_level3_code'}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-continuous-climate-location-transport-aggregate
+          path: work/submission/continuous_climate_location_transport/
+          if-no-files-found: error
+          retention-days: 30
