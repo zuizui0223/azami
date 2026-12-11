@@ -2,7 +2,7 @@ name: JTNM Part II native-tail state niches
 on:
   push:
     branches: [research/jtnm-joint-coupling-20261210]
-    paths: ['.github/workflows/jtnm-state-niche.yml','analysis/v5/jtnm_state_niche.py','analysis/v5/jtnm_rain_hierarchical/prepare_authorized_cohort.py']
+    paths: ['.github/workflows/jtnm-state-niche.yml','analysis/v5/jtnm_state_niche.py','analysis/v5/jtnm_rain_hierarchical/prepare_authorized_cohort.py','analysis/v5/jtnm_density_band.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -144,6 +144,21 @@ jobs:
           (out/'posterior.json').write_text(json.dumps(aggregate,indent=2,allow_nan=False)+'\n')
           print('Validated aggregate-only rainfall posterior:',len(p['results']),'endpoints, five fixed settings each')
           PY
+      - name: Compare chroma frequency inside fixed native climate-density bands
+        run: |
+          set -euo pipefail
+          echo '64115d95c9e3067a05613fafb2f81ca00b4b2027ea91c28b558aec848e3cbb18  analysis/v5/jtnm_density_band.py' | sha256sum -c -
+          python -m ruff check --select F821 analysis/v5/jtnm_density_band.py
+          python -m analysis.v5.jtnm_density_band --self-test
+          python -m analysis.v5.jtnm_density_band
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('work/submission/jtnm_density_band')
+          assert {q.name for q in p.iterdir()}=={'bands.csv','receipt.json'}
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['cohort']==161089 and r['rows']==288 and r['aggregate_only'] is True
+          PY
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -157,5 +172,11 @@ jobs:
         with:
           name: jtnm-rain-hierarchical-aggregate
           path: work/submission/jtnm_rain_aggregate/posterior.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jtnm-density-band-aggregate
+          path: work/submission/jtnm_density_band/
           if-no-files-found: error
           retention-days: 30
