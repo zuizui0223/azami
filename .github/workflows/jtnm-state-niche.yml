@@ -2,7 +2,7 @@ name: JTNM Part II native-tail state niches
 on:
   push:
     branches: [research/jtnm-joint-coupling-20261210]
-    paths: ['.github/workflows/jtnm-state-niche.yml','analysis/v5/jtnm_state_niche.py']
+    paths: ['.github/workflows/jtnm-state-niche.yml','analysis/v5/jtnm_state_niche.py','analysis/v5/jtnm_rain_hierarchical/prepare_authorized_cohort.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -89,6 +89,61 @@ jobs:
           echo 'babc3757649f075fe21f65f9022076b9c48c01aa2e9fb2135d5c1ff6c7219143  work/submission/private/jtnm_d1_reference.zip' | sha256sum -c -
       - name: Estimate single-trait and joint-state niches on the original D1 support
         run: python -m analysis.v5.jtnm_state_niche
+      - name: Reconstruct authenticated S2 canonical input for continuous rainfall hierarchy
+        id: authorized_cohort
+        run: |
+          set -euo pipefail
+          python -m ruff check --select F821 analysis/v5/jtnm_rain_hierarchical/prepare_authorized_cohort.py
+          python analysis/v5/jtnm_rain_hierarchical/prepare_authorized_cohort.py
+          sha256sum -c work/submission/private/jtnm_rain_authorized_s2.sha256
+          p=work/submission/private/jtnm_rain_authorized_s2.csv
+          digest=$(sha256sum "$p" | cut -d' ' -f1)
+          printf 'local_path=%s\nverified_sha256=%s\n' "$p" "$digest" >> "$GITHUB_OUTPUT"
+      - name: Fit frozen Part II continuous rainfall interaction on authorized input
+        uses: ./analysis/v5/jtnm_rain_hierarchical
+        with:
+          mode: empirical
+          cohort-path: ${{ steps.authorized_cohort.outputs.local_path }}
+          expected-sha256: ${{ steps.authorized_cohort.outputs.verified_sha256 }}
+          output-path: work/submission/private/jtnm_rain_posterior.json
+      - name: Stage only validated aggregate rainfall posteriors
+        id: rain_aggregate
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          p=json.loads(Path('work/submission/private/jtnm_rain_posterior.json').read_text())
+          assert p['status']=='COMPLETE_MODEL_CONDITIONAL' and p['max_archived_moment_replay_error']<1e-7
+          assert len(p['results'])==6
+          expected={(sp,t) for sp in ('Cirsium arvense','Cirsium vulgare') for t in ('chroma','angle','outline')}
+          assert {(r['species'],r['trait']) for r in p['results']}==expected
+          stats={'median','lo95','hi95','prob_positive','prob_negative','prob_gt_0p1'}
+          for r in p['results']:
+              assert set(r)=={'status','species','trait','counts','results','limitations'}
+              assert len(r['results'])==5 and set(r['counts'])=={'native','introduced'}
+              assert all(isinstance(v,int) and v>0 for v in r['counts'].values())
+              assert {(z['rho_km'],z['prior_scale']) for z in r['results']}=={(0,1.),(1000,1.),(2000,1.),(0,.5),(0,2.)}
+              for z in r['results']:
+                  assert set(z)=={'rho_km','prior_scale','interaction','derivatives','joint_reversal','quadrature_max_difference','tau_boundary_mass'}
+                  assert len(z['interaction'])==3 and len(z['derivatives'])==18 and len(z['joint_reversal'])==6
+                  for row in z['interaction']:
+                      assert set(row)==stats|{'range'}
+                  for row in z['derivatives']:
+                      assert set(row)==stats|{'range','r','s','two_arm_local_support'}
+                  for row in z['joint_reversal']:
+                      assert set(row)=={'range','s','both_locations_supported','prob_positive_low_negative_high','mcse'}
+                  for table in ('interaction','derivatives','joint_reversal'):
+                      for row in z[table]:
+                          assert all((isinstance(v,(int,float)) and math.isfinite(v)) or v in ('native','introduced','difference') for v in row.values())
+          out=Path('work/submission/jtnm_rain_aggregate')
+          out.mkdir(parents=True,exist_ok=False)
+          # Deliberately omit the private canonical input path, records and block matrices.
+          aggregate={'status':p['status'],'source_identity':p['source_identity'],
+                     'max_archived_moment_replay_error':p['max_archived_moment_replay_error'],
+                     'results':p['results'],'aggregate_only':True,'empirical_fit':True}
+          (out/'posterior.json').write_text(json.dumps(aggregate,indent=2,allow_nan=False)+'\n')
+          print('Validated aggregate-only rainfall posterior:',len(p['results']),'endpoints, five fixed settings each')
+          PY
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -96,5 +151,11 @@ jobs:
         with:
           name: jtnm-state-niche-aggregate
           path: work/submission/jtnm_state_niche/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jtnm-rain-hierarchical-aggregate
+          path: work/submission/jtnm_rain_aggregate/posterior.json
           if-no-files-found: error
           retention-days: 30
