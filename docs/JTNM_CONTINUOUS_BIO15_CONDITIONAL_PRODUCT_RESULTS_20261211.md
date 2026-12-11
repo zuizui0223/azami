@@ -1,0 +1,18 @@
+# JTNM exact BIO15 conditional independent product — verified results (2026-12-11 JST)
+
+Fixed design885b7698, code977c01b6, workflowa0f9020b. Run48706613973/job149719286653 SUCCESS; synthetic dense/stream/product/parity tests, original authorized source restoration, immutable prior archive replays, empirical integration, cleanup and inventory passed. Actual ZIP16484635139 SHA256 fbfd35a06bba138675c395ede6b1fd2fc8f09598e7dc2e94d6cb40c9e380d19d, both CRCs pass. COMPLETE161089 observations,6/6 exact rows. Independently reopened previous joint ZIP16484130530 SHA256 5607d7d0eb608195f425a0f01d84edde6d6e939db628770cdad8f2bed4460106 and scalar ZIP16422465791 SHA256 f047a23c01fee12c1e91465c95aa367098195091ff867b21d6874405dfd15910; all9 member CRCs across three archives pass. Local audit_exact_product.py SHA256 0b8273abac7bcb7496f99d8877246b324e1a7a843974143600ae16f307ca2d55; max serialized replay error6.1062e-15. All six prior exact joint TV, marginal trait TV, alpha, actual conditional/pooled TV and all18 scalar conditional TVs reproduced. Product/cancellation/triangle/pair projection inequalities pass. Local verified_summary.csv SHA256 7cc4dfe878711f45f4afd49578d5ac3aeb87926ff1611ab9ee08667775026aac. No independent raw refit in audit.
+
+## Fixed observed-distribution comparison
+Let h_r(T|E) be the smoothed three-trait conditional mass, U_r=product of its scalar marginals. C=common-BIO15-weighted TV(h_N,h_I), P=weighted TV(U_N,U_I), R=weighted half-L1[(h_I-U_I)-(h_N-U_N)]. Same original native scale, h=.5, step=.25, annual BIO15, record weights, both existing backgrounds. All values exact on the fixed numerical KDE lattice; not sampling intervals, biological independence, causal explained fractions or fitness. 
+|Species/background|C|P|C-P|R|Native departure|Introduced departure|Pooled departure change|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|CA raw|.051948|.048076|.003872|.023143|.082461|.074602|.015809|
+|CA 200km|.060924|.056238|.004686|.026946|.084651|.075751|.018487|
+|CA full|.060749|.055917|.004833|.027276|.085157|.075443|.018618|
+|CV raw|.081107|.077882|.003225|.028416|.089089|.090660|.018555|
+|CV 200km|.080173|.073248|.006925|.033819|.089746|.092282|.019055|
+|CV full|.079652|.072906|.006747|.033428|.089731|.092351|.019075|
+
+C>P all6; independent-reference TV is 91.36–96.02% of actual TV in numerical magnitude, not percentage of a causal effect explained. The signed field change R is much larger than C-P; TV differences need not add linearly. CA departure norm decreases by .007858–.009715, CV increases .001570–.002620. The largest pair-projected departure change is angle/outline in CA all3, chroma/angle in CV all3. 31.39–43.65% of R cancels on averaging across common BIO15. Pair projection is a lower bound on full R; not a pure pair or three-way interaction attribution. No formal significance or species interaction, same observations and two taxa.
+
+This resolves the earlier scalar upper-bound nonidentification for BIO15 only: exact P and R are now available. It does not establish change in the dependence structure independent of marginal changes, because the signed departure fields use original trait coordinates and can differ even for invariant copulas. Existing earlier V19 local observer-disjoint copula prediction diagnostics were adverse; do not convert this new descriptive result into successful predictive transfer. Distinct next methodological diagnostic: conditional marginal rank transport / checkerboard copula TV on the same BIO15 slices, comparing dependence in common uniform rank space, retaining discretization/support and sampling limits. No new climate variables, 6D rerun, S1, external plants, main or manuscript change.
