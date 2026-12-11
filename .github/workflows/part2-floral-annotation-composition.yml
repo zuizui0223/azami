@@ -1,0 +1,129 @@
+name: Part II archived phenology annotation support and chroma
+on:
+  push:
+    branches: [analysis/part2-floral-annotation-composition-20261211]
+    paths: ['.github/workflows/part2-floral-annotation-composition.yml','analysis/v5/part2_floral_annotation_composition.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-part2-floral-annotation-composition
+  cancel-in-progress: false
+jobs:
+  unified:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Verify continuous composition balance, moments, KDE and support gates
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_floral_annotation_composition.py
+          python -m analysis.v5.part2_floral_annotation_composition --self-test
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Retrieve exact original A support and draw benchmark
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16363638749/zip > work/submission/private/part2_A_16363638749.zip
+          echo 'ccac0c789d45929a450bc61c9acae19c936fd1442e47b3db16981947a3472e0f  work/submission/private/part2_A_16363638749.zip' | sha256sum -c -
+      - name: Retrieve exact PR234 regional and image-readiness benchmarks
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16377071557/zip > work/submission/private/part2_R4_16377071557.zip
+          echo '02615e39ee78e2e775d924c4cf0e9a2370cae81139a21614944c73bd2bb866a2  work/submission/private/part2_R4_16377071557.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16379135871/zip > work/submission/private/part2_readiness_16379135871.zip
+          echo '743ddf4d7280e1643efcae1dbc702a97c217b671a385b6f9555af959c4c8bb9d  work/submission/private/part2_readiness_16379135871.zip' | sha256sum -c -
+      - name: Retrieve previous verified count-composition benchmark
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16471435877/zip > work/submission/private/chroma_count_reference.zip
+          echo '91e802a476d730504b8491cb79e53f9ed26910e7676f78995e7f6e15cf006577  work/submission/private/chroma_count_reference.zip' | sha256sum -c -
+      - name: Audit archived phenology and common annotation-count composition
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -m analysis.v5.part2_floral_annotation_composition
+      - name: Remove private source and temporary data
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('work/submission/part2_floral_annotation_composition')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['source']==161089 and r['regions']==201 and r['aggregate_only']
+          assert r['annotation_at_observation_level'] and not r['stage_validated'] and not r['size_validated']
+          assert set(r['rows'])=={'contrasts','support','coverage','schema'}
+          assert {x.name for x in p.iterdir()}=={'receipt.json','contrasts.csv','support.csv','coverage.csv','schema.csv'}
+          for n,k in r['rows'].items():
+              with (p/(n+'.csv')).open() as f:
+                  rows=list(csv.DictReader(f))
+              assert len(rows)==k and k>0
+              assert not {'obs_id','photo_id','user_id','user','latitude','longitude','inat_annotation_summary','inat_flowers_annotation'}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-floral-annotation-composition-aggregate
+          path: work/submission/part2_floral_annotation_composition/
+          if-no-files-found: error
+          retention-days: 30
