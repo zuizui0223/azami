@@ -1,0 +1,89 @@
+name: Part II continuous rainfall interaction
+description: Fit the frozen S2 model on an already authorized local cohort, or run source-free validation.
+inputs:
+  mode:
+    description: 'validate (synthetic only) or empirical (approved local S2 file required)'
+    required: false
+    default: validate
+  cohort-path:
+    description: 'Canonical CSV or Parquet already present in the authorized caller job. Never fetched by this action.'
+    required: false
+    default: ''
+  expected-sha256:
+    description: 'Independently verified SHA256 of the authorized canonical input'
+    required: false
+    default: ''
+  output-path:
+    description: 'New local JSON path; no upload or publication performed by this action'
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify frozen implementation and reference files
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_ACTION_PATH"
+        sha256sum -c <<'EOF'
+        92600d854af72700a7eaf38f5d7858535a715a3ca9883c254f8d752e9d561c0f  rain_hierarchical.py
+        3fcffd5a88c2f2020af88bb54e91248a478f0386ea4e96a85f79b8cf3e289613  run_authorized.py
+        cf0e8d50a6a3ac4e2c511170991338d201f4279ff1f1a4cfa36f71ac9200bfa7  reference_native_climate.csv
+        53b1b15dc2386aa4848558053c268c3d346e0788a0288776da2e313ce1bd5771  reference_raw_moments.csv
+        EOF
+    - name: Run local-only frozen model
+      shell: bash
+      env:
+        FIT_MODE: ${{ inputs.mode }}
+        COHORT_PATH: ${{ inputs.cohort-path }}
+        EXPECTED_SHA: ${{ inputs.expected-sha256 }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        OPENBLAS_NUM_THREADS: '1'
+        OMP_NUM_THREADS: '1'
+        MKL_NUM_THREADS: '1'
+      run: |
+        set -euo pipefail
+        test -n "$OUTPUT_PATH"
+        test ! -e "$OUTPUT_PATH"
+        case "$FIT_MODE" in
+          validate)
+            test -z "$COHORT_PATH"
+            test -z "$EXPECTED_SHA"
+            python "$GITHUB_ACTION_PATH/run_authorized.py" --self-test --output "$OUTPUT_PATH"
+            ;;
+          empirical)
+            # No data discovery, retrieval, network access, tokens, or source restoration.
+            # The caller must have already obtained this exact cohort with explicit authorization.
+            test -n "$COHORT_PATH" && test -f "$COHORT_PATH"
+            [[ "$EXPECTED_SHA" =~ ^[a-fA-F0-9]{64}$ ]]
+            python "$GITHUB_ACTION_PATH/run_authorized.py" --input "$COHORT_PATH" --expected-input-sha256 "$EXPECTED_SHA" --output "$OUTPUT_PATH"
+            ;;
+          *) echo 'Unknown mode' >&2; exit 2 ;;
+        esac
+    - name: Check output status without exporting data
+      shell: bash
+      env:
+        FIT_MODE: ${{ inputs.mode }}
+        OUTPUT_PATH: ${{ inputs.output-path }}
+        EXPECTED_SHA: ${{ inputs.expected-sha256 }}
+      run: |
+        python - <<'PY'
+        import os, json
+        from pathlib import Path
+        p=json.loads(Path(os.environ['OUTPUT_PATH']).read_text())
+        if os.environ['FIT_MODE']=='validate':
+            assert p['status']=='PASS_SYNTHETIC_ONLY' and p['empirical_fit'] is False
+            assert p['endpoint_sufficient_statistics']==6
+        else:
+            assert p['status']=='COMPLETE_MODEL_CONDITIONAL'
+            assert p['input_sha256']==os.environ['EXPECTED_SHA'].lower()
+            assert p['max_archived_moment_replay_error']<1e-7
+            assert len(p['results'])==6
+            counts={'Cirsium arvense':{'native':45875,'introduced':40577},
+                    'Cirsium vulgare':{'native':30560,'introduced':44077}}
+            expected={(sp,t) for sp in counts for t in ('chroma','angle','outline')}
+            assert {(r['species'],r['trait']) for r in p['results']}==expected
+            for r in p['results']:
+                assert r['status']=='COMPLETE_MODEL_CONDITIONAL'
+                assert r['counts']==counts[r['species']] and len(r['results'])==5
+        print('Output validation passed:',p['status'])
+        PY
