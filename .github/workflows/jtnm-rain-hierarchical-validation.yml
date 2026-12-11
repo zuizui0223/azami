@@ -39,15 +39,19 @@ jobs:
         run: |
           mkdir validation
           python rain_hierarchical.py --self-test --output validation/solver.json
-          python run_authorized.py --self-test --output validation/adapter.json
           python - <<'PY'
           import json
           from pathlib import Path
-          for name in ('solver', 'adapter'):
+          for name in ('solver',):
               receipt=json.loads(Path(f'validation/{name}.json').read_text())
               assert receipt['status']=='PASS_SYNTHETIC_ONLY'
               assert receipt['empirical_fit'] is False
           PY
+      - name: Exercise reusable action without original data
+        uses: ./analysis/v5/jtnm_rain_hierarchical
+        with:
+          mode: validate
+          output-path: analysis/v5/jtnm_rain_hierarchical/validation/adapter.json
       - uses: actions/upload-artifact@v4
         with:
           name: jtnm-part2-rain-synthetic-validation
