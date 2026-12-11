@@ -1,0 +1,17 @@
+# Actual interannual thermal response — verified aggregate result (2026-12-11)
+Run [48706921444](https://github.com/zuizui0223/azami/actions/runs/48706921444) SUCCESS, job149720316654. Archive16484780613 SHA256 3eb22573a5b51f48b142a33b962d5e825da9ea0018134931bf705ca39a6c3b0a, six CRCs pass. All12 CRU TS v4.10 source receipts. Original161089 cohort, 402-vector regional replay8.882e-16; 155632 dated 2001–2025,151499 complete weather,130960 primary multiyear records,104517 lead-complete. All48 fits complete, max nuisance orthogonality9.822e-11, max condition99.18. Local exact arithmetic audit all1584 coefficients,72 range contrasts,48 supports, lead contrasts, coverage, two-way variance/interval arithmetic (max2.915e-16); reconstruct528 frequency direction/curvature point contrasts. Not independent raw refit or verification of original score covariance.
+
+## Primary CV observer-FE slopes per +1 degree C
+| Range/weight | mean chroma | low frequency | high frequency | derived middle frequency |
+|---|---:|---:|---:|---:|
+| native record | -.003849 | +.000701 | -.005902 | +.005201 |
+| native observer | +.007803 | +.000004 | -.000011 | +.000007 |
+| introduced record | -.008534 | -.019726 | -.014519 | +.034246 |
+| introduced observer | +.004396 | -.019931 | -.018377 | +.038308 |
+All four mean slopes' pointwise pixel/observer and block/observer intervals contain zero. Introduced low-frequency intervals negative both weights/cluster definitions. High-frequency pixel intervals include zero; coarse block intervals negative (finite cluster limitations). Derived middle and high-minus-low exact POINT contrasts only, missing cross-outcome score covariance; no CI or stabilizing-selection inference. Direct range mean/high differences unresolved, low negative record pixel interval only. CA mean slopes unresolved. CV primary23717 native/34661 introduced; observer FE14951/16765 effective rows after exact singleton peeling (not independent units). Residual temperature SD .397/.239 C record, .183/.116 C observer.
+
+## Lead-complete contrast
+CV introduced observer-FE joint antecedent/next-year slopes, record/observer: antecedent mean +.009631/+.010938, next-year +.015980/+.050057, difference -.006349/-.039120, all intervals include zero. Antecedent low -.020392/-.021517, next-year +.006305/+.002238, difference -.026697/-.023755, coarse intervals negative both weights, pixel interval negative record only. High-tail and corresponding contrasts uncertain. No evidence antecedent warmth increases mean/high frequency more than future-year warmth. Future weather diagnostic, not guaranteed negative control. Interpolated monthly weather at 0.5 degrees, not individual temperatures or measured fitness. Existing monthly-normal result cannot be read as short-term plasticity; different products/window/roster/nuisance prevent a direct scale interaction. One final fixed matched source/window/cohort seasonal-normal versus year-specific anomaly diagnostic proposed; no unrestricted variable/lag search. No main, Part I or manuscript changes.
+
+## Reproducibility
+Local audit.py SHA256 3aed450ee9c06b7c1db660c5ba09c86140bcd2fe4fd96afb4f04575b6c11f087; RESULTS.md 88876ef6d9f43f9d05d4e167db00cf16aa8e82eebd43ed5f65e2a75eca2bb07c. Verified companion ZIP azami_part2_interannual_verified.zip SHA256 7bb3cb7fc8ac41ee9db8e5d633a4e58dda9f97a90ae20121be0a91b0287c92c3 (8 members). Full actual source aggregate, exact audit and tables supplied in companion ZIP.
