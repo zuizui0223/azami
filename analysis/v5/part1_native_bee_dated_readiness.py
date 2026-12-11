@@ -13,12 +13,13 @@ import pandas as pd
 
 URL="https://zenodo.org/records/17957582/files/globi-bees-filtered_file.tsv.gz?download=1"
 MD5="012b5c92a49db1ce4a9cd2ab5778d707"
+SHA256="aa22fc6e1f58ab28c02c114c654afa362296809d7830d7e1e520882ed15ab7e6"
 FAMILIES={"Anthophila","Andrenidae","Apidae","Colletidae","Halictidae","Megachilidae","Melittidae","Stenotritidae"}
 ALIASES={
     "source_name":("sourceTaxonName",),
     "target_name":("targetTaxonName",),
-    "source_path":("sourceTaxonPath",),
-    "target_path":("targetTaxonPath",),
+    "source_path":("sourceTaxonPathNames","sourceTaxonPath"),
+    "target_path":("targetTaxonPathNames","targetTaxonPath"),
     "type":("interactionTypeName","interactionType"),
     "lat":("latitude","decimalLatitude"),
     "lon":("longitude","decimalLongitude"),
@@ -26,8 +27,8 @@ ALIASES={
     "reference":("referenceCitation","studyCitation"),
     "source":("sourceCitation","studySourceCitation"),
     "archive":("sourceArchiveURI","studySourceArchiveURI"),
-    "source_occ":("sourceSpecimenOccurrenceId",),
-    "target_occ":("targetSpecimenOccurrenceId",),
+    "source_occ":("sourceOccurrenceId","sourceSpecimenOccurrenceId"),
+    "target_occ":("targetOccurrenceId","targetSpecimenOccurrenceId"),
 }
 REQUIRED=("source_name","target_name","source_path","target_path","type","lat","lon","date","reference","source")
 SCOPES=("bee_cirsium_association","flower_visit_or_pollinates","pollinates_only")
@@ -139,6 +140,19 @@ def geographic(d,scope,degree):
         repeated_signature_rows=len(t)-len(signatures))
 
 def selftest():
+    # Actual authenticated v7.0 header from stopped run 48722169602.
+    header=["sourceTaxonName","targetTaxonName","sourceTaxonPathNames",
+        "targetTaxonPathNames","interactionTypeName","decimalLatitude",
+        "decimalLongitude","eventDate","referenceCitation","sourceCitation",
+        "sourceArchiveURI","sourceOccurrenceId","targetOccurrenceId"]
+    field_mapping,unresolved=resolve(header)
+    assert not unresolved and len(field_mapping)==len(ALIASES)
+    assert field_mapping["source_path"]=="sourceTaxonPathNames"
+    assert field_mapping["target_path"]=="targetTaxonPathNames"
+    assert field_mapping["source_occ"]=="sourceOccurrenceId"
+    assert field_mapping["target_occ"]=="targetOccurrenceId"
+    _,ambiguous=resolve(header+["sourceTaxonPath"])
+    assert "source_path" in ambiguous
     assert when("2020-02-29")==("day",2020,2)
     assert when("2019-02-29")[0]=="unparsed"
     assert when("2020-06")==("month",2020,6)
@@ -170,6 +184,8 @@ def main():
     if a.self_test:return
     assert a.source is not None and a.out is not None
     assert digest(a.source,"md5")==MD5
+    assert a.source.stat().st_size==161799263
+    assert digest(a.source,"sha256")==SHA256
     a.out.mkdir(parents=True,exist_ok=False)
     columns=pd.read_csv(a.source,sep="\t",nrows=0,compression="gzip",encoding="utf-8").columns.tolist()
     m,unresolved=resolve(columns)
@@ -199,6 +215,7 @@ def main():
             if p is not None:
                 data.append(p);types[(p["direction"],p["raw_type"])]+=1
     receipt.update(total_rows=n,cirsium_candidate_rows=candidate_count,verified_bee_cirsium_rows=len(data))
+    assert n in (1868618,1868619),("Authenticated source row count outside documented alternatives",n)
     pd.DataFrame([dict(direction=a,raw_type=b,records=n) for (a,b),n in sorted(types.items())],
         columns=["direction","raw_type","records"]).to_csv(a.out/"interaction_types.csv",index=False)
     if not data:
