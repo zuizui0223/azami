@@ -10,7 +10,7 @@ PR239 uses fixed common S1 scales, both annual climatological mean and observati
 Primary record-weight introduced slopes, seasonal-deviation minus annual coefficient, original two-way conditional pointwise interval:
 | Trait | CA | CV |
 |---|---|---|
-| angle | -.264031 [-.349955,-.178107] (rounded interval) | -.218 [-.329,-.107] |
+| angle | -.264031 [-.350006,-.178057] | -.217965 [-.328771,-.107159] |
 | chroma | +.2844 [.1736,.3952] | +.4573 [.1047,.8099] |
 | outline | -.0757 [-.1969,.0455] | +.0522 [-.0577,.1621] |
 
