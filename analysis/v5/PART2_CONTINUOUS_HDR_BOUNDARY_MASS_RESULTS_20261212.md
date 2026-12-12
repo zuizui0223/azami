@@ -1,0 +1,19 @@
+# Part II — fixed HDR boundary mass versus continuous density difference (2026-12-12)
+
+## Verified aggregate analysis; not direct density integration
+Locally reopened the actual PR218 A artifact 16363638749 (SHA256 ccac0c789d45929a450bc61c9acae19c936fd1442e47b3db16981947a3472e0f) and PR285 artifact 16605638814 (SHA256 dba89dbaf1054fedf99017db3fbd805c893656bddf3c62214ed4169ff725edf5), checked all CRCs. Audited all 2013 supported A comparisons and 83 matched hard exterior/native pairs of joint traits and annual3 climate (166 rows). 1000 synthetic probability-vector tests passed. No new estimator, raw fit, thresholds, categorical trait states or source access.
+
+Let A be the fixed reference 95% HDR, a=p(A), b=q(A), T=TV(p,q)>0. The exact TV after coarsening to A vs its complement is B=|b-a|, and B/T is the boundary net-mass fraction, not the proportion of individuals moving or the contribution of unshared volume. T-B equals the sum of balanced surplus/deficit masses inside and outside A; this is an identity, not evidence for a new process. The TV contribution inside A is at least L=max(B/2, T-1+(a+b)/2). The balanced surplus/deficit contribution inside A alone is at least max(0,T-1+min(a,b)). These bounds concern the entire native HDR, not the intersection of native and target HDRs, and are not CIs. All supported rows satisfy B<=T, bounds<=T, and L-B/2 equals the balanced lower bound. Computation: for each archived row, set a=reference_HDR_mass, b=target_mass_in_reference_HDR, T=TV. Fractions are divided by T; no clipping or refitting.
+
+## Hard occupied-climate exterior, native reference
+|Species|Supported cases|Trait B/T min/median/max|Climate B/T median|Native-HDR TV lower bound > half total|Balanced native-HDR lower bound > half|
+|---|---:|---|---:|---:|---:|
+|CA|21|.016050/.027632/.192353|.833592|15|15|
+|CV|62|.004422/.093058/.190677|.904612|25|17|
+
+Trait boundary fraction below climate in all 83 supported comparisons; trait B/T never exceeds .192354. Therefore >=80.76% of total trait TV is not captured by net transfer between native HDR and its complement, but that residual may occur inside OR outside. In 40/83 cases the conservative native-HDR TV lower bound exceeds half, and in 32/83 the balanced difference inside native HDR alone exceeds half. Not all conditions imply internal dominance. Conditioning on climate exterior drives high climate B/T; no independent confirmation or biological replicates.
+
+## Unconditioned checks
+Whole range record: CA annual3 .350109 / flowering3 .265672 / trait3 .203070; CV .529146/.309127/.053262. Observer: CA .337605/.291805/.162758; CV .529392/.303292/.067658. Depth16: CA .684752/.541051/.453431; CV .654717/.643985/.499663. For the fixed common regional roster of 124 introduced and 77 native controls, introduced equal-depth median annual3/trait3 CA .718795/.356927 and CV .766567/.404337; trait below annual CA45/50 and CV51/74. Native leave-out equal-depth medians CA .438619/.380199 and CV .350221/.407023. Full-weight regional ordering not universal (record CA26/50 CV54/74, observer CA28/50 CV54/74). Absolute fraction sensitive to depth; no introduction effect or independent statistical comparison. For depth16 calculate ratios of the archived mean additive quantities, not mean per-draw ratios.
+
+This supports a distinction between net boundary mass change and redistribution at finer continuous resolution. Does not establish that most TV is inside the *shared* HDR, which remains the pending direct calculation in run 48954275928. At checkpoint empirical integration still in progress; no new direct estimates. Original sample, kernel, thresholds, support, manuscript, main and Part I unchanged. Local reproducible companion audit.py SHA256 05e3c6aa4fc1dbc7243837a8b37b6c97ed3bea97a8f53461bb71745f81fb112f.
