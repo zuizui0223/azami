@@ -145,6 +145,14 @@ def output(meta,j,y,e,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,pmean,p290,p285,out):
     out["replay"].append(dict(**meta,max_error=err))
 
 def self_test():
+    # Validate the actual empirical call signature, not only the numerical helpers.
+    import ast,inspect
+    tree=ast.parse(inspect.getsource(main))
+    calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=="output"]
+    assert len(calls)==1
+    for call in calls:
+        inspect.signature(output).bind(*([None]*len(call.args)),**{k.arg:None for k in call.keywords})
+        assert [v.id for v in call.args[-4:]]==["pmean","p290","p285","out"]
     rng=np.random.default_rng(20261213)
     n=200;y=rng.normal(size=(n,3));u=np.arange(n);grp=np.repeat(np.arange(5),40)
     a=np.repeat([.3,.2,.1,.4,0],40)/40;b=np.repeat([.1,.4,.1,0,.4],40)/40
@@ -243,7 +251,7 @@ def main():
                         for assignment,mem in (("soft",soft),("hard_grid",hard)):
                             meta=dict(species=sp,comparison="introduced_component",distance_km=d,target_group=gid,
                                   weight=mode,hdr=hdr,assignment=assignment)
-                            output(meta,j,y,pc3,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,p290,p285,out)
+                            output(meta,j,y,pc3,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,pmean,p290,p285,out)
         print(sp,"four-part geographic redistribution complete",flush=True)
     assert total==161089
     for name,keys,cols in (("components",["species","distance_km","range_state","component"],["records","observers","occupied_cells"]),
