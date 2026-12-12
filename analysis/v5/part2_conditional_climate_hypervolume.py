@@ -282,7 +282,7 @@ def main(mode):
         def build(ix,w,r=None,adj=None):
             return arm(y[ix],e[ix],user[ix],fold[ix],w,r,adj)
         def run(meta,ix,jx,weight,nq,depth_flag):
-            wa=P.G.weight(user[ix],weight);wb=P.G.weight(user[jx],weight)
+            wa=U.G.weight(user[ix],weight);wb=U.G.weight(user[jx],weight)
             ov=ac.loc[tuple(meta[k] for k in key)+(weight,),'overlap']
             compare(U,dict(**meta,weight=weight,background='none'),build(ix,wa),build(jx,wb),
                     nq,depth_flag,out,checks,ov)
@@ -290,7 +290,7 @@ def main(mode):
         if mode=='whole':
             for weight in ('record','observer'):
                 run(base,ni,ii,weight,64,weight=='observer')
-                wa=P.G.weight(user[ni],weight);wb=P.G.weight(user[ii],weight)
+                wa=U.G.weight(user[ni],weight);wb=U.G.weight(user[ii],weight)
                 bn=env[env._range.eq('native')];bi=env[env._range.eq('introduced')]
                 for bg in D.BACKGROUNDS:
                     nb=D.buffer(bn,g[g.range_state.eq('native')]) if bg=='buffer200km' else bn
@@ -311,7 +311,7 @@ def main(mode):
                       [old.reference_standardization_mass,old.target_standardization_mass],cr)
                     del L0,L1,B0,B1,f0,f1,r0,r1
             split=dict(species=sp,comparison='native_split_observer',scale='all',region='all',continent='all')
-            run(split,ni[fold[:n]==0],ni[fold[:n]==1],'observer',64,True)
+            run(split,ni[fold[:n]==0],ni[fold[:n]==1],'observer',64,False)
         else:
             assert mode=='regional'
             roster=support[(support.species==sp)&support.scale.eq('TDWG3')&support.depth16_eligible]
