@@ -99,6 +99,7 @@ def download():
     with ZipFile(path) as z:
         assert z.testzip() is None
         members=[dict(name=Path(x.filename).name,bytes=x.file_size,crc32=x.CRC) for x in z.infolist() if not x.is_dir()]
+    assert h.hexdigest()=="c8713760ffa6e3aba30ef0496e81c77c1f9dc15a6d94513eaa216b57e18000a3","SOURCE_CHANGED_SINCE_FIRST_DOWNLOAD"
     return path,dict(url=SPLOT_URL,download_version="5806",bytes=n,sha256=h.hexdigest(),members=members)
 
 def member(z,prefix):
@@ -112,15 +113,26 @@ def textnorm(a):
 def num(d,k):
     return pd.to_numeric(d[k],errors="coerce").to_numpy(float)
 
+def read_member(z,name):
+    # Strict UTF-8 first; legacy Windows text with byte 0x80 is not UTF-8.
+    # No replacement or ignored bytes. Record the successful decoder per member.
+    for enc in ("utf-8-sig","cp1252"):
+        try:
+            with z.open(name) as f:
+                d=pd.read_csv(f,sep="\t",dtype={"PlotObservationID":str},low_memory=False,encoding=enc)
+            return d,enc
+        except UnicodeDecodeError:
+            if enc=="cp1252":raise
+    raise AssertionError("unreachable")
+
 def read_tables(path):
     with ZipFile(path) as z:
         hname=member(z,"sPlotOpen_header");dname=member(z,"sPlotOpen_DT")
-        with z.open(hname) as f:h=pd.read_csv(f,sep="\t",dtype={"PlotObservationID":str},low_memory=False)
-        with z.open(dname) as f:d=pd.read_csv(f,sep="\t",dtype={"PlotObservationID":str},low_memory=False)
+        h,he=read_member(z,hname);d,de=read_member(z,dname)
     assert set(HEADER)<=set(h) and set(DT)<=set(d),(list(h.columns),list(d.columns))
     assert len(h)>10000 and h.PlotObservationID.notna().all() and h.PlotObservationID.is_unique
     assert d.PlotObservationID.notna().all() and d.PlotObservationID.isin(h.PlotObservationID).all()
-    return h,d,dict(header_members=[Path(hname).name,Path(dname).name],header_fields=list(h.columns),dt_fields=list(d.columns))
+    return h,d,dict(header_members=[Path(hname).name,Path(dname).name],header_fields=list(h.columns),dt_fields=list(d.columns),header_encoding=he,dt_encoding=de)
 
 def focal_cover(h,d):
     name=textnorm(d.Species);orig=textnorm(d.Original_species)
@@ -214,6 +226,14 @@ def summary(h,panels):
     return pd.DataFrame(rows),pd.DataFrame(coverage)
 
 def self_test():
+    from io import BytesIO
+    buf=BytesIO()
+    with ZipFile(buf,"w") as z:
+        z.writestr("legacy.txt","PlotObservationID\tNote\n1\t€\n".encode("cp1252"))
+        z.writestr("utf.txt","PlotObservationID\tNote\n2\té\n".encode("utf-8"))
+    with ZipFile(buf) as z:
+        d,enc=read_member(z,"legacy.txt");assert enc=="cp1252" and d.Note.iloc[0]=="€"
+        d,enc=read_member(z,"utf.txt");assert enc=="utf-8-sig" and d.Note.iloc[0]=="é"
     h=pd.DataFrame({"PlotObservationID":["1","2"]})
     d=pd.DataFrame({"PlotObservationID":["1","1","1","2"],"Species":["Cirsium vulgare","Cirsium arvense","Grass a","Cirsium vulgare"],
         "Original_species":["Cirsium vulgare","Cirsium arvense","Grass a","Cirsium vulgare"],
