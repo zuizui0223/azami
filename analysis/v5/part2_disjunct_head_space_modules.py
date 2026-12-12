@@ -37,8 +37,9 @@ def density(U,y,w):
         result.append((lo,hi,p,m,n,mass))
     return result
 
-def profile(U,y,w,cut):
-    w=w/w.sum()
+def profile(U,y,w,cut,normalize=True):
+    if normalize:w=w/w.sum()
+    else:np.testing.assert_allclose(w.sum(),1.,atol=TOL,rtol=0)
     mu=w@y;z=y-mu;cov=z.T@(w[:,None]*z)
     np.testing.assert_allclose(np.diag(cov),summary(y,w,cut)[:,1],atol=TOL)
     assert np.linalg.eigvalsh(cov).min()>=-TOL
@@ -108,7 +109,7 @@ def emit(U,meta,ref,tar,mem,y,u,cut,wr,wt,old_s,old_t,old_o,out):
           "target_exterior":(tar,wt*(1-mem[tar]),te["supported"])}
     p={}
     for name,(ix,w,ok) in arms.items():
-        a=profile(U,y[ix],w,cut) if ok else None;p[name]=a
+        a=profile(U,y[ix],w,cut,normalize=name not in ("native_all","target_all")) if ok else None;p[name]=a
         for i in range(3):
             for j in range(i,3):
                 cov=a["cov"] if a is not None else np.full((3,3),np.nan)
