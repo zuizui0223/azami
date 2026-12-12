@@ -22,9 +22,12 @@ def replay(a,b):
     return float(np.max(np.abs(a[keep]-b[keep]))) if keep.any() else 0.
 
 def weighted_distance(v,w,part=None):
-    if part is not None:w=w*part
-    assert w.sum()>0
-    w=w/w.sum()
+    if part is not None:
+        w=w*part
+        assert w.sum()>0
+        w=w/w.sum()
+    else:
+        np.testing.assert_allclose(w.sum(),1.,atol=TOL,rtol=0)
     return dict(min_km=float(v[w>0].min()),q10_km=wquant(v,w,.10),median_km=wquant(v,w,.5),
                 q90_km=wquant(v,w,.90),mean_km=float(w@v))
 
