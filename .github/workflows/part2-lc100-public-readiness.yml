@@ -1,0 +1,30 @@
+name: Part II public LC100 herbaceous fraction readiness
+on:
+  push:
+    branches: [analysis/part2-global-ecoregion-context-20261212]
+    paths: ['.github/workflows/part2-lc100-public-readiness.yml','analysis/v5/part2_lc100_public_readiness.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-source-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install metadata and TIFF inspection dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'requests>=2.31,<3' tifffile imagecodecs
+      - name: Probe published source with bounded byte ranges
+        run: python -m analysis.v5.part2_lc100_public_readiness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part2-lc100-public-readiness-aggregate
+          path: work/submission/lc100_readiness/receipt.json
+          if-no-files-found: warn
+          retention-days: 30

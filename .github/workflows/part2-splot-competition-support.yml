@@ -1,0 +1,57 @@
+name: Part II public sPlotOpen competition support audit
+on:
+  push:
+    branches: [analysis/part2-global-ecoregion-context-20261212]
+    paths: ['.github/workflows/part2-splot-competition-support.yml','analysis/v5/part2_splot_competition_support.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: azami-part2-splot-competition-support
+  cancel-in-progress: false
+jobs:
+  public-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public-source audit dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'requests>=2.31,<3' 'geopandas>=1,<2' 'shapely>=2,<3' pyogrio ruff
+      - name: Verify focal exclusion and mixed abundance guard
+        run: |
+          python -m ruff check --select F821 analysis/v5/part2_splot_competition_support.py
+          python -m analysis.v5.part2_splot_competition_support --self-test
+      - name: Audit independent vegetation context and coverage
+        run: python -m analysis.v5.part2_splot_competition_support
+      - name: Remove temporary downloaded source files
+        if: always()
+        run: rm -rf work/submission/temp
+      - name: Verify aggregate-only output
+        if: success()
+        run: |
+          python - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('work/submission/part2_splot_competition_support')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE_SUPPORT_AUDIT' and r['aggregate_only'] and not r['private_focal_data_used']
+          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in r['rows']}|{'receipt.json'}
+          for n,k in r['rows'].items():
+              rows=list(csv.DictReader((p/(n+'.csv')).open()))
+              assert len(rows)==k and not {'PlotObservationID','Latitude','Longitude','latitude','longitude','cell'}&set(rows[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part2-splot-competition-support-aggregate
+          path: work/submission/part2_splot_competition_support/
+          if-no-files-found: warn
+          retention-days: 30
