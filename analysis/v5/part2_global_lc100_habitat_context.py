@@ -134,13 +134,13 @@ def compute(meta,arms,frames,users,bio,cover_column,panel,out):
     masks=[np.ones(len(y),bool) if panel=="all_years" else y==2019 for y in years]
     mass=[float(a["w"][m].sum()) for a,m in zip(arms,masks)]
     if min(mass)<=EPS:
-        out["panel_status"].append(dict(**meta,panel=panel,scale=cover_column,status="empty_arm",native_mass=mass[0],introduced_mass=mass[1]));return
+        out["panel_status"].append(dict(meta,panel=panel,scale=cover_column,status="empty_arm",native_mass=mass[0],introduced_mass=mass[1]));return
     w=[a["w"]*m/s for a,m,s in zip(arms,masks,mass)]
     cb=[cover_labels(x) for x in v]
     ctx=[contexts(b,c,f.biocode.to_numpy(str)) for b,c,f in zip(bio,cb,frames)]
     valid=[float(ww[np.isfinite(x)].sum()) for ww,x in zip(w,v)]
     status="coverage_ok" if min(valid)>=.9 else "coverage_below_90pct"
-    k=dict(**meta,panel=panel,scale=cover_column)
+    k=dict(meta,panel=panel,scale=cover_column)
     out["panel_status"].append(dict(**k,status=status,native_mass=mass[0],introduced_mass=mass[1]))
     evlist=[list(events(a,l)) for a,l in zip(arms,bio)]
     for arm,a,f,u,ww,x,c,year,mask,evs in zip(("reference","target"),arms,frames,users,w,v,cb,years,masks,evlist):
@@ -274,7 +274,41 @@ def self_test():
         np.testing.assert_allclose(point,[np.nan,50,np.nan],equal_nan=True)
         np.testing.assert_allclose(near,[50,50,np.nan],equal_nan=True)
         np.testing.assert_array_equal(inside,[True,True,False])
-    print("PASS exact bands, bounds, context labels and local sampling",flush=True)
+    # Exercise the actual compute() path with the inherited scale="all" metadata,
+    # both panels, partial/transport outputs, missing cover, and an empty year arm.
+    rng=np.random.default_rng(1212)
+    frames=[];arms=[];users=[];bio=[]
+    for arm in range(2):
+        n=960
+        xx=rng.normal(size=(n,5));yy=rng.normal(size=(n,3))
+        labels=np.searchsorted([-0.65,0.65],yy)
+        w=rng.uniform(.5,1.5,n);w/=w.sum()
+        z=rng.uniform(0,100,n);z[:12]=np.nan
+        date=np.where(np.arange(n)%2==0,"2019-06-15","2020-06-15")
+        f=pd.DataFrame(dict(lc100_point=z,observed_on=date,biocode=np.where(np.arange(n)%2==0,"B4","B5"),
+            ecocode=np.where(np.arange(n)%3==0,"E1","E2")))
+        frames.append(f);arms.append(dict(w=w,all_x=xx,x=xx[:,BIO],y=yy,labels=labels))
+        users.append(np.arange(n)+arm*n);bio.append(np.arange(n)%3)
+    meta=dict(species="synthetic",comparison="introduced_vs_native",scale="all",region="all",continent="all",
+        background="test",weight="record",adjustment="raw")
+    keys=("panel_status","coverage","means","within_cover_contrast","range_cover_contrast",
+        "band","band_decomposition","fit_support","partial","transport","shared_context")
+    result={k:[] for k in keys}
+    for panel in ("all_years","2019"):compute(meta,arms,frames,users,bio,"lc100_point",panel,result)
+    assert meta["scale"]=="all"
+    assert len(result["panel_status"])==2 and all(r["scale"]=="lc100_point" and r["status"]=="coverage_ok" for r in result["panel_status"])
+    assert len(result["transport"])==72 and len(result["partial"])==48
+    assert len(result["band"])==220 and len(result["band_decomposition"])==110
+    assert all(r["status"]=="complete" for r in result["fit_support"])
+    for r in result["transport"]:
+        np.testing.assert_allclose(r["predicted_upper"]-r["predicted_lower"],1-r["supported_target_mass"],atol=TOL)
+        assert r["residual_lower"]<=r["residual_upper"]+TOL
+        if r["context"] in PARENT and r["shared_mass"]>EPS:
+            np.testing.assert_allclose(r["child_shared_residual"]-r["parent_shared_residual"],r["child_minus_parent_shared_residual"],atol=TOL)
+    frames[1]["observed_on"]="2020-06-15"
+    compute(meta,arms,frames,users,bio,"lc100_point","2019",result)
+    assert result["panel_status"][-1]["status"]=="empty_arm"
+    print("PASS exact bands, bounds, context labels, local sampling and full compute path",flush=True)
 
 def main():
     self_test()
