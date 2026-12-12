@@ -99,8 +99,37 @@ def download():
     with ZipFile(path) as z:
         assert z.testzip() is None
         members=[dict(name=Path(x.filename).name,bytes=x.file_size,crc32=x.CRC) for x in z.infolist() if not x.is_dir()]
-    assert h.hexdigest()=="c8713760ffa6e3aba30ef0496e81c77c1f9dc15a6d94513eaa216b57e18000a3","SOURCE_CHANGED_SINCE_FIRST_DOWNLOAD"
-    return path,dict(url=SPLOT_URL,download_version="5806",bytes=n,sha256=h.hexdigest(),members=members)
+    initial_sha="c8713760ffa6e3aba30ef0496e81c77c1f9dc15a6d94513eaa216b57e18000a3"
+    expected={
+        "sPlotOpen_header(3).txt":(24975505,1075062949),
+        "sPlotOpen_DT(2).txt":(149887161,3447447385),
+        "sPlotOpen_CWM_CWV(2).txt":(67774017,4236291484),
+        "sPlotOpen_metadata(2).txt":(14781614,3731926262),
+        "sPlotOpen_Metadata_dataset_3474(5).txt":(11542,551451572),
+        "sPlotOpen.RData":(266871768,2260413013),
+        "Demo(2).pdf":(650463,1525562920),
+        "sPlotOpen_references.bib":(1298281,1404841856),
+        "iDiv Data Repository_3474_v76_metadata.xml":(7460,2515211227),
+        "iDiv Data Repository_3474_v76_metadata.html":(111546,1362567861),
+        "Schema\\iDiv-Metadata-Schema.xsd":(38583,425589999),
+        "iDiv Data Repository_3474_v76_general_metadata.json":(2905,355337029)}
+    got={v["name"]:(v["bytes"],v["crc32"]) for v in members}
+    assert len(got)==len(members),"DUPLICATE_ARCHIVE_MEMBER_NAMES"
+    required=("sPlotOpen_header(3).txt","sPlotOpen_DT(2).txt",
+              "sPlotOpen_metadata(2).txt","sPlotOpen_Metadata_dataset_3474(5).txt")
+    differences=[dict(name=k,expected=list(expected[k]),actual=list(got[k]) if k in got else None)
+                 for k in expected if got.get(k)!=expected[k]]
+    # The original receipt identifies uncompressed member size and CRC32, not member SHA256.
+    # Archive packaging may be regenerated. Only accept matching analytical tables and
+    # static dataset metadata, and preserve a diagnostic of every other member.
+    receipt=dict(url=SPLOT_URL,download_version="5806",bytes=n,sha256=h.hexdigest(),members=members,
+                 original_zip_sha256=initial_sha,zip_bytes_identical=h.hexdigest()==initial_sha,
+                 all_member_crc_size_identical=got==expected,member_differences=differences,
+                 extra_members=sorted(set(got)-set(expected)),
+                 required_tables_crc_size_match=all(got.get(k)==expected[k] for k in required))
+    print(json.dumps({"source_validation":receipt},ensure_ascii=False,allow_nan=False),flush=True)
+    assert receipt["required_tables_crc_size_match"],"ANALYTICAL_SOURCE_TABLES_CHANGED"
+    return path,receipt
 
 def member(z,prefix):
     names=[n for n in z.namelist() if Path(n).name.lower().startswith(prefix.lower()) and n.lower().endswith(".txt")]
