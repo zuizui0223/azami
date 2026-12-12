@@ -72,7 +72,7 @@ def continuous_parts(L0,L1,a,b,A,B):
     close([sum(v["aligned"] for v in rows),sum(v["centered_aligned"] for v in rows)],[T,T])
     return common,rows
 
-def output(meta,j,y,e,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,p290,p285,out):
+def output(meta,j,y,e,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,pmean,p290,p285,out):
     key=tuple(meta[k] for k in K);err=0.;weights={}
     for arm,part in (("target_core",mem[j]),("target_exterior",1-mem[j])):
         info,_=band(y[j],wt,u[j],cut,part)
@@ -124,6 +124,7 @@ def output(meta,j,y,e,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,p290,p285,out):
             prior=p285.loc[key]
             assert prior.status=="descriptive"
             err=max(err,replay([raw[k] for k in U.METRICS],[prior[k] for k in U.METRICS]))
+            err=max(err,replay([raw[f"delta_mean_axis{i}"] for i in range(3)],[pmean.loc[key+("raw",t),"delta"] for t in TRAITS]))
         out["geometry"].append(dict(**meta,space=space,context="raw",status="descriptive",**raw))
         rd=L1.p-L0.p
         for context in CONTEXTS:
@@ -133,6 +134,8 @@ def output(meta,j,y,e,u,state,cut,wt,mem,ctx,ps,pt,pc,pm,p290,p285,out):
             A,B,m=parts[context]
             (p,q),rows=continuous_parts(L0,L1,a,b,A,B)
             g=geometry(L0,L1,p,q);d=q-p
+            if space=="trait3":
+                err=max(err,replay([g[f"delta_mean_axis{i}"] for i in range(3)],[pmean.loc[key+(context,t),"delta"] for t in TRAITS]))
             den=float(np.linalg.norm(rd.ravel())*np.linalg.norm(d.ravel()))
             g.update(common_mass=m,raw_TV=raw["TV"],TV_ratio=g["TV"]/raw["TV"] if raw["TV"]>1e-15 else np.nan,
                 density_direction_cosine=float(np.sum(rd*d)/den) if den>1e-15 else np.nan)
@@ -174,7 +177,7 @@ def main():
     with checked("pr289_reference.zip",SHA289) as z:
         receipt=json.load(z.open("receipt.json"))
         assert receipt["source"]==161089 and receipt["aggregate_only"] and not receipt["external_experimental_inputs"]
-        old={k:pd.read_csv(z.open(k+".csv"),float_precision="round_trip") for k in ("components","coverage","support","states","context_support","metrics","original_history","original_distance")}
+        old={k:pd.read_csv(z.open(k+".csv"),float_precision="round_trip") for k in ("components","coverage","support","states","context_support","metrics","means","original_history","original_distance")}
     with checked("pr290_reference.zip",SHA290) as z:
         assert json.load(z.open("receipt.json"))["source"]==161089
         p290=pd.read_csv(z.open("mass.csv"),float_precision="round_trip").set_index(K+["context","part"])
@@ -186,7 +189,8 @@ def main():
     pt=old["states"].set_index(K+["context","state"])
     pc=old["context_support"].set_index(K+["context"])
     pm=old["metrics"].set_index(K+["context","module"])
-    assert all(q.index.is_unique for q in (ps,pt,pc,pm))
+    pmean=old["means"].set_index(K+["context","trait"])
+    assert all(q.index.is_unique for q in (ps,pt,pc,pm,pmean))
     OUT.mkdir(parents=True,exist_ok=False);T.OUT=OUT
     auth=A.authority_source((ROOT/"private/authority350.zip").read_bytes())
     wild=pd.read_csv(ROOT/"private/focal_wild.csv.gz",dtype={"obs_id":str,"user_id":str},low_memory=False)
