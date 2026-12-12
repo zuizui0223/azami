@@ -241,9 +241,9 @@ def self_test():
 
 def main(mode):
     self_test()
-    from analysis.v5 import part2_geographic_conditional_breadth as P
+    from analysis.v5 import part2_availability_standardized_niche as D
     from analysis.v5 import part2_unconditioned_niche_phenotype as U
-    A,D,N,T,F,R,S=P.A,P.D,P.N,P.T,P.F,P.R,P.S
+    A,N,T,F,R,S=D.A,D.N,D.T,D.F,D.R,D.S
     root=A.ROOT;private=root/'private'
     outdir=root/f'part2_conditional_climate_hdr_{mode}';outdir.mkdir(parents=True,exist_ok=False)
     ac=read(private/'pr218a_reference.zip',SHA_A,'comparison.csv')
@@ -296,12 +296,12 @@ def main(mode):
                     nb=D.buffer(bn,g[g.range_state.eq('native')]) if bg=='buffer200km' else bn
                     ib=D.buffer(bi,g[g.range_state.eq('introduced')]) if bg=='buffer200km' else bi
                     xx=nb[['pc0','pc1','pc2']].to_numpy(float);zz=ib[['pc0','pc1','pc2']].to_numpy(float)
-                    ext=P.bounds(np.vstack((e,xx,zz)))
-                    L0=P.Lattice(e[ni],wa,ext);L1=P.Lattice(e[ii],wb,ext)
-                    B0=P.Lattice(xx,nb._area_weight.to_numpy(float),ext).p
-                    B1=P.Lattice(zz,ib._area_weight.to_numpy(float),ext).p
+                    ext=D.bounds(np.vstack((e,xx,zz)))
+                    L0=D.Lattice(e[ni],wa,ext);L1=D.Lattice(e[ii],wb,ext)
+                    B0=D.Lattice(xx,nb._area_weight.to_numpy(float),ext).p
+                    B1=D.Lattice(zz,ib._area_weight.to_numpy(float),ext).p
                     _,_,f0,f1=D.analog(B0,B1)
-                    r0=P.transpose_field(L0,f0);r1=P.transpose_field(L1,f1)
+                    r0=D.C.adjoint(L0,f0);r1=D.C.adjoint(L1,f1)
                     old=db.loc[(sp,bg,weight)]
                     assert old.status=='descriptive'
                     cr=cb.loc[(sp,bg,'common_availability')] if weight=='record' else None
