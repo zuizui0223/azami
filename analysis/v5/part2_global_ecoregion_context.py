@@ -41,6 +41,7 @@ def load_ecoregions():
     g=gpd.read_file(folder/(stem+".shp"))
     fields=list(g.columns);print("RESOLVE source fields",fields,flush=True)
     assert g.crs is not None and {"ECO_ID","BIOME_NUM","ECO_NAME","REALM"}<=set(g.columns)
+    source_crs=str(g.crs)
     g=g.to_crs(4326)
     bi=pd.to_numeric(g.BIOME_NUM,errors="coerce")
     eco=pd.to_numeric(g.ECO_ID,errors="coerce")
@@ -58,7 +59,7 @@ def load_ecoregions():
     assert limits[0]<-170 and limits[2]>170 and limits[1]<-50 and limits[3]>65
     return q,dict(url=URL,bytes=n,sha256=h.hexdigest(),fields=fields,terrestrial_ids=846,
                   biomes=14,realms=8,features=len(q),all_features=len(g),repaired_geometries=invalid,
-                  original_crs=str(g.crs),bounds=limits.tolist())
+                  original_crs=source_crs,output_crs=str(g.crs),bounds=limits.tolist())
 
 def assign(frame,q):
     import shapely
