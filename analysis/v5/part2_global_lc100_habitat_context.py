@@ -188,11 +188,14 @@ def compute(meta,arms,frames,users,bio,cover_column,panel,out):
         hn,hi=ratio(a,p),ratio(b,q)
         # Symmetric components require conditional frequencies in both arms;
         # unavailable bands are retained as nonidentified, not zero-imputed.
-        if np.all((p>EPS)&(q>EPS)):
-            comp=.5*(q-p)*(hn+hi);within=.5*(p+q)*(hi-hn)
-            np.testing.assert_allclose((comp+within).sum(),b.sum()-a.sum(),atol=TOL)
-            for j,name in enumerate(BANDS):
-                out["band_decomposition"].append(dict(**k,trait=t,level=l,cover_band=name,composition=comp[j],conditional=within[j],net=b[j]-a[j]))
+        comp=.5*(q-p)*(hn+hi);within=.5*(p+q)*(hi-hn)
+        common=(p>EPS)&(q>EPS);empty=(p<=EPS)&(q<=EPS)
+        valid=common|empty
+        if valid.all():np.testing.assert_allclose((comp+within).sum(),b.sum()-a.sum(),atol=TOL)
+        for j,name in enumerate(BANDS):
+            out["band_decomposition"].append(dict(**k,trait=t,level=l,cover_band=name,
+                status="both_supported" if common[j] else ("empty_both" if empty[j] else "one_arm_only"),
+                composition=comp[j] if valid[j] else np.nan,conditional=within[j] if valid[j] else np.nan,net=b[j]-a[j]))
     # All nine trait categories; parent predictions evaluated on the same fine shared mass.
     for name in CONTEXTS:
         g0,g1=[c[name] for c in ctx];levels=np.unique(np.r_[g0,g1])
