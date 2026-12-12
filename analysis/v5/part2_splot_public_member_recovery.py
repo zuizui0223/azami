@@ -54,18 +54,60 @@ def recover():
         note="Repacked four verified analytical and static metadata members; original official archive contained twelve.")
     return dest,receipt
 
-original_read=S.read_tables
+def preserved_table(z,name):
+    import pandas as pd
+    # Latin-1 here is a one-to-one byte carrier, NOT a claimed text encoding.
+    # Do not replace or discard invalid UTF8/CP1252 bytes, or guess taxonomic names.
+    # The scientific keys, exact focal binomials, categorical codes and numerical
+    # fields are ASCII. Non-ASCII free-text values are not used for interpretation.
+    with z.open(name) as f:
+        d=pd.read_csv(f,sep="\t",dtype={"PlotObservationID":str},low_memory=False,encoding="latin-1")
+    # UTF8 BOM represented by 3 bytes, if present.
+    if len(d.columns) and d.columns[0].startswith("\xef\xbb\xbf"):
+        d=d.rename(columns={d.columns[0]:d.columns[0][3:]})
+    assert all(str(k).isascii() for k in d.columns),"NON_ASCII_FIELD_NAME"
+    return d
+
 def read_checked(path):
-    h,d,info=original_read(path)
+    import pandas as pd
+    with ZipFile(path) as z:
+        hname=S.member(z,"sPlotOpen_header");dname=S.member(z,"sPlotOpen_DT")
+        h=preserved_table(z,hname);d=preserved_table(z,dname)
+    info=dict(header_member=hname,dt_member=dname,header_fields=list(h),dt_fields=list(d),
+        header_rows=len(h),dt_rows=len(d),byte_carrier="latin-1 reversible bytes; not inferred human-language encoding")
+    print(json.dumps(info,ensure_ascii=True),flush=True)
+    assert set(S.HEADER)<=set(h) and set(S.DT)<=set(d),"MISSING_REQUIRED_FIELDS"
+    assert len(h)>10000 and h.PlotObservationID.notna().all() and h.PlotObservationID.is_unique
+    assert d.PlotObservationID.notna().all() and d.PlotObservationID.isin(h.PlotObservationID).all()
+    nonascii={}
+    for label,tab,keys in (("header",h,S.HEADER),("dt",d,S.DT)):
+        for k in keys:
+            count=int(sum(not str(v).isascii() for v in tab[k].dropna().unique()))
+            nonascii[label+":"+k]=count
+    info["distinct_nonascii_values"]=nonascii
+    required_ascii_header=("PlotObservationID","GIVD_ID","Latitude","Longitude","Plant_recorded","is_forest","Grassland",
+        "Cover_herb_layer","Height_herbs_average","Cover_total","Releve_area","Location_uncertainty")
+    required_ascii_dt=("PlotObservationID","Abundance_scale","Original_abundance","Relative_cover")
+    assert all(nonascii["header:"+k]==0 for k in required_ascii_header),"NON_ASCII_ANALYTICAL_HEADER_TOKEN"
+    assert all(nonascii["dt:"+k]==0 for k in required_ascii_dt),"NON_ASCII_ANALYTICAL_DT_TOKEN"
+    # Exact ASCII genus/species token counts on original byte carrier: no synonym expansion.
+    # For Date_of_recording, only existing four-digit year extraction is used.
     for k in ("Plant_recorded","is_forest","Grassland"):
         info[k+"_categories"]={str(a):int(b) for a,b in h[k].value_counts(dropna=False).items()}
     info["Abundance_scale_categories"]={str(a):int(b) for a,b in d.Abundance_scale.value_counts(dropna=False).items()}
-    print(json.dumps(info,ensure_ascii=False),flush=True)
+    print(json.dumps(info,ensure_ascii=True),flush=True)
     return h,d,info
 
 def self_test():
     import tempfile
     S.self_test()
+    from io import BytesIO
+    payload=b"PlotObservationID\tSpecies\tNote\n1\tCirsium vulgare\t\x80\x81\xff\n"
+    buf=BytesIO()
+    with ZipFile(buf,"w") as z:z.writestr("mixed.txt",payload)
+    with ZipFile(buf) as z:d=preserved_table(z,"mixed.txt")
+    assert d.Species.iloc[0]=="Cirsium vulgare"
+    assert d.Note.iloc[0].encode("latin-1")==b"\x80\x81\xff"
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/"test";v=b"verified fixture";p.write_bytes(v)
         r=verify_file(p,(len(v),zlib.crc32(v),hashlib.sha256(v).hexdigest()))
