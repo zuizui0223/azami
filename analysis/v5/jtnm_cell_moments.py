@@ -3,6 +3,10 @@ No source restoration, file loading, observer IDs or cell-level export.
 Reuse original PR259/310 labels, weights and globally fixed observer folds.
 """
 import numpy as np
+try:
+    from . import jtnm_chroma_variance as V
+except ImportError:
+    import jtnm_chroma_variance as V
 
 TOL=1e-8
 MIN_RECORDS=20
@@ -25,7 +29,8 @@ def profile(code,w,y,lab,uid,k):
     np.add.at(a,c,w[:,None]*y);np.add.at(b,c,w[:,None,None]*y[:,:,None]*y[:,None,:])
     state=np.ravel_multi_index(lab.T,(3,3,3));j=np.bincount(c*27+state,w,minlength=k*27).reshape(k,27)
     np.testing.assert_allclose(j.sum(1),p,atol=TOL,rtol=0)
-    return dict(p=p,n=n,o=o,first=a,second=b,joint=j)
+    return dict(p=p,n=n,o=o,first=a,second=b,joint=j,
+                chroma_profile=V.profile(c,w,y,lab,uid,k))
 
 def fields(x,m):
     keep=m>0;w=m[keep]/m.sum();p=x['p'][keep]
@@ -48,7 +53,7 @@ def reverse(a,b):
     p=a[:,ok]/f[ok];q=b[:,ok]/g[ok]
     return float(u[ok]@(.5*np.abs(p-q).sum(0))/u.sum()),float(u.sum())
 
-def summarize(a,b,m):
+def summarize(a,b,m,category_profiles=None):
     if m.sum()<=0:return dict(status='no_common_support',common_mass=0.)
     x,z=fields(a,m),fields(b,m);w=m[m>0]/m.sum()
     row=dict(status='descriptive',common_mass=float(m.sum()),eligible_cells=int((m>0).sum()),
@@ -61,6 +66,9 @@ def summarize(a,b,m):
     row['reverse_own_TV'],row['reverse_own_common_trait_mass']=reverse(u/u.sum(),v/v.sum())
     for k in ('mean','within','between','pooled','f'):
         row['reference_'+k]=x[k].tolist();row['target_'+k]=z[k].tolist();row['delta_'+k]=(z[k]-x[k]).tolist()
+    gate_profiles=[a,b] if category_profiles is None else category_profiles
+    row['chroma_variance']=V.summarize(a['chroma_profile'],b['chroma_profile'],m,
+        [v['chroma_profile'] for v in gate_profiles],x['within'][0,0],z['within'][0,0])
     return row
 
 def common(profiles):
@@ -89,7 +97,7 @@ def analyze(arms,k):
     out.append(dict(support='bilateral_full',panel='all',**(summarize(*full,m) if m is not None else dict(status='no_common_support',common_mass=0.))))
     m=common(panels[0]+panels[1])
     for tag,a in [('all',full),('0',panels[0]),('1',panels[1])]:
-        out.append(dict(support='four_way',panel=tag,**(summarize(*a,m) if m is not None else dict(status='no_common_support',common_mass=0.))))
+        out.append(dict(support='four_way',panel=tag,**(summarize(*a,m,category_profiles=panels[0]+panels[1]) if m is not None else dict(status='no_common_support',common_mass=0.))))
     return out
 
 if __name__=='__main__':
