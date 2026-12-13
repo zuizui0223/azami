@@ -56,6 +56,7 @@ jobs:
           python -m py_compile analysis/v5/part2_regional_environment_standardization.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_fixed_bin_handoff.py analysis/v5/jtnm_runner_integration.py analysis/v5/jtnm_build_benchmarks.py
           python -m analysis.v5.jtnm_cell_moments
           python -m analysis.v5.jtnm_chroma_variance
+          python -m analysis.v5.test_jtnm_chroma_serialization
           gh api repos/zuizui0223/azami/actions/artifacts/16661738106/zip > work/submission/private/jtnm_direct_prior.zip
           echo '04c147ddc08164693eed70071fc1f4e7fd6fb73461a475838057d994c8f3facc  work/submission/private/jtnm_direct_prior.zip' | sha256sum -c -
       - name: Prepare and authenticate prior soil grid and LC100 discrete classification
