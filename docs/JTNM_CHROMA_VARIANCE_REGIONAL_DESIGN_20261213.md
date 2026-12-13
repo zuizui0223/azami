@@ -1,0 +1,7 @@
+# Part II: independent regional and temporal replication of chroma variance attribution
+
+Use the exact original regional direct runner at 4814e43c73b7693237195eb7a1707b203e493868. Both native N001 and introduced North American I001 C. vulgare; all years, 2018–2021, 2022–2025, original 24 cases and 96 summaries. Preserve the original native cutoffs, PC3 bins, case weights, background definitions and observer splits. No tuning or changes following global results.
+
+Reuse PR316 decomposition byte-for-byte, including full climate-support W/B and symmetric frequency/conditional-moment contributions under positive and strict (5 records and 3 observers per state per arm) state support. Require common category support for the four-way comparison. Replay all original aggregate outputs against artifact 16661738106 SHA256 04c147ddc08164693eed70071fc1f4e7fd6fb73461a475838057d994c8f3facc before uploading integrated aggregate results only. No cell identities, observations or additional data. Original permissions and cleanup unchanged.
+
+Compare signed contributions within each original specification. Temporal panels and global/NA comparisons have different climate and state supports; no trend inference or independent biological replication claim. Photographic continuous chroma categories are not discrete genetic morphs. The attribution is statistical, not causal or evidence for selection. Main, Part I and manuscript unchanged.
