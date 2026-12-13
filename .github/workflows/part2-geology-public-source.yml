@@ -1,0 +1,71 @@
+name: Part II - public geology source inventory
+on:
+  push:
+    branches: [analysis/part2-rf-driver-screen-20261213]
+    paths: ['.github/workflows/part2-geology-public-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve and inspect publisher data without protected inputs
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, urllib.request, zipfile
+          from pathlib import Path
+          out=Path("public-geology");out.mkdir()
+          report={"glim_doi":"10.1594/PANGAEA.788537","glhymps_doi":"10.5683/SP2/TTJNIU","attempts":[],"authenticated_source":False,"private_data_access":False}
+          def get(url,cap):
+              req=urllib.request.Request(url,headers={"User-Agent":"azami-research-source-inventory/1.0","Accept":"*/*"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  b=r.read(cap+1)
+                  if len(b)>cap:raise ValueError("size cap")
+                  return b,r.url,r.headers.get("Content-Type",""),r.status
+          # Public publisher-linked handle and candidate AWI archive route.
+          for url in ["https://hdl.handle.net/10013/epic.39939.d001","https://epic.awi.de/31092/1/hartmann-moosdorf_2012.zip"]:
+              row={"url":url}
+              try:
+                  b,final,ct,status=get(url,16*1024**2)
+                  row.update(final_url=final,content_type=ct,status=status,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  if not zipfile.is_zipfile(io.BytesIO(b)):raise ValueError("not a ZIP: no source accepted")
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert len(z.infolist())<=100 and sum(x.file_size for x in z.infolist())<=64*1024**2
+                      assert z.testzip() is None
+                      row["members"]=[{"name":x.filename,"bytes":x.file_size,"crc32":format(x.CRC,"08x")} for x in z.infolist()]
+                      row["text_previews"]={}
+                      for x in z.infolist():
+                          if x.is_dir():continue
+                          with z.open(x) as f:part=f.read(4096)
+                          if b"\0" not in part:
+                              row["text_previews"][x.filename]=part.decode("utf-8",errors="replace")[:1600]
+                  (out/"glim_candidate.zip").write_bytes(b)
+                  row["valid_zip"]=True
+                  report["glim_candidate_received"]=True
+                  report["publisher_handle_resolved"]=url.startswith("https://hdl.handle.net/")
+                  report["attempts"].append(row)
+                  break
+              except Exception as e:row["error"]=type(e).__name__+": "+str(e)[:300]
+              report["attempts"].append(row)
+          # Metadata only, no multi-GB GLHYMPS download.
+          try:
+              url="https://borealisdata.ca/api/datasets/:persistentId/?persistentId=doi:10.5683/SP2/TTJNIU"
+              b,final,ct,status=get(url,8*1024**2);d=json.loads(b)
+              ver=d["data"]["latestVersion"]
+              assert ver["versionState"]=="RELEASED"
+              report["glhymps"]={"url":final,"version":str(ver["versionNumber"])+"."+str(ver["versionMinorNumber"]),"files":[{k:f["dataFile"].get(k) for k in ("id","filename","filesize","contentType","checksum")} for f in ver["files"]],"metadata_sha256":hashlib.sha256(b).hexdigest()}
+          except Exception as e:report["glhymps_error"]=type(e).__name__+": "+str(e)[:300]
+          (out/"receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-geology-source-inventory
+          path: public-geology/
+          if-no-files-found: error
+          retention-days: 7
