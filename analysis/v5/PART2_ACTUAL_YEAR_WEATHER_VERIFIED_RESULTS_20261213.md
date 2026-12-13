@@ -1,0 +1,32 @@
+# Actual-year weather anomalies within geography and observation month — verified 2026-12-13
+
+## Completed execution and checks
+Design 3be1aa07, source code 55d9d68a, workflow 4fc68337. Public-only source acquisition run [49097641988](https://github.com/zuizui0223/azami/actions/runs/49097641988) SUCCESS; artifact16668853436 SHA256 0bf907a29eb1850203d0c0cccf55cfa7d465d7d5950b746ff7ad13da95f61af3. NOAA PSL NCEP/NCAR Reanalysis1 monthly Gaussian grid 94×192 (~1.9 degrees); tmax.2m.mon.mean.nc SHA256 711ab32c337119736e67100c70cbe47b7cdca2093d5ce3b6a2cfc96b6aa2be60, dswrf.sfc.mon.mean.nc a288249faddac10f23d3340319c5718365bed43533030d66aa573a67c719f318, prate.mon.mean.nc 0dd5bf2985db448c47b73df2fe0c8000fd75638a9b4c9a91f6a8d905c2517780. Fixed 1991–2020 monthly reference, 2017-12–2025-12 actual global fields, no missing baseline, actual or anomaly values. No private coordinates sent to source. Original same-head margins replay72 checks max4.158e-14, independent numerical audit917710 checks max1.672e-13 including exact calendar exposure indexing, support, all864 fitted estimates and intervals, all6912 year omissions. 
+
+Exact previous S2/complete-head roster 161089/158587 observations and 446619 complete heads. Years2018–25 include147870 complete-head observations, zero weather joins missing. Main weather-cell/month panel retains107938 observations; nested1-degree/weather-cell/month sensitivity retains68527. Per stratum-year >=3 records and >=3 distinct observers; per stratum >=3 eligible years. Equal stratum mass and equal eligible year mass within stratum, record or observer-equal aggregation of empirical head means/tails within each stratum-year. Fit simultaneous anomalies after stratum fixed effects and shared calendar-year fixed effects. Primary previous completed calendar month for all3 variables; sensitivity matches prior climate-normal timing (previous-month Tmax, photographed-month radiation and precipitation). All32 specifications fit, 864 coefficients, 6912 leave-one-year-out estimates. 399 intended spatial20-degree block bootstraps,393–399 valid,8–18 blocks; pointwise intervals conditional on support, no multiplicity adjustment, no independent year/observer inference. No repeated-plant design. No formal range or species interaction test.
+
+|Species/range|Recent complete-head observations|Weather-cell/month retained|Nested 1-degree retained|
+|---|---:|---:|---:|
+|CA native|42999|30614|17677|
+|CA introduced|37677|30587|22169|
+|CV native|27825|18120|9445|
+|CV introduced|39369|28617|19236|
+
+## CV chroma: interannual weather does not reproduce the seasonal-normal model attribution
+Primary previous-month exposure, observer-weighted stratum-year responses; low20_chroma changes in pp per +1 degC Tmax or +10 W/m² radiation, intervals:
+|Range/grain|Tmax low-chroma|Radiation low-chroma|
+|---|---|---|
+|Native weather cell|-.4388 [-.9357,-.2444]|-.1009 [-.7565,1.0682]|
+|Native nested 1-degree|+.3899 [-.1415,.9645]|+.4415 [-.2702,1.6297]|
+|Introduced weather cell|+.2867 [-.0207,.7625]|-.1614 [-.7945,.6452]|
+|Introduced nested 1-degree|+.2669 [-.3721,1.0431]|-.6416 [-1.1119,-.0835]|
+
+Across all8 sensitivity settings per CV range (two grains, weights, exposure windows), introduced low-chroma Tmax coefficients positive8/8 (only one positive pointwise interval); radiation negative8/8 (only one negative interval). Native low-chroma Tmax direction changes with grain, 4/8 each sign. Mean and high-chroma associations with Tmax and radiation are not consistently supported. CV precipitation coefficients for mean and high chroma positive8/8 in both ranges: mean-chroma intervals positive5/8 native,2/8 introduced, high-tail2/8 in each. Previous-month evidence limited and photographed-month exposure may include days after image capture. This exploratory precipitation signal is not evidence for a dry-stress or acclimation mechanism. The former tree-path decomposition remains exact fitted-model accounting of long-term climate composition, not a weather-response slope. Current analysis does not reproduce the hypothesized short-term CV temperature/radiation shift.
+
+## Other exploratory endpoints
+CA native low-chroma Tmax coefficient positive in all8 settings, pointwise intervals positive8/8, all year omissions retain sign; +.1804 to+.5464pp per degC across settings. Primary observer estimate +.2566 [.1343,.6687] coarse and +.5464 [.2345,.8057] nested. CV introduced low-aspect-ratio Tmax positive8/8, intervals positive7/8, all year omissions retain sign, +.4303 to+.6252pp per degC; primary observer+.6252 [.1823,1.1379] coarse, +.5684 [.1182,1.2007] nested. These are exploratory among all nine endpoints, not independent eight-study replication, not species/range-difference significance. CA introduced mean-chroma Tmax negative coarse but not stable under nested restriction. Retain all endpoints and nulls.
+
+## Interpretation
+Distinguish (1) distributional shifts in occupied long-term climates, (2) fitted phenotype–seasonal-normal relationships that depend on geographical composition, and (3) observed within-region/calendar-year associations with actual weather anomalies. The main CV high/low chroma model pattern has not been established as short-term plastic response. Genetic variation, selection, phenology, changing photographed heads and observer composition remain unresolved; absence of stable association is not evidence of no plasticity. Reanalysis exposure remains ~1.9 degrees even in nested 1-degree analysis; current-month weather is not wholly pre-photo. Future independent finer-resolution and developmental-stage validation would be needed for mechanism. No replacement of previous RF, no predictor search, no main/manuscript changes.
+
+Aggregate-only local ZIP azami_actual_year_weather_verified.zip SHA256 45c85d1c04a54a17edb61f2300720c12498c59881ea83668d7540193c54e5390, 11 CRC members. Executed weather_analysis.py SHA256 2e37aef4ceab7fe714f1e2545e1284e93a17d8fc6c1f731c752521c7b34e0df1; audit_weather.py bf01630bd7d02ad40d1ca8deed70271d1fbc15222b986da507d923f822b2d895; receipt.json 7fa874aae19a722fd3a7772c6841d38d799d3bf20428672ea2eb3bd13f9eec22; audit_receipt.json 7e354599f686e67b89e59caa03d20dfe08b7e19175d148d5eb9485eb4143f8b8. Exact scripts, full coefficients, support, year omissions, source and audit receipts supplied. No individual rows, locations, images, decrypted covariates, keys or private data in bundle.
