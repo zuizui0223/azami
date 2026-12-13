@@ -3,6 +3,7 @@ import hashlib,json,sys,shutil
 from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
+from analysis.v5.jtnm_runner_integration import Session, folds_from_frames
 import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
@@ -119,16 +120,18 @@ def summarize(meta,groups,out):
         for j in range(5):row[k+f"_climate_axis_{j}"]=float(climate[a][j]-climate[b][j])
     out["scores"].append(row)
 
-def standardize(meta,arms,frames,users,bio,out):
+def standardize(meta,arms,frames,users,bio,out,cut):
     weights=[a["w"] for a in arms];u=[np.asarray(v,str) for v in users]
     comp=[f.component.to_numpy(str) for f in frames]
     yr=[pd.to_datetime(f.observed_on,format="mixed",errors="coerce",utc=True).dt.year.to_numpy(float) for f in frames]
     base=[combine(f.biocode.to_numpy(str),b) for f,b in zip(frames,bio)]
     soil=[f.soil_class.to_numpy(str) for f in frames];h3=[f.habitat_3x3.to_numpy(str) for f in frames];h9=[f.habitat_9x9.to_numpy(str) for f in frames]
     pc=pc_bins(arms)
+    actual_users,global_folds=folds_from_frames(frames,users,B.S.M.fold)
     ctx=(base,[combine(a,b,c) for a,b,c in zip(base,soil,h3)],[combine(a,b,c) for a,b,c in zip(base,soil,h9)],
          [combine(a,b,c,d) for a,b,c,d in zip(base,soil,h3,pc)])
     for panel in PANELS:
+        out["_jtnm_session"].add310(dict(meta,panel=panel),pc,weights,[a["y"] for a in arms],[a["labels"] for a in arms],actual_users,global_folds,comp,yr,cut)
         ym=[np.ones(len(y),bool) if panel=="all_years" else (y>=2018)&(y<=2021) if panel=="2018_2021" else (y>=2022)&(y<=2025) for y in yr]
         ids=(0,1,1);masks=[(comp[i]==v)&ym[i]&(weights[i]>0) for i,v in zip(ids,ARM)]
         for context,c in zip(CONTEXTS,ctx):
@@ -139,7 +142,7 @@ def standardize(meta,arms,frames,users,bio,out):
                     groups.append(dict(cell=c[i][m],w=w/s if s>0 else w,u=u[i][m],y=arms[i]["labels"][m,j],x=arms[i]["all_x"][m]))
                 summarize(dict(**meta,panel=panel,context=context,outcome=t),groups,out)
 
-def replay_and_standardize(key,arms,frames,users,bio,out):
+def replay_and_standardize(key,arms,frames,users,bio,out,cut):
     temp={k:[] for k in ("cell","scores","coverage")}
     J.compute(key,arms,frames,users,bio,"habitat_3x3","all_years",temp)
     assert len(temp["scores"])==8
@@ -154,7 +157,20 @@ def replay_and_standardize(key,arms,frames,users,bio,out):
                 if np.isfinite(x):err=max(err,abs(float(v)-x));n+=1
         assert err<TOL and n>90,(err,n)
         out["joint_replay"].append(dict(**key,outcome=row["outcome"],parent=row["parent"],numeric_checks=n,max_error=err))
-    if key['species']=='Cirsium vulgare':standardize(key,arms,frames,users,bio,out)
+    if key['species']=='Cirsium vulgare':standardize(key,arms,frames,users,bio,out,cut)
+
+
+def infer_with_jtnm(L0,L1,x0,x1,y0,y1,u0,u1,r10,r11,r30,r31,B0,B1,cut,meta,out,frame0,frame1,prior):
+    # Original K.analyze owns all legacy gates and weights. Thread its unchanged
+    # native cutpoints through the existing callback, then restore that callback.
+    previous=K.replay_and_calibrate
+    def callback(key,arms,frames,users,bio,result):
+        return replay_and_standardize(key,arms,frames,users,bio,result,cut)
+    K.replay_and_calibrate=callback
+    try:
+        return K.analyze(L0,L1,x0,x1,y0,y1,u0,u1,r10,r11,r30,r31,B0,B1,cut,meta,out,frame0,frame1,prior)
+    finally:
+        K.replay_and_calibrate=previous
 
 
 def self_test():
@@ -174,6 +190,7 @@ def self_test():
     print("PASS shared three-arm support and known reversal",flush=True)
 
 def main():
+    jtnm=Session.from_env("pr310")
     self_test();K.load_prior();load_component_reference()
     OUT.mkdir(parents=True,exist_ok=False);T.OUT=OUT
     assert hashlib.sha256(BASE.read_bytes()).hexdigest()==SHA
@@ -188,8 +205,7 @@ def main():
     prior=E.prior_tables()
     eco,source=E.load_ecoregions()
     assert source['sha256']==ECO_SHA
-    I.infer=K.analyze
-    K.replay_and_calibrate=replay_and_standardize
+    I.infer=infer_with_jtnm
     auth=A.authority_source((A.ROOT/"private/authority350.zip").read_bytes())
     wild=pd.read_csv(A.ROOT/"private/focal_wild.csv.gz",dtype={"obs_id":str,"user_id":str},low_memory=False)
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
@@ -205,6 +221,7 @@ def main():
     path,lc=F.prepared()
     grids,soil_receipt=J.soil_prepared()
     total=0;out={k:[] for k in ("component_replay","cells","scores","replay","joint_replay","eco_coverage")};replays=[]
+    out["_jtnm_session"]=jtnm
     for sp,g in wild.groupby("taxon_name",sort=True):
         env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
         sn,si,_,x,t=T.cohort(sp,g.sort_values("obs_id",kind="stable"),env,ref_ids)
@@ -228,6 +245,7 @@ def main():
         I.species(sp,sn,si,x,t,env,g,ref,out,replays,prior)
     assert total==161089 and len(replays)==8 and len(out["replay"])==16
     assert len(out["scores"])==288 and len(out["joint_replay"])==128
+    del out["_jtnm_session"]
     tabs={k:pd.DataFrame(v) for k,v in out.items()};tabs["D1_replay"]=pd.DataFrame(replays)
     for k,d in tabs.items():
         assert len(d)>0,(k,"EMPTY_OUTPUT")
@@ -237,6 +255,7 @@ def main():
         source_receipt=source,lc100_receipt=lc,soil_receipt=soil_receipt,max_replay=float(tabs["replay"].max_abs_error.max()),
         aggregate_only=True,no_regional_eligibility_filter=True,competition_measured=False,edge_field_validated=False,area_opportunity_tested=False,three_arm_standardization=True,prior_joint_sha256=K.PRIOR_SHA,prior_component_sha256=COMP_SHA)
     (OUT/"receipt.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n")
+    jtnm.finish(OUT)
     print(json.dumps(receipt,indent=2),flush=True)
 
 if __name__=="__main__":
