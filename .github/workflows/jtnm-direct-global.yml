@@ -56,6 +56,7 @@ jobs:
           python -m py_compile analysis/v5/part2_five_climate_availability.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_fixed_bin_handoff.py analysis/v5/jtnm_runner_integration.py analysis/v5/jtnm_build_benchmarks.py
           python -m analysis.v5.jtnm_cell_moments
           python -m analysis.v5.jtnm_chroma_variance
+          python -m analysis.v5.test_jtnm_chroma_serialization
           gh api repos/zuizui0223/azami/actions/artifacts/16661388440/zip > work/submission/private/jtnm_direct_prior.zip
           echo 'bf8be97e227493040eedbefc13345b5fc5976fd87a2d7c1aa1fa8ff2b6a10346  work/submission/private/jtnm_direct_prior.zip' | sha256sum -c -
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
