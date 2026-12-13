@@ -4,6 +4,7 @@ import hashlib,json,sys
 from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
+from analysis.v5.jtnm_runner_integration import Session, folds_from_frames
 import pandas as pd
 from analysis.v5 import part2_bio15_conditional_floral_frequency as P
 J,H,A,C,G,D,S,T,R,F,N,U=P.J,P.H,P.A,P.C,P.G,P.D,P.S,P.T,P.R,P.F,P.N,P.U
@@ -117,7 +118,7 @@ def evaluate(meta,codes,weights,lab,uid,k,out):
         # Bounds must enclose all admissible native conditional map completions.
         close((q[ok]@h[ok,:27]).sum(),supported)
 
-def compare(meta,n,i,e,x,y,user,bn,bi,wn,wi,reference,out,replays,cut,part,pcuts,mu,sd):
+def compare(meta,n,i,e,x,y,user,bn,bi,wn,wi,reference,out,replays,cut,part,pcuts,mu,sd,fold):
     lab=np.ravel_multi_index(labels(y,cut).T,(3,3,3))
     for bg in D.BACKGROUNDS:
         nbg=D.buffer(bn,wn) if bg=="buffer200km" else bn
@@ -172,6 +173,8 @@ def compare(meta,n,i,e,x,y,user,bn,bi,wn,wi,reference,out,replays,cut,part,pcuts
                             out["support"].append(dict(**md,status="zero_background_retained_mass",climate_bins=kk))
                         else:
                             evaluate(md,[cc[n],cc[i]],ww,[lab[n],lab[i]],[user[n],user[i]],kk,out)
+                            if spec in ("PC3","original5"):
+                                out["_jtnm_session"].add259(md,[cc[n],cc[i]],ww,[y[n],y[i]],[lab[n],lab[i]],[user[n],user[i]],[fold[n],fold[i]],kk,cut)
             del L0,L1
         del B0,B1
 
@@ -200,9 +203,9 @@ def species(sp,sn,si,x,t,env,wild,reference,out,replays):
     bn=env[env._range.eq("native")];bi=env[env._range.eq("introduced")]
     wn=wild[wild.range_state.eq("native")];wi=wild[wild.range_state.eq("introduced")]
     meta=dict(species=sp,comparison="introduced_vs_native",scale="all",region="all",continent="all")
-    compare(meta,ni,ii,e,xx,y,user,bn,bi,wn,wi,reference,out,replays,cut,part,pcuts,mu,sd)
+    compare(meta,ni,ii,e,xx,y,user,bn,bi,wn,wi,reference,out,replays,cut,part,pcuts,mu,sd,fold)
     meta=dict(species=sp,comparison="native_split_observer",scale="all",region="all",continent="all")
-    compare(meta,ni[fold[:n]==0],ni[fold[:n]==1],e,xx,y,user,bn,bn,wn,wn,reference,out,replays,cut,part,pcuts,mu,sd)
+    compare(meta,ni[fold[:n]==0],ni[fold[:n]==1],e,xx,y,user,bn,bn,wn,wn,reference,out,replays,cut,part,pcuts,mu,sd,fold)
     print(sp,"five climate availability complete",flush=True)
 
 def self_test():
@@ -247,6 +250,7 @@ def verify(out):
     return errs
 
 def main():
+    jtnm=Session.from_env("pr259")
     OUT.mkdir(parents=True,exist_ok=False);T.OUT=OUT
     assert hashlib.sha256(BASE.read_bytes()).hexdigest()==SHA
     with ZipFile(BASE) as z:
@@ -268,6 +272,7 @@ def main():
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
     total=0;out={k:[] for k in ('transport','joint_tv','support','availability','marginal_replay','threshold_replay','cutpoints')};replays=[]
+    out["_jtnm_session"]=jtnm
     for sp,g in wild.groupby("taxon_name",sort=True):
         env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
         sn,si,_,x,t=T.cohort(sp,g.sort_values("obs_id",kind="stable"),env,ref_ids)
@@ -281,6 +286,7 @@ def main():
 
 
 
+    del out["_jtnm_session"]
     out={k:pd.DataFrame(v) for k,v in out.items()}
     out["D1_replay"]=pd.DataFrame(replays)
     sizes={k:len(v) for k,v in out.items()}
@@ -294,6 +300,7 @@ def main():
     (OUT/"receipt.json").write_text(json.dumps(dict(status="COMPLETE",source=total,rows=sizes,complete_conditions=complete,
         PR258_SHA256=PREV_SHA,PR258_replay_errors=errors,aggregate_only=True,not_exact_continuous_matching=True,
         no_causal_inference=True,represented_min_records=20,represented_min_observers=10),indent=2,allow_nan=False)+"\n")
+    jtnm.finish(OUT)
     d=out["transport"]
     print(d[(d.endpoint=="chroma:high")&(d.functional=="full")&(d.floor=="represented")&
         (d.comparison=="introduced_vs_native")&(d.resolution=="quintile")&
