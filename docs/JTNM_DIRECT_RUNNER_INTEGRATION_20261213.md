@@ -1,0 +1,16 @@
+# JTNM direct runner integration — 2026-12-13
+
+Status: SOURCE_FREE_VERIFIED, empirical execution not performed. Prior protected original S2 restoration HTTP403 is unresolved. No retry, alternate restoration, permission change, workflow dispatch or merge.
+
+## Actual preparation
+PR259 source d2b3e9e46d70d627b611e4a865225fd3a7c61254/blob ee277e9c7de554a1d3037b5452d2e4b5898e31d3 and PR310 source675414625f80c011c7881d1ed15e1d94b2aee3ca/blob7cbcdb7aab0e8f47e777149c5e5d300bd3c0d14a fetched and pinned. All20 replacement rules/21 anchor occurrences matched. Prepared original-source integration copies under docs/jtnm_runner_integration/; PR259 blob6b2724c9d4cc9ccb8721b96c5e5004594f27741e at7b558604; PR310 blobe57d62f3eea21c19e6720cc61f98c54d36475a52 atf9c70d14. These are review copies, not deployed original runners. Patch spec blobe936f97911d0a66bee529969953efe90574798e0 and analysis/v5/jtnm_runner_integration.py blob6c1d256a604d774f1f2e18c1983cfeee23aa3cce exactly match local tested files; helper committed5f991726.
+
+PR259 propagates original observer folds and native cutpoints through the existing compare path and attaches the JTNM session after the original evaluation. PR310 threads the original native cutpoints through the existing K.analyze callback, restores the callback even on failure, checks observer code/name alignment and hashes original names using the original split function. Date and observer panels have independent metadata. Original receipts must complete with expected source and row counts; checksum-pinned case roster, summary panel roster and probability/covariance identities checked. New aggregate-only jtnm_direct.json cannot overwrite an existing result. Original output tables and workflow files unchanged. Original branches untouched.
+
+## Executed tests
+Replayed103 synthetic adapter cases,352 independent summary comparisons,43296 scalar checks max7.549516567451064e-15,4 corruption rejections. Integration synthetic roster216 cases/576 summaries and15 negative-gate tests passed. Initial observer alignment test exposed NumPy object dtype incompatibility, fixed using explicit string conversion and reran. Inserted callback compiled and tested against mock legacy analyzer with success/failure restoration. Exact anchors verified against full original source; no full production runner execution, and no claim of full runner compilation locally. Local preparer requires the exact Git blob and compiles both input and integrated source before creating a separate prepared directory.
+
+Local verified ZIP azami_JTNM_runner_integration_20261213.zip, SHA256 109418571179cff1936ab923f40dfaf4ec9cb8c795319665e5934d8778468e5a,12 CRC-verified members. Includes both frozen benchmark JSONs, reducer, adapter, integration helper, exact patch specification, preparer, tests, receipt and instructions. No individual S2 data. Original aggregate archives remain in prior package. Synthetic rows are not empirical outputs.
+
+## Next gate
+Owner-authorized original S2 access must be restored before running the prepared integration within the pinned original environments. PR259192 cases/480 summaries and PR31024 cases/96 summaries must pass original receipt and benchmark gates. No additional indicator exploration, no Part I/main/manuscript/locked R3/R4 edits.
