@@ -61,6 +61,11 @@ def summarize(a,b,m):
     row['reverse_own_TV'],row['reverse_own_common_trait_mass']=reverse(u/u.sum(),v/v.sum())
     for k in ('mean','within','between','pooled','f'):
         row['reference_'+k]=x[k].tolist();row['target_'+k]=z[k].tolist();row['delta_'+k]=(z[k]-x[k]).tolist()
+    try:
+        from . import jtnm_trait_diversity as V
+    except ImportError:
+        import jtnm_trait_diversity as V
+    row['trait_diversity']=V.summarize(a,b,m,x,z)
     return row
 
 def common(profiles):
