@@ -1,0 +1,11 @@
+site,range_state,latitude,longitude,source_region,year,doi
+H1,native,47.4152,20.8845,Hungary,2008,10.1111/nph.12258
+I1,native,45.4698,12.1090,Italy,2008,10.1111/nph.12258
+PL1,native,49.4534,20.0797,Poland,2008,10.1111/nph.12258
+ROM2,native,45.6591,21.9541,Romania,2008,10.1111/nph.12258
+SK,native,48.8544,20.3542,Slovakia,2008,10.1111/nph.12258
+AB4,introduced,49.2906,-113.1650,Alberta,2008,10.1111/nph.12258
+MN1,introduced,47.7606,-96.5926,Minnesota,2008,10.1111/nph.12258
+ND1,introduced,48.5718,-97.4468,North Dakota,2008,10.1111/nph.12258
+ON2,introduced,43.9572,-79.5615,Ontario,2008,10.1111/nph.12258
+ON4,introduced,44.4150,-79.6809,Ontario,2008,10.1111/nph.12258
