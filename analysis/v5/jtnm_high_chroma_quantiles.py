@@ -13,6 +13,7 @@ import numpy as np
 PROBS=np.array([.1,.25,.5,.75,.9])
 DEPTHS={'moderate':(20,10,10.),'deep':(40,20,20.)}
 TOL=1e-8
+CDF_TIE_TOL=1e-12  # numerical tie convention in normalized cumulative mass only
 BASE={'status','common_mass','support_fraction','strict_support_fraction','eligible_cells'}
 VECTORS={'reference_quantiles','target_quantiles','delta_quantiles'}
 SCALARS={'reference_lower_width','target_lower_width','delta_lower_width',
@@ -28,10 +29,13 @@ def close(a,b):
 
 def quantiles_sorted(y,w):
     y=np.asarray(y,float);w=np.asarray(w,float)
-    if not len(y) or np.any(w<=0) or np.any(np.diff(y)<0):
+    if not len(y) or y.shape!=w.shape or not np.isfinite(y).all() or not np.isfinite(w).all() or np.any(w<=0) or np.any(np.diff(y)<0):
         raise ValueError('invalid sorted positive-weight high-chroma sample')
-    cum=np.cumsum(w)
-    idx=np.minimum(np.searchsorted(cum,PROBS*cum[-1],side='left'),len(y)-1)
+    # Normalization can put an exact probability boundary one ulp to either
+    # side of q. Preserve the first crossing under positive weight rescaling.
+    cum=np.cumsum(w.astype(np.longdouble),dtype=np.longdouble)
+    cdf=cum/cum[-1]
+    idx=np.minimum(np.searchsorted(cdf,PROBS.astype(np.longdouble)-CDF_TIE_TOL,side='left'),len(y)-1)
     return y[idx]
 
 def profile(c,w,y,g,uid,k):
@@ -134,7 +138,23 @@ def self_test():
         assert not support(b,DEPTHS['moderate'])[0]
         c=profile(np.zeros(len(y),int),w,y,np.full(len(y),1),ids,1)
         assert not support(c,DEPTHS['moderate'])[0]
-    print('PASS 100 randomized quantile shift, scale, weighted replication, observer concentration and absent-state tests')
+    # Exact integer-mass oracle includes ties, not just random continuous weights.
+    num=np.array([10,25,50,75,90])
+    for n in (20,40,80,120,1000,10000,161089):
+        y=np.arange(n,dtype=float);expected=y[(num*n+99)//100-1]
+        for scale in (1.,1e-12,1e-6,.03,1/3,17.7,1e6,1e12):
+            np.testing.assert_array_equal(quantiles_sorted(y,np.full(n,scale)),expected)
+    for _ in range(300):
+        n=int(rng.integers(20,300));w=rng.integers(1,11,n);y=np.sort(rng.normal(size=n))
+        cum=np.cumsum(w);expected=y[np.searchsorted(100*cum,num*cum[-1])]
+        for scale in (1.,1/7,1e-9,1e9):
+            np.testing.assert_array_equal(quantiles_sorted(y,w*scale),expected)
+        np.testing.assert_array_equal(quantiles_sorted(np.repeat(y,2),np.repeat(w/2,2)),expected)
+    # A genuinely smaller CDF, outside floating-point tie tolerance, must not
+    # be rounded up to the threshold.
+    y=np.array([0.,1.]);w=np.array([.1-1e-9,.9+1e-9])
+    assert quantiles_sorted(y,w)[0]==1.
+    print('PASS original 100 randomized checks plus integer-mass boundary oracle, rescaling and replication')
 
 def strip(d):
     for case in d['results']:
