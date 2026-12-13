@@ -72,6 +72,7 @@ def verify(oldzip,newpath):
     for c in new['results']:
         for r in c['summaries']:
             if r['status']=='descriptive':
+                r['chroma_variance'].pop('high_quantiles',None)
                 for tag in ('positive','strict'):
                     v=r['chroma_variance'][tag]
                     if v['status']=='descriptive':

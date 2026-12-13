@@ -6,8 +6,10 @@ from pathlib import Path
 import numpy as np
 try:
     from . import jtnm_chroma_pairwise as P
+    from . import jtnm_high_chroma_quantiles as Q
 except ImportError:
     import jtnm_chroma_pairwise as P
+    import jtnm_high_chroma_quantiles as Q
 try:
     from . import jtnm_fixed_bin_handoff as H
 except ImportError:
@@ -81,14 +83,15 @@ class Session:
             # Never silently drop it at the serialization boundary.
             if summary['status']=='descriptive':
                 d=r.get('chroma_variance')
-                if not isinstance(d,dict) or set(d)!={'all_climate_support','positive','strict'}:
+                if not isinstance(d,dict) or set(d)!={'all_climate_support','positive','strict','high_quantiles'}:
                     raise ValueError('missing or invalid chroma variance decomposition')
                 base={'common_mass','support_fraction','eligible_cells','reference_within_state','target_within_state',
                       'reference_between_state','target_between_state','delta_within_state','delta_between_state',
                       'reference_total','target_total','delta_total','reference_state_mass','target_state_mass'}
                 extra={'status','frequency_within','frequency_between','conditional_variance','conditional_mean',
                        'frequency_total','conditional_moment_total','pairwise'}
-                for tag,v in d.items():
+                for tag in ('all_climate_support','positive','strict'):
+                    v=d[tag]
                     if tag=='all_climate_support':
                         if set(v)!=base:raise ValueError('invalid full-support variance schema')
                     elif v.get('status')=='no_state_support':
@@ -107,6 +110,7 @@ class Session:
                 full=d['all_climate_support']
                 H.close(full['reference_total'],summary['reference_within'][0][0])
                 H.close(full['target_total'],summary['target_within'][0][0])
+                Q.validate(d['high_quantiles'],full['common_mass'],d['strict']['common_mass'])
                 summary['chroma_variance']=d
             elif 'chroma_variance' in r:
                 raise ValueError('unsupported climate case contains variance decomposition')
