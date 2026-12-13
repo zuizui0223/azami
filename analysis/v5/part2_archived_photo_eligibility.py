@@ -6,11 +6,9 @@ import pandas as pd
 from analysis.v4.native_introduced_opportunity import (
     decrypt_checked,ORIGINAL_SHA,ORIGINAL_SEALED_SHA,ORIGINAL_AAD,source_photos
 )
-from analysis.v5 import part2_unconditioned_niche_phenotype as U
 from analysis.v5 import part2_distribution_forest_transfer as F
 from analysis.v5 import part2_forest_tail_ablation as Tail
-A,N,T=U.A,U.N,U.T
-ROOT=A.ROOT
+ROOT=Path("work/submission")
 PRIVATE=ROOT/"private"
 OUT=ROOT/"part2_archived_photo_eligibility"
 LIC=("cc0","cc-by","cc-by-sa")
@@ -116,29 +114,25 @@ def compare(f,sp,ra,y,elig):
 def main():
     self_test()
     OUT.mkdir(parents=True,exist_ok=False)
-    auth=A.authority_source((PRIVATE/"authority350.zip").read_bytes())
+    # Reuse the exact successful PR303/309/311 loader on this branch.
+    # It independently checks the original climate and phenotype eligibility,
+    # old native climate overlap, and exact core95 roster for each species.
+    from analysis.v5 import part2_native_repertoire_breadth as B
     wild=pd.read_csv(PRIVATE/"focal_wild.csv.gz",dtype={"obs_id":str,"user_id":str},low_memory=False)
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
-    wild["_cell"]=A.angular_cells(wild.latitude,wild.longitude)
-    ref_ids=wild.sort_values("obs_id").drop_duplicates(["taxon_name","range_state","_cell","user_id"]).obs_id
-    assert len(ref_ids)==144178
-    land=A.background_mesh(auth)
-    wild,land,_=A.apply_original_five_CHELSA(wild,land,source_meta=Path("analysis/v4/environment_source_metadata.json"),work=PRIVATE/"rasters")
-    measured=A.load_three_axis(PRIVATE/"original-measured.csv.gz")
-    wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
     frames=[]
-    for sp,g in wild.groupby("taxon_name",sort=True):
-        env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
-        sn,si,_,_,_=T.cohort(sp,g.sort_values("obs_id",kind="stable"),env,ref_ids)
-        assert (len(sn),len(si))=={"Cirsium arvense":(45875,40577),"Cirsium vulgare":(30560,44077)}[sp]
+    for sp,counts in F.COUNTS.items():
+        sn,si=B.load("Cirsium "+sp)
+        assert (len(sn),len(si))==counts
         frames.append(pd.concat([sn,si],ignore_index=True))
     s2=pd.concat(frames,ignore_index=True);assert len(s2)==161089 and s2.obs_id.is_unique
+    assert set(s2.obs_id)<=set(wild.obs_id)
     wild["cohort"]=np.where(wild.obs_id.isin(s2.obs_id),"S2","non_S2")
     p=recover_archive(wild)
     q,roster,codes=summarize_roster(wild,p)
     assert roster.records.sum()==297622 and roster[roster.cohort=="S2"].records.sum()==161089
     elig=q.set_index("obs_id").eligible_photos.gt(0)
-    del p,wild,land,auth,measured,frames,q
+    del p,wild,frames,q
     rows=[];ctx=[]
     for sp,g in s2.groupby("taxon_name",sort=True):
         y=(g[list(F.COLS)].to_numpy(float)-F.CENTER)/F.SCALE
