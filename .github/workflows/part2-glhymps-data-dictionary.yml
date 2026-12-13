@@ -1,0 +1,37 @@
+name: Part II - GLHYMPS 2.0 data dictionary
+on:
+  push:
+    branches: [analysis/part2-rf-driver-screen-20261213]
+    paths: ['.github/workflows/part2-glhymps-data-dictionary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_dictionary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve original released publisher dictionary and verify its MD5
+        run: |
+          python - <<'PY'
+          import hashlib, json, urllib.request
+          from pathlib import Path
+          out=Path("glhymps-dictionary");out.mkdir()
+          url="https://borealisdata.ca/api/access/datafile/71773"
+          req=urllib.request.Request(url,headers={"User-Agent":"azami-public-source-audit/1.0"})
+          with urllib.request.urlopen(req,timeout=45) as r:
+              b=r.read(65537);final=r.url
+          assert len(b)==4375 and hashlib.md5(b).hexdigest()=="848d528b91485faa74f4b03566338cae"
+          (out/"Readme_GLHYMPS2_0.txt").write_bytes(b)
+          (out/"receipt.json").write_text(json.dumps({"doi":"10.5683/SP2/TTJNIU","version":"1.0","file_id":71773,"bytes":len(b),"md5":hashlib.md5(b).hexdigest(),"sha256":hashlib.sha256(b).hexdigest(),"source":final,"public_only":True},indent=2))
+          print("PASS exact released data dictionary")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glhymps2-verified-data-dictionary
+          path: glhymps-dictionary/
+          if-no-files-found: error
+          retention-days: 7

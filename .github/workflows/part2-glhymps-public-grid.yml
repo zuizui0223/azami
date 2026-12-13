@@ -1,0 +1,37 @@
+name: Part II - public GLHYMPS 2.0 grid
+on:
+  push:
+    branches: [analysis/part2-rf-driver-screen-20261213]
+    paths: ['.github/workflows/part2-glhymps-public-grid.yml','analysis/v5/part2_glhymps_public_grid.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: azami-glhymps-public-grid
+  cancel-in-progress: false
+jobs:
+  public_grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install public vector/raster reader
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y gdal-bin python3-gdal python3-numpy
+      - name: Verify documented field mapping and source rejection
+        run: /usr/bin/python3 -m analysis.v5.part2_glhymps_public_grid --self-test
+      - name: Download verified public source once and sample actual polygons
+        run: /usr/bin/python3 -m analysis.v5.part2_glhymps_public_grid
+      - name: Remove large public source and extracted components
+        if: always()
+        run: rm -rf work/public_hydrogeology
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glhymps2-public-grid-or-failure-receipt
+          path: public-hydrogeology/
+          if-no-files-found: warn
+          retention-days: 14
