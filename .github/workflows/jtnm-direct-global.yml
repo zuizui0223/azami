@@ -1,14 +1,14 @@
-name: Part II chroma pairwise attribution
+name: Part II high chroma conditional quantiles
 on:
   push:
-    branches: [analysis/part2-chroma-pairwise-attribution-20261213]
+    branches: [analysis/part2-high-chroma-quantiles-20261213]
     paths: ['.github/workflows/jtnm-direct-global.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-part2-chroma-pairwise-attribution
+  group: azami-part2-high-chroma-quantiles
   cancel-in-progress: false
 jobs:
   unified:
@@ -57,7 +57,10 @@ jobs:
           python -m analysis.v5.jtnm_cell_moments
           python -m analysis.v5.jtnm_chroma_variance
           python -m analysis.v5.jtnm_chroma_pairwise
+          python -m analysis.v5.jtnm_high_chroma_quantiles
           python -m analysis.v5.test_jtnm_chroma_serialization
+          gh api repos/zuizui0223/azami/actions/artifacts/16665031126/zip > work/submission/private/jtnm_pairwise_prior.zip
+          echo '39c075e72fd2d22a026b584053f3ce1467f73eb90cba0519277979b3e9a8be6e  work/submission/private/jtnm_pairwise_prior.zip' | sha256sum -c -
           gh api repos/zuizui0223/azami/actions/artifacts/16664501118/zip > work/submission/private/jtnm_chroma_prior.zip
           echo '29c366fbeb546fa9d287b875643b1b7303c4179edfb332db7ec0f2cd8af36a8b  work/submission/private/jtnm_chroma_prior.zip' | sha256sum -c -
           gh api repos/zuizui0223/azami/actions/artifacts/16661388440/zip > work/submission/private/jtnm_direct_prior.zip
@@ -120,6 +123,7 @@ jobs:
         run: |
           python -m analysis.v5.jtnm_chroma_variance work/submission/private/jtnm_direct_prior.zip work/submission/part2_five_climate_availability/jtnm_direct.json
           python -m analysis.v5.jtnm_chroma_pairwise work/submission/private/jtnm_chroma_prior.zip work/submission/part2_five_climate_availability/jtnm_direct.json
+          python -m analysis.v5.jtnm_high_chroma_quantiles work/submission/private/jtnm_pairwise_prior.zip work/submission/part2_five_climate_availability/jtnm_direct.json
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -160,7 +164,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: jtnm-chroma-pairwise-aggregate
+          name: jtnm-high-chroma-quantiles-aggregate
           path: |
             work/submission/part2_five_climate_availability/receipt.json
             work/submission/part2_five_climate_availability/jtnm_direct.json
