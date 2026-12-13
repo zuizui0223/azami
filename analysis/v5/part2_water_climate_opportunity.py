@@ -19,6 +19,8 @@ TOL,EPS=S.TOL,S.EPS
 SHA293=S.SHA293
 PERIOD="19812010"
 VARS=("def","soil")
+PINNED={"def":"0212a7d2d4b8e3e03ed2001b6031f0c98788d043deeda1fa67033cdcc72ab0be",
+        "soil":"2d66f1de6876c1f165e5bd6a9e1cc9e3a657c5d473216c196bb10f2da11f79e7"}
 
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.href=None;self.label=[];self.links=[]
@@ -169,11 +171,45 @@ def source_grid(paths,rec):
         np.testing.assert_array_equal(lat,lat1);np.testing.assert_array_equal(lon,lon1)
         assert sorted(mm)==sorted(mm1)
         rec["layers"]["def"].update(m0);rec["layers"]["soil"].update(m1)
+        assert m0["variable_attributes"].get("version")==m1["variable_attributes"].get("version")=="v1.1"
+        assert all("1981-2010" in m["global_attributes"].get("summary","") for m in (m0,m1))
         acc=np.zeros((3,360*720));count=0
+        monthly=np.zeros((2,12),dtype=np.int64);both_month=np.zeros(12,dtype=np.int64)
+        all_months=np.zeros(2,dtype=np.int64);joint_count=0
+        # Match months explicitly even though sum/min is invariant to their order.
+        month0=np.argsort(mm);month1=np.argsort(mm1)
+        # Independent raw-encoding vs auto-decoding audit at fixed latitude slabs.
+        decode_checks=[]
         low=np.full(2,np.inf);high=np.full(2,-np.inf);valid=np.zeros(2,dtype=np.int64)
         for start in range(0,len(lat),96):
             end=min(len(lat),start+96)
-            u=slab(v0,o0,start,end);v=slab(v1,o1,start,end)
+            u=slab(v0,o0,start,end)[month0];v=slab(v1,o1,start,end)[month1]
+            um=np.isfinite(u);vm=np.isfinite(v)
+            monthly[0]+=um.sum(axis=(1,2));monthly[1]+=vm.sum(axis=(1,2))
+            both_month+=(um&vm).sum(axis=(1,2))
+            ua=um.all(axis=0);va=vm.all(axis=0)
+            all_months+=np.array([ua.sum(),va.sum()],dtype=np.int64)
+            joint_count+=int((ua&va).sum())
+            if start in (0,96,192,960,1920,2880,3840):
+                for key,var,order,auto,mord in (("def",v0,o0,u,month0),("soil",v1,o1,v,month1)):
+                    # Probe the complete spatial slab with the variable's original encoding.
+                    # netCDF4 default mask+scale must match explicit fill/scale/offset decoding.
+                    ix=[slice(None)]*3;ix[order[1]]=slice(start,end)
+                    var.set_auto_maskandscale(False)
+                    try:raw=np.transpose(np.asarray(var[tuple(ix)]),order)[mord]
+                    finally:var.set_auto_maskandscale(True)
+                    mask=np.zeros(raw.shape,bool)
+                    for k in ("_FillValue","missing_value"):
+                        if k in var.ncattrs():
+                            for val in np.atleast_1d(var.getncattr(k)):mask|=raw==val
+                    rawfinite=np.isfinite(raw)&~mask
+                    decoded=raw.astype(float)*float(getattr(var,"scale_factor",1.))+float(getattr(var,"add_offset",0.))
+                    finite=np.isfinite(auto)
+                    common=finite&rawfinite
+                    err=float(np.max(np.abs(auto[common]-decoded[common]))) if common.any() else 0.
+                    decode_checks.append(dict(variable=key,slab=start,raw_valid=int(rawfinite.sum()),auto_valid=int(finite.sum()),
+                         mask_mismatch=int((rawfinite!=finite).sum()),max_decoded_error=err))
+                    assert err<=.001,"CF scale decoding disagreement"
             for j,x in enumerate((u,v)):
                 ok=np.isfinite(x)
                 if ok.any():
@@ -183,9 +219,17 @@ def source_grid(paths,rec):
             # Require both variables complete in all twelve months per source pixel.
             d=np.sum(u,axis=0);s=np.min(v,axis=0)
             count+=accumulate(lat[start:end],lon,d,s,acc)
-        assert count>100000
         good=acc[0]>0
-        assert good.sum()>10000
+        # Always write diagnostic counts before the unchanged readiness gates.
+        rec.update(source_pixel_total=int(len(lat)*len(lon)),
+            monthly_valid_pixels={k:monthly[j].tolist() for j,k in enumerate(VARS)},
+            monthly_joint_valid_pixels=both_month.tolist(),
+            all_month_valid_pixels={k:int(all_months[j]) for j,k in enumerate(VARS)},
+            joint_complete_source_pixels=int(count),independent_joint_complete_pixels=int(joint_count),
+            joint_grid_valid_cells=int(good.sum()),raw_decoding_checks=decode_checks)
+        assert count==joint_count,"aggregation and independent joint mask counts disagree"
+        assert count>100000, f"GLOBAL_JOINT_MONTH_COVERAGE: {count} complete pixels; minimum >100000"
+        assert good.sum()>10000, f"GLOBAL_COARSE_GRID_COVERAGE: {int(good.sum())} cells; minimum >10000"
         grids=[np.divide(acc[j],acc[0],out=np.full(360*720,np.nan),where=good).reshape(360,720) for j in (1,2)]
         assert np.array_equal(np.isfinite(grids[0]),np.isfinite(grids[1]))
         for j,k in enumerate(VARS):
@@ -206,6 +250,7 @@ def prepare():
             for k in VARS:
                 paths[k]=TEMP/(k+".nc")
                 rec["layers"][k]=retrieve(session,rec["entries"][k],paths[k])
+                assert rec["layers"][k]["sha256"]==PINNED[k], ("SOURCE_BYTES_CHANGED",k)
             d,s=source_grid(paths,rec)
         np.savez_compressed(TEMP/"water_grid.npz",deficit=d,storage=s)
         rec["grid_sha256"]=hashlib.sha256((TEMP/"water_grid.npz").read_bytes()).hexdigest()
@@ -368,7 +413,15 @@ def self_test():
     z=np.full((360,720),7.)
     f=pd.DataFrame(dict(latitude=[0,90,-90,np.nan],longitude=[180,-180,0,0]))
     q=assign(f,(z,z*2));P.check(q[:3],[[7,14]]*3);assert np.isnan(q[-1]).all()
-    print("PASS fixed water grid assignment, equal-response reconstruction, native calibration",flush=True)
+    acc=np.zeros((3,360*720))
+    n=accumulate(np.array([0.1,0.2]),np.array([0.1,0.2]),
+        np.array([[2.,4.],[6.,np.nan]]),np.array([[8.,10.],[12.,14.]]),acc)
+    assert n==3
+    ww=np.cos(np.deg2rad([0.1,0.1,0.2]))
+    P.check(acc[0].sum(),ww.sum())
+    P.check(acc[1].sum(),ww@np.array([2.,4.,6.]))
+    P.check(acc[2].sum(),ww@np.array([8.,10.,12.]))
+    print("PASS fixed water grid assignment, paired source-pixel aggregation, equal-response reconstruction, native calibration",flush=True)
 
 def main():
     self_test();OUT.mkdir(parents=True,exist_ok=False);T.OUT=OUT
