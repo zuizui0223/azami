@@ -9,8 +9,9 @@ permissions:
   actions: read
 jobs:
   inventory:
+    # Match the already successful protected-source retrieval job in format probe.
     permissions:
-      contents: read
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
