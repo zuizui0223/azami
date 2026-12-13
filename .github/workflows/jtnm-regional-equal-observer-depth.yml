@@ -1,14 +1,14 @@
-name: JTNM regional equal observer depth
+name: Part II continuous observer climate balance
 on:
   push:
-    branches: [analysis/jtnm-regional-equal-observer-depth-20261213]
+    branches: [analysis/jtnm-regional-observer-climate-balance-20261213]
     paths: ['.github/workflows/jtnm-regional-equal-observer-depth.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-jtnm-regional-equal-observer-depth
+  group: azami-jtnm-regional-observer-climate-balance
   cancel-in-progress: false
 jobs:
   unified:
@@ -59,6 +59,10 @@ jobs:
         run: |
           python -m py_compile analysis/v5/jtnm_equal_depth.py analysis/v5/test_jtnm_equal_depth.py
           python analysis/v5/test_jtnm_equal_depth.py
+          python -m py_compile analysis/v5/jtnm_observer_balance.py analysis/v5/test_jtnm_observer_balance.py
+          python analysis/v5/test_jtnm_observer_balance.py
+          gh api repos/zuizui0223/azami/actions/artifacts/16665584385/zip > work/submission/private/jtnm_prior_equal_depth.zip
+          echo '10a434f89818d6d79814fabe07ad68fbe392053babc984b02b065ffe8ccf7950  work/submission/private/jtnm_prior_equal_depth.zip' | sha256sum -c -
       - name: Prepare and authenticate prior soil grid and LC100 discrete classification
         run: python -m analysis.v5.part2_regional_environment_standardization --prepare
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
@@ -134,6 +138,8 @@ jobs:
           gh api repos/zuizui0223/azami/actions/artifacts/16664608773/zip > work/submission/private/jtnm_prior_factors.zip
           echo '86ce47774a47e047e98d2abbcb8e63f4ba845f17de8975db29516e55e00b054c  work/submission/private/jtnm_prior_factors.zip' | sha256sum -c -
           python -m analysis.v5.jtnm_equal_depth work/submission/private/jtnm_prior_factors.zip work/submission/part2_regional_environment_standardization
+      - name: Verify original PR322 and bounded climate balance
+        run: python -m analysis.v5.jtnm_observer_balance work/submission/private/jtnm_prior_equal_depth.zip work/submission/part2_regional_environment_standardization
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -147,7 +153,7 @@ jobs:
           assert r['status']=='COMPLETE_CV_REGIONAL_STANDARDIZATION' and r['aggregate_only'] and r['source']==161089 and not r['competition_measured']
           assert r['rows']['replay']==16 and r['rows']['D1_replay']==8 and r['rows']['eco_coverage']==4
           assert r['lc100_receipt']['md5']=='6898fbe3fb46a1110cd65e3a81ed7624' and not r['area_opportunity_tested'] and not r['edge_field_validated']
-          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in r['rows']}|{'receipt.json','jtnm_direct.json','jtnm_variance_factors.json','jtnm_equal_depth.json'}
+          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in r['rows']}|{'receipt.json','jtnm_direct.json','jtnm_variance_factors.json','jtnm_equal_depth.json','jtnm_observer_balance.json'}
           assert r['rows']['scores']==288 and r['rows']['joint_replay']==128
           assert r['three_arm_standardization'] and r['prior_component_sha256']=='aea6114ca69da19ad1006869e257ccb50f8439c3a0f32d2a7672b57afd3897f5'
           assert r['soil_receipt']['grid_sha256']=='f28a3165a0d04fe4a320dd94a6eafb0edffdbd9e4e191b57c33bc0d7193481b0'
@@ -176,11 +182,12 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: jtnm-regional-equal-depth-aggregate
+          name: jtnm-regional-observer-climate-balance-aggregate
           path: |
             work/submission/part2_regional_environment_standardization/receipt.json
             work/submission/part2_regional_environment_standardization/jtnm_direct.json
             work/submission/part2_regional_environment_standardization/jtnm_variance_factors.json
             work/submission/part2_regional_environment_standardization/jtnm_equal_depth.json
+            work/submission/part2_regional_environment_standardization/jtnm_observer_balance.json
           if-no-files-found: error
           retention-days: 30

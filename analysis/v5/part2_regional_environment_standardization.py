@@ -5,7 +5,7 @@ from zipfile import ZipFile
 import numpy as np
 from analysis.v5.jtnm_runner_integration import folds_from_frames
 from analysis.v5.jtnm_variance_factors import contexts
-from analysis.v5.jtnm_equal_depth import Session
+from analysis.v5.jtnm_observer_balance import Session
 import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
