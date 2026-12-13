@@ -57,6 +57,7 @@ jobs:
           python -m analysis.v5.jtnm_cell_moments
           python -m analysis.v5.jtnm_chroma_variance
           python -m analysis.v5.jtnm_chroma_pairwise
+          # Includes exact integer-mass CDF ties and rescaled-weight regression.
           python -m analysis.v5.jtnm_high_chroma_quantiles
           python -m analysis.v5.test_jtnm_chroma_serialization
           gh api repos/zuizui0223/azami/actions/artifacts/16665031126/zip > work/submission/private/jtnm_pairwise_prior.zip
