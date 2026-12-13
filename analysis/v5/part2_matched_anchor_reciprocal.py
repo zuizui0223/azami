@@ -127,6 +127,12 @@ def triplet_scores(va,vb,vc,a,b,c,u,block,meta):
             out.append(dict(**cover,weight=mode,endpoint=ep,**{k:float(v[j]) for k,v in vs.items()}))
     return cover,out
 
+def count_int(value):
+    """Read integer-valued archived CSV count (possibly '99.0'), never truncate."""
+    x=float(value)
+    assert np.isfinite(x) and x>=0 and x==np.floor(x),"invalid archived count"
+    return int(x)
+
 def replay_and_candidates(folds,pairs,scores,e,u,block,panel,meta):
     """Exact archived same-period support and original RF/M0 point replay."""
     pairs=pairs[(pairs.panel==panel)&(pairs.target_period==pairs.donor_period)].copy()
@@ -141,10 +147,10 @@ def replay_and_candidates(folds,pairs,scores,e,u,block,panel,meta):
         own=sum(int(pred[a][2][sample[a][0]].sum()) for sample,pred in folds if a in sample and a in pred)
         sampled=sum(len(sample[a][1]) for sample,pred in folds if a in sample)
         q=arm_info(v,u,block)
-        assert (own,sampled,q[0])==(int(row.own_supported),int(row.sampled_targets),int(row.bilateral_records)),(a,b,"support count")
+        assert (own,sampled,q[0])==(count_int(row.own_supported),count_int(row.sampled_targets),count_int(row.bilateral_records)),(a,b,"support count")
         assert status(q)==row.status,(a,b,"support status")
         if q[0]:
-            assert q[1]==int(row.bilateral_observers) and q[2]==int(row.blocks)
+            assert q[1]==count_int(row.bilateral_observers) and q[2]==count_int(row.blocks)
         pairs0[a,b]=row
         if row.status!="scored":continue
         for mode in ("record","observer"):
@@ -168,13 +174,13 @@ def replay_and_candidates(folds,pairs,scores,e,u,block,panel,meta):
         for b,c in itertools.product(cross,within):
             va=view(folds,a,(a,b,c));vb=view(folds,b,(a,b));vc=view(folds,c,(a,c))
             ab,ac=pairs0[a,b],pairs0[a,c]
-            lower=max(0,int(ab.bilateral_records+ac.bilateral_records-ab.own_supported))
-            upper=int(min(ab.bilateral_records,ac.bilateral_records))
+            lower=max(0,(count_int(ab.bilateral_records)+count_int(ac.bilateral_records)-count_int(ab.own_supported)))
+            upper=min(count_int(ab.bilateral_records),count_int(ac.bilateral_records))
             assert lower<=len(va[0])<=upper
-            assert len(vb[0])==int(pairs0[b,a].bilateral_records) and len(vc[0])==int(pairs0[c,a].bilateral_records)
+            assert len(vb[0])==count_int(pairs0[b,a].bilateral_records) and len(vc[0])==count_int(pairs0[c,a].bilateral_records)
             info=dict(**meta,panel=panel,period=a[1],anchor=a[0],anchor_range=ab.target_range,
-                cross_partner=b[0],within_partner=c[0],anchor_cross_records=int(ab.bilateral_records),
-                anchor_within_records=int(ac.bilateral_records),anchor_own_supported=int(ab.own_supported),
+                cross_partner=b[0],within_partner=c[0],anchor_cross_records=count_int(ab.bilateral_records),
+                anchor_within_records=count_int(ac.bilateral_records),anchor_own_supported=count_int(ab.own_supported),
                 intersection_lower=lower,intersection_upper=upper)
             cr,s=triplet_scores(va,vb,vc,a,b,c,u,block,info)
             if lower>=MIN_N:assert cr["status"]=="descriptive","guaranteed support failed"
@@ -184,6 +190,11 @@ def replay_and_candidates(folds,pairs,scores,e,u,block,panel,meta):
     return coverage,rows,receipt
 
 def self_test():
+    assert count_int('99.0')==99 and count_int('427')==427 and count_int(0)==0
+    for v in ('99.5','nan','inf','-1'):
+        try: count_int(v)
+        except AssertionError: pass
+        else: raise AssertionError('non-integer archived count accepted')
     # Two folds; A has distinct AB/AC supports, actual triple shares two A rows per fold.
     a,b,c=("A","all"),("B","all"),("C","all");folds=[]
     for j in range(2):
