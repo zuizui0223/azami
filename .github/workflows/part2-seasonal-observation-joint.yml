@@ -1,0 +1,142 @@
+name: Part II joint seasonal and observation background
+on:
+  push:
+    branches: [analysis/part2-seasonal-observation-joint-20261213]
+    paths: ['.github/workflows/part2-seasonal-observation-joint.yml','analysis/v5/part2_seasonal_observation_joint.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-part2-seasonal-observation-joint
+  cancel-in-progress: false
+jobs:
+  unified:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Verify fixed two-background seasonal reconstruction
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_seasonal_observation_joint.py
+          python -m analysis.v5.part2_seasonal_observation_joint --self-test
+      - name: Acquire and verify original WorldClim monthly sources
+        run: python -m analysis.v5.part2_seasonal_observation_joint --prepare
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Retrieve immutable PR293 annual replay
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16632004554/zip > work/submission/private/pr293_reference.zip
+          echo '1d7fda3b69c20644d3429d70cfadf85ecc545cdec2495b6d29e2969e4a36c470  work/submission/private/pr293_reference.zip' | sha256sum -c -
+      - name: Retrieve immutable PR297 seasonal replay
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16646710865/zip > work/submission/private/pr297_reference.zip
+          echo '3775f428a9e46c2b284523d8d1a3dc6e71fadbbdac244eb53a2c0b4f5ca62e0d  work/submission/private/pr297_reference.zip' | sha256sum -c -
+      - name: Recover original nonfocal comparison background
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -m analysis.v5.part2_spatial_marked_sdm_transfer --prepare-effort
+      - name: Compare seasonal and observation-background mechanisms on identical support
+        run: python -m analysis.v5.part2_seasonal_observation_joint
+      - name: Remove private source and temporary data
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate support, replay and paired gains
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          import numpy as np
+          p=Path('work/submission/part2_seasonal_observation_joint')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE' and r['source']==161089 and r['all_wild']==297622
+          assert r['nonfocal_complete']==172478 and r['aggregate_only'] and not r['stage_validated'] and not r['fitness_estimated']
+          assert max(r['max_annual_replay'],r['max_parent_replay'])<1e-8
+          assert r['rows']=={'scores':240,'coverage':16,'replay':4,'parent_replay':24}
+          for n,k in r['rows'].items():
+              d=pd.read_csv(p/(n+'.csv'))
+              assert len(d)==k and not {'obs_id','user_id','latitude','longitude','observed_on','cell_id','_row'}&set(d)
+          s=pd.read_csv(p/'scores.csv')
+          keys=['species','cohort','weight','half','context']
+          assert not s.duplicated(keys).any()
+          for _,v in s[s.status=='descriptive'].iterrows():
+              assert 0<v.target_retained_context_mass<=1+1e-8
+              np.testing.assert_allclose(v.target_retained_global_mass,v.target_complete_global_mass*v.target_joint_support_mass,atol=1e-8)
+              for use in ['opportunity','annual','uniform','dated']:
+                  np.testing.assert_allclose(v['proxy_gain_'+use],v['area_'+use+'_TV']-v['proxy_'+use+'_TV'],atol=1e-8)
+                  for bg in ['area','proxy']:
+                      n=bg+'_'+use
+                      assert -1e-8<=v[n+'_TV']<=1+1e-8
+                      assert -1e-8<=v[n+'_complete_full_lower']<=v[n+'_complete_full_upper']+1e-8<=1+2e-8
+                      np.testing.assert_allclose(v[n+'_complete_full_upper']-v[n+'_complete_full_lower'],1-v.target_joint_support_mass,atol=1e-8)
+                      assert -1e-8<=v[n+'_original_lower']<=v[n+'_original_upper']+1e-8<=1+2e-8
+              np.testing.assert_allclose(v.uniform_gain_difference_proxy_minus_area,v.proxy_gain_uniform-v.proxy_gain_opportunity,atol=1e-8)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-seasonal-observation-joint-aggregate
+          path: work/submission/part2_seasonal_observation_joint/
+          if-no-files-found: error
+          retention-days: 30
