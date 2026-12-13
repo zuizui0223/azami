@@ -1,0 +1,43 @@
+site,range_state,latitude,longitude,source_region,year,coordinate_precision,locality_check,source_page,doi
+A1,native,47.4781,13.2750,Austria,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+A2,native,46.6500,13.9000,Austria,2008,approximate,pass,2,10.1016/j.xplc.2020.100116
+BIH,native,43.8464,19.1339,Bosnia and Herzegovina,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+CH,native,47.4373,8.1689,Switzerland,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+D,native,50.5424,7.8567,Germany,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+E2,native,40.3465,-1.7478,Spain,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+EIR,native,53.1667,-6.0833,Ireland,2008,approximate,pass,2,10.1016/j.xplc.2020.100116
+F1,native,43.9185,4.4398,France,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+F3,native,46.7569,4.7191,France,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+GR1,native,39.8403,21.1950,Greece,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+H1,native,47.4152,20.8845,Hungary,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+H2,native,47.6530,18.7853,Hungary,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+I,native,45.4698,12.1090,Italy,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+N,native,59.8417,10.8469,Norway,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+NL1,native,51.9533,5.5805,Netherlands,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+NL2,native,53.4816,6.1992,Netherlands,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+PL1,native,49.4534,20.0797,Poland,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+PL2,native,50.6538,17.6796,Poland,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+ROM1,native,45.4598,25.5668,Romania,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+RUS,native,56.7833,39.1000,Russia,2008,approximate,pass,2,10.1016/j.xplc.2020.100116
+SK,native,48.8544,20.3542,Slovakia,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+TR,native,41.9153,27.3603,Turkey,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+AB2,introduced,50.5728,-111.9071,Alberta,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+AB3,introduced,49.6109,-112.7740,Alberta,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+AB4,introduced,49.2906,-113.1650,Alberta,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+ID,introduced,46.4190,-117.0110,Idaho,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MB1,introduced,49.8439,-97.2128,Manitoba,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MB2,introduced,49.2668,-100.9945,Manitoba,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MB3,introduced,49.5771,-100.8376,Manitoba,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MB4,introduced,49.6247,-100.2581,Manitoba,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MB5,introduced,49.9280,-98.0064,Manitoba,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MN1,introduced,47.7606,-96.5926,Minnesota,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MN2,introduced,46.2171,-96.0502,Minnesota,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MN3,introduced,44.3254,-95.9585,Minnesota,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+MT,introduced,47.6735,-104.1631,Montana,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+ND1,introduced,48.5718,-97.4468,North Dakota,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+ND2,introduced,48.1945,-97.3286,North Dakota,2008,reported,pass,2,10.1016/j.xplc.2020.100116
+ND3,introduced,43.1079,-103.7125,North Dakota,2008,reported,locality_conflict,3,10.1016/j.xplc.2020.100116
+ON1,introduced,42.9603,-79.4720,Ontario,2008,reported,locality_conflict,3,10.1016/j.xplc.2020.100116
+ON2,introduced,43.9572,-79.5615,Ontario,2008,reported,pass,3,10.1016/j.xplc.2020.100116
+ON3,introduced,44.3914,-79.7336,Ontario,2008,reported,pass,3,10.1016/j.xplc.2020.100116
+ON4,introduced,44.4150,-79.6809,Ontario,2008,reported,pass,3,10.1016/j.xplc.2020.100116

@@ -1,0 +1,61 @@
+name: Part II - bounded head archive schema gate
+on:
+  push:
+    branches: [analysis/part2-global-specimen-history-link-20261213]
+    paths: ['analysis/v5/part2_head_archive_schema_gate.py','.github/workflows/part2-head-archive-schema-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    # Match the already successful protected-source retrieval job in format probe.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bounded SQLite and JSON schema fixtures
+        run: python -m analysis.v5.part2_head_archive_schema_gate --self-test
+      - name: Restore same pinned internal numerical source only
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/550019482 > work/submission/private/historical-numerical-source.zip
+          echo 'd2cfc1787796782ceb763a0bea7c0bfa19d385e246eb1270ae8c4c3122348fe5  work/submission/private/historical-numerical-source.zip' | sha256sum -c -
+      - name: Inspect ordinary SQLite schemas and bounded JSON key sets
+        run: python -m analysis.v5.part2_head_archive_schema_gate --source work/submission/private/historical-numerical-source.zip --out work/submission/head_archive_schema_gate/receipt.json
+      - name: Remove original protected bytes
+        if: always()
+        run: rm -rf work/submission/private
+      - name: Verify aggregate-only schema inventory
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('work/submission/head_archive_schema_gate/receipt.json').read_text())
+          assert r['status']=='HEAD_SCHEMA_INVENTORY_ONLY' and r['aggregate_only']
+          assert r['source_sha256']=='d2cfc1787796782ceb763a0bea7c0bfa19d385e246eb1270ae8c4c3122348fe5'
+          assert r['members']==873 and sum(r['member_status'].values())==873
+          assert r['signatures']=={'JSON_LIKE':865,'TEXT_LIKE':6,'SQLITE':2}
+          assert not any(r[k] for k in ('actual_head_link_validated','stage_validated','sex_validated'))
+          for kind in ('sqlite','json'):
+              assert r[kind+'_exact_candidate_'+('tables' if kind=='sqlite' else 'objects')]==sum(x['objects'] for x in r[kind+'_coverage'] if x['exact_candidate'])
+              assert all(set(x)=={'keys','traits','usability','objects','exact_candidate'} for x in r[kind+'_coverage'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: head-archive-schema-gate-aggregate
+          path: work/submission/head_archive_schema_gate/receipt.json
+          if-no-files-found: error
+          retention-days: 30

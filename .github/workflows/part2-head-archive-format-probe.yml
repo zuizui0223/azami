@@ -1,0 +1,45 @@
+name: Part II - bounded head archive format diagnosis
+on:
+  push:
+    branches: [analysis/part2-global-specimen-history-link-20261213]
+    paths: ['analysis/v5/part2_head_archive_format_probe.py','analysis/v5/part2_recover_exhaustive_head_archive.py','.github/workflows/part2-head-archive-format-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact reconstruction and format probe using synthetic fixtures
+        run: python -m analysis.v5.part2_head_archive_format_probe --self-test
+      - name: Restore same pinned internal numerical source only
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/550019482 > work/submission/private/historical-numerical-source.zip
+          echo 'd2cfc1787796782ceb763a0bea7c0bfa19d385e246eb1270ae8c4c3122348fe5  work/submission/private/historical-numerical-source.zip' | sha256sum -c -
+      - name: Inspect only member signatures and bounded manifest schema
+        run: python -m analysis.v5.part2_head_archive_format_probe --source work/submission/private/historical-numerical-source.zip --out work/submission/head_archive_format_probe/receipt.json
+      - name: Remove original protected bytes
+        if: always()
+        run: rm -rf work/submission/private
+      - uses: actions/upload-artifact@v4
+        with:
+          name: head-archive-format-probe-aggregate
+          path: work/submission/head_archive_format_probe/receipt.json
+          if-no-files-found: error
+          retention-days: 30

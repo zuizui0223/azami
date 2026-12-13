@@ -1,0 +1,29 @@
+name: Part II - public offline RF dependency replay
+on:
+  push:
+    branches: [analysis/part2-global-specimen-history-link-20261213]
+    paths: ['.github/workflows/part2-rf-dependency-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_wheels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Download original numerical-library versions as public binary wheels
+        run: |
+          set -euo pipefail
+          mkdir -p public-wheels
+          python -m pip download --only-binary=:all: --no-deps -d public-wheels numpy==2.5.5 pandas==2.3.3 scipy==1.18.1 scikit-learn==1.10.0 joblib==1.6.0 threadpoolctl==3.8.0
+          (cd public-wheels && sha256sum *.whl > SHA256SUMS)
+          test "$(find public-wheels -name '*.whl' | wc -l)" -eq 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-original-rf-wheels-cp313
+          path: public-wheels/
+          if-no-files-found: error
+          retention-days: 1

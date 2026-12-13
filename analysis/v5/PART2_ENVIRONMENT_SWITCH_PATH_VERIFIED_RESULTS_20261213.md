@@ -1,0 +1,31 @@
+# Exact fitted environmental-switch attribution — verified 2026-12-13
+
+Frozen design c76bdd30; all four empirical fits (2 species × record/observer), 12 source/support/target-weight settings per species, six fixed tails. Reuse authenticated private same-head/climate roster, pinned numerical environment, original full and coarse region-balanced RF structure, calibration donors, 8 original independent folds, thresholds and support gates. No new predictors or hybrid climate vectors. Pinned previous region-balance ZIP SHA256 c0060835d036fe2b2cc432ab1b5a2fb4d3d38d96aa63e41bb30e567d454ca8ec,55 CRCs. Synthetic calibrated path replay passes. 208055568 tree/forest pointwise probability-addition checks max6.662e-16;1062 source/target/component/fold metadata checks;5616 previous aggregate directional estimates and interval endpoints replay max9.975e-17; independent aggregate34944 checks max7.782e-14. No archived per-target prediction bytes or previous Brier interval replay claimed in this gate; exact calibrated leaf predictions and path sums checked for all new fitted target rows, previous directional outputs matched. Original CV common support21733N/19327I; restricted common20920/19098 before reporting gate; actual coarse matched target20920/19052 after reporting gate. CA original29368/20809, matched25773/19890 before reporting gate.
+
+## Correction: predicted environmental switch versus observed phenotype contrast
+
+CV low20_chroma on coarse matched source/target equal-region support: predicted symmetric environmental switch observer -3.0232pp, record -3.3614pp, but actual observed contrasts +.6493pp and -3.2318pp (both pointwise intervals include zero). Observer residual +4.0582pp [.6432,6.1344], record +.0977pp. Thus the earlier predicted low-tail decline is not a universal measured decline across region balance. High-tail observed contrasts -2.338/-.419pp, predicted environmental switch +.703/+.662pp. Preserve original observed global and common-head frequency differences, distinct from this equal-region estimand.
+
+## Exact tree-path accounting
+
+Each RF tree uses held-out calibration donor weighted leaf means; internal nodes use weighted descendant calibration means, empty nodes use donor prior matching original fallback, root is prior. Assign child-minus-parent increments on actual observed target paths to the parent split feature. Their sum plus root exactly reproduces prediction. Differences of arm-weighted predictions for each source model give E_N/E_I, symmetric E and J. Order-dependent fitted model bookkeeping, not SHAP, unique causal variable contributions, independent slopes or a climate manipulation. 399 original union 20-degree target-block draws conditional on fixed models, weights and cutoffs; pointwise intervals, overlapping sensitivity settings not independent tests, no multiplicity correction.
+
+CV low-tail E, coarse fully balanced (pp):
+|Term|Observer [95%]|Record [95%]|
+|---|---:|---:|
+|Calibration root|-.392 [-1.177,.572]|-.418 [-1.459,.878]|
+|Annual climate|-.922 [-1.431,-.490]|-.497 [-1.243,.223]|
+|Calendar|+.560 [-.178,1.018]|+.547 [-.140,.918]|
+|Monthly climate|-2.269 [-3.312,-1.070]|-2.993 [-4.365,-1.972]|
+
+Previous-month Tmax climatological normal contribution -1.437/-1.789pp (observer/record), observed-month radiation -.582/-.964pp, observed-month precipitation -.250/-.240pp. Across all12 existing CV specifications, low-tail monthly group negative with negative intervals12/12, E_N and E_I each12/12. Individual previous-month Tmax12/12 negative intervals, radiation11/12, precip1/12. Actual coarse balanced target feature standardized differences (fixed full native common-head SD): previous-month Tmax +.654/+ .603 and observed-month radiation +.807/+.930, both intervals positive; precip -.225/-.212, intervals cross zero. These are climate normals indexed by observation month, not measured pre-flowering weather or proven developmental stage; no dry-stress claim. CV high-tail monthly group positive intervals12/12 but total balanced environmental switch small, observed contrast negative. CA high-tail monthly group negative all12 (intervals negative7/12). This distinguishes species/trait-specific fitted seasonal climate contributions, not universal observed shifts.
+
+## Fold accounting
+
+Exact symmetric decomposition into within-common-fold response difference, changing fold mass and one-sided mass. Root term vanishes within a common fold. CV low-tail within-fold contribution negative all24 source-model × sensitivity combinations (-5.564 to -2.084pp), point-only; no one-sided folds. Balanced E_N within-fold -2.246/-2.247pp and E_I -3.025/-3.901pp; composition terms -.679/-.828 and -.095/+.254pp. Root is only one part of fold composition. Not solely fold weighting. No independent refit or regional uncertainty inference.
+
+## Disposition
+
+Stronger hypothesis to distinguish annual climatic occupancy from seasonal conditions associated with the observed flower phenotype. Low-tail model switch robust and fitted monthly group dominant, but real low-tail reduction depends on target regional composition; positive high-tail response difference remains geographically dependent. The next independent empirical check would distinguish photo-month climatological normals from actual-year temperature/radiation anomalies within the same geography and calendar window, not search another arbitrary predictor library. No actual-year data or stage/sex inference here. Main/manuscript unchanged.
+
+Aggregate-only ZIP azami_environment_switch_path_verified.zip SHA256 8dbb22d3b2b926682eab2c08bc6451fe775f90afc65090f59810bf51f919e501,40 members all CRC pass. Executed script environment_switch_path.py SHA256 294e294d5abcbbf755d631ff88d081e14112d5e06bfa7abfd03d8d7f9a9de8be; audit_environment_switch_path.py 7d4b52006e8eeea80d7b101175c4e138d48061875ff17d468f6f81f0d557f601; audit_receipt.json 4e9e7618917b6590bbecff809f25e1bedd2a72b4a1a2ef7c85281f573733b9d4. Rows: feature attribution6336,group2304,fold2304,fold-feature3168,climate shift240,previous replay5616,fit checks128. Sign-consistency summary and all six endpoints included. Exact scripts require prior protected inputs, no private row/covariate arrays, identities, images or keys distributed.
