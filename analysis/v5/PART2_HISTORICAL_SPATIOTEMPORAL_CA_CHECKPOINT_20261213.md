@@ -1,0 +1,24 @@
+# Historical spatiotemporal reciprocal transfer — first verified CA checkpoint (2026-12-13)
+Run 49057545408, executed head 62955167147c41a53dfb698abdf661db4525b34d. Six CA jobs succeeded at checkpoint; remaining CA anchor250 and four CV jobs still computing. Downloaded actual artifacts and independently verified published SHA256, 60 ZIP member CRCs, exact coverage and support accounting, 291976 numeric identities, maximum absolute error 4.025e-16. No inference about unfinished jobs.
+| artifact | scheme | depth | ordered eligible scored comparisons, all/recent |
+|---|---|---:|---:|
+| 16652326859 | component | 32 | 8/21 |
+| 16652003697 | component | 64 | 7/16 |
+| 16651219937 | nested TDWG3 | 32 | 574/1008 |
+| 16652815665 | nested TDWG3 | 64 | 278/407 |
+| 16652706071 | anchor100 | 32 | 2/4 |
+| 16651964632 | anchor100 | 64 | 1/4 |
+Total 2330 scored ordered comparisons including self-controls and both time panels, not independent experiments.
+
+## Matched comparisons, CA only
+Equal-target means of average-six-tail Brier differences between donor categories after prior correction, observer weighting. Positive means category B has greater prediction error than A. These are descriptive summaries across target groups, not independent-region tests.
+- Nested TDWG3 all dates, other region cross-range vs within-range donor: introduced targets depth32 n22 mean -.000388, depth64 n15 -.000190; native targets n21 +.000165 and n15 -.000301. Same eligible target labels across depths: introduced n13 mean -.000403/-.000035; native n15 -.000075/-.000301. Distinct sampled observations and donor libraries across depths, not a paired sample difference. No evidence of consistent extra cross-range penalty. This does not establish equivalence.
+- Nested TDWG3 recent, other region same period vs same region other period: introduced depth32 n34 +.000181, depth64 n19 +.000054; native n21 +.000289, n11 +.001182. Common target-period labels: introduced n19 +.000178/+.000054; native n11 +.000123/+.001182. More spatial than temporal penalty candidate in mean estimates, but heterogeneous, sparse spatial-block interval coverage, and no aggregate inference. Additional time difference across different regions is not consistent. Cross-range penalty remains mixed. Coarse components no stable pattern.
+- Primary matched-category intervals require >=8 five-degree blocks; most fine regional targets have only 2–5. Do not infer significance from the number of pairs, treat 32/64 as independent replication, or use per-target intervals as a population-level test.
+
+## External site support
+Rechecked exact 2013 Table 1, DOI 10.1111/nph.12258; all ten coordinates in public_site_anchors_2013.csv agree with original. Original seeds sampled summer 2008; common garden 2010. CA 100km nearest-anchor coverage 504/45875 native and 2777/40577 introduced (all records, including sparse anchors). 32-depth all-date native anchors I1 and PL1 pass candidate group observer-count gate; neither produces a supported native-introduced pair. MN1 and ND1 fail group-depth gate. Across both depths only Ontario ON2 same-region temporal controls and one 44-target AB4-to-ON2 comparison are supported; 1–2 five-degree blocks, no intervals. No matched categories. Geographic proximity does not establish descendants. The 2013 sites are concentrated in central/eastern Europe and are not a balanced western/eastern European ancestry comparison. 250km sensitivity pending; no radius expansion beyond frozen design.
+2012 article full-text rechecked: 43 European and 15 North American populations; 1522 genotyped samples, 1146 retained after quality and clone correction. Western-European contribution to all sampled North American populations; additionally eastern-European genetic background in sampled Midwest populations. Alberta/Ontario private allele sharing with western Europe. No Asian genetic sampling. These refer to historical sampled populations only. Appendix S2 is listed by publisher but full coordinate/voucher table unavailable at this check; do not impute 58 coordinates or classify photo-level ancestry. References https://doi.org/10.1111/j.1365-2699.2012.02746.x and https://doi.org/10.1111/nph.12258.
+
+## Historical clocks
+Reopened PR275 16521611444, PR279 16601555230 and FirstRecords 16370825758, hash/CRC verified. CA North American I001 39551 observations: US 25982 (broad 1600s context), Canada 13569 lacks strict first-record species row. NZ component801 context1878, Australian component138 context1888. CV Andes north1184, central664, Uruguay110 lack matched first-record dates in current historical roster. No age assigned. Prior 2018–2025 decomposition artifacts verified; this is contemporary photo period, not residence time. Main and manuscript unchanged; no new outcomes searched. Await existing remaining jobs, preserve adverse results.
