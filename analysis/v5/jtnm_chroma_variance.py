@@ -4,6 +4,10 @@ import sys
 import zipfile
 from pathlib import Path
 import numpy as np
+try:
+    from . import jtnm_chroma_pairwise as P
+except ImportError:
+    import jtnm_chroma_pairwise as P
 
 ATOL=1e-8
 
@@ -66,6 +70,8 @@ def summarize(a,b,m,gate_profiles,expected_a,expected_b):
                  conditional_moment_total=float(mw+mb))
         close(fw+mw,r['delta_within_state']);close(fb+mb,r['delta_between_state'])
         close(fw+fb+mw+mb,r['delta_total'])
+        r['pairwise']=P.detail(w,p,u,v,q,x,z)
+        P.validate(r)
         out[tag]=r
     return out
 

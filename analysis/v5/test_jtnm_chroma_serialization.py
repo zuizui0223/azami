@@ -8,6 +8,7 @@ import numpy as np
 from analysis.v5 import jtnm_cell_moments as M
 from analysis.v5 import jtnm_runner_integration as I
 from analysis.v5 import jtnm_chroma_variance as V
+from analysis.v5 import jtnm_chroma_pairwise as P
 
 def main():
     rng=np.random.default_rng(316317)
@@ -45,6 +46,14 @@ def main():
                 with zipfile.ZipFile(z,'w') as fz:fz.writestr('jtnm_direct.json',json.dumps(old))
                 j.write_text(json.dumps(new))
                 V.verify_replay(z,j)
+                prior=copy.deepcopy(new)
+                for rr in prior['results'][0]['summaries']:
+                    if rr['status']=='descriptive':
+                        for gate in ('positive','strict'):
+                            rr['chroma_variance'][gate].pop('pairwise',None)
+                with zipfile.ZipFile(z,'w') as fz:fz.writestr('jtnm_direct.json',json.dumps(prior))
+                P.verify(z,j)
+                with zipfile.ZipFile(z,'w') as fz:fz.writestr('jtnm_direct.json',json.dumps(old))
                 if n!=1:
                     lost=copy.deepcopy(new);lost['results'][0]['summaries'][0].pop('chroma_variance')
                     j.write_text(json.dumps(lost))

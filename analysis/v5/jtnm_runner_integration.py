@@ -5,6 +5,10 @@ import os
 from pathlib import Path
 import numpy as np
 try:
+    from . import jtnm_chroma_pairwise as P
+except ImportError:
+    import jtnm_chroma_pairwise as P
+try:
     from . import jtnm_fixed_bin_handoff as H
 except ImportError:
     import jtnm_fixed_bin_handoff as H
@@ -83,7 +87,7 @@ class Session:
                       'reference_between_state','target_between_state','delta_within_state','delta_between_state',
                       'reference_total','target_total','delta_total','reference_state_mass','target_state_mass'}
                 extra={'status','frequency_within','frequency_between','conditional_variance','conditional_mean',
-                       'frequency_total','conditional_moment_total'}
+                       'frequency_total','conditional_moment_total','pairwise'}
                 for tag,v in d.items():
                     if tag=='all_climate_support':
                         if set(v)!=base:raise ValueError('invalid full-support variance schema')
@@ -99,6 +103,7 @@ class Session:
                         H.close(v['delta_total'],v['target_total']-v['reference_total'])
                     if tag!='all_climate_support' and v.get('status')=='descriptive':
                         H.close(v['frequency_total']+v['conditional_moment_total'],v['delta_total'])
+                        P.validate(v)
                 full=d['all_climate_support']
                 H.close(full['reference_total'],summary['reference_within'][0][0])
                 H.close(full['target_total'],summary['target_within'][0][0])
