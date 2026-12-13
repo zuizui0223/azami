@@ -1,14 +1,14 @@
-name: JTNM direct common-climate global
+name: Part II chroma variance decomposition
 on:
   push:
-    branches: [analysis/jtnm-direct-global-20261213]
+    branches: [analysis/part2-chroma-variance-decomposition-20261213]
     paths: ['.github/workflows/jtnm-direct-global.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-jtnm-direct-global
+  group: azami-part2-chroma-variance-decomposition
   cancel-in-progress: false
 jobs:
   unified:
@@ -55,6 +55,9 @@ jobs:
           echo "cb8e2fbe734facf344d7bfd4301b1f570877b9a986d657c0e66fd7ac44af0f4a  $JTNM_BENCHMARK_DIR/pr310.json" | sha256sum -c -
           python -m py_compile analysis/v5/part2_five_climate_availability.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_fixed_bin_handoff.py analysis/v5/jtnm_runner_integration.py analysis/v5/jtnm_build_benchmarks.py
           python -m analysis.v5.jtnm_cell_moments
+          python -m analysis.v5.jtnm_chroma_variance
+          gh api repos/zuizui0223/azami/actions/artifacts/16661388440/zip > work/submission/private/jtnm_direct_prior.zip
+          echo 'bf8be97e227493040eedbefc13345b5fc5976fd87a2d7c1aa1fa8ff2b6a10346  work/submission/private/jtnm_direct_prior.zip' | sha256sum -c -
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
@@ -109,6 +112,8 @@ jobs:
           echo '4ebadd672bce37951996c29155e0ca98f64dbc9baa27a9aca7f4dfd6575232b9  work/submission/private/pr258_reference.zip' | sha256sum -c -
       - name: Evaluate all original five-variable climate and availability partitions
         run: python -m analysis.v5.part2_five_climate_availability
+      - name: Verify original JTNM replay and variance identities
+        run: python -m analysis.v5.jtnm_chroma_variance work/submission/private/jtnm_direct_prior.zip work/submission/part2_five_climate_availability/jtnm_direct.json
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -149,7 +154,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: jtnm-direct-global-aggregate
+          name: jtnm-chroma-variance-aggregate
           path: |
             work/submission/part2_five_climate_availability/receipt.json
             work/submission/part2_five_climate_availability/jtnm_direct.json
