@@ -110,7 +110,7 @@ def emit(meta,gate,result,tables):
         r=dict(**meta,step=BANDS[a]+"_to_"+BANDS[b],bootstrap_draws=len(mom)-1)
         D.put(r,"joint_interaction_TV",.5*np.abs(ii-nn).sum(1));tables["joint"].append(r)
 
-def run(species,prior):
+def run(species,prior,joint_prior=None):
     from analysis.v5 import part2_distribution_forest_transfer as F
     from analysis.v5 import part2_forest_tail_ablation as A
     from analysis.v5 import part2_forest_reciprocal as R
@@ -162,6 +162,9 @@ def run(species,prior):
     (OUT/"receipt.json").write_text(json.dumps(dict(status="COMPLETE_DIRECT_ENVIRONMENT_RESPONSE",species=species,weight="record",
         original_records=len(f),counts=counts,prior_observed_gap_replay=True,aggregate_only=True,common_head_outcome=False,
         features=[D.FEATURES[j] for j in FOCAL],modes=MODES,rows={k:len(v) for k,v in tables.items()}),indent=2)+"\n")
+    if joint_prior is not None:
+        from analysis.v5 import part2_thermal_water_response as J
+        J.run_joint(species,x0,xs,ref,rs,p,n,iv,draws,joint_prior,OUT)
 
 def self_test():
     rng=np.random.default_rng(325);g=np.repeat(np.arange(6),160);c=np.tile(np.repeat([0,1],80),6)
@@ -199,7 +202,7 @@ def self_test():
     print("PASS direct gradient interactions, exact shared-context weights, missing support, variance identity, 16 production-metadata emit fixtures and 399 resamples")
 
 if __name__=="__main__":
-    a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--species",choices=tuple(PRIOR));a.add_argument("--prior");p=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--species",choices=tuple(PRIOR));a.add_argument("--prior");a.add_argument("--joint-prior");p=a.parse_args()
     if p.self_test:self_test()
-    elif p.species and p.prior:run(p.species,p.prior)
+    elif p.species and p.prior:run(p.species,p.prior,p.joint_prior)
     else:a.error("species and prior archive required")
