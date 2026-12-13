@@ -138,7 +138,7 @@ jobs:
           echo '4ebadd672bce37951996c29155e0ca98f64dbc9baa27a9aca7f4dfd6575232b9  work/submission/private/pr258_reference.zip' | sha256sum -c -
       - name: Evaluate all original five-variable climate and availability partitions
         run: python -m analysis.v5.part2_five_climate_availability
-      - name: Replay entire PR327 global diversity and validate fixed-depth support
+      - name: Verify authenticated per-run receipts, entire PR327 replay and fixed-depth support
         run: python -m analysis.v5.jtnm_diversity_depth work/submission/private/jtnm_prior_diversity.zip work/submission/part2_five_climate_availability/jtnm_direct.json
       - name: Remove private source and temporary data
         if: always()
