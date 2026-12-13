@@ -1,0 +1,114 @@
+{
+  "pr259": {
+    "blob": "ee277e9c7de554a1d3037b5452d2e4b5898e31d3",
+    "path": "analysis/v5/part2_five_climate_availability.py",
+    "replacements": [
+      {
+        "old": "import numpy as np\n",
+        "new": "import numpy as np\nfrom analysis.v5.jtnm_runner_integration import Session, folds_from_frames\n",
+        "count": 1
+      },
+      {
+        "old": "def main():\n",
+        "new": "def main():\n    jtnm=Session.from_env(\"pr259\")\n",
+        "count": 1
+      },
+      {
+        "old": "pcuts,mu,sd):",
+        "new": "pcuts,mu,sd,fold):",
+        "count": 1
+      },
+      {
+        "old": "pcuts,mu,sd)\n",
+        "new": "pcuts,mu,sd,fold)\n",
+        "count": 2
+      },
+      {
+        "old": "                            evaluate(md,[cc[n],cc[i]],ww,[lab[n],lab[i]],[user[n],user[i]],kk,out)\n",
+        "new": "                            evaluate(md,[cc[n],cc[i]],ww,[lab[n],lab[i]],[user[n],user[i]],kk,out)\n                            if spec in (\"PC3\",\"original5\"):\n                                out[\"_jtnm_session\"].add259(md,[cc[n],cc[i]],ww,[y[n],y[i]],[lab[n],lab[i]],[user[n],user[i]],[fold[n],fold[i]],kk,cut)\n",
+        "count": 1
+      },
+      {
+        "old": "    total=0;out={k:[] for k in ('transport','joint_tv','support','availability','marginal_replay','threshold_replay','cutpoints')};replays=[]\n",
+        "new": "    total=0;out={k:[] for k in ('transport','joint_tv','support','availability','marginal_replay','threshold_replay','cutpoints')};replays=[]\n    out[\"_jtnm_session\"]=jtnm\n",
+        "count": 1
+      },
+      {
+        "old": "    out={k:pd.DataFrame(v) for k,v in out.items()}\n",
+        "new": "    del out[\"_jtnm_session\"]\n    out={k:pd.DataFrame(v) for k,v in out.items()}\n",
+        "count": 1
+      },
+      {
+        "old": "    d=out[\"transport\"]\n",
+        "new": "    jtnm.finish(OUT)\n    d=out[\"transport\"]\n",
+        "count": 1
+      }
+    ]
+  },
+  "pr310": {
+    "blob": "7cbcdb7aab0e8f47e777149c5e5d300bd3c0d14a",
+    "path": "analysis/v5/part2_regional_environment_standardization.py",
+    "replacements": [
+      {
+        "old": "import numpy as np\n",
+        "new": "import numpy as np\nfrom analysis.v5.jtnm_runner_integration import Session, folds_from_frames\n",
+        "count": 1
+      },
+      {
+        "old": "def main():\n",
+        "new": "def main():\n    jtnm=Session.from_env(\"pr310\")\n",
+        "count": 1
+      },
+      {
+        "old": "def standardize(meta,arms,frames,users,bio,out):",
+        "new": "def standardize(meta,arms,frames,users,bio,out,cut):",
+        "count": 1
+      },
+      {
+        "old": "    pc=pc_bins(arms)\n",
+        "new": "    pc=pc_bins(arms)\n    actual_users,global_folds=folds_from_frames(frames,users,B.S.M.fold)\n",
+        "count": 1
+      },
+      {
+        "old": "    for panel in PANELS:\n",
+        "new": "    for panel in PANELS:\n        out[\"_jtnm_session\"].add310(dict(meta,panel=panel),pc,weights,[a[\"y\"] for a in arms],[a[\"labels\"] for a in arms],actual_users,global_folds,comp,yr,cut)\n",
+        "count": 1
+      },
+      {
+        "old": "def replay_and_standardize(key,arms,frames,users,bio,out):",
+        "new": "def replay_and_standardize(key,arms,frames,users,bio,out,cut):",
+        "count": 1
+      },
+      {
+        "old": "if key['species']=='Cirsium vulgare':standardize(key,arms,frames,users,bio,out)",
+        "new": "if key['species']=='Cirsium vulgare':standardize(key,arms,frames,users,bio,out,cut)",
+        "count": 1
+      },
+      {
+        "old": "\ndef self_test():\n",
+        "new": "\ndef infer_with_jtnm(L0,L1,x0,x1,y0,y1,u0,u1,r10,r11,r30,r31,B0,B1,cut,meta,out,frame0,frame1,prior):\n    # Original K.analyze owns all legacy gates and weights. Thread its unchanged\n    # native cutpoints through the existing callback, then restore that callback.\n    previous=K.replay_and_calibrate\n    def callback(key,arms,frames,users,bio,result):\n        return replay_and_standardize(key,arms,frames,users,bio,result,cut)\n    K.replay_and_calibrate=callback\n    try:\n        return K.analyze(L0,L1,x0,x1,y0,y1,u0,u1,r10,r11,r30,r31,B0,B1,cut,meta,out,frame0,frame1,prior)\n    finally:\n        K.replay_and_calibrate=previous\n\n\ndef self_test():\n",
+        "count": 1
+      },
+      {
+        "old": "    I.infer=K.analyze\n    K.replay_and_calibrate=replay_and_standardize\n",
+        "new": "    I.infer=infer_with_jtnm\n",
+        "count": 1
+      },
+      {
+        "old": "    total=0;out={k:[] for k in (\"component_replay\",\"cells\",\"scores\",\"replay\",\"joint_replay\",\"eco_coverage\")};replays=[]\n",
+        "new": "    total=0;out={k:[] for k in (\"component_replay\",\"cells\",\"scores\",\"replay\",\"joint_replay\",\"eco_coverage\")};replays=[]\n    out[\"_jtnm_session\"]=jtnm\n",
+        "count": 1
+      },
+      {
+        "old": "    tabs={k:pd.DataFrame(v) for k,v in out.items()};tabs[\"D1_replay\"]=pd.DataFrame(replays)\n",
+        "new": "    del out[\"_jtnm_session\"]\n    tabs={k:pd.DataFrame(v) for k,v in out.items()};tabs[\"D1_replay\"]=pd.DataFrame(replays)\n",
+        "count": 1
+      },
+      {
+        "old": "    print(json.dumps(receipt,indent=2),flush=True)\n",
+        "new": "    jtnm.finish(OUT)\n    print(json.dumps(receipt,indent=2),flush=True)\n",
+        "count": 1
+      }
+    ]
+  }
+}
