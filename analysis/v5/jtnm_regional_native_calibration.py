@@ -163,7 +163,7 @@ def summarize(draws,pairs,old,sp):
     r=pd.DataFrame(regions)
     replay=[]
     for key,d in draws.groupby(KEY+["domain"],sort=True):
-        ref=old.loc[key[:-1]]
+        ref=old.loc[key[:-1]].set_index("space")
         for space,col in (("trait3","forward_D"),("annual3","reverse_D")):
             if space=="annual3" and key[-1]!="annual_PC3":continue
             z=dict(zip(KEY+["domain"],key),space=space)
