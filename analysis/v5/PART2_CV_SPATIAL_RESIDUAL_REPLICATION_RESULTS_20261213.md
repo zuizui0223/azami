@@ -1,0 +1,23 @@
+# CV spatial residual replication — verified empirical results (2026-12-13 JST)
+
+## Provenance
+PR312 run [49067459137](https://github.com/zuizui0223/azami/actions/runs/49067459137), executed head8c0d596a, job150933026047 SUCCESS. Actual aggregate16657212858 SHA256 f0d018a100a3380e3b1d1c728139f1a64dc9e62e038977704b6e5bac01f4f702, all9 ZIP member CRCs pass. Independent local audit of actual source161089, 648 scores,864 training receipts,3240 distance rows,128 PR307 and16 PR273 replay rows:9432 arithmetic checks, max3.6993e-16. All864 training fits descriptive, no parameter boundary. 432 spatial scores descriptive,192 matched-only (no repeat across blocks within context/fold),24 no matched support. All216 full-PC3 spatial conditions have no cross-block replication; 192 matched-only,24 no match. Both audit and shrinkage outputs byte-identical on rerun. No independent raw re-fit or recovery of geography-level frequencies.
+
+## Fixed heldout baseline and spatial repeatability
+Primary CV chroma, common-availability original four specs x3 independent observer panel pairs =12 at each scale/context. Baseline is fitted only on early (2018–21) training observers and blocks outside heldout fold, then tested on distinct observer buckets. At 5deg soil/habitat3x3, 48 training fold fits high-to-middle tilt1.399–2.384 and low-to-middle .727–1.353. Broad biome/BIO4 tilt improves multiclass Brier36/36 (across 2/5/10deg), soil+habitat10/36, not a paired comparison because support differs. At 5deg soil/habitat, high-chroma test residual after tilt is negative in all12 (-8.908 to-3.762pp), so overprediction on this split remains; broad biome/BIO4 gap -2.495 to-1.515pp. Do not claim earlier temporal tilt fit is identically replayed: training design and support are new.
+
+| Context | Degree | High-centered correlation >0 | Local vs context gain at lambda .1 | lambda .25 | lambda .5 | Repeated common mass |
+|---|---:|---:|---:|---:|---:|---|
+| biome/BIO4 |2|9/12|9/12|7/12|0/12|53.51–63.37%|
+| biome/BIO4 |5|10/12|10/12|5/12|2/12|63.05–75.58%|
+| biome/BIO4 |10|10/12|8/12|7/12|3/12|41.71–70.50%|
+| soil+habitat3x3 |2|4/12|3/12|2/12|0/12|4.06–9.93%|
+| soil+habitat3x3 |5|4/12|4/12|4/12|2/12|8.21–16.55%|
+| soil+habitat3x3 |10|9/12|8/12|8/12|7/12|2.84–16.19%|
+
+Multiclass local correction gain on same repeated support; high-correlation column is only high endpoint. All rows descriptive, no independent replication counts or intervals. 5deg primary repeated only2–8 geographic blocks (4–21 block/context cells), high correlation range-.787 to+.802; half-blend gain -.005728 to+.002179. All four same-period late0/late1 specs have negative total C, as do four of eight cross-period specs. For the primary 12 rows, C>0 only4/12, fixed .1 and .25 improve only those4; for the other8 no positive common blend can improve on these heldout empirical frequencies (not an inference about population truth). Weak shrinkage helps coarse context (27/36 .1 vs5/36 .5), but does not rescue primary soil/habitat inference. Do not tune on evaluation outputs. 10deg apparent gain supported by very few blocks, not a demonstrated optimal scale. Full-PC3 repeated spatial support absent; no threshold rescue or inference of absent structure.
+
+Distance bin primary: no >=2000km supported pairs, only4/12 specs have 1000–2000km pairs; cross-products change sign in each populated distance bin. Centering forces all weighted bin cross-products sum zero; negative distant values are not sufficient for distance decay. No defensible spatial range or monotonic distance-decay estimate. Observation separation does not control shared measurement bias, phenology, unmeasured environment or ancestry. No causal selection claim.
+
+## Reproducibility and decision
+Exact audit identity for local vs context correction G(lambda)=2 lambda C-lambda^2 V, fixed .1/.25/.5/.75/1; same-test oracle descriptive only. Executed audit script SHA256 2d2cba45bce2a8a034a59a2165bf000b4ae786fc2d5df7d3ea041401f8d68718; shrinkage script e6dac14c1a827c9b257f662bce6ebeef0b0700d8f1c25a793de6fd2c9e432046. Verified_scores.csv a42adec1def912afe1b922cad12bb624e8a5ab9d25d9568d2945b7aa1e905576; primary_summary.csv e55f4a470b78b022d1149462d5a0072943002b998935b3f4ace3ea02b1076cc9; local_shrinkage_scores.csv 9721a72c95ce4b4fa117d1a66ff4a7ed5c60712832115443a723e71dd730eb10. All files supplied in chat. Close fixed spatial residual diagnostic: broad repertoire reweighting remains partially transferable; no robust additional local structure after richer context on current limited support. Do not equate this with no geographic structure or its ecological cause. No new predictors or scale/threshold tuning. Main/Part I/manuscript unchanged.
