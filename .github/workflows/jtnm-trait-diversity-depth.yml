@@ -1,0 +1,188 @@
+name: JTNM fixed record-depth diversity
+on:
+  push:
+    branches: [analysis/jtnm-trait-diversity-depth-20261213]
+    paths: ['.github/workflows/jtnm-trait-diversity-depth.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-jtnm-trait-diversity-depth
+  cancel-in-progress: false
+jobs:
+  unified:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      JTNM_BENCHMARK_DIR: work/submission/private/jtnm_benchmark
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Verify finite climate, background balance and simplex missing-mass bounds
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_five_climate_availability.py
+          python -m analysis.v5.part2_five_climate_availability --self-test
+      - name: Validate pinned JTNM benchmark archives before source restoration
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private/jtnm_benchmark_input
+          gh api repos/zuizui0223/azami/actions/artifacts/16422442150/zip > work/submission/private/jtnm_benchmark_input/azami-16422442150.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/16653607883/zip > work/submission/private/jtnm_benchmark_input/azami-16653607883.zip
+          echo 'd0ab6fc740760cad55b0b826bd965eeb6d6b78e0fd06842572e61e6de199db2a  work/submission/private/jtnm_benchmark_input/azami-16422442150.zip' | sha256sum -c -
+          echo '20a2546cda7c1f659d25a403b8240f6ccb9382d0cca882f7ce949746a94ec7e5  work/submission/private/jtnm_benchmark_input/azami-16653607883.zip' | sha256sum -c -
+          python -m venv "$RUNNER_TEMP/jtnm_benchmark_venv"
+          "$RUNNER_TEMP/jtnm_benchmark_venv/bin/python" -m pip install --disable-pip-version-check 'numpy==2.3.5' 'pandas==2.2.3'
+          "$RUNNER_TEMP/jtnm_benchmark_venv/bin/python" analysis/v5/jtnm_build_benchmarks.py work/submission/private/jtnm_benchmark_input "$JTNM_BENCHMARK_DIR"
+          echo "a9cc936d4921422e28dc23b85dfdd8e2a472ed5be5907e260b348abb4346dfbd  $JTNM_BENCHMARK_DIR/pr259.json" | sha256sum -c -
+          echo "cb8e2fbe734facf344d7bfd4301b1f570877b9a986d657c0e66fd7ac44af0f4a  $JTNM_BENCHMARK_DIR/pr310.json" | sha256sum -c -
+          python -m py_compile analysis/v5/part2_five_climate_availability.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_fixed_bin_handoff.py analysis/v5/jtnm_runner_integration.py analysis/v5/jtnm_build_benchmarks.py
+          python -m analysis.v5.jtnm_cell_moments
+          python -m analysis.v5.jtnm_trait_diversity
+          python -m analysis.v5.jtnm_diversity_depth
+          python -m ruff check --select F821 analysis/v5/jtnm_diversity_depth.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_runner_integration.py
+          python - <<'PY'
+          import numpy as np
+          from analysis.v5 import jtnm_cell_moments as M
+          from analysis.v5.jtnm_runner_integration import Session,KEYS
+          rng=np.random.default_rng(327)
+          c=np.repeat(np.arange(3),48);y=rng.normal(size=(144,3))
+          w=np.ones(len(c));u=np.arange(len(c)).astype(str)
+          fold=np.tile(np.repeat([0,1],24),3)
+          lab=np.where(y<-.8,0,np.where(y>.8,2,1))
+          a=(c,w,y,lab,u,fold)
+          meta={k:'fixture' for k in KEYS['pr259']}
+          meta['comparison']='introduced_vs_native'
+          s=Session.__new__(Session);s.kind='pr259';s.keys=KEYS['pr259'];s.result={}
+          s.collect(s.key(meta),meta,[dict(meta,**r) for r in M.analyze([a,a],3)])
+          for row in s.result[s.key(meta)]['summaries']:
+              assert 'trait_diversity' in row and 'depth_diversity' in row
+              assert set(row['depth_diversity'])=={'20','50','100'}
+              assert row['depth_diversity']['20']['status']=='descriptive'
+              assert row['depth_diversity']['100']['status']=='no_depth_support'
+              assert abs(row['trait_diversity']['common']['delta']['joint']['H_gamma'])<1e-10
+          print('PASS integrated JTNM collector retains new diversity field')
+          PY
+          gh api repos/zuizui0223/azami/actions/artifacts/16661388440/zip > work/submission/private/jtnm_prior_direct.zip
+          echo 'bf8be97e227493040eedbefc13345b5fc5976fd87a2d7c1aa1fa8ff2b6a10346  work/submission/private/jtnm_prior_direct.zip' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/16670504896/zip > work/submission/private/jtnm_prior_diversity.zip
+          echo 'e7b536d43f0a908f09b3236419034b04f9ef6a2ad9ce2d052b46dabfbd971bec  work/submission/private/jtnm_prior_diversity.zip' | sha256sum -c -
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Retrieve immutable D1 aggregate replay benchmark
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16369897679/zip > work/submission/private/jtnm_d1_reference.zip
+          echo 'babc3757649f075fe21f65f9022076b9c48c01aa2e9fb2135d5c1ff6c7219143  work/submission/private/jtnm_d1_reference.zip' | sha256sum -c -
+      - name: Retrieve immutable PR258 benchmark
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/16422195244/zip > work/submission/private/pr258_reference.zip
+          echo '4ebadd672bce37951996c29155e0ca98f64dbc9baa27a9aca7f4dfd6575232b9  work/submission/private/pr258_reference.zip' | sha256sum -c -
+      - name: Evaluate all original five-variable climate and availability partitions
+        run: python -m analysis.v5.part2_five_climate_availability
+      - name: Verify authenticated per-run receipts, entire PR327 replay and fixed-depth support
+        run: python -m analysis.v5.jtnm_diversity_depth work/submission/private/jtnm_prior_diversity.zip work/submission/part2_five_climate_availability/jtnm_direct.json
+      - name: Remove private source and temporary data
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate inventory
+        run: |
+          python - <<'PY'
+          import csv,json,hashlib
+          from pathlib import Path
+          p=Path('work/submission/part2_five_climate_availability')
+          r=json.loads((p/'receipt.json').read_text())
+          counts=r['rows']
+          assert {x.name for x in p.iterdir()}=={n+'.csv' for n in counts}|{'receipt.json','jtnm_direct.json'}
+          assert r['status']=='COMPLETE' and r['aggregate_only'] and r['source']==161089
+          assert counts==dict(transport=r['complete_conditions']*288,joint_tv=r['complete_conditions']*2,support=480,availability=32,marginal_replay=288,threshold_replay=32,cutpoints=128,D1_replay=16)
+          for n,k in counts.items():
+              rows=list(csv.DictReader((p/(n+'.csv')).open()))
+              assert len(rows)==k,(n,len(rows))
+              if rows:
+                  assert not {'obs_id','user_id','latitude','longitude','region3_code','region1_code'}&set(rows[0])
+          d=json.loads((p/'jtnm_direct.json').read_text())
+          assert d['status']=='COMPLETE_JTNM_DIRECT' and d['aggregate_only'] is True and d['source']==161089
+          assert d['runner']=='pr259' and d['benchmark_sha256']=='a9cc936d4921422e28dc23b85dfdd8e2a472ed5be5907e260b348abb4346dfbd'
+          assert d['original_receipt_sha256']==hashlib.sha256((p/'receipt.json').read_bytes()).hexdigest()
+          assert d['cases']==len(d['results'])==192
+          summaries=[v for a in d['results'] for v in a['summaries']]
+          assert d['summary_rows']==len(summaries)==480
+          assert d['descriptive_rows']==sum(a['status']=='descriptive' for a in summaries)
+          assert len({json.dumps(a['case'],sort_keys=True) for a in d['results']})==192
+          forbidden={'obs_id','user_id','latitude','longitude','cell','bin','bins','observer_id','observed_on','photo_id'}
+          def check(x):
+              if isinstance(x,dict):
+                  assert not forbidden&set(x)
+                  for v in x.values():check(v)
+              elif isinstance(x,list):
+                  for v in x:check(v)
+          check(d)
+          print({'JTNM_cases':d['cases'],'JTNM_summary_rows':d['summary_rows'],'descriptive_rows':d['descriptive_rows']})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jtnm-trait-diversity-depth-global-aggregate
+          path: |
+            work/submission/part2_five_climate_availability/receipt.json
+            work/submission/part2_five_climate_availability/jtnm_direct.json
+          if-no-files-found: error
+          retention-days: 30

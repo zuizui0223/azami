@@ -21,7 +21,7 @@ STANDARD={('bilateral_full','all'),('four_way','all'),('four_way','0'),('four_wa
 NATIVE={('bilateral_full','native_split_0_vs_1')}
 FIELDS={'status','common_mass','eligible_cells','reference_retained','target_retained','forward_conditional_TV','pooled_joint_TV',
         'reverse_standardized_TV','reverse_common_trait_mass','reverse_own_TV','reverse_own_common_trait_mass'}
-FIELDS.add('trait_diversity')
+FIELDS.update(('trait_diversity','depth_diversity'))
 FIELDS |= {a+'_'+b for a in ('reference','target','delta') for b in ('mean','within','between','pooled','f')}
 
 class Session:
