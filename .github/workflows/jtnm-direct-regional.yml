@@ -1,14 +1,14 @@
-name: JTNM direct common-climate regional
+name: Part II chroma variance regional replication
 on:
   push:
-    branches: [analysis/jtnm-direct-regional-20261213]
+    branches: [analysis/part2-chroma-variance-regional-20261213]
     paths: ['.github/workflows/jtnm-direct-regional.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-jtnm-direct-regional
+  group: azami-part2-chroma-variance-regional
   cancel-in-progress: false
 jobs:
   unified:
@@ -55,6 +55,9 @@ jobs:
           echo "cb8e2fbe734facf344d7bfd4301b1f570877b9a986d657c0e66fd7ac44af0f4a  $JTNM_BENCHMARK_DIR/pr310.json" | sha256sum -c -
           python -m py_compile analysis/v5/part2_regional_environment_standardization.py analysis/v5/jtnm_cell_moments.py analysis/v5/jtnm_fixed_bin_handoff.py analysis/v5/jtnm_runner_integration.py analysis/v5/jtnm_build_benchmarks.py
           python -m analysis.v5.jtnm_cell_moments
+          python -m analysis.v5.jtnm_chroma_variance
+          gh api repos/zuizui0223/azami/actions/artifacts/16661738106/zip > work/submission/private/jtnm_direct_prior.zip
+          echo '04c147ddc08164693eed70071fc1f4e7fd6fb73461a475838057d994c8f3facc  work/submission/private/jtnm_direct_prior.zip' | sha256sum -c -
       - name: Prepare and authenticate prior soil grid and LC100 discrete classification
         run: python -m analysis.v5.part2_regional_environment_standardization --prepare
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
@@ -119,6 +122,8 @@ jobs:
           echo 'aea6114ca69da19ad1006869e257ccb50f8439c3a0f32d2a7672b57afd3897f5  work/submission/private/pr309_component_reference.zip' | sha256sum -c -
       - name: Compare native North American and Australian observed distributions on identical context cells
         run: python -m analysis.v5.part2_regional_environment_standardization
+      - name: Verify original regional JTNM replay and variance identities
+        run: python -m analysis.v5.jtnm_chroma_variance work/submission/private/jtnm_direct_prior.zip work/submission/part2_regional_environment_standardization/jtnm_direct.json
       - name: Remove private source and temporary data
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -161,7 +166,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: jtnm-direct-regional-aggregate
+          name: jtnm-chroma-variance-regional-aggregate
           path: |
             work/submission/part2_regional_environment_standardization/receipt.json
             work/submission/part2_regional_environment_standardization/jtnm_direct.json
