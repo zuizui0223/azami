@@ -1,0 +1,254 @@
+name: Part II - joint thermal-water trait response
+on:
+  push:
+    branches: [analysis/part2-thermal-water-response-20261213]
+    paths: ['analysis/v5/part2_thermal_water_response.py','.github/workflows/part2-thermal-water-response.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-part2-thermal-water-response-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.5.5 pandas==2.3.3 scipy==1.18.1 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn==1.10.0 joblib==1.6.0 threadpoolctl==3.8.0 pytest matplotlib openpyxl
+      - name: Verify fixed feature, moment and direct-response contracts
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_rf_driver_screen.py
+          python -m analysis.v5.part2_rf_driver_screen --self-test
+          python -m ruff check --select F821 analysis/v5/part2_direct_environment_response.py
+          python -m analysis.v5.part2_direct_environment_response --self-test
+          python -m ruff check --select F821 analysis/v5/part2_thermal_water_response.py
+          python -m analysis.v5.part2_thermal_water_response
+      - name: Reuse immutable public soil and land grid
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/temp work/submission/forest_public_environment
+          gh api repos/zuizui0223/azami/actions/artifacts/16651056222/zip > work/submission/temp/rf-public-grid.zip
+          echo '044823a2810321b4ea8cf8614c6ac070ecb4b713dddc74181b1ce97acce6e18e  work/submission/temp/rf-public-grid.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          from analysis.v5.part2_forest_public_environment import verify
+          from analysis.v5.part2_rf_driver_screen import GRID_SHA
+          p=Path('work/submission/forest_public_environment')
+          with ZipFile('work/submission/temp/rf-public-grid.zip') as z:
+              assert z.testzip() is None and set(z.namelist())=={'grids.npz','receipt.json'}
+              for k in ('grids.npz','receipt.json'):(p/k).write_bytes(z.read(k))
+          _,r=verify()
+          assert r['grid_sha256']==GRID_SHA
+          print('PASS immutable public grid')
+          PY
+      - name: Authenticate exact original public WorldClim archives once before protected restoration
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, subprocess
+          from zipfile import ZipFile
+          from analysis.v5.seasonal_exposure import HASHES
+          p=Path('work/submission/temp');p.mkdir(parents=True,exist_ok=True)
+          for axis,digest in HASHES.items():
+              target=p/(axis+'.zip')
+              partial=p/(axis+'.zip.part')
+              url=f'https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_{axis}.zip'
+              if not target.exists():
+                  print('Downloading pinned public WorldClim archive:',axis,flush=True)
+                  subprocess.run(['curl','--fail','--location','--connect-timeout','90','--max-time','900','--retry','2','--retry-delay','5','--output',str(partial),url],check=True)
+                  assert hashlib.sha256(partial.read_bytes()).hexdigest()==digest, f'{axis} checksum mismatch'
+                  partial.replace(target)
+              assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+              with ZipFile(target) as z:
+                  assert z.testzip() is None
+                  assert {f'wc2.1_10m_{axis}_{month:02d}.tif' for month in range(1,13)} <= set(z.namelist())
+              print('PASS exact public source hash and archive CRC:',axis,flush=True)
+          PY
+      - name: Authenticate both completed PR323 record-weighted replay archives
+        run: |
+          set -euo pipefail
+          for species in arvense vulgare; do
+            case "$species" in
+              arvense) id=16667440486; sha=4cff058b3a2ef3d7854eb0dedeb14f68a2e233b7dec4a2c6f89503c0be382703 ;;
+              vulgare) id=16667475175; sha=ef4a153105fb69167c46eca043f355ccf96703794ea090f8fb5e17478f800ded ;;
+            esac
+            dest="work/submission/temp/rf-prior-$species.zip"
+            gh api "repos/zuizui0223/azami/actions/artifacts/$id/zip" > "$dest"
+            echo "$sha  $dest" | sha256sum -c -
+          done
+      - name: Authenticate completed PR325 full empirical replay archive
+        run: |
+          set -euo pipefail
+          gh api repos/zuizui0223/azami/actions/artifacts/16669091154/zip > work/submission/temp/pr325-prior.zip
+          echo '325203bb6121288bbd32fd99364bbb46adb65e4356a8043791ce3c745906b247  work/submission/temp/pr325-prior.zip' | sha256sum -c -
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Replay both prior direct gradients and evaluate joint temperature-water response
+        run: |
+          set -euo pipefail
+          for species in vulgare arvense; do
+            python -m analysis.v5.part2_direct_environment_response --species "$species" --prior "work/submission/temp/rf-prior-$species.zip" --joint-prior work/submission/temp/pr325-prior.zip
+            mv work/submission/part2_direct_environment_response "work/submission/part2_direct_environment_response-$species"
+            mv work/submission/part2_thermal_water_response "work/submission/part2_thermal_water_response-$species"
+          done
+      - name: Remove protected restored sources and temporary files
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate-only result inventory
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          for species in ('arvense','vulgare'):
+              p=Path('work/submission/part2_direct_environment_response-'+species)
+              r=json.loads((p/'receipt.json').read_text())
+              assert r['status']=='COMPLETE_DIRECT_ENVIRONMENT_RESPONSE' and r['aggregate_only'] and r['prior_observed_gap_replay']
+              assert r['species']==species
+              assert r['weight']=='record' and r['common_head_outcome'] is False
+              assert set(r['rows'])=={'support','curves','contrasts','states','environment','joint'}
+              assert set(x.name for x in p.iterdir())=={'receipt.json'}|{k+'.csv' for k in r['rows']}
+              d={}
+              for k,n in r['rows'].items():
+                  with (p/(k+'.csv')).open() as f:
+                      rd=csv.DictReader(f)
+                      d[k]=list(rd)
+                      assert len(d[k])==n
+                      assert not {'obs_id','user_id','latitude','longitude','observed_on','photo_id','observer_id','cell_id'}&set(rd.fieldnames or [])
+              assert len(d['support'])==16
+              if d['environment']:
+                  assert {x['environment_feature'] for x in d['environment']}=={'bio1','bio4','bio12','bio15','annual_rsds','calendar_sin','calendar_cos','month_prec','month_srad','previous_tmax','soil_ph','soil_clay','crop_fraction','built_fraction'}
+                  assert len({(x['feature'],x['mode'],x['range'],x['band'],x['environment_feature']) for x in d['environment']})==len(d['environment'])
+              a=sum(x['status']=='descriptive' for x in d['support'])
+              assert r['rows']=={'support':16,'curves':108*a,'contrasts':54*a,'states':162*a,'environment':84*a,'joint':3*a}
+              assert r['counts']['new_common']=={'arvense':[28456,16465],'vulgare':[21456,16500]}[r['species']]
+              print('PASS aggregate inventory and observed-gap replay',r['rows'])
+          PY
+      - name: Validate joint support, moments and output roster
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          import numpy as np
+          from analysis.v5 import part2_thermal_water_response as J
+          from analysis.v5 import part2_rf_driver_screen as D
+          for species in ('arvense','vulgare'):
+              p=Path('work/submission/part2_thermal_water_response-'+species)
+              r=json.loads((p/'receipt.json').read_text())
+              assert r['status']=='COMPLETE_THERMAL_WATER_RESPONSE' and r['aggregate_only'] is True and r['source']==161089
+              assert r['species']==species and r['weight']=='record' and r['prior_sha256']==J.PRIOR_SHA and r['prior_replay_values']>0
+              assert r['common_counts']=={'arvense':[28456,16465],'vulgare':[21456,16500]}[species]
+              assert set(r['rows'])=={'support','arm_support','curves','contrasts','states','environment','joint'}
+              assert {v.name for v in p.iterdir()}=={'receipt.json'}|{k+'.csv' for k in r['rows']}
+              tables={}
+              for k,n in r['rows'].items():
+                  t=pd.read_csv(p/(k+'.csv'))
+                  assert len(t)==n and not {'obs_id','user_id','latitude','longitude','observed_on','photo_id','observer_id','context_id','cell_id'}&set(t.columns)
+                  assert t.species.eq(species).all()
+                  tables[k]=t
+              s=tables['support'];a=tables['arm_support']
+              assert len(s)==32 and len(a)==100
+              assert set(zip(s['mode'],s['case']))=={(m,c) for m in J.MODES for c in J.CASES}
+              assert not a.duplicated(['mode','case','range','thermal_band','water_band']).any()
+              for row in s.itertuples(index=False):
+                  n=2*len(J.CASES[row.case][0])
+                  assert row.arms==n
+                  mask=lambda t:(t['mode']==row.mode)&(t['case']==row.case)
+                  ar=a[mask(a)];assert len(ar)==n
+                  assert (ar.retained_records<=ar.records).all()
+                  count=1 if J.CASES[row.case][1] is None else 3
+                  sizes={'curves':18*n,'states':27*n,'environment':14*n,'contrasts':18*count,'joint':count}
+                  if row.status!='descriptive':
+                      assert row.status=='no_common_support' and row.common_mass==0 and row.bootstrap_draws==row.delete_blocks==0
+                      sizes={k:0 for k in sizes}
+                  else:
+                      assert 0<row.common_mass<=1+1e-9 and row.contexts>=1 and row.bootstrap_draws in (0,399)
+                      assert (ar.retained_records>=30).all() and (ar.retained_blocks>=3).all()
+                      if row.delete_blocks or row.bootstrap_draws:assert (ar.retained_blocks>=8).all()
+                      c=tables['curves'][mask(tables['curves'])]
+                      v=c.pivot(index=['range','thermal_band','water_band'],columns='endpoint',values='value')
+                      for trait in D.TRAITS:
+                          np.testing.assert_allclose(v['variance_'+trait],v['conditional_variance_'+trait]+v['conditional_mean_variance_'+trait],atol=1e-9,rtol=0)
+                      st=tables['states'][mask(tables['states'])]
+                      np.testing.assert_allclose(st.groupby(['range','thermal_band','water_band']).probability.sum(),1,atol=1e-9,rtol=0)
+                  for k,nr in sizes.items():assert mask(tables[k]).sum()==nr,(species,row.case,row.mode,k)
+              print('PASS joint aggregate inventory',species,r['rows'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-thermal-water-response-both-species
+          path: |
+            work/submission/part2_thermal_water_response-arvense/
+            work/submission/part2_thermal_water_response-vulgare/
+          if-no-files-found: error
+          retention-days: 30
