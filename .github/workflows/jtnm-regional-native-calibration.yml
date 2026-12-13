@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   calibration:
+    permissions:
+      contents: write
+      actions: read
     strategy:
       fail-fast: false
       matrix:
