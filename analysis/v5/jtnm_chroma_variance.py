@@ -6,8 +6,10 @@ from pathlib import Path
 import numpy as np
 try:
     from . import jtnm_chroma_pairwise as P
+    from . import jtnm_high_chroma_quantiles as Q
 except ImportError:
     import jtnm_chroma_pairwise as P
+    import jtnm_high_chroma_quantiles as Q
 
 ATOL=1e-8
 
@@ -22,7 +24,8 @@ def profile(c,w,y,lab,uid,k):
     def bc(v=None): return np.bincount(j,weights=v,minlength=k*3).reshape(k,3)
     pairs=np.unique(np.column_stack((j.astype(str),uid)),axis=0)
     o=np.bincount(pairs[:,0].astype(int),minlength=k*3).reshape(k,3)
-    return dict(mass=bc(w),n=bc(),o=o,first=bc(w*y),second=bc(w*y*y))
+    return dict(mass=bc(w),n=bc(),o=o,first=bc(w*y),second=bc(w*y*y),
+                high_tail=Q.profile(c,w,y,g,uid,k))
 
 def fields(p,keep):
     a=p['mass'][keep]; total=a.sum(1,keepdims=True)
@@ -53,10 +56,12 @@ def summarize(a,b,m,gate_profiles,expected_a,expected_b):
     full,_=exact(keep)
     close(full['reference_total'],expected_a);close(full['target_total'],expected_b)
     out={'all_climate_support':full}
+    strict_gate=keep.copy()
     for tag,n,o in [('positive',1,1),('strict',5,3)]:
         gate=keep.copy()
         for arm in gate_profiles:
             gate &= ((arm['n']>=n)&(arm['o']>=o)&(arm['mass']>0)).all(1)
+        if tag=='strict':strict_gate=gate.copy()
         if not gate.any():
             out[tag]=dict(status='no_state_support',common_mass=0.,support_fraction=0.,eligible_cells=0)
             continue
@@ -73,6 +78,7 @@ def summarize(a,b,m,gate_profiles,expected_a,expected_b):
         r['pairwise']=P.detail(w,p,u,v,q,x,z)
         P.validate(r)
         out[tag]=r
+    out['high_quantiles']=Q.summarize(a,b,m,gate_profiles,strict_gate)
     return out
 
 def self_test():
