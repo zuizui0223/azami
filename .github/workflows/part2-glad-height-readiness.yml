@@ -1,0 +1,26 @@
+name: Part II public GLAD forest height readiness
+on:
+  push:
+    branches: [analysis/part2-joint-soil-habitat-20261213]
+    paths: ['.github/workflows/part2-glad-height-readiness.yml','analysis/v5/part2_glad_height_public_readiness.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public_readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy requests rasterio
+      - run: python -m analysis.v5.part2_glad_height_public_readiness
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glad-height-public-readiness
+          path: work/public/glad_height_readiness/receipt.json
+          if-no-files-found: error
