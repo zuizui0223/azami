@@ -69,13 +69,14 @@ def measures(res):
     row={}
     f,r=res["forward"],res["reverse"]
     vals=res["est"]
+    # Conditioning overlap is the complement of the opposite direction\'s output marginal TV.
+    close([f["alpha"]+r["D"],r["alpha"]+f["D"]],[1.,1.])
     eps=0. if res["exact"] else EPS
     row.update(joint_TV=float(vals[0]),numeric_halfwidth=eps,
         climate_grid_cells=res["climate_grid_cells"],trait_grid_cells=res["trait_grid_cells"])
     ok=True
     for name,a,c in (("forward",f,vals[1]),("reverse",r,vals[2])):
         alpha,d,s=float(a["alpha"]),float(a["D"]),float(a["S"])
-        close([alpha+d],[1.])
         row.update({name+"_alpha":alpha,name+"_D":d,name+"_C":float(c),name+"_S":s})
         lo=max(0.,s,float(c)-eps)
         hi=min(alpha,float(c)+eps)
