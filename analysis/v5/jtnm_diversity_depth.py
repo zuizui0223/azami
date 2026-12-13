@@ -73,16 +73,42 @@ def summarize(a,b,m,depth_gate=None):
         out[str(depth)]=row
     return out
 
+def verify_receipts(old, new, old_bytes, new_bytes):
+    """Authenticate each run's own receipt; only numerical replay error values may drift."""
+    a=json.loads(old_bytes);b=json.loads(new_bytes)
+    assert old['original_receipt_sha256']==hashlib.sha256(old_bytes).hexdigest(), 'prior receipt hash'
+    assert new['original_receipt_sha256']==hashlib.sha256(new_bytes).hexdigest(), 'new receipt hash'
+    assert a.keys()==b.keys(), 'receipt schema mismatch'
+    x=a.pop('PR258_replay_errors');y=b.pop('PR258_replay_errors')
+    assert a==b, 'receipt invariant mismatch'
+    assert x.keys()==y.keys(), 'replay error roster mismatch'
+    for key in x:
+        assert np.isfinite([x[key],y[key]]).all() and min(x[key],y[key])>=0 and max(x[key],y[key])<=TOL, 'replay error bound: '+key
+        V.close(x[key],y[key])
+    # This provenance link is to the respective run, not an invariant numerical output.
+    old.pop('original_receipt_sha256');new.pop('original_receipt_sha256')
+
+
 def verify(prior,new):
     p=Path(prior);assert hashlib.sha256(p.read_bytes()).hexdigest()=='e7b536d43f0a908f09b3236419034b04f9ef6a2ad9ce2d052b46dabfbd971bec'
-    with zipfile.ZipFile(p) as z:assert z.testzip() is None;old=json.loads(z.read('jtnm_direct.json'))
+    with zipfile.ZipFile(p) as z:
+        assert z.testzip() is None
+        old=json.loads(z.read('jtnm_direct.json'));old_receipt=z.read('receipt.json')
     d=json.loads(Path(new).read_text());n=0
-    def cmp(a,b):
+    verify_receipts(old,d,old_receipt,Path(new).with_name('receipt.json').read_bytes())
+    def cmp(a,b,path='root'):
         nonlocal n
-        if isinstance(a,dict):assert a.keys()==b.keys();[cmp(a[k],b[k]) for k in a]
-        elif isinstance(a,list):assert len(a)==len(b);[cmp(v,w) for v,w in zip(a,b)]
-        elif isinstance(a,(float,int)) and not isinstance(a,bool):V.close(a,b);n+=1
-        else:assert a==b
+        if isinstance(a,dict):
+            assert isinstance(b,dict) and a.keys()==b.keys(), 'schema: '+path
+            for k in a:cmp(a[k],b[k],path+'.'+k)
+        elif isinstance(a,list):
+            assert isinstance(b,list) and len(a)==len(b), 'length: '+path
+            for i,(v,w) in enumerate(zip(a,b)):cmp(v,w,path+'['+str(i)+']')
+        elif isinstance(a,float):
+            np.testing.assert_allclose(a,b,rtol=0,atol=TOL,err_msg=path);n+=1
+        elif isinstance(a,int) and not isinstance(a,bool):
+            assert type(a)==type(b) and a==b, 'integer: '+path;n+=1
+        else:assert type(a)==type(b) and a==b, 'invariant: '+path
     for c in d['results']:
         common=[]
         for r in c['summaries']:
@@ -116,7 +142,25 @@ def self_test():
         a,b=metrics_counts(c,w,d)
         for t in TRAITS:
             v=b[t];V.close(v['H_alpha']+v['H_beta'],v['H_gamma']);V.close(v['D2_alpha']*v['D2_beta'],v['D2_gamma']);assert abs(v['alpha_MC_check'])<=6*v['alpha_MC_SE']+TOL
-    print('PASS exhaustive entropy, no rarefaction identity and matched-depth diversity')
+    # Regression test: different authentic receipts from tiny floating-point
+    # replay differences are permitted, but changed source, roster, tolerance,
+    # receipt hash, or schema is rejected.
+    def receipt_fixture(r):
+        raw=json.dumps(r).encode();return {'original_receipt_sha256':hashlib.sha256(raw).hexdigest()},raw
+    r={'source':161089,'rows':{'support':480},'PR258_SHA256':'pinned', 'PR258_replay_errors':{'reference':3e-16}}
+    a,ra=receipt_fixture(r);s=dict(r,PR258_replay_errors={'reference':4e-16});b,rb=receipt_fixture(s)
+    assert a!=b;verify_receipts(a,b,ra,rb);assert a==b=={}
+    cases=[dict(s,source=1),dict(s,rows={'support':479}),dict(s,PR258_SHA256='other'),dict(s,PR258_replay_errors={'reference':2*TOL}),dict(s,PR258_replay_errors={'other':3e-16}),dict(s,unexpected=True)]
+    for case in cases:
+        a,ra=receipt_fixture(r);b,rb=receipt_fixture(case)
+        try:verify_receipts(a,b,ra,rb)
+        except AssertionError:pass
+        else:raise AssertionError('invalid receipt accepted')
+    a,ra=receipt_fixture(r);b,rb=receipt_fixture(s);b['original_receipt_sha256']='bad'
+    try:verify_receipts(a,b,ra,rb)
+    except AssertionError:pass
+    else:raise AssertionError('bad receipt hash accepted')
+    print('PASS exhaustive entropy, matched-depth diversity and authenticated receipt regression')
 
 if __name__=='__main__':
     if len(sys.argv)==1:self_test()
