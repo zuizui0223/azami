@@ -1,0 +1,23 @@
+# JTNM regional variance factors — verified empirical results, 2026-12-13 JST
+
+PR318 run49085517729 SUCCESS; actual artifact16664608773 SHA256 86ce47774a47e047e98d2abbcb8e63f4ba845f17de8975db29516e55e00b054c and prior direct16661738106 SHA256 04c147ddc08164693eed70071fc1f4e7fd6fb73461a475838057d994c8f3facc match provider digests, five ZIP CRCs pass. All24 cases/96 prior summaries independently replayed;72 exact panels,3672 trait-partition rows,864 Shapley rows,120 repeated-support diagnostics (104 descriptive/16 unsupported,328 expanded rows). 27800 comparisons max3.331e-15, independent Shapley averaged across all24 permutations, all eight audit/summary outputs byte-identical rerun. Original S2 161089, CV N001/I001, both backgrounds/weights, raw/adjusted, all-year and two periods. No new raw refit.
+
+## Primary: within-geography broadening
+Repeated support requires >=10 records/5 distinct observers in each original observer half per group. Geographic groups repeat within ranges, common parent PC3 weights but not identical geography or within-parent composition across continents. Environmental categories matched across all four panels. Within term averages panel-specific variances; between-cross uses centered cross-panel mean products, not guaranteed biological variance estimate.
+All-year adjusted four specifications:
+| Factor | Within-chroma absolute delta | Relative change | Common mass | Fraction of original support | Between-cross delta |
+|---|---:|---:|---:|---:|---:|
+| geo5 | +.15131–.18335 | +14.80–19.15% | .25145–.28666 | .72383–.77437 | -.001410 to+.001590 |
+| geo1 | +.08393–.11221 | +7.74–10.95% | .12666–.15027 | .36262–.41037 | -.023118 to-.010460 |
+| month | +.17753–.17934 | +20.06–21.15% | .25315–.27057 | .72715–.73284 | +.025948–.026895 |
+| soil/habitat | +.06432–.11941 | +5.78–11.59% | .11047–.11852 | .31601–.32336 | -.011631 to-.003300 |
+| original5 quintile | -.02516 to+.21452 | -2.37 to+27.96% | .00217–.00334 | .00627–.00899 | 0, one group |
+
+Within-chroma positive24/24 across all cases for geo5/geo1/month/soil-habitat, absolute ranges +.086437–.290882/+.077874–.326728/+.126651–.215474/+.064318–.243225. Between-cross positive8/24,0/24,22/24,2/24 respectively. For each of these four factors, chroma within delta exceeds angle and outline in all24 matched trait contrasts. Not a species/trait interaction significance test. Increased geographical mean separation alone is not supported as the descriptive explanation, but observer depth, differing subgroup composition and unmeasured exposure remain. Not individual plasticity or genetic change.
+
+## Monthly variation, sparse fine support
+Pooled original-support baseline chroma delta +.094420–.234897. All17 within-subgroup partition differences positive in both halves24/24. Month alone reduces original gap by .015983–.074685 (13.63–32.80%) in24/24; other four single-factor partitions enlarge it24/24. Shapley difference in variance reduction month +.01914–.07102, geo5 -.05045 to-.01566, soil/habitat -.09614 to-.06291, original5 -.19643 to-.13908; both observer halves reproduce signs24/24 each. This is descriptive mean-variation allocation, not causal variance explained. Month is observation timing, not validated stage or exposure. All-four partition weak mass native95.09–98.72%, introduced62.49–75.53%; finite depth mechanically reduces within variance, invalidates strong interpretation of full fine partition. Fine original5 repeated support absent16/24; eight all-year cases only one fine group, common mass .083–.334%, 0.36–0.90% of original common support; positive4/8. No claim continuous climate ruled out.
+
+Next priority: equal observer depth within geographic groups on shared climate×month support and continuous climate balance on that support; preserve unsupported mass, no threshold rescue. Distinguish measurement/observer depth, stage and finer exposure from actual local dispersion. PR317 separate class-moment analysis pending at audit. No new workflow, original runner/main/Part I/manuscript changes.
+
+Local ZIP SHA256 b73935791cddeaa8a27b396dd0a9574fc7da668fa0fd550a3456a1badb491409,13 CRCs pass. Both actual aggregates, audit and summary code, full tables and receipt. Audit script SHA256 b64c63e145ba58d8459dc3680882f1c2cc521a89c7c819c86dac862e10f84945, summary script42ffefbb0e30a3079b740fef04a71eeb2611ac88a8ef28bcf04cc1d652aa968b, receipt87589bbdbac2518bd8c1627403a7f5f8001593f434d2896c395cf723cae6bc42. Reproduce python audit_factor_outputs.py azami-16661738106.zip azami-16664608773.zip 86ce47774a47e047e98d2abbcb8e63f4ba845f17de8975db29516e55e00b054c audit_new; python jtnm_factor_summary.py audit_new summary_new.
