@@ -1,0 +1,162 @@
+name: Part II - direct ecological response gradients
+on:
+  push:
+    branches: [analysis/part2-direct-environment-response-20261213]
+    paths: ['analysis/v5/part2_direct_environment_response.py','.github/workflows/part2-direct-environment-response.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: azami-part2-direct-environment-response-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  climate_fit:
+    # GitHub restricts draft-release asset GETs to push-capable tokens. Match
+    # the existing S2 source-recovery job; this job makes no repository or
+    # release mutations and never changes the draft's visibility.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        species: [arvense, vulgare]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.5.5 pandas==2.3.3 scipy==1.18.1 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn==1.10.0 joblib==1.6.0 threadpoolctl==3.8.0 pytest matplotlib openpyxl
+      - name: Verify fixed feature, moment and direct-response contracts
+        run: |
+          python -m pip install --disable-pip-version-check ruff
+          python -m ruff check --select F821 analysis/v5/part2_rf_driver_screen.py
+          python -m analysis.v5.part2_rf_driver_screen --self-test
+          python -m ruff check --select F821 analysis/v5/part2_direct_environment_response.py
+          python -m analysis.v5.part2_direct_environment_response --self-test
+      - name: Reuse immutable public soil and land grid
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/temp work/submission/forest_public_environment
+          gh api repos/zuizui0223/azami/actions/artifacts/16651056222/zip > work/submission/temp/rf-public-grid.zip
+          echo '044823a2810321b4ea8cf8614c6ac070ecb4b713dddc74181b1ce97acce6e18e  work/submission/temp/rf-public-grid.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          from analysis.v5.part2_forest_public_environment import verify
+          from analysis.v5.part2_rf_driver_screen import GRID_SHA
+          p=Path('work/submission/forest_public_environment')
+          with ZipFile('work/submission/temp/rf-public-grid.zip') as z:
+              assert z.testzip() is None and set(z.namelist())=={'grids.npz','receipt.json'}
+              for k in ('grids.npz','receipt.json'):(p/k).write_bytes(z.read(k))
+          _,r=verify()
+          assert r['grid_sha256']==GRID_SHA
+          print('PASS immutable public grid')
+          PY
+      - name: Authenticate completed PR323 record-weighted replay archive
+        run: |
+          set -euo pipefail
+          case "${{ matrix.species }}" in
+            arvense) id=16667440486; sha=4cff058b3a2ef3d7854eb0dedeb14f68a2e233b7dec4a2c6f89503c0be382703 ;;
+            vulgare) id=16667475175; sha=ef4a153105fb69167c46eca043f355ccf96703794ea090f8fb5e17478f800ded ;;
+            *) exit 1 ;;
+          esac
+          mkdir -p work/submission/temp
+          gh api "repos/zuizui0223/azami/actions/artifacts/$id/zip" > work/submission/temp/rf-prior.zip
+          echo "$sha  work/submission/temp/rf-prior.zip" | sha256sum -c -
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Evaluate observed climate gradients on identical prior bilateral support
+        run: python -m analysis.v5.part2_direct_environment_response --species ${{ matrix.species }} --prior work/submission/temp/rf-prior.zip
+      - name: Remove protected restored sources and temporary files
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Verify aggregate-only result inventory
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          p=Path('work/submission/part2_direct_environment_response')
+          r=json.loads((p/'receipt.json').read_text())
+          assert r['status']=='COMPLETE_DIRECT_ENVIRONMENT_RESPONSE' and r['aggregate_only'] and r['prior_observed_gap_replay']
+          assert r['weight']=='record' and r['common_head_outcome'] is False
+          assert set(r['rows'])=={'support','curves','contrasts','states','environment','joint'}
+          assert set(x.name for x in p.iterdir())=={'receipt.json'}|{k+'.csv' for k in r['rows']}
+          d={}
+          for k,n in r['rows'].items():
+              with (p/(k+'.csv')).open() as f:
+                  rd=csv.DictReader(f)
+                  d[k]=list(rd)
+                  assert len(d[k])==n
+                  assert not {'obs_id','user_id','latitude','longitude','observed_on','photo_id','observer_id','cell_id'}&set(rd.fieldnames or [])
+          assert len(d['support'])==16
+          a=sum(x['status']=='descriptive' for x in d['support'])
+          assert r['rows']=={'support':16,'curves':108*a,'contrasts':54*a,'states':162*a,'environment':84*a,'joint':3*a}
+          assert r['counts']['new_common']=={'arvense':[28456,16465],'vulgare':[21456,16500]}[r['species']]
+          print('PASS aggregate inventory and observed-gap replay',r['rows'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part2-direct-environment-response-${{ matrix.species }}
+          path: work/submission/part2_direct_environment_response/
+          if-no-files-found: error
+          retention-days: 30
