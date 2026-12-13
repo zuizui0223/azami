@@ -23,10 +23,6 @@ jobs:
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
-    strategy:
-      fail-fast: false
-      matrix:
-        species: [arvense, vulgare]
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONPATH: .
@@ -70,17 +66,42 @@ jobs:
           assert r['grid_sha256']==GRID_SHA
           print('PASS immutable public grid')
           PY
-      - name: Authenticate completed PR323 record-weighted replay archive
+      - name: Authenticate exact original public WorldClim archives once before protected restoration
         run: |
           set -euo pipefail
-          case "${{ matrix.species }}" in
-            arvense) id=16667440486; sha=4cff058b3a2ef3d7854eb0dedeb14f68a2e233b7dec4a2c6f89503c0be382703 ;;
-            vulgare) id=16667475175; sha=ef4a153105fb69167c46eca043f355ccf96703794ea090f8fb5e17478f800ded ;;
-            *) exit 1 ;;
-          esac
-          mkdir -p work/submission/temp
-          gh api "repos/zuizui0223/azami/actions/artifacts/$id/zip" > work/submission/temp/rf-prior.zip
-          echo "$sha  work/submission/temp/rf-prior.zip" | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, subprocess
+          from zipfile import ZipFile
+          from analysis.v5.seasonal_exposure import HASHES
+          p=Path('work/submission/temp');p.mkdir(parents=True,exist_ok=True)
+          for axis,digest in HASHES.items():
+              target=p/(axis+'.zip')
+              partial=p/(axis+'.zip.part')
+              url=f'https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_{axis}.zip'
+              if not target.exists():
+                  print('Downloading pinned public WorldClim archive:',axis,flush=True)
+                  subprocess.run(['curl','--fail','--location','--connect-timeout','90','--max-time','900','--retry','2','--retry-delay','5','--output',str(partial),url],check=True)
+                  assert hashlib.sha256(partial.read_bytes()).hexdigest()==digest, f'{axis} checksum mismatch'
+                  partial.replace(target)
+              assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+              with ZipFile(target) as z:
+                  assert z.testzip() is None
+                  assert {f'wc2.1_10m_{axis}_{month:02d}.tif' for month in range(1,13)} <= set(z.namelist())
+              print('PASS exact public source hash and archive CRC:',axis,flush=True)
+          PY
+      - name: Authenticate both completed PR323 record-weighted replay archives
+        run: |
+          set -euo pipefail
+          for species in arvense vulgare; do
+            case "$species" in
+              arvense) id=16667440486; sha=4cff058b3a2ef3d7854eb0dedeb14f68a2e233b7dec4a2c6f89503c0be382703 ;;
+              vulgare) id=16667475175; sha=ef4a153105fb69167c46eca043f355ccf96703794ea090f8fb5e17478f800ded ;;
+            esac
+            dest="work/submission/temp/rf-prior-$species.zip"
+            gh api "repos/zuizui0223/azami/actions/artifacts/$id/zip" > "$dest"
+            echo "$sha  $dest" | sha256sum -c -
+          done
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
@@ -125,8 +146,13 @@ jobs:
                  'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
                 flush=True)
           PY
-      - name: Evaluate observed climate gradients on identical prior bilateral support
-        run: python -m analysis.v5.part2_direct_environment_response --species ${{ matrix.species }} --prior work/submission/temp/rf-prior.zip
+      - name: Evaluate both species using the identical authenticated monthly climate archives
+        run: |
+          set -euo pipefail
+          for species in vulgare arvense; do
+            python -m analysis.v5.part2_direct_environment_response --species "$species" --prior "work/submission/temp/rf-prior-$species.zip"
+            mv work/submission/part2_direct_environment_response "work/submission/part2_direct_environment_response-$species"
+          done
       - name: Remove protected restored sources and temporary files
         if: always()
         run: rm -rf work/submission/private work/submission/temp
@@ -135,28 +161,35 @@ jobs:
           python - <<'PY'
           import json,csv
           from pathlib import Path
-          p=Path('work/submission/part2_direct_environment_response')
-          r=json.loads((p/'receipt.json').read_text())
-          assert r['status']=='COMPLETE_DIRECT_ENVIRONMENT_RESPONSE' and r['aggregate_only'] and r['prior_observed_gap_replay']
-          assert r['weight']=='record' and r['common_head_outcome'] is False
-          assert set(r['rows'])=={'support','curves','contrasts','states','environment','joint'}
-          assert set(x.name for x in p.iterdir())=={'receipt.json'}|{k+'.csv' for k in r['rows']}
-          d={}
-          for k,n in r['rows'].items():
-              with (p/(k+'.csv')).open() as f:
-                  rd=csv.DictReader(f)
-                  d[k]=list(rd)
-                  assert len(d[k])==n
-                  assert not {'obs_id','user_id','latitude','longitude','observed_on','photo_id','observer_id','cell_id'}&set(rd.fieldnames or [])
-          assert len(d['support'])==16
-          a=sum(x['status']=='descriptive' for x in d['support'])
-          assert r['rows']=={'support':16,'curves':108*a,'contrasts':54*a,'states':162*a,'environment':84*a,'joint':3*a}
-          assert r['counts']['new_common']=={'arvense':[28456,16465],'vulgare':[21456,16500]}[r['species']]
-          print('PASS aggregate inventory and observed-gap replay',r['rows'])
+          for species in ('arvense','vulgare'):
+              p=Path('work/submission/part2_direct_environment_response-'+species)
+              r=json.loads((p/'receipt.json').read_text())
+              assert r['status']=='COMPLETE_DIRECT_ENVIRONMENT_RESPONSE' and r['aggregate_only'] and r['prior_observed_gap_replay']
+              assert r['species']==species
+              assert r['weight']=='record' and r['common_head_outcome'] is False
+              assert set(r['rows'])=={'support','curves','contrasts','states','environment','joint'}
+              assert set(x.name for x in p.iterdir())=={'receipt.json'}|{k+'.csv' for k in r['rows']}
+              d={}
+              for k,n in r['rows'].items():
+                  with (p/(k+'.csv')).open() as f:
+                      rd=csv.DictReader(f)
+                      d[k]=list(rd)
+                      assert len(d[k])==n
+                      assert not {'obs_id','user_id','latitude','longitude','observed_on','photo_id','observer_id','cell_id'}&set(rd.fieldnames or [])
+              assert len(d['support'])==16
+              if d['environment']:
+                  assert {x['environment_feature'] for x in d['environment']}=={'bio1','bio4','bio12','bio15','annual_rsds','calendar_sin','calendar_cos','month_prec','month_srad','previous_tmax','soil_ph','soil_clay','crop_fraction','built_fraction'}
+                  assert len({(x['feature'],x['mode'],x['range'],x['band'],x['environment_feature']) for x in d['environment']})==len(d['environment'])
+              a=sum(x['status']=='descriptive' for x in d['support'])
+              assert r['rows']=={'support':16,'curves':108*a,'contrasts':54*a,'states':162*a,'environment':84*a,'joint':3*a}
+              assert r['counts']['new_common']=={'arvense':[28456,16465],'vulgare':[21456,16500]}[r['species']]
+              print('PASS aggregate inventory and observed-gap replay',r['rows'])
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: part2-direct-environment-response-${{ matrix.species }}
-          path: work/submission/part2_direct_environment_response/
+          name: part2-direct-environment-response-both-species
+          path: |
+            work/submission/part2_direct_environment_response-arvense/
+            work/submission/part2_direct_environment_response-vulgare/
           if-no-files-found: error
           retention-days: 30
