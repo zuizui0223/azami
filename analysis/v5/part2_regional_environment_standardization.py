@@ -3,7 +3,8 @@ import hashlib,json,sys,shutil
 from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
-from analysis.v5.jtnm_runner_integration import Session, folds_from_frames
+from analysis.v5.jtnm_runner_integration import folds_from_frames
+from analysis.v5.jtnm_variance_factors import Session, contexts
 import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
@@ -128,10 +129,11 @@ def standardize(meta,arms,frames,users,bio,out,cut):
     soil=[f.soil_class.to_numpy(str) for f in frames];h3=[f.habitat_3x3.to_numpy(str) for f in frames];h9=[f.habitat_9x9.to_numpy(str) for f in frames]
     pc=pc_bins(arms)
     actual_users,global_folds=folds_from_frames(frames,users,B.S.M.fold)
+    parts=contexts(frames,arms)
     ctx=(base,[combine(a,b,c) for a,b,c in zip(base,soil,h3)],[combine(a,b,c) for a,b,c in zip(base,soil,h9)],
          [combine(a,b,c,d) for a,b,c,d in zip(base,soil,h3,pc)])
     for panel in PANELS:
-        out["_jtnm_session"].add310(dict(meta,panel=panel),pc,weights,[a["y"] for a in arms],[a["labels"] for a in arms],actual_users,global_folds,comp,yr,cut)
+        out["_jtnm_session"].add310(dict(meta,panel=panel),pc,weights,[a["y"] for a in arms],[a["labels"] for a in arms],actual_users,global_folds,comp,yr,cut,parts)
         ym=[np.ones(len(y),bool) if panel=="all_years" else (y>=2018)&(y<=2021) if panel=="2018_2021" else (y>=2022)&(y<=2025) for y in yr]
         ids=(0,1,1);masks=[(comp[i]==v)&ym[i]&(weights[i]>0) for i,v in zip(ids,ARM)]
         for context,c in zip(CONTEXTS,ctx):
