@@ -4,7 +4,8 @@ from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
 from analysis.v5.jtnm_runner_integration import folds_from_frames
-from analysis.v5.jtnm_variance_factors import Session, contexts
+from analysis.v5.jtnm_variance_factors import contexts
+from analysis.v5.jtnm_equal_depth import Session
 import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
@@ -133,7 +134,7 @@ def standardize(meta,arms,frames,users,bio,out,cut):
     ctx=(base,[combine(a,b,c) for a,b,c in zip(base,soil,h3)],[combine(a,b,c) for a,b,c in zip(base,soil,h9)],
          [combine(a,b,c,d) for a,b,c,d in zip(base,soil,h3,pc)])
     for panel in PANELS:
-        out["_jtnm_session"].add310(dict(meta,panel=panel),pc,weights,[a["y"] for a in arms],[a["labels"] for a in arms],actual_users,global_folds,comp,yr,cut,parts)
+        out["_jtnm_session"].add310(dict(meta,panel=panel),pc,weights,[a["y"] for a in arms],[a["labels"] for a in arms],actual_users,global_folds,comp,yr,cut,parts,[a["all_x"] for a in arms])
         ym=[np.ones(len(y),bool) if panel=="all_years" else (y>=2018)&(y<=2021) if panel=="2018_2021" else (y>=2022)&(y<=2025) for y in yr]
         ids=(0,1,1);masks=[(comp[i]==v)&ym[i]&(weights[i]>0) for i,v in zip(ids,ARM)]
         for context,c in zip(CONTEXTS,ctx):
