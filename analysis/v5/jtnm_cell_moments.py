@@ -25,7 +25,9 @@ def profile(code,w,y,lab,uid,k):
     np.add.at(a,c,w[:,None]*y);np.add.at(b,c,w[:,None,None]*y[:,:,None]*y[:,None,:])
     state=np.ravel_multi_index(lab.T,(3,3,3));j=np.bincount(c*27+state,w,minlength=k*27).reshape(k,27)
     np.testing.assert_allclose(j.sum(1),p,atol=TOL,rtol=0)
-    return dict(p=p,n=n,o=o,first=a,second=b,joint=j)
+    counts=np.bincount(c*27+state,minlength=k*27).reshape(k,27)
+    np.testing.assert_array_equal(counts.sum(1),n)
+    return dict(p=p,n=n,o=o,first=a,second=b,joint=j,state_counts=counts)
 
 def fields(x,m):
     keep=m>0;w=m[keep]/m.sum();p=x['p'][keep]
@@ -48,7 +50,7 @@ def reverse(a,b):
     p=a[:,ok]/f[ok];q=b[:,ok]/g[ok]
     return float(u[ok]@(.5*np.abs(p-q).sum(0))/u.sum()),float(u.sum())
 
-def summarize(a,b,m):
+def summarize(a,b,m,depth_gate=None):
     if m.sum()<=0:return dict(status='no_common_support',common_mass=0.)
     x,z=fields(a,m),fields(b,m);w=m[m>0]/m.sum()
     row=dict(status='descriptive',common_mass=float(m.sum()),eligible_cells=int((m>0).sum()),
@@ -66,6 +68,11 @@ def summarize(a,b,m):
     except ImportError:
         import jtnm_trait_diversity as V
     row['trait_diversity']=V.summarize(a,b,m,x,z)
+    try:
+        from . import jtnm_diversity_depth as DD
+    except ImportError:
+        import jtnm_diversity_depth as DD
+    row['depth_diversity']=DD.summarize(a,b,m,depth_gate)
     return row
 
 def common(profiles):
@@ -93,8 +100,9 @@ def analyze(arms,k):
     out=[];m=common(full)
     out.append(dict(support='bilateral_full',panel='all',**(summarize(*full,m) if m is not None else dict(status='no_common_support',common_mass=0.))))
     m=common(panels[0]+panels[1])
+    depth_gate=np.minimum.reduce([v['n'] for v in panels[0]+panels[1]]) if m is not None else None
     for tag,a in [('all',full),('0',panels[0]),('1',panels[1])]:
-        out.append(dict(support='four_way',panel=tag,**(summarize(*a,m) if m is not None else dict(status='no_common_support',common_mass=0.))))
+        out.append(dict(support='four_way',panel=tag,**(summarize(*a,m,depth_gate=depth_gate) if m is not None else dict(status='no_common_support',common_mass=0.))))
     return out
 
 if __name__=='__main__':
