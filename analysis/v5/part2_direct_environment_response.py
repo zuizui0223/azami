@@ -98,7 +98,7 @@ def emit(meta,gate,result,tables):
         for j in range(27):
             r=dict(**base,state=j);D.put(r,"probability",states[:,g,j]);tables["states"].append(r)
         for j,name in enumerate(D.FEATURES):
-            tables["environment"].append(dict(**base,feature=name,standardized_mean=float(env[0,g,j])))
+            tables["environment"].append(dict(**base,environment_feature=name,standardized_mean=float(env[0,g,j])))
     for a,b in ((0,1),(1,2),(0,2)):
         n=mom[:,b]-mom[:,a];i=mom[:,3+b]-mom[:,3+a]
         for j,ep in enumerate(D.ENDPOINTS):
@@ -176,10 +176,27 @@ def self_test():
     gate,r=curves(p[keep],x[keep],native[keep],band[keep],c[keep],blocks[keep],iv[keep],draws)
     assert gate["contexts"]==1;close(gate["common_mass"],.5)
     tables={k:[] for k in ("support","curves","contrasts","states","environment","joint")}
-    emit({},gate,r,tables);assert len(tables["curves"])==108 and len(tables["contrasts"])==54
+    # Use the exact production metadata including the focal feature field.
+    # Distinguish focal feature from the 14 covariates being diagnosed.
+    for j in FOCAL:
+        for mode in MODES:
+            meta=dict(species="synthetic",feature=D.FEATURES[j],mode=mode,cut_low=-1.,cut_high=1.)
+            tables={k:[] for k in ("support","curves","contrasts","states","environment","joint")}
+            emit(meta,gate,r,tables)
+            assert {k:len(v) for k,v in tables.items()}==dict(support=1,curves=108,contrasts=54,states=162,environment=84,joint=3)
+            df=pd.DataFrame(tables["environment"])
+            assert df.feature.eq(meta["feature"]).all() and df["mode"].eq(mode).all()
+            assert set(df.environment_feature)==set(D.FEATURES)
+            assert not df.duplicated(["feature","mode","range","band","environment_feature"]).any()
+            assert len(df[["range","band"]].drop_duplicates())==6
+    # Exercise the full resampling path before restoration.
+    bd=np.vstack((np.ones((1,16),int),rng.multinomial(16,np.ones(16)/16,size=399)))
+    bt,br=curves(p,x,native,band,c,blocks,iv,bd)
+    assert bt["bootstrap_draws"]==399
+    close(br["mom"][0,:,3:6],br["mom"][0,:,12:15]+br["mom"][0,:,15:18])
     keep=g!=5;gate,r=curves(p[keep],x[keep],native[keep],band[keep],c[keep],blocks[keep],iv[keep],draws)
     assert gate["status"]=="no_common_support" and r is None
-    print("PASS direct gradient interactions, exact shared-context weights, missing support, variance identity and aggregate schema")
+    print("PASS direct gradient interactions, exact shared-context weights, missing support, variance identity, 16 production-metadata emit fixtures and 399 resamples")
 
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("--self-test",action="store_true");a.add_argument("--species",choices=tuple(PRIOR));a.add_argument("--prior");p=a.parse_args()
