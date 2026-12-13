@@ -73,6 +73,38 @@ class Session:
                     if f.shape!=(27,) or (f<-H.ATOL).any():raise ValueError('invalid joint probabilities')
                     H.close(np.asarray(summary[a+'_within'])+np.asarray(summary[a+'_between']),summary[a+'_pooled'])
             elif summary['common_mass']!=0:raise ValueError('unsupported case has nonzero mass')
+            # The new variance decomposition is a closed aggregate-only schema.
+            # Never silently drop it at the serialization boundary.
+            if summary['status']=='descriptive':
+                d=r.get('chroma_variance')
+                if not isinstance(d,dict) or set(d)!={'all_climate_support','positive','strict'}:
+                    raise ValueError('missing or invalid chroma variance decomposition')
+                base={'common_mass','support_fraction','eligible_cells','reference_within_state','target_within_state',
+                      'reference_between_state','target_between_state','delta_within_state','delta_between_state',
+                      'reference_total','target_total','delta_total','reference_state_mass','target_state_mass'}
+                extra={'status','frequency_within','frequency_between','conditional_variance','conditional_mean',
+                       'frequency_total','conditional_moment_total'}
+                for tag,v in d.items():
+                    if tag=='all_climate_support':
+                        if set(v)!=base:raise ValueError('invalid full-support variance schema')
+                    elif v.get('status')=='no_state_support':
+                        if set(v)!={'status','common_mass','support_fraction','eligible_cells'}:raise ValueError('invalid unsupported variance schema')
+                    elif v.get('status')!='descriptive' or set(v)!=base|extra:
+                        raise ValueError('invalid state-support variance schema')
+                    if v.get('status')!='no_state_support':
+                        for a in ('reference','target'):
+                            if np.asarray(v[a+'_state_mass']).shape!=(3,):raise ValueError('invalid state masses')
+                            H.close(sum(v[a+'_state_mass']),1.)
+                            H.close(v[a+'_within_state']+v[a+'_between_state'],v[a+'_total'])
+                        H.close(v['delta_total'],v['target_total']-v['reference_total'])
+                    if tag!='all_climate_support' and v.get('status')=='descriptive':
+                        H.close(v['frequency_total']+v['conditional_moment_total'],v['delta_total'])
+                full=d['all_climate_support']
+                H.close(full['reference_total'],summary['reference_within'][0][0])
+                H.close(full['target_total'],summary['target_within'][0][0])
+                summary['chroma_variance']=d
+            elif 'chroma_variance' in r:
+                raise ValueError('unsupported climate case contains variance decomposition')
             # Reject nonfinite values before completion. JSON contains aggregates only.
             json.dumps(summary,allow_nan=False)
             output.append(summary)
