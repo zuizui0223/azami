@@ -16,6 +16,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    # Match the existing protected-source jobs: draft release assets require
+    # this repository token scope even though this job only downloads them.
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
