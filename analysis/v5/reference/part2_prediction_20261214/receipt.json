@@ -1,0 +1,368 @@
+{
+  "status": "COMPLETE",
+  "aggregate_only": true,
+  "observer_input": false,
+  "thinning": false,
+  "source_records": 161089,
+  "source_counts": {
+    "Cirsium arvense": [
+      45875,
+      40577
+    ],
+    "Cirsium vulgare": [
+      30560,
+      44077
+    ]
+  },
+  "source_metadata_inconsistencies": {
+    "taxon_name": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "captive": 0,
+    "obscured": 0,
+    "coordinate_usable_for_environment": 0
+  },
+  "original_CHELSA_sources": {
+    "chelsa_bio01": {
+      "source_url": "https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio01/1981-2010/CHELSA_bio01_1981-2010_V.2.1.tif",
+      "source_SHA256": "5b2c7b9fcaa2dfaf1b49a4f943e779b9b0b9ebb35b21824b48b1c2ce1e8e629a",
+      "downloaded_TIFF_bytes": 152228318,
+      "original_pixels_only": true,
+      "has_been_SHA_verified_against_existing_native_source": true,
+      "wild_pixels_finite": 161089,
+      "background_pixels_finite": 85414,
+      "background_pixels_nodata": 0
+    },
+    "chelsa_bio04": {
+      "source_url": "https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio04/1981-2010/CHELSA_bio04_1981-2010_V.2.1.tif",
+      "source_SHA256": "8e877c21b65a17a265982295c4f3ea3419d9753d22380a3520c33474ed4cddd2",
+      "downloaded_TIFF_bytes": 621474726,
+      "original_pixels_only": true,
+      "has_been_SHA_verified_against_existing_native_source": true,
+      "wild_pixels_finite": 161089,
+      "background_pixels_finite": 85414,
+      "background_pixels_nodata": 0
+    },
+    "chelsa_bio12": {
+      "source_url": "https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio12/1981-2010/CHELSA_bio12_1981-2010_V.2.1.tif",
+      "source_SHA256": "918441cac0b633227d2a6dcc0ddcfb5efd40e015a426951a01cfbf9ba2f7a22c",
+      "downloaded_TIFF_bytes": 349254899,
+      "original_pixels_only": true,
+      "has_been_SHA_verified_against_existing_native_source": true,
+      "wild_pixels_finite": 161089,
+      "background_pixels_finite": 85414,
+      "background_pixels_nodata": 0
+    },
+    "chelsa_bio15": {
+      "source_url": "https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio15/1981-2010/CHELSA_bio15_1981-2010_V.2.1.tif",
+      "source_SHA256": "0f349681b70c3502fd8027da5d266d0bf1d1e4ffd64d20fa4c1e8247f5a6b328",
+      "downloaded_TIFF_bytes": 250165892,
+      "original_pixels_only": true,
+      "has_been_SHA_verified_against_existing_native_source": true,
+      "wild_pixels_finite": 161089,
+      "background_pixels_finite": 85414,
+      "background_pixels_nodata": 0
+    },
+    "chelsa_rsds_mean": {
+      "source_url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_rsds_1981-2010_mean_V.2.1.tif",
+      "source_SHA256": "cc1ad14a70a1a940be3d01d918d4c3f7e35db95b86b12af9be5487e1bbc1fc7d",
+      "downloaded_TIFF_bytes": 424287653,
+      "original_pixels_only": true,
+      "has_been_SHA_verified_against_existing_native_source": true,
+      "wild_pixels_finite": 161089,
+      "background_pixels_finite": 85414,
+      "background_pixels_nodata": 0
+    }
+  },
+  "tables": {
+    "support": {
+      "rows": 4,
+      "sha256": "13b7e90436d4a38d6bb3a5475693522d37607acca85ac868ca80e76766fde842"
+    },
+    "diagnostics": {
+      "rows": 60,
+      "sha256": "1f97e1ae08b129242b624534313e25dae2e6c527da005870d22c4e0369d010ec"
+    },
+    "fold_scores": {
+      "rows": 60,
+      "sha256": "4558aded8b283eae8cb7d3b78c0a475f32fa11b59cc900159cf57510e4098c0a"
+    },
+    "species": {
+      "rows": 2,
+      "sha256": "01d56aa837bc395848cbb74e22d495fc4aa71aa50388b3aae26775d1dd52c52a"
+    },
+    "transfer": {
+      "rows": 2,
+      "sha256": "7622f95da7d2636572de88b74ea1a742b6068542c24aa0fe2de1d7a64ecc5f7c"
+    },
+    "bootstrap": {
+      "rows": 798,
+      "sha256": "fee2d40f6fc11ea1b51ba4e3b823130129c2798a319e16cda85577db72d27c6a"
+    },
+    "calibration": {
+      "rows": 7,
+      "sha256": "1f15241d423efba8a4a69c51831b95b900c63e72196df28c208e6a09544bb6ed"
+    },
+    "numerical_check": {
+      "rows": 8,
+      "sha256": "98ea2baf4f18a82a69689bea39f55313f4b08f5a602dcd1ed4566de2f28efe6c"
+    },
+    "learning_curve": {
+      "rows": 4,
+      "sha256": "da0404381813838d5cac255c34937dda79f0658157e473fd4c11382bddad369a"
+    }
+  },
+  "preflight_sha256": "8b1705fdeaca914f550fbce4bc48269adadc8d86024876766f90d1fe193c4185",
+  "code_sha256": "e1340f6d589e1573ab7f67d631b873ec51a8cfbe524e3f9bbf9cf36a8bd6a83c",
+  "core_sha256": "0dabdda9fef984cb59ecce26dcac952a58472512e3e64a867cdf9fc95503fbf0",
+  "commit": "b66d80ce2d99fb68fc12562743602c718e691739",
+  "specification": {
+    "folds": 3,
+    "geographic_block_degrees": 5,
+    "neighbors": 512,
+    "kernel": "exp(-0.5*(distance/kth_distance)**2), including all boundary ties",
+    "main_mc_draws": 256,
+    "independent_mc_draws": 256,
+    "block_weighted_bootstraps": 399,
+    "block_weight_distribution": "independent Exp(1), shared physical blocks across species/domains/folds",
+    "numerical_guard": 6.0,
+    "one_sided_limits": [
+      0.05,
+      0.95
+    ],
+    "minimum_evaluation_block_ESS": 8.0,
+    "maximum_balance_SMD": 0.1,
+    "maximum_single_training_block_evaluation_mass": 0.1,
+    "training_sensitivity": "one other fold versus two other folds; same evaluation/metric/target",
+    "observer_input": false,
+    "thinning": false,
+    "phenotype_bins": false,
+    "HDR_severity_gate": false,
+    "target_metric_geometry_fixed_for_bootstrap": true,
+    "estimand": "finite-training-sample climatic joint-distribution predictive skill on an estimated overlap target",
+    "biological_claim": "association prediction only; not population MI, temporal recovery, or genetic mechanism"
+  },
+  "training_metrics": {
+    "Cirsium arvense": [
+      {
+        "fold": 0,
+        "climate_mean": [
+          959.1109372461402,
+          6.715717621736677,
+          833.8381740377299,
+          39.044189598603616,
+          13.68855135502699
+        ],
+        "climate_sd": [
+          480.61781293173306,
+          3.9574477926460156,
+          282.1825733488914,
+          15.807267909005992,
+          1.9397519568423
+        ],
+        "trait_mean": [
+          21.15125322564368,
+          72.70048587851055,
+          1.0275625847079584
+        ],
+        "trait_sd": [
+          9.496723569277835,
+          41.02211542421604,
+          0.14097415165549318
+        ]
+      },
+      {
+        "fold": 1,
+        "climate_mean": [
+          942.3839451836213,
+          7.323849997177138,
+          825.6522268626624,
+          34.816647029826754,
+          13.711323550815338
+        ],
+        "climate_sd": [
+          447.81331498281827,
+          3.833413358757062,
+          278.0185439176659,
+          16.81263262671833,
+          1.8968141902048217
+        ],
+        "trait_mean": [
+          21.22506072943344,
+          72.66274125498495,
+          1.0270352951654673
+        ],
+        "trait_sd": [
+          9.227915899218804,
+          41.24574425385489,
+          0.14110931484810277
+        ]
+      },
+      {
+        "fold": 2,
+        "climate_mean": [
+          974.3317793402401,
+          6.949243802793274,
+          820.7009933507113,
+          33.37874172892785,
+          13.848385369441429
+        ],
+        "climate_sd": [
+          462.52313264089275,
+          4.082132030926263,
+          252.97996736462332,
+          16.43765287883914,
+          2.1905269821543847
+        ],
+        "trait_mean": [
+          21.38934407863723,
+          71.75358736542432,
+          1.0275535253766437
+        ],
+        "trait_sd": [
+          8.93351380658365,
+          40.67347086348754,
+          0.1410926310144894
+        ]
+      }
+    ],
+    "Cirsium vulgare": [
+      {
+        "fold": 0,
+        "climate_mean": [
+          1050.4508087012634,
+          9.255870373107474,
+          696.6370466104344,
+          41.810937742197005,
+          14.619936948016841
+        ],
+        "climate_sd": [
+          461.45552117130256,
+          4.42967454009889,
+          261.89969617801836,
+          17.00936668316729,
+          1.976381582780757
+        ],
+        "trait_mean": [
+          29.790217101083,
+          67.70577505991247,
+          1.0191077561144752
+        ],
+        "trait_sd": [
+          14.156479589003974,
+          39.97571216463252,
+          0.13056496294406147
+        ]
+      },
+      {
+        "fold": 1,
+        "climate_mean": [
+          980.0494588436384,
+          9.663944352741034,
+          687.8718308842538,
+          38.33388194003801,
+          14.68602873586006
+        ],
+        "climate_sd": [
+          448.93971153728984,
+          4.0983465447715055,
+          254.0159835978209,
+          18.196906188711218,
+          1.9228060841665953
+        ],
+        "trait_mean": [
+          29.87376022755738,
+          67.98908822859768,
+          1.022911480212384
+        ],
+        "trait_sd": [
+          14.359722862178154,
+          39.72082255715279,
+          0.12992728022075314
+        ]
+      },
+      {
+        "fold": 2,
+        "climate_mean": [
+          1021.8655804560037,
+          9.670947252009418,
+          688.1051331953737,
+          39.42117586222373,
+          14.932197279908392
+        ],
+        "climate_sd": [
+          459.7865561334888,
+          4.3776215507482,
+          242.21506350031797,
+          19.374127088963785,
+          1.983946564518471
+        ],
+        "trait_mean": [
+          30.48815039150017,
+          66.63310225358386,
+          1.0212169760457306
+        ],
+        "trait_sd": [
+          14.1545767399095,
+          39.89420720232157,
+          0.12765137762190829
+        ]
+      }
+    ]
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0"
+  },
+  "species_decisions": [
+    {
+      "species": "Cirsium arvense",
+      "native_skill": -0.0058870963894435135,
+      "native_lower_05": -0.04694510029240271,
+      "native_upper_95": 0.02593197163764233,
+      "introduced_skill": -0.008341155926784971,
+      "introduced_lower_05": -0.0465533205258475,
+      "introduced_upper_95": 0.020776624800711588,
+      "delta": -0.0024540595373414575,
+      "delta_lower_05": -0.04981497049806142,
+      "delta_upper_95": 0.044819597386340636,
+      "delta_mcse": 0.0009681974593520604,
+      "bootstrap_replicates": 399,
+      "undefined_replicates": 0,
+      "native_single_block_target_mass": 0.00163078970518002,
+      "introduced_single_block_target_mass": 0.01581353477749243,
+      "support_ok": true,
+      "locality_ok": true,
+      "numerical_ok": true,
+      "smaller_training_delta": -0.003885757950478519,
+      "training_sign_reversal": false,
+      "decision": "native_gain_not_established"
+    },
+    {
+      "species": "Cirsium vulgare",
+      "native_skill": -0.0029589468869275493,
+      "native_lower_05": -0.04843220422522022,
+      "native_upper_95": 0.02895833742421322,
+      "introduced_skill": -0.004235455242253883,
+      "introduced_lower_05": -0.03628220864005544,
+      "introduced_upper_95": 0.019230118913049363,
+      "delta": -0.0012765083553263334,
+      "delta_lower_05": -0.04414531912756149,
+      "delta_upper_95": 0.04752183904509924,
+      "delta_mcse": 0.0009488771693186867,
+      "bootstrap_replicates": 399,
+      "undefined_replicates": 0,
+      "native_single_block_target_mass": 5.743163895004138e-05,
+      "introduced_single_block_target_mass": 0.011086361238335979,
+      "support_ok": true,
+      "locality_ok": true,
+      "numerical_ok": true,
+      "smaller_training_delta": -0.0018686142506139092,
+      "training_sign_reversal": false,
+      "decision": "native_gain_not_established"
+    }
+  ],
+  "both_species_support_weaker_prediction": false
+}
