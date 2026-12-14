@@ -19,6 +19,7 @@ import pandas as pd
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import SplineTransformer
+from scipy.special import expit
 
 try:
     from . import part2_climatic_prediction_core as C
@@ -126,6 +127,33 @@ def overlap_weights(climate, domain, blocks):
         warnings.simplefilter('always', ConvergenceWarning)
         model.fit(z, domain)
     converged = not any(issubclass(w.category, ConvergenceWarning) for w in caught)
+    def optimality(fitted):
+        eta = z @ fitted.coef_[0] + fitted.intercept_[0]
+        probability = expit(eta)
+        residual = prior*(probability-domain)
+        gradient = np.r_[z.T @ residual + fitted.coef_[0]/(1e6*len(domain)), residual.sum()]
+        objective = prior @ (np.logaddexp(0, eta)-domain*eta) + (fitted.coef_[0] @ fitted.coef_[0])/(2e6*len(domain))
+        return dict(objective=float(objective), maximum_gradient=float(np.max(np.abs(gradient))))
+    initial_probability = model.predict_proba(z)[:, 1].copy()
+    first_fit = dict(solver='lbfgs', iterations=int(model.n_iter_.max()), converged=converged,
+                     warnings=[str(w.message) for w in caught], **optimality(model))
+    optimizer_attempts = [first_fit]
+    # Numerical repair only: continue the same convex L2 logistic objective.
+    # Converged initial fits are retained exactly, including C. vulgare.
+    if not converged:
+        model.set_params(solver='newton-cholesky', warm_start=True, max_iter=3000)
+        with warnings.catch_warnings(record=True) as refined_warnings:
+            warnings.simplefilter('always')
+            model.fit(z, domain)
+        certificate = optimality(model)
+        converged = (not any(issubclass(w.category, ConvergenceWarning) for w in refined_warnings)
+                     and certificate['maximum_gradient'] <= 1e-9
+                     and certificate['objective'] <= first_fit['objective']+1e-12)
+        optimizer_attempts.append(dict(solver='newton-cholesky', iterations=int(model.n_iter_.max()),
+                                       converged=converged, warnings=[str(w.message) for w in refined_warnings],
+                                       **certificate))
+        if not converged:
+            raise ArithmeticError('Same-objective climate-only numerical refinement failed its optimality certificate')
     raw_p = model.predict_proba(z)[:, 1]
     p = np.clip(raw_p, PROBABILITY_FLOOR, 1-PROBABILITY_FLOOR)
     q = np.where(domain == 0, p, 1-p)
@@ -142,7 +170,16 @@ def overlap_weights(climate, domain, blocks):
                 floor_records=int((p != raw_p).sum()), coefficient=model.coef_[0],
                 intercept=model.intercept_[0], climate_mean=mu, climate_sd=sd,
                 feature_mean=fm[usable], feature_sd=fs[usable],
-                spline_knots=[b.t for b in spline.bsplines_])
+                spline_knots=[b.t for b in spline.bsplines_],
+                optimizer_attempts=optimizer_attempts,
+                numerical_refinement_applied=len(optimizer_attempts) > 1,
+                raw_probability_change_max=float(np.max(np.abs(raw_p-initial_probability))))
+    old_p = np.clip(initial_probability, PROBABILITY_FLOOR, 1-PROBABILITY_FLOOR)
+    old_q = np.where(domain == 0, old_p, 1-old_p)
+    for arm in (0, 1):
+        old_q[domain == arm] /= old_q[domain == arm].sum()
+    info['target_weight_L1_change'] = {name:float(np.abs(q[domain == arm]-old_q[domain == arm]).sum())
+                                      for arm, name in ((0, 'native'), (1, 'introduced'))}
     support = []
     for arm, name in ((0, 'native'), (1, 'introduced')):
         ix = domain == arm
