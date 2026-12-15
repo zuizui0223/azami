@@ -8,7 +8,7 @@ CACHE = ROOT/"private"/"four_arm.npz"
 LABELS = ("CA_native","CA_NA","CV_native","CV_NA")
 
 
-def matched(mask, group, context, block, y, env, grid, observer, high, middle, rng):
+def matched(mask, group, context, block, y, env, grid, observer, high, middle, rng, detail=None):
     n = [int((mask & (group == i)).sum()) for i in range(4)]
     result = {f"available_{a}":v for a,v in zip(LABELS,n)}
     cells, raw = [], []
@@ -69,6 +69,10 @@ def matched(mask, group, context, block, y, env, grid, observer, high, middle, r
         for name,value in zip(("record","lo","hi","observer","grid"),(r[0],lo,hi,r[-2],r[-1])):
             result[s+"_"+name] = value
     result["opposite_fraction"] = np.mean((ca[1:1000]<1)&(cv[1:1000]>1))
+    if detail is not None:
+        from analysis.v5.part2_spatial_volume import partition
+        dest, rain, temp, design = detail
+        dest.extend(partition(cells,weights,y,grid,observer,result,rain,temp,design))
     return result
 
 
@@ -101,6 +105,7 @@ def collect(species,x0,ref,n,b,y,users,grid,na,high,p,fixed=None):
     # Fixed absolute sub-bins with no rounding to species-specific values.
     physical=np.unique(np.column_stack((np.floor(temp/2),np.floor(prec/10))),axis=0,return_inverse=True)[1].ravel()
     rng=np.random.default_rng(330)
+    parts=[]
     rows=[]
     for design in ['intersection','midpoint']:
         for i in range(3):
@@ -117,9 +122,13 @@ def collect(species,x0,ref,n,b,y,users,grid,na,high,p,fixed=None):
                 mask=(temp>=l)&(temp<h)&(prec>=u)&(prec<v)
                 for name,ctx in [('band',np.zeros(len(x),int)),('physical',physical),
                                  ('background',bg),('joint',physical*9+bg)]:
-                    res=matched(mask,context=ctx,rng=rng,**d)
+                    audit=(parts,j,i,design) if fixed is not None and name=='physical' else None
+                    res=matched(mask,context=ctx,rng=rng,detail=audit,**d)
                     rows.append(dict(design=design,temperature=i,rain=j,t_low=l,t_high=h,
                                      p_low=u,p_high=v,adjustment=name,**res))
+    if fixed is not None:
+        assert len(parts)==324
+        pd.DataFrame(parts).to_csv(ROOT/"regional_thermal_hv"/"partition.csv",index=False)
     table=pd.DataFrame(rows)
     assert len(table)==72 and table.status.eq("ok").any()
     table.to_csv(ROOT/"regional_thermal_hv"/"four_arm.csv",index=False)
