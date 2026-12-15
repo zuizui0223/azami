@@ -31,15 +31,12 @@ jobs:
     steps:
       - name: Check public CHELSA distribution and archived climate sources
         run: |
-          gh api --paginate repos/zuizui0223/azami/releases --jq '.[].assets[] | select(.name | test("chelsa|climate|raster|enviro";"i"))|[.id,.name,.size]' |head -60 || true
+          gh api --paginate repos/zuizui0223/azami/releases --jq '.[].assets[] | select(.size>10000000)|[.id,.name,.size]'|head -80 || true
           python - <<'PY'
-          import urllib.request as u, urllib.error
-          base='https://os.unil.cloud.switch.ch/chelsa02/'
-          key='chelsa/global/bioclim/bio01/1981-2010/CHELSA_bio01_1981-2010_V.2.1.tif'
-          for url in [base+key,base+'?prefix=chelsa/global/bioclim/bio01/&max-keys=2','https://envicloud.wsl.ch/','https://os.zhdk.cloud.switch.ch/chelsa02/'+key,'https://os.unil.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+key.split('/')[-1],base+'chelsa/global/climatologies/1981-2010/bio/'+key.split('/')[-1],base+'chelsa/global/bioclim/bio04/1981-2010/CHELSA_bio04_1981-2010_V.2.1.tif']:
+          import urllib.request as u,re
+          for url in ['https://www.chelsa-climate.org/datasets/chelsa_bioclim','https://envicloud.wsl.ch/','https://www.chelsa-climate.org/','https://www.chelsa-climate.org/datasets/chelsa_monthly']:
               try:
-                  with u.urlopen(u.Request(url,headers={'Range':'bytes=0-511'}),timeout=15) as r:
-                      print('SOURCE',url,r.status,r.read(450)[:450])
-              except urllib.error.HTTPError as e:print('SOURCE',url,e.code,e.read(350))
-              except Exception as e:print('SOURCE',url,str(e))
+                  s=u.urlopen(url,timeout=20).read().decode()
+                  print('SOURCE',url,re.findall(r'.{0,15}(?:envicloud|switch.ch|s3[.]|js/app|download[.]|cloud[.]|bucket=).{0,165}',s)[:8])
+              except Exception as e:print('SOURCE',str(e))
           PY
