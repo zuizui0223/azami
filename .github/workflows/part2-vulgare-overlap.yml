@@ -1,15 +1,15 @@
-name: Part II within and between region seasonality slopes
+name: Part II geographic attribution of seasonality slopes
 on:
   push:
     branches: [analysis/part2-seasonality-slopes-20261216]
     paths:
       - .github/workflows/part2-vulgare-overlap.yml
-      - analysis/v5/part2_vulgare_overlap.py
+      - analysis/v5/part2_geographic_influence.py
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-part2-seasonality-slopes
+  group: azami-part2-seasonality-attribution
   cancel-in-progress: false
 jobs:
   test:
@@ -55,13 +55,13 @@ jobs:
           AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
         run: |
           set -euo pipefail
-          python -m analysis.v5.part2_vulgare_overlap
+          python -m analysis.v5.part2_geographic_influence
       - name: Remove private inputs, coordinates and temporary climate rasters
         if: always()
         run: rm -rf work/submission/private work/submission/temp
       - uses: actions/upload-artifact@v4
         with:
-          name: seasonality-slopes
-          path: slopes.csv
+          name: seasonality-attribution
+          path: attribution
           if-no-files-found: error
           retention-days: 30
