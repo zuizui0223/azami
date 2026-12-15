@@ -21,10 +21,11 @@ def choose_url_paths(variable):
     filename=f'CHELSA_{label}_1981-2010_V.2.1.tif'
     if variable=='rsds_mean':filename='CHELSA_rsds_1981-2010_mean_V.2.1.tif'
     old='https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'
-    new='https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/'
+    new='https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/'
     if variable.startswith('bio'):
         return [new+f'bioclim/{variable}/1981-2010/'+filename,old+filename]
-    return [old+filename,new+'climatologies/1981-2010/bio/'+filename,
+    return [new+'climatologies/1981-2010/bio/'+filename,new+'bioclim/rsds/1981-2010/'+filename,old+filename,
+            'https://zhc-c.s3.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+filename,
             'https://os.unil.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+filename]
 
 

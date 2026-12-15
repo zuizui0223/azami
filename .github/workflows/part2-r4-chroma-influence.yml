@@ -2,7 +2,7 @@ name: R4 corolla chroma coverage and influence
 on:
   push:
     branches: [analysis/part2-r4-chroma-influence-20261216]
-    paths: ['.github/workflows/part2-r4-chroma-influence.yml','analysis/v5/part2_r4_chroma_influence.py']
+    paths: ['.github/workflows/part2-r4-chroma-influence.yml','analysis/v5/part2_r4_chroma_influence.py','analysis/v4/native_climate_source_archive.py']
 permissions:
   contents: read
   actions: read
@@ -96,6 +96,14 @@ jobs:
         run: rm -rf work/submission/private work/submission/temp work/submission/public
       - name: Check aggregate tables and variance identities
         run: python -m analysis.v5.part2_r4_chroma_influence --validate
+      - name: Display verified aggregate results
+        run: |
+          cd work/submission/part2_r4_influence
+          for table in receipt.json point.csv coverage.csv sensitivity.csv; do
+            echo "R4_SUMMARY_START $table"
+            cat "$table"
+            echo "R4_SUMMARY_END $table"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: part2-r4-chroma-influence-aggregate
