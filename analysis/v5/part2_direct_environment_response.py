@@ -164,6 +164,8 @@ def run(species,prior,joint_prior=None):
         features=[D.FEATURES[j] for j in FOCAL],modes=MODES,rows={k:len(v) for k,v in tables.items()}),indent=2)+"\n")
     if joint_prior is not None:
         from analysis.v5 import part2_thermal_water_response as J
+        from analysis.v5 import part2_regional_thermal_hv as H
+        H.run(species,f,common,x0,xs,ref,rs,n,b,p)
         J.run_joint(species,x0,xs,ref,rs,p,n,iv,draws,joint_prior,OUT)
 
 def self_test():
