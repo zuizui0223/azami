@@ -23,7 +23,7 @@ def stats(g):
     dx=x-w@x
     return (w*dx)@y/((w*dx)@dx)
 
-def analyze(x,y,d,c,r,b,reps=199):
+def analyze(x,y,d,c,r,b,small,reps=199):
     assert np.isfinite(x).all() and np.isfinite(y).all()
     prior=.5/np.bincount(d)[d]
     sd=np.sqrt(prior@((x[:,0]-prior@x[:,0])**2))
@@ -49,81 +49,83 @@ def analyze(x,y,d,c,r,b,reps=199):
             v[t]=q
             return v,err
         return fit
-    arms=[d==0,d==1]
     full=np.ones(len(d),bool)
-    eu=(d==1)|(c==1)
-    na=(d==0)|(c==7)
-    one=np.ones(len(d))
+    north=(d==1)&(c==7)
     F=setup(full)
-    E=setup(eu&na)
-    q,err=F(one)
-    l,err2=E(one)
+    E=setup(north|((d==0)&(c==1)))
+    from itertools import product
+    def prep(key):
+        ids,i=np.unique(key[north],return_inverse=True)
+        def agg(weights):
+            w=weights[north]
+            m=np.bincount(i,weights=w)
+            return (m/m.sum(),np.bincount(i,weights=w*z[north])/m,np.bincount(i,weights=w*y[north])/m)
+        return agg,ids,np.bincount(i)
+    geos={'TDWG3':prep(r),'5deg':prep(b),'2deg':prep(small)}
+    def split(A,B,ids,detail):
+        betas={}
+        extra={}
+        for h in product([0,1],repeat=3):
+            label=''.join(map(str,h))
+            w,u,v=[(A,B)[h[j]][j] for j in range(3)]
+            du=u-w@u
+            variance=w@(du*du)
+            betas[label]=((w*du)@v)/variance
+            if label in ('000','111'):
+                extra['var'+label]=variance
+                extra['cov'+label]=(w*du)@v
+                extra['ESS'+label]=1/(w@w)
+                if detail:
+                    # Each unordered pair contributes w_i w_j (x_i-x_j)(y_i-y_j) / Var(x).
+                    j,k=np.triu_indices(len(w),1)
+                    pair=w[j]*w[k]*(u[j]-u[k])*(v[j]-v[k])/variance
+                    assert abs(pair.sum()-betas[label])<1e-8
+                    g=np.select([np.isin(ids,['MAN','MIN','ONT','WIS']),np.isin(ids,['BRC','WAS','ORE']),ids=='CAL'],[0,1,2],3)
+                    for a in range(4):
+                        for h2 in range(a,4):
+                            mask=(np.minimum(g[j],g[k])==a)&(np.maximum(g[j],g[k])==h2)
+                            extra[f'pair{a}{h2}_{label}']=pair[mask].sum()
+        t=betas
+        total=t['111']-t['000']
+        mass=.5*((t['100']-t['000'])+(t['111']-t['011']))
+        climate=.25*sum(t[q+'1'+s]-t[q+'0'+s] for q in '01' for s in '01')
+        colour=.25*sum(t[q+s+'1']-t[q+s+'0'] for q in '01' for s in '01')
+        assert abs(mass+climate+colour-total)<1e-8
+        return dict(**t,**extra,total=total,mass=mass,means=total-mass,climate=climate,colour=colour,
+                    interaction=t['111']-t['011']-t['100']+t['000'])
+    def run(mult):
+        q,e=F(mult)
+        l,f=E(mult)
+        result={}
+        for key,(agg,ids,n) in geos.items():
+            A,B=agg(q),agg(l)
+            result[key]=split(A,B,ids,key=='TDWG3')
+            if key=='TDWG3':
+                mask=n>=20
+                def sub(t):
+                    w,u,v=t
+                    return w[mask]/w[mask].sum(),u[mask],v[mask]
+                result['n20']=split(sub(A),sub(B),ids[mask],False)
+                for a in range(4):
+                    for j in range(a,4):
+                        name=f'pair{a}{j}'
+                        result[key][name+'_delta']=result[key][name+'_111']-result[key][name+'_000']
+                result[key]['imbalance']=max(e,f)
+        return result
+    point=run(np.ones(len(d)))
+    rng=np.random.default_rng(20261217)
+    draws=[]
+    for i in range(reps):
+        try:draws.append(run(rng.exponential(size=block.max()+1)[block]))
+        except (ValueError,ConvergenceWarning,np.linalg.LinAlgError):continue
+    assert len(draws)>=.95*reps
     rows=[]
-    influence=[]
-    def moments(w,t):
-        ids,i=np.unique(r[t],return_inverse=True)
-        mass=np.bincount(i,weights=w[t])
-        g=np.column_stack([mass,np.bincount(i,weights=w[t]*z[t])/mass,np.bincount(i,weights=w[t]*y[t])/mass])
-        return ids,g
-    def summary(name,t,v,mode,balance=np.nan,details=False):
-        for j,arm in enumerate(arms):
-            u=arm&t&(v>0)
-            ids,g=moments(v,u)
-            w,X,Y=g.T
-            w=w/w.sum()
-            beta=stats(g)
-            den=w@((X-w@X)**2)
-            rows.append(dict(panel=name,mode=mode,arm=j,n=u.sum(),regions=len(w),ess=1/(w@w),slope=beta,mean=w@Y,bio4_sd=sd,imbalance=balance))
-            if not details:continue
-            counts=np.array([(u&(r==k)).sum() for k in ids])
-            codes=np.array([c[u&(r==k)][0] for k in ids])
-            contrib=w*(X-w@X)*(Y-w@Y)/den
-            assert abs(sum(contrib)-beta)<1e-8
-            for level,groups in [('continent',codes),('TDWG3',ids)]:
-                for k in np.unique(groups):
-                    m=groups==k
-                    if counts[m].sum()<20:continue
-                    a=w[m]/w[m].sum()
-                    within=w[m]@((X[m]-a@X[m])*(Y[m]-a@Y[m]))/den
-                    influence.append(dict(panel=name,mode=mode,arm=j,level=level,code=k,parent=codes[m][0],n=counts[m].sum(),mass=w[m].sum(),mean_z=a@X[m],mean_y=a@Y[m],contrib=contrib[m].sum(),internal=within,centroid=contrib[m].sum()-within,omit=stats(g[~m]) if (~m).sum()>1 else np.nan))
-    summary('global',full,q,'refit',err,True)
-    summary('EU_NA',eu&na,l,'refit',err2,True)
-    summary('global',full,one,'raw',details=True)
-    # Post hoc groups chosen from the first geographic attribution run.
-    groups={'BC':['BRC'],'WA':['WAS'],'BC_WA':['BRC','WAS'],'BC_WA_OR':['BRC','WAS','ORE'],
-            'interior':['MAN','ONT','MIN','WIS'],'MAN_ONT':['MAN','ONT'],
-            'Pacific_US':['CAL','ORE','WAS'],'Pacific_CA_US':['BRC','CAL','ORE','WAS'],
-            'Atlantic_US':'MAI NWH MAS RHO CNT NWY NWJ DEL MRY VRG NCA SCA GEO'.split(),
-            'Atlantic_CA':'NBR NFL NSC PEI'.split(),
-            'Atlantic_EU':'BGM FRA GRB IRE NET'.split(),
-            'East_EU':'BLR POL RUC RUE RUN RUS RUW UKR'.split(),
-            'ALT_KAZ':['ALT','KAZ']}
-    for label,keys in groups.items():
-        j=0 if label.endswith('_EU') or label=='ALT_KAZ' else 1
-        keep=~((d==j)&np.isin(r,keys))
-        for name,t,v in [('global',full,q),('EU_NA',eu&na,l)]:
-            h=t&keep
-            if h.sum()==t.sum():continue
-            summary(name+'_'+label,h,v,'fixed')
-            a,e=setup(h)(one)
-            summary(name+'_'+label,h,a,'refit',e)
-    pd.DataFrame(rows).to_csv(out/'target.csv',index=False)
-    # Historical regional proxies. Same equal-observation base and a paired
-    # spatial perturbation. These are not genetic assignments.
-    masks={key:(d==int(not key.endswith('_EU')))&np.isin(r,groups[key]) for key in
-           ['Atlantic_EU','East_EU','Atlantic_US','Pacific_US','Atlantic_CA','BC','interior']}
-    def historical(w):
-        mu={k:np.average(y[m],weights=w[m]) for k,m in masks.items()}
-        for k in ['Atlantic_US','Pacific_US','Atlantic_CA','BC','interior']:
-            mu[k+'_west']=mu[k]-mu['Atlantic_EU']
-            mu[k+'_east']=mu[k]-mu['East_EU']
-            mu[k+'_distance']=abs(mu[k+'_west'])-abs(mu[k+'_east'])
-        mu['US_east_minus_west']=mu['Atlantic_US']-mu['Pacific_US']
-        return mu
-    rng=np.random.default_rng(20261216)
-    dist=pd.DataFrame([historical(rng.exponential(size=block.max()+1)[block]) for j in range(999)])
-    pd.DataFrame(dict(point=historical(one),lo=dist.quantile(.025),hi=dist.quantile(.975),n=999)).to_csv(out/'history_spatial.csv')
-    print('Completed post hoc geography contrasts')
+    for geo,t in point.items():
+        nreg=len(geos[geo][1]) if geo!='n20' else int(sum(geos['TDWG3'][2]>=20))
+        for metric,value in t.items():
+            lo,hi=np.quantile([a[geo][metric] for a in draws],[.025,.975])
+            rows.append(dict(geo=geo,regions=nreg,metric=metric,estimate=value,lo=lo,hi=hi,reps=len(draws)))
+    pd.DataFrame(rows).to_csv(out/'decomposition.csv',index=False)
 def main():
     from .part2_vulgare_overlap import restore,U,P,SimpleNamespace
     root=Path('work/submission/private')
@@ -132,5 +134,5 @@ def main():
     assert len(a)==89810
     axes=sorted(U.A.AXES,key=lambda k:k!='chelsa_bio04')
     assert axes[0]=='chelsa_bio04'
-    analyze(a[axes].to_numpy(float),a.corolla_lab_chroma_median.to_numpy(float),a.range_state.eq('introduced').to_numpy(int),a.tdwg1.to_numpy(int),a.tdwg_level3_code.to_numpy(str),P.physical_blocks(a))
+    analyze(a[axes].to_numpy(float),a.corolla_lab_chroma_median.to_numpy(float),a.range_state.eq('introduced').to_numpy(int),a.tdwg1.to_numpy(int),a.tdwg_level3_code.to_numpy(str),P.physical_blocks(a),np.floor((a.latitude.to_numpy(float)+90)/2)*180+np.floor(((a.longitude.to_numpy(float)+180)%360)/2))
 if __name__=='__main__':main()
