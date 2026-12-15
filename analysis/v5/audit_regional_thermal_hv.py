@@ -28,6 +28,13 @@ def verify(z, species, regions, counts):
     for mode in d['mode'].unique():
         m=d[(d.temp<3)&(d.region=='all')&(d['mode']==mode)]
         assert (m.n0.sum(),m.n1.sum())==counts
+    if 'metric' in d:
+        s=d[ok & d.region.eq('I001')]
+        assert d.metric.notna().sum()==len(s)
+        assert (s.metric==np.where(s.temp.eq(3),'interaction_pp','volume_pct')).all()
+        assert (s.valid_deletes<=s.grid_count).all()
+        assert (s.spatial_lo<=s.spatial_hi).all() and (s.delete_min<=s.delete_max).all()
+        assert np.isfinite(s[['observer_equal','grid_equal','spatial_lo','spatial_hi']]).all().all()
     m=d[(d.temp==3)&(d.rain<3)]
     print(species,len(d),ok.sum())
     print(m.pivot(index='region',columns=['mode','rain'],values='interaction_pp').round(2).to_string())
