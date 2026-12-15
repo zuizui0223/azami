@@ -75,7 +75,22 @@ def verify_four(z):
 
 if __name__=='__main__':
     with ZipFile(sys.argv[1]) as z:
-        assert z.testzip() is None and set(z.namelist()) in (
+        assert z.testzip() is None
+        if set(z.namelist())=={'worldclim_counts.csv','four_arm.csv'}:
+            verify_four(z)
+            counts = pd.read_csv(z.open('worldclim_counts.csv')).set_index('species')
+            assert len(counts)==2 and set(counts.index)=={'vulgare','arvense'}
+            tab = pd.read_csv(z.open('four_arm.csv'))
+            part = tab[(tab.design=='midpoint') & (tab.adjustment=='band')]
+            assert len(part)==9
+            for sp,key in [('arvense','CA'),('vulgare','CV')]:
+                row=counts.loc[sp]
+                assert row.wild>=row.trait_complete>=row.native+row.NA
+                for unit in ['native','NA']:
+                    assert part['available_'+key+'_'+unit].sum()==row[unit+'_valid']<=row[unit]
+            print(counts)
+            sys.exit(0)
+        assert set(z.namelist()) in (
             {'arvense.csv','vulgare.csv'}, {'arvense.csv','vulgare.csv','four_arm.csv'})
         if 'four_arm.csv' in z.namelist():
             verify_four(z)
