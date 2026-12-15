@@ -185,6 +185,8 @@ def run(species, f, common, x0, xs, ref, rs, n, b, p):
     users = f.user_id.astype(str).to_numpy()[common]
     grid = (np.floor((f.latitude.to_numpy()[common]+90)/5)*100
             +np.floor((f.longitude.to_numpy()[common]+180)/5)).astype(int)
+    from analysis.v5.part2_four_arm import collect
+    collect(species,x0,ref,n,b,y,users,grid,tag=='I001',high,p)
     rows = []
     for region,target in scopes.items():
         for mode,ctx in [('marginal',np.zeros(len(n),int)),('background_PC2',bg)]:
