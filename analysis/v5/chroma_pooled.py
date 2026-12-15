@@ -48,6 +48,12 @@ if __name__=='__main__':
     SPECIES=['Cirsium arvense','Cirsium vulgare']
     wild=restored_joint(args,inv,src)
     land=A.background_mesh(auth)
+    from analysis.v5 import native_pca_env_fullcoverage as climate
+    paths=climate.choose_url_paths
+    def sources(key):
+        p=paths(key)
+        return list(dict.fromkeys(p+[p[0].replace("os.unil.","os.zhdk."),p[1].replace("os.zhdk.","os.unil.")]))
+    climate.choose_url_paths=sources
     wild,land,_=A.apply_original_five_CHELSA(wild,land,source_meta=Path('analysis/v4/environment_source_metadata.json'),work=base/'rasters')
     rows=[];group=[]
     for sp,g in wild.groupby('taxon_name'):
