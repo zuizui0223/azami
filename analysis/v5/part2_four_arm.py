@@ -71,7 +71,9 @@ def matched(mask, group, context, block, y, env, grid, observer, high, middle, r
     result["opposite_fraction"] = np.mean((ca[1:1000]<1)&(cv[1:1000]>1))
     if detail is not None:
         from analysis.v5.part2_spatial_volume import partition
-        dest, rain, temp, design = detail
+        dest, rain, temp, design, hold = detail
+        from analysis.v5.part2_native_holdout import calibrate
+        hold.extend(calibrate(cells,weights,y,grid,env,temp,rain,design))
         dest.extend(partition(cells,weights,y,grid,observer,result,rain,temp,design))
     return result
 
@@ -106,6 +108,7 @@ def collect(species,x0,ref,n,b,y,users,grid,na,high,p,fixed=None):
     physical=np.unique(np.column_stack((np.floor(temp/2),np.floor(prec/10))),axis=0,return_inverse=True)[1].ravel()
     rng=np.random.default_rng(330)
     parts=[]
+    hold=[]
     rows=[]
     for design in ['intersection','midpoint']:
         for i in range(3):
@@ -122,12 +125,13 @@ def collect(species,x0,ref,n,b,y,users,grid,na,high,p,fixed=None):
                 mask=(temp>=l)&(temp<h)&(prec>=u)&(prec<v)
                 for name,ctx in [('band',np.zeros(len(x),int)),('physical',physical),
                                  ('background',bg),('joint',physical*9+bg)]:
-                    audit=(parts,j,i,design) if fixed is not None and name=='physical' else None
+                    audit=(parts,j,i,design,hold) if fixed is not None and name=='physical' else None
                     res=matched(mask,context=ctx,rng=rng,detail=audit,**d)
                     rows.append(dict(design=design,temperature=i,rain=j,t_low=l,t_high=h,
                                      p_low=u,p_high=v,adjustment=name,**res))
     if fixed is not None:
-        assert len(parts)==324
+        assert len(parts)==324 and len(hold)==28
+        pd.DataFrame(hold).to_csv(ROOT/"regional_thermal_hv"/"holdout.csv",index=False)
         pd.DataFrame(parts).to_csv(ROOT/"regional_thermal_hv"/"partition.csv",index=False)
     table=pd.DataFrame(rows)
     assert len(table)==72 and table.status.eq("ok").any()

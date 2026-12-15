@@ -2,7 +2,7 @@ name: Part II - WorldClim four-arm sensitivity
 on:
   push:
     branches: [analysis/part2-regional-thermal-hv-20261215]
-    paths: ['analysis/v5/part2_spatial_volume.py','analysis/v5/part2_four_worldclim.py','analysis/v5/part2_four_arm.py','.github/workflows/part2-four-worldclim.yml']
+    paths: ['analysis/v5/part2_native_holdout.py','analysis/v5/part2_spatial_volume.py','analysis/v5/part2_four_worldclim.py','analysis/v5/part2_four_arm.py','.github/workflows/part2-four-worldclim.yml']
   workflow_dispatch:
 
 permissions:
