@@ -89,7 +89,7 @@ def verify(path):
 def main(args):
     check()
     reference, reference_receipt = load_reference(args.reference_preflight, args.reference_receipt)
-    from analysis.v5 import part2_coordinate_trait_distance as D
+    from analysis.v5 import part2_coordinate_trait_distance as source_distance
     from analysis.v5 import part2_coordinate_trait_inventory as INV
     from analysis.v4 import native_introduced_opportunity as SOURCE
     from analysis.v5 import part2_unconditioned_niche_phenotype as U
@@ -97,7 +97,7 @@ def main(args):
     import sklearn
 
     args.output.mkdir(parents=True, exist_ok=False)
-    joint, source_counts, inconsistencies = D.restored_joint(args, INV, SOURCE)
+    joint, source_counts, inconsistencies = source_distance.restored_joint(args, INV, SOURCE)
     source_counts = T.safe(source_counts)
     if source_counts != COUNTS or len(joint) != 161089:
         raise ValueError('The original 161089-record cohort was not restored')
