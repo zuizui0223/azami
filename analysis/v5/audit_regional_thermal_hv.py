@@ -40,8 +40,44 @@ def verify(z, species, regions, counts):
     print(m.pivot(index='region',columns=['mode','rain'],values='interaction_pp').round(2).to_string())
     return d
 
+def verify_four(z):
+    d = pd.read_csv(z.open("four_arm.csv"))
+    fields = ["design","temperature","rain","adjustment"]
+    expected = pd.MultiIndex.from_product([
+        ["intersection","midpoint"],range(3),range(3),
+        ["band","physical","background","joint"]],names=fields)
+    assert len(d)==72 and expected.difference(d.set_index(fields).index).empty
+    ok = d.status.eq("ok")
+    assert ok.any() and d.status.isin(["ok","unsupported"]).all()
+    assert ok.equals(d.mass.gt(0)) and d.mass.between(0,1+1e-9).all()
+    assert ok.equals(d.strata.gt(0))
+    assert d.loc[~ok,["CA_record","CV_record","relative_record"]].isna().all().all()
+    s = d[ok]
+    assert s.opposite_fraction.between(0,1).all()
+    np.testing.assert_allclose(s.opposite_fraction*999,np.round(s.opposite_fraction*999),atol=1e-7)
+    for sp in ["CA","CV"]:
+        for arm in [sp+"_native",sp+"_NA"]:
+            assert (s["records_"+arm]>=30*s.strata).all()
+            assert (s["records_"+arm]<=s["available_"+arm]).all()
+            for trait in ["high","middle"]:
+                assert s[trait+"_"+arm].between(0,1).all()
+            for var,axis in [("tmax","t"),("prec","p")]:
+                assert (s[var+"_"+arm]>=s[axis+"_low"]-1e-7).all()
+                assert (s[var+"_"+arm]<=s[axis+"_high"]+1e-7).all()
+        ratio = s["volume_"+sp+"_NA"]/s["volume_"+sp+"_native"]
+        np.testing.assert_allclose(s[sp+"_record"],100*(ratio-1),atol=1e-7)
+    for unit in ["record","grid","observer"]:
+        ratio=(100+s["CV_"+unit])/(100+s["CA_"+unit])
+        np.testing.assert_allclose(s["relative_"+unit],100*(ratio-1),atol=1e-7)
+    for sp in ["CA","CV","relative"]:
+        assert (s[sp+"_lo"]<=s[sp+"_hi"]).all()
+    print("four arms",len(s),"supported of",len(d))
+
 if __name__=='__main__':
     with ZipFile(sys.argv[1]) as z:
-        assert z.testzip() is None and set(z.namelist())=={'arvense.csv','vulgare.csv'}
+        assert z.testzip() is None and set(z.namelist()) in (
+            {'arvense.csv','vulgare.csv'}, {'arvense.csv','vulgare.csv','four_arm.csv'})
+        if 'four_arm.csv' in z.namelist():
+            verify_four(z)
         verify(z,'vulgare',6,(21456,16500))
         verify(z,'arvense',3,(28456,16465))

@@ -72,11 +72,13 @@ def matched(mask, group, context, block, y, env, grid, observer, high, middle, r
     return result
 
 
-def collect(species,x0,ref,n,b,y,users,grid,na,high,p):
+def collect(species,x0,ref,n,b,y,users,grid,na,high,p,fixed=None):
     sel = n | na
     data = dict(env=x0[sel],group=(~n[sel]).astype(int),block=np.asarray(b[sel],str),
                 y=y[sel],observer=np.asarray(users[sel],str),grid=grid[sel],high=high[sel],
                 middle=p[sel,13],cut=np.quantile(ref[:,[9,7]],[1/3,2/3],axis=0))
+    if fixed is not None:
+        data['cut']=np.asarray(fixed,float)
     if species=="vulgare":
         np.savez(CACHE,**data)
         return
