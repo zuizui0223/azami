@@ -89,49 +89,41 @@ def analyze(x,y,d,c,r,b,reps=199):
     summary('global',full,q,'refit',err,True)
     summary('EU_NA',eu&na,l,'refit',err2,True)
     summary('global',full,one,'raw',details=True)
-    panels={'EU_all':eu,'all_NA':na,'EU_NA':eu&na}
-    for j,code in [(0,3),(1,2),(1,5),(1,7),(1,8)]:
-        panels['drop_%d_%d'%(j,code)]=~((d==j)&(c==code))
-    for code in [2,5,8]:
-        panels['NA_plus_'+str(code)]=na|((d==1)&(c==code))
-    candidates=pd.DataFrame(influence)
-    for arm in [0,1]:
-        v=candidates.query("panel=='global' and mode=='refit' and level=='TDWG3' and arm==@arm")
-        base=rows[arm]['slope']
-        for key in v.loc[(v.omit-base).abs().nlargest(5).index,'code']:
-            panels['remove_'+str(arm)+'_'+key]=~((d==arm)&(r==key))
-    for name,t in panels.items():
-        summary(name,t,q,'fixed')
-        if name!='EU_NA':
-            v,e=setup(t)(one)
-            summary(name,t,v,'refit',e)
-    pd.DataFrame(rows).to_csv(out/'panels.csv',index=False)
-    candidates.to_csv(out/'influence.csv',index=False)
-    # Paired reweightings use identical multipliers across geographic scopes.
-    def contrast(a,h):
-        def slope(v,t):
-            return stats(moments(v,t)[1])
-        intro=d==1
-        north=intro&(c==7)
-        glob=slope(a,intro)
-        keep=slope(a,north)
-        local=slope(h,north)
-        values=dict(global_intro=glob,north_fixed=keep,north_refit=local,composition=keep-glob,refitting=local-keep,total=local-glob)
-        for code in [2,5,7,8]:
-            values['drop_'+str(code)]=slope(a,intro&(c!=code))-glob
-        return values
-    point=contrast(q,l)
-    rng=np.random.default_rng(20261217)
-    draws=[]
-    for i in range(reps):
-        mult=rng.exponential(size=block.max()+1)[block]
-        try:draws.append(contrast(F(mult)[0],E(mult)[0]))
-        except (ValueError,ConvergenceWarning,np.linalg.LinAlgError):continue
-    assert len(draws)>=.95*reps
-    dist=pd.DataFrame(draws)
-    pd.DataFrame(dict(point=point,lo=dist.quantile(.025),hi=dist.quantile(.975),n=len(draws))).to_csv(out/'paired.csv')
-    print(point,len(draws),flush=True)
-
+    # Post hoc groups chosen from the first geographic attribution run.
+    groups={'BC':['BRC'],'WA':['WAS'],'BC_WA':['BRC','WAS'],'BC_WA_OR':['BRC','WAS','ORE'],
+            'interior':['MAN','ONT','MIN','WIS'],'MAN_ONT':['MAN','ONT'],
+            'Pacific_US':['CAL','ORE','WAS'],'Pacific_CA_US':['BRC','CAL','ORE','WAS'],
+            'Atlantic_US':'MAI NWH MAS RHO CNT NWY NWJ DEL MRY VRG NCA SCA GEO'.split(),
+            'Atlantic_CA':'NBR NFL NSC PEI'.split(),
+            'Atlantic_EU':'BGM FRA GRB IRE NET'.split(),
+            'East_EU':'BLR POL RUC RUE RUN RUS RUW UKR'.split(),
+            'ALT_KAZ':['ALT','KAZ']}
+    for label,keys in groups.items():
+        j=0 if label.endswith('_EU') or label=='ALT_KAZ' else 1
+        keep=~((d==j)&np.isin(r,keys))
+        for name,t,v in [('global',full,q),('EU_NA',eu&na,l)]:
+            h=t&keep
+            if h.sum()==t.sum():continue
+            summary(name+'_'+label,h,v,'fixed')
+            a,e=setup(h)(one)
+            summary(name+'_'+label,h,a,'refit',e)
+    pd.DataFrame(rows).to_csv(out/'target.csv',index=False)
+    # Historical regional proxies. Same equal-observation base and a paired
+    # spatial perturbation. These are not genetic assignments.
+    masks={key:(d==int(not key.endswith('_EU')))&np.isin(r,groups[key]) for key in
+           ['Atlantic_EU','East_EU','Atlantic_US','Pacific_US','Atlantic_CA','BC','interior']}
+    def historical(w):
+        mu={k:np.average(y[m],weights=w[m]) for k,m in masks.items()}
+        for k in ['Atlantic_US','Pacific_US','Atlantic_CA','BC','interior']:
+            mu[k+'_west']=mu[k]-mu['Atlantic_EU']
+            mu[k+'_east']=mu[k]-mu['East_EU']
+            mu[k+'_distance']=abs(mu[k+'_west'])-abs(mu[k+'_east'])
+        mu['US_east_minus_west']=mu['Atlantic_US']-mu['Pacific_US']
+        return mu
+    rng=np.random.default_rng(20261216)
+    dist=pd.DataFrame([historical(rng.exponential(size=block.max()+1)[block]) for j in range(999)])
+    pd.DataFrame(dict(point=historical(one),lo=dist.quantile(.025),hi=dist.quantile(.975),n=999)).to_csv(out/'history_spatial.csv')
+    print('Completed post hoc geography contrasts')
 def main():
     from .part2_vulgare_overlap import restore,U,P,SimpleNamespace
     root=Path('work/submission/private')
