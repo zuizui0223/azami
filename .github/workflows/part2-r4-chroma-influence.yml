@@ -11,6 +11,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unified:
+    # Match the existing S2 release-asset reader in part2-disjunct-residual-geography.
+    # No repository mutations. Pass GH_TOKEN only during pinned input retrieval.
+    if: github.repository == 'zuizui0223/azami' && github.ref == 'refs/heads/analysis/part2-r4-chroma-influence-20261216'
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
