@@ -102,6 +102,69 @@ def compare(arms, ctx, block, y, high):
     return info
 
 
+def sensitivity(arms, ctx, block, y, high, users, grid, info):
+    """Fixed PR330 support and context masses, reweight inside each arm/context."""
+    if not info['contexts']:
+        return {}
+    groups = [[np.flatnonzero(a & (ctx == j)) for a in arms] for j in np.unique(ctx)]
+    groups = [g for g in groups if all(len(x)>=30 and len(np.unique(block[x]))>=3 for x in g)]
+    assert len(groups)==info['contexts']
+    w = np.array([min(len(x)/a.sum() for x,a in zip(g,arms)) for g in groups])
+    np.testing.assert_allclose(w.sum(),info['mass'])
+    w /= w.sum()
+    used = np.unique(np.concatenate([x for g in groups for x in g]))
+    _, ix = np.unique(grid[used],return_inverse=True)
+    grid_idx = np.full(len(grid),-1,dtype=int)
+    grid_idx[used] = ix
+    k = ix.max()+1
+    rng = np.random.default_rng(330)
+    draws = np.vstack([np.ones((1,k)),1.-np.eye(k),rng.exponential(size=(999,k))])
+    meta = {}
+    if len(arms)==4:
+        data = high[:,None]*100
+        name = 'interaction_pp'
+    else:
+        data = np.column_stack([y,(y[:,:,None]*y[:,None,:]).reshape(-1,9)])
+        name = 'volume_pct'
+    # Deletions with empty strata are unavailable. Keep all other weights fixed.
+    metrics = []
+    for i in range(len(arms)):
+        values = 0.
+        for weight,g in zip(w,groups):
+            x = g[i]
+            points = data[x]
+            a = grid_idx[x]
+            counts = np.bincount(a,minlength=k)
+            sums = np.zeros((k,data.shape[1]))
+            np.add.at(sums,a,points)
+            denom = draws @ counts
+            sample = (draws @ sums)/np.where(denom>0,denom,np.nan)[:,None]
+            summaries = []
+            for unit in (users[x],a):
+                _,j,ns = np.unique(unit,return_inverse=True,return_counts=True)
+                summaries.append(np.average(points,axis=0,weights=1./ns[j]))
+            values = values + weight*np.vstack([sample,summaries])
+        if len(arms)==4:
+            metrics.append(values[:,0])
+        else:
+            means = values[:,:3]
+            cov = values[:,3:].reshape(-1,3,3)-means[:,:,None]*means[:,None,:]
+            with np.errstate(invalid='ignore'):
+                metrics.append(np.sqrt(np.maximum(0,np.linalg.det(cov))))
+    if len(arms)==4:
+        result = metrics[3]-metrics[2]-metrics[1]+metrics[0]
+    else:
+        result = 100*(metrics[1]/np.where(metrics[0]>1e-12,metrics[0],np.nan)-1)
+    np.testing.assert_allclose(result[0],info[name],atol=1e-7,rtol=1e-7)
+    deletions = result[1:k+1]
+    sims = result[1+k:-2]
+    assert len(sims)==999 and np.isfinite(sims).all()
+    lo,hi = np.quantile(sims,[.025,.975])
+    return dict(metric=name,grid_count=k,valid_deletes=int(np.isfinite(deletions).sum()),
+                delete_min=np.nanmin(deletions),delete_max=np.nanmax(deletions),
+                spatial_lo=lo,spatial_hi=hi,observer_equal=result[-2],grid_equal=result[-1])
+
+
 def run(species, f, common, x0, xs, ref, rs, n, b, p):
     from analysis.v5 import part2_thermal_water_response as J
     assert J.D.TRAITS == ('angle','chroma','outline')
@@ -119,6 +182,9 @@ def run(species, f, common, x0, xs, ref, rs, n, b, p):
     tag = tag[common]
     scopes = {'all':~n,'ex_NA':(~n)&(tag!='I001')}
     scopes.update({k:tag==k for k in regions})
+    users = f.user_id.astype(str).to_numpy()[common]
+    grid = (np.floor((f.latitude.to_numpy()[common]+90)/5)*100
+            +np.floor((f.longitude.to_numpy()[common]+180)/5)).astype(int)
     rows = []
     for region,target in scopes.items():
         for mode,ctx in [('marginal',np.zeros(len(n),int)),('background_PC2',bg)]:
@@ -130,8 +196,10 @@ def run(species, f, common, x0, xs, ref, rs, n, b, p):
                         continue
                     temps = (0,2) if band==3 else (band,)
                     arms = [a & wet & (t==k) for a in [n,target] for k in temps]
-                    rows.append(dict(species=species,region=region,mode=mode,rain=water,temp=band,
-                                     **compare(arms,ctx,b,y,high)))
+                    info = compare(arms,ctx,b,y,high)
+                    if region=='I001':
+                        info.update(sensitivity(arms,ctx,b,y,high,users,grid,info))
+                    rows.append(dict(species=species,region=region,mode=mode,rain=water,temp=band,**info))
     out = pd.DataFrame(rows)
     assert len(out)==26*len(scopes)
     if species=='vulgare':
