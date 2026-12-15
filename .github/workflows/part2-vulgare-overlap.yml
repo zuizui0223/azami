@@ -29,39 +29,17 @@ jobs:
       MKL_NUM_THREADS: '1'
       MPLBACKEND: Agg
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install inherited source and climate dependencies
+      - name: Check public CHELSA distribution and archived climate sources
         run: |
-          python -m pip install --disable-pip-version-check 'numpy==2.5.5' 'pandas==2.3.3' 'scipy==1.18.1' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' 'scikit-learn==1.10.0' pytest matplotlib geopandas pyogrio biopython ruff
-      - name: Retrieve three authenticated source archives
-        run: |
-          set -euo pipefail
-          mkdir -p work/submission/private
-          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original.zip.enc
-          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original.zip.enc' | sha256sum -c -
-          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/measurements.zip.enc
-          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/measurements.zip.enc' | sha256sum -c -
-          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority.zip
-          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority.zip' | sha256sum -c -
-      - name: Measure the exploratory regional contrast without observer inputs
-        env:
-          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
-          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
-        run: |
-          set -euo pipefail
-          python -m analysis.v5.part2_vulgare_overlap
-      - name: Remove private inputs, coordinates and temporary climate rasters
-        if: always()
-        run: rm -rf work/submission/private work/submission/temp
-      - uses: actions/upload-artifact@v4
-        with:
-          name: seasonality-slopes
-          path: slopes.csv
-          if-no-files-found: error
-          retention-days: 30
+          gh api --paginate repos/zuizui0223/azami/releases --jq '.[].assets[] | select(.name | test("chelsa|climate|raster|enviro";"i"))|[.id,.name,.size]' |head -60 || true
+          python - <<'PY'
+          import urllib.request as u, urllib.error
+          base='https://os.unil.cloud.switch.ch/chelsa02/'
+          key='chelsa/global/bioclim/bio01/1981-2010/CHELSA_bio01_1981-2010_V.2.1.tif'
+          for url in [base+key,base+'?prefix=chelsa/global/bioclim/bio01/&max-keys=2','https://envicloud.wsl.ch/','https://os.zhdk.cloud.switch.ch/chelsa02/'+key,'https://os.unil.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+key.split('/')[-1],base+'chelsa/global/climatologies/1981-2010/bio/'+key.split('/')[-1],base+'chelsa/global/bioclim/bio04/1981-2010/CHELSA_bio04_1981-2010_V.2.1.tif']:
+              try:
+                  with u.urlopen(u.Request(url,headers={'Range':'bytes=0-511'}),timeout=15) as r:
+                      print('SOURCE',url,r.status,r.read(450)[:450])
+              except urllib.error.HTTPError as e:print('SOURCE',url,e.code,e.read(350))
+              except Exception as e:print('SOURCE',url,str(e))
+          PY
