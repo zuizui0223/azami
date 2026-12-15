@@ -76,7 +76,11 @@ def verify_four(z):
 if __name__=='__main__':
     with ZipFile(sys.argv[1]) as z:
         assert z.testzip() is None
-        if set(z.namelist())=={'worldclim_counts.csv','four_arm.csv'}:
+        if set(z.namelist())-{'partition.csv'}=={'worldclim_counts.csv','four_arm.csv'}:
+            if 'partition.csv' in z.namelist():
+                from audit_spatial_volume import audit
+                from pathlib import Path
+                audit(sys.argv[1],Path(__file__).resolve().parents[2]/'docs/part2_worldclim_four_arm.csv')
             verify_four(z)
             counts = pd.read_csv(z.open('worldclim_counts.csv')).set_index('species')
             assert len(counts)==2 and set(counts.index)=={'vulgare','arvense'}
