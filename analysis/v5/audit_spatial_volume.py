@@ -8,9 +8,34 @@ import numpy as np
 def audit(path, prior):
     with ZipFile(path) as z:
         assert z.testzip() is None
-        assert sorted(z.namelist())==['four_arm.csv','partition.csv','worldclim_counts.csv']
+        assert sorted(set(z.namelist())-{'holdout.csv'})==['four_arm.csv','partition.csv','worldclim_counts.csv']
         d=pd.read_csv(z.open('four_arm.csv'))
         p=pd.read_csv(z.open('partition.csv'))
+        if 'holdout.csv' in z.namelist():
+            from pathlib import Path
+            prev=pd.read_csv(Path(prior).with_name('part2_spatial_volume.csv'))
+            pd.testing.assert_frame_equal(prev,p,rtol=1e-8,atol=6e-9,check_dtype=False)
+            h=pd.read_csv(z.open('holdout.csv'))
+            keys=['species','design','degrees','temperature','rain']
+            assert len(h)==28 and not h.duplicated(keys).any()
+            assert h.attempts.eq(398).all() and h.valid.between(0,398).all()
+            focal=h[(h.temperature==0)&(h.rain==2)]
+            assert len(focal)==12 and set(focal.degrees)=={5,10,20}
+            for field in [s[:-3] for s in h if s.endswith('_lo')]:
+                ok=h[field].notna()
+                assert (h.loc[ok,field+'_n']<=h.loc[ok,'valid']).all()
+                assert (h.loc[ok,field+'_lo']<=h.loc[ok,field]).all()
+                assert (h.loc[ok,field]<=h.loc[ok,field+'_hi']).all()
+                if field.endswith('_out'):
+                    assert h.loc[ok,field+'_lo'].ge(0).all() and h.loc[ok,field+'_hi'].le(100+1e-8).all()
+                if field+'_positive' in h:
+                    v=h.loc[ok,field+'_positive']
+                    assert v.between(0,1).all()
+                    count=v*h.loc[ok,field+'_n']
+                    np.testing.assert_allclose(count,np.rint(count),atol=1e-7)
+            assert (h.gap_pp_n.fillna(0)==h.valid).all()
+            assert (focal.equal_volume_pct_n.fillna(0)==focal.valid).all()
+            print('PASS: prior spatial estimates and 28 geographic calibration summaries')
     old=pd.read_csv(prior)
     for sp in ['CA','CV']:
         d[sp+'_high_pp']=100*(d['high_'+sp+'_NA']-d['high_'+sp+'_native'])

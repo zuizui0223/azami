@@ -76,7 +76,7 @@ def verify_four(z):
 if __name__=='__main__':
     with ZipFile(sys.argv[1]) as z:
         assert z.testzip() is None
-        if set(z.namelist())-{'partition.csv'}=={'worldclim_counts.csv','four_arm.csv'}:
+        if set(z.namelist())-{'partition.csv','holdout.csv'}=={'worldclim_counts.csv','four_arm.csv'}:
             if 'partition.csv' in z.namelist():
                 from audit_spatial_volume import audit
                 from pathlib import Path
