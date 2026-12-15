@@ -49,55 +49,76 @@ def restore(args):
     assert len(f)==89810
     return f
 
-def panel(f,label):
-    y=f.corolla_lab_chroma_median.to_numpy(float)
+def symmetric(f):
+    from sklearn.preprocessing import SplineTransformer
+    from sklearn.linear_model import LogisticRegression
     x=f[list(U.A.AXES)].to_numpy(float)
     d=f.range_state.eq('introduced').to_numpy(int)
-    assert np.isfinite(y).all() and np.isfinite(x).all()
+    y=f.corolla_lab_chroma_median.to_numpy(float)
     b=P.physical_blocks(f)
-    q,_,support=P.overlap_weights(x,d,b)
-    row=dict(panel=label)
-    rng=np.random.default_rng(20261215)
-    delta=np.zeros(3000)
-    for arm,prefix in enumerate(['native','intro']):
-        m=d==arm
-        w=q[m]/q[m].sum()
-        vals=y[m]
-        _,ix=np.unique(b[m],return_inverse=True)
-        mass=np.bincount(ix,weights=w)
-        sums=np.bincount(ix,weights=w*vals)
-        r=rng.exponential(size=(len(delta),len(mass)))
-        delta+=(2*arm-1)*(r@sums)/(r@mass)
-        row.update({prefix+'_'+key:value for key,value in dict(n=int(m.sum()),raw=vals.mean(),adjusted=w@vals,ess=1/(w@w),block_ess=1/(mass@mass),max_block=mass.max(),smd=support[arm]['max_weighted_feature_SMD']).items()})
-    row['raw']=row['intro_raw']-row['native_raw']
-    row['within']=row['intro_adjusted']-row['native_adjusted']
-    row['intro_shift']=row['intro_raw']-row['intro_adjusted']
-    row['native_shift']=row['native_adjusted']-row['native_raw']
-    assert abs(row['raw']-row['within']-row['intro_shift']-row['native_shift'])<1e-8
-    row['fixed_lo'],row['fixed_hi']=np.quantile(delta,[.025,.975])
     z=(x-x.mean(0))/x.std(0)
-    for arm,prefix in enumerate(['eu','na']):
-        m=d==arm
-        dist,idx=cKDTree(z[~m]).query(z[m])
-        for cut in [.25,.5,1.]:
-            keep=dist<=cut
-            key=prefix+str(int(100*cut))
-            row[key+'_n']=int(keep.sum())
-            row[key+'_donors']=len(np.unique(idx[keep]))
-            row[key+'_diff']=(2*arm-1)*(y[m][keep]-y[~m][idx[keep]]).mean() if keep.sum()>=30 else np.nan
-    print(label,row['raw'],row['within'],row['fixed_lo'],row['fixed_hi'],flush=True)
-    return row
+    vals=[]
+    for arm in (0,1):
+        u,ix=np.unique(z[d==arm],axis=0,return_inverse=True)
+        means=np.bincount(ix,weights=y[d==arm])/np.bincount(ix)
+        vals.append((u,means))
+    a,c=vals[0]; h,j=vals[1]
+    dist,idx=cKDTree(h).query(a,k=2)
+    rev,back=cKDTree(a).query(h,k=2)
+    ref=idx[:,0]
+    ok=(back[ref,0]==np.arange(len(a))) & (dist[:,1]-dist[:,0]>1e-10) & (rev[ref,1]-rev[ref,0]>1e-10)
+    rows=[]
+    for radius in (.25,.5,1.,np.inf):
+        take=ok & (dist[:,0]<=radius)
+        delta=j[ref[take]]-c[take]
+        rows.append(dict(kind='mutual',limit=str(radius),n=len(delta),estimate=delta.mean() if len(delta)>=30 else np.nan,median=np.median(delta) if len(delta)>=30 else np.nan))
+    # Original overlap feature map held fixed. Re-estimate coefficients per spatial draw.
+    prior=.5/np.bincount(d)[d]
+    def scale(a):
+        v=a-prior@a
+        sd=np.sqrt(prior@(v**2))
+        return v[:,sd>1e-10]/sd[sd>1e-10]
+    x=scale(x)
+    spline=SplineTransformer(n_knots=5,degree=3,knots='quantile',include_bias=False,extrapolation='linear')
+    phi=np.column_stack([x,spline.fit_transform(x)]+[x[:,i]*x[:,j] for i in range(5) for j in range(i+1,5)])
+    design=np.ascontiguousarray(scale(phi))
+    _,idx=np.unique(b,return_inverse=True)
+    model=LogisticRegression(C=1e6,solver='newton-cholesky',max_iter=200,tol=1e-8,warm_start=True)
+    import warnings
+    from sklearn.exceptions import ConvergenceWarning
+    def fit(mult):
+        w=mult/np.bincount(d,weights=mult)[d]
+        with warnings.catch_warnings():
+            warnings.simplefilter('error',ConvergenceWarning)
+            model.fit(design,d,sample_weight=w*(len(d)/2))
+        p=model.predict_proba(design)[:,1].clip(1e-8,1-1e-8)
+        q=w*np.where(d==0,p,1-p)
+        q/=np.bincount(d,weights=q)[d]
+        assert np.max(abs((q*(2*d-1))@design))<.001
+        return (q*(2*d-1))@y
+    estimate=fit(np.ones(len(d)))
+    assert abs(estimate-2.3011)<.002
+    rng=np.random.default_rng(202612152)
+    draws=[]
+    for i in range(199):
+        try:
+            draws.append(fit(rng.exponential(size=idx.max()+1)[idx]))
+        except (ConvergenceWarning,AssertionError,ValueError):
+            model.warm_start=False
+        if i%50==0:
+            print('Completed spatial refits',i+1,len(draws),flush=True)
+    assert len(draws)>=190
+    lo,med,hi=np.quantile(draws,[.025,.5,.975])
+    rows.append(dict(kind='refit',limit='all',n=len(draws),estimate=estimate,median=med,lo=lo,hi=hi))
+    print(rows,flush=True)
+    pd.DataFrame(rows).to_csv('vulgare_summary.csv',index=False)
 
 def main():
     root=Path('work/submission/private')
     f=restore(SimpleNamespace(original=root/'original.zip.enc',measurements=root/'measurements.zip.enc',authority=root/'authority.zip'))
     g=f.loc[(f.native_primary & f.tdwg1.eq(1)) | (f.range_state.eq('introduced') & f.tdwg1.eq(7))]
     assert len(g)==78180 and g.native_primary.sum()==35258 and g.joint_valid.sum()==64938
-    rows=[panel(g,'regional'),panel(g.loc[g.joint_valid],'regional_joint'),panel(f,'all_ranges'),panel(f.loc[f.joint_valid],'all_joint')]
-    assert abs(rows[0]['raw']-2.414)<.001 and abs(rows[2]['raw']-2.113)<.001
-    result=pd.DataFrame(rows)
-    assert result.shape[0]==4 and set(result.select_dtypes(exclude='number'))=={'panel'}
-    result.to_csv('vulgare_summary.csv',index=False)
+    symmetric(g)
 
 if __name__=='__main__':
     main()
