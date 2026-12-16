@@ -1,0 +1,511 @@
+species,cohort,original,linked,level,name,count
+Cirsium arvense,native,1366,1366,REALM,Palearctic,1315
+Cirsium arvense,native,1366,1366,REALM,Unknown,35
+Cirsium arvense,native,1366,1366,REALM,Indomalayan,16
+Cirsium arvense,native,1366,1366,BIOME_NAME,Temperate Broadleaf & Mixed Forests,674
+Cirsium arvense,native,1366,1366,BIOME_NAME,Boreal Forests/Taiga,248
+Cirsium arvense,native,1366,1366,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",195
+Cirsium arvense,native,1366,1366,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",79
+Cirsium arvense,native,1366,1366,BIOME_NAME,Temperate Conifer Forests,67
+Cirsium arvense,native,1366,1366,BIOME_NAME,Unknown,35
+Cirsium arvense,native,1366,1366,BIOME_NAME,Deserts & Xeric Shrublands,27
+Cirsium arvense,native,1366,1366,BIOME_NAME,Montane Grasslands & Shrublands,12
+Cirsium arvense,native,1366,1366,BIOME_NAME,Flooded Grasslands & Savannas,11
+Cirsium arvense,native,1366,1366,BIOME_NAME,Tropical & Subtropical Moist Broadleaf Forests,9
+Cirsium arvense,native,1366,1366,BIOME_NAME,Tundra,8
+Cirsium arvense,native,1366,1366,BIOME_NAME,"Tropical & Subtropical Grasslands, Savannas & Shrublands",1
+Cirsium arvense,native,1366,1366,ECO_NAME,Scandinavian and Russian taiga,169
+Cirsium arvense,native,1366,1366,ECO_NAME,Sarmatic mixed forests,125
+Cirsium arvense,native,1366,1366,ECO_NAME,East European forest steppe,99
+Cirsium arvense,native,1366,1366,ECO_NAME,Central European mixed forests,88
+Cirsium arvense,native,1366,1366,ECO_NAME,Pontic steppe,85
+Cirsium arvense,native,1366,1366,ECO_NAME,European Atlantic mixed forests,60
+Cirsium arvense,native,1366,1366,ECO_NAME,Western European broadleaf forests,58
+Cirsium arvense,native,1366,1366,ECO_NAME,Celtic broadleaf forests,39
+Cirsium arvense,native,1366,1366,ECO_NAME,West Siberian taiga,38
+Cirsium arvense,native,1366,1366,ECO_NAME,Kazakh forest steppe,38
+Cirsium arvense,native,1366,1366,ECO_NAME,Unknown,35
+Cirsium arvense,native,1366,1366,ECO_NAME,Pannonian mixed forests,32
+Cirsium arvense,native,1366,1366,ECO_NAME,Baltic mixed forests,26
+Cirsium arvense,native,1366,1366,ECO_NAME,Kazakh steppe,25
+Cirsium arvense,native,1366,1366,ECO_NAME,Western Siberian hemiboreal forests,24
+Cirsium arvense,native,1366,1366,ECO_NAME,Alps conifer and mixed forests,20
+Cirsium arvense,native,1366,1366,ECO_NAME,Iberian sclerophyllous and semi-deciduous forests,19
+Cirsium arvense,native,1366,1366,ECO_NAME,North Atlantic moist mixed forests,16
+Cirsium arvense,native,1366,1366,ECO_NAME,Carpathian montane forests,15
+Cirsium arvense,native,1366,1366,ECO_NAME,South Siberian forest steppe,15
+Cirsium arvense,native,1366,1366,ECO_NAME,Italian sclerophyllous and semi-deciduous forests,14
+Cirsium arvense,native,1366,1366,ECO_NAME,East Siberian taiga,12
+Cirsium arvense,native,1366,1366,ECO_NAME,Caucasus mixed forests,12
+Cirsium arvense,native,1366,1366,ECO_NAME,Northeast Spain and Southern France Mediterranean forests,12
+Cirsium arvense,native,1366,1366,ECO_NAME,English Lowlands beech forests,11
+Cirsium arvense,native,1366,1366,ECO_NAME,Huang He Plain mixed forests,11
+Cirsium arvense,native,1366,1366,ECO_NAME,Cantabrian mixed forests,11
+Cirsium arvense,native,1366,1366,ECO_NAME,Urals montane forest and taiga,10
+Cirsium arvense,native,1366,1366,ECO_NAME,Sayan montane conifer forests,9
+Cirsium arvense,native,1366,1366,ECO_NAME,Dinaric Mountains mixed forests,8
+Cirsium arvense,native,1366,1366,ECO_NAME,Amur meadow steppe,7
+Cirsium arvense,native,1366,1366,ECO_NAME,Tyrrhenian-Adriatic sclerophyllous and mixed forests,7
+Cirsium arvense,native,1366,1366,ECO_NAME,Balkan mixed forests,7
+Cirsium arvense,native,1366,1366,ECO_NAME,Tian Shan foothill arid steppe,7
+Cirsium arvense,native,1366,1366,ECO_NAME,Southwest Iberian Mediterranean sclerophyllous and mixed forests,6
+Cirsium arvense,native,1366,1366,ECO_NAME,Central China Loess Plateau mixed forests,6
+Cirsium arvense,native,1366,1366,ECO_NAME,Po Basin mixed forests,6
+Cirsium arvense,native,1366,1366,ECO_NAME,Sakhalin Island taiga,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Trans-Baikal conifer forests,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Daurian forest steppe,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Northwest Iberian montane forests,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Aegean and Western Turkey sclerophyllous and mixed forests,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Crimean Submediterranean forest complex,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Tian Shan montane steppe and meadows,5
+Cirsium arvense,native,1366,1366,ECO_NAME,Alashan Plateau semi-desert,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Gissaro-Alai open woodlands,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Lower Gangetic Plains moist deciduous forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Upper Gangetic Plains moist deciduous forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Kamchatka-Kurile meadows and sparse forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Scandinavian Montane Birch forest and grasslands,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Scandinavian coastal conifer forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Caledon conifer forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Caspian lowland desert,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Altai montane forest and forest steppe,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Ussuri broadleaf and mixed forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Pyrenees conifer and mixed forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Appenine deciduous montane forests,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Eastern Anatolian montane steppe,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Alai-Western Tian Shan steppe,4
+Cirsium arvense,native,1366,1366,ECO_NAME,Iberian conifer forests,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Suiphun-Khanka meadows and forest meadows,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Northern Anatolian conifer and deciduous forests,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Great Lakes Basin desert steppe,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Junggar Basin semi-desert,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Rodope montane mixed forests,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Karakoram-West Tibetan Plateau alpine steppe,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Asian southern desert,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Korean deciduous forests,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Aravalli west thorn scrub forests,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Anatolian steppe and woodlands,3
+Cirsium arvense,native,1366,1366,ECO_NAME,Western Himalayan subalpine conifer forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Changjiang Plain evergreen forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Persian desert basins,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Hokkaido montane conifer forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Illyrian deciduous forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Pindus Mountains mixed forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Mongolian-Manchurian grassland,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Azerbaijan shrub desert and steppe,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Anatolian conifer and deciduous mixed forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Euxine-Colchic broadleaf forests,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Kamchatka taiga,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Okhotsk-Manchurian taiga,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Kazakh semi-desert,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Altai alpine meadow and tundra,2
+Cirsium arvense,native,1366,1366,ECO_NAME,Southeast Tibet shrublands and meadows,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Anatolian steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Helanshan montane conifer forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Elburz Range forest steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Jian Nan subtropical evergreen forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Yarlung Zanbo arid steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Terai-Duar savanna and grasslands,1
+Cirsium arvense,native,1366,1366,ECO_NAME,South Apennine mixed montane forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Western Himalayan broadleaf forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Taiheiyo evergreen forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Southern Anatolian montane conifer and deciduous forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Tian Shan montane conifer forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Nenjiang River grassland,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Central Asian northern desert,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Emin Valley steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Northeast China Plain deciduous forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Hokkaido deciduous forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Manchurian mixed forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Altai steppe and semi-desert,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Selenge-Orkhon forest steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Sayan Intermontane steppe,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Da Hinggan-Dzhagdy Mountains conifer forests,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Kamchatka tundra,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Northeast Siberian taiga,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Faroe Islands boreal grasslands,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Yamal-Gydan tundra,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Northwest Russian-Novaya Zemlya tundra,1
+Cirsium arvense,native,1366,1366,ECO_NAME,Kola Peninsula tundra,1
+Cirsium arvense,novel,30,30,REALM,Nearctic,20
+Cirsium arvense,novel,30,30,REALM,Australasia,9
+Cirsium arvense,novel,30,30,REALM,Unknown,1
+Cirsium arvense,novel,30,30,BIOME_NAME,Temperate Broadleaf & Mixed Forests,10
+Cirsium arvense,novel,30,30,BIOME_NAME,Temperate Conifer Forests,10
+Cirsium arvense,novel,30,30,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",3
+Cirsium arvense,novel,30,30,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",3
+Cirsium arvense,novel,30,30,BIOME_NAME,Boreal Forests/Taiga,2
+Cirsium arvense,novel,30,30,BIOME_NAME,Unknown,1
+Cirsium arvense,novel,30,30,BIOME_NAME,Deserts & Xeric Shrublands,1
+Cirsium arvense,novel,30,30,ECO_NAME,New Zealand North Island temperate forests,5
+Cirsium arvense,novel,30,30,ECO_NAME,Northern California coastal forests,4
+Cirsium arvense,novel,30,30,ECO_NAME,Central Pacific Northwest coastal forests,4
+Cirsium arvense,novel,30,30,ECO_NAME,Northern Shortgrass prairie,3
+Cirsium arvense,novel,30,30,ECO_NAME,California interior chaparral and woodlands,2
+Cirsium arvense,novel,30,30,ECO_NAME,Northland temperate kauri forests,2
+Cirsium arvense,novel,30,30,ECO_NAME,Nelson Coast temperate forests,1
+Cirsium arvense,novel,30,30,ECO_NAME,Southeast Australia temperate forests,1
+Cirsium arvense,novel,30,30,ECO_NAME,Great Basin shrub steppe,1
+Cirsium arvense,novel,30,30,ECO_NAME,California montane chaparral and woodlands,1
+Cirsium arvense,novel,30,30,ECO_NAME,Unknown,1
+Cirsium arvense,novel,30,30,ECO_NAME,Sierra Nevada forests,1
+Cirsium arvense,novel,30,30,ECO_NAME,Puget lowland forests,1
+Cirsium arvense,novel,30,30,ECO_NAME,New England-Acadian forests,1
+Cirsium arvense,novel,30,30,ECO_NAME,Watson Highlands taiga,1
+Cirsium arvense,novel,30,30,ECO_NAME,Interior Alaska-Yukon lowland taiga,1
+Cirsium arvense,matched_novel,30,30,REALM,Nearctic,20
+Cirsium arvense,matched_novel,30,30,REALM,Australasia,9
+Cirsium arvense,matched_novel,30,30,REALM,Unknown,1
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,Temperate Broadleaf & Mixed Forests,10
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,Temperate Conifer Forests,10
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",3
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",3
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,Boreal Forests/Taiga,2
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,Unknown,1
+Cirsium arvense,matched_novel,30,30,BIOME_NAME,Deserts & Xeric Shrublands,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,New Zealand North Island temperate forests,5
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Northern California coastal forests,4
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Central Pacific Northwest coastal forests,4
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Northern Shortgrass prairie,3
+Cirsium arvense,matched_novel,30,30,ECO_NAME,California interior chaparral and woodlands,2
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Northland temperate kauri forests,2
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Nelson Coast temperate forests,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Southeast Australia temperate forests,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Unknown,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Sierra Nevada forests,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,California montane chaparral and woodlands,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Puget lowland forests,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Great Basin shrub steppe,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,New England-Acadian forests,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Interior Alaska-Yukon lowland taiga,1
+Cirsium arvense,matched_novel,30,30,ECO_NAME,Watson Highlands taiga,1
+Cirsium arvense,matched_analog,30,30,REALM,Nearctic,20
+Cirsium arvense,matched_analog,30,30,REALM,Australasia,9
+Cirsium arvense,matched_analog,30,30,REALM,Unknown,1
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,Temperate Conifer Forests,12
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,Temperate Broadleaf & Mixed Forests,10
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",3
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,Deserts & Xeric Shrublands,2
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,Boreal Forests/Taiga,2
+Cirsium arvense,matched_analog,30,30,BIOME_NAME,Unknown,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,New Zealand North Island temperate forests,6
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Puget lowland forests,3
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Northern Shortgrass prairie,3
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Richmond temperate forests,2
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Great Basin shrub steppe,2
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Central Pacific Northwest coastal forests,2
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Central-Southern Cascades Forests,2
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Klamath-Siskiyou forests,2
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Sierra Nevada forests,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Southeast Australia temperate forests,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Unknown,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Eastern Cascades forests,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Wasatch and Uinta montane forests,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,New England-Acadian forests,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Cook Inlet taiga,1
+Cirsium arvense,matched_analog,30,30,ECO_NAME,Watson Highlands taiga,1
+Cirsium vulgare,native,1113,1113,REALM,Palearctic,1080
+Cirsium vulgare,native,1113,1113,REALM,Unknown,31
+Cirsium vulgare,native,1113,1113,REALM,Afrotropic,1
+Cirsium vulgare,native,1113,1113,REALM,Indomalayan,1
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Temperate Broadleaf & Mixed Forests,651
+Cirsium vulgare,native,1113,1113,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",137
+Cirsium vulgare,native,1113,1113,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",112
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Boreal Forests/Taiga,104
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Temperate Conifer Forests,59
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Unknown,31
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Deserts & Xeric Shrublands,8
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Tundra,7
+Cirsium vulgare,native,1113,1113,BIOME_NAME,Montane Grasslands & Shrublands,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Sarmatic mixed forests,122
+Cirsium vulgare,native,1113,1113,ECO_NAME,East European forest steppe,94
+Cirsium vulgare,native,1113,1113,ECO_NAME,Central European mixed forests,90
+Cirsium vulgare,native,1113,1113,ECO_NAME,Scandinavian and Russian taiga,79
+Cirsium vulgare,native,1113,1113,ECO_NAME,European Atlantic mixed forests,63
+Cirsium vulgare,native,1113,1113,ECO_NAME,Pontic steppe,60
+Cirsium vulgare,native,1113,1113,ECO_NAME,Western European broadleaf forests,55
+Cirsium vulgare,native,1113,1113,ECO_NAME,Celtic broadleaf forests,43
+Cirsium vulgare,native,1113,1113,ECO_NAME,Kazakh forest steppe,33
+Cirsium vulgare,native,1113,1113,ECO_NAME,Pannonian mixed forests,32
+Cirsium vulgare,native,1113,1113,ECO_NAME,Unknown,31
+Cirsium vulgare,native,1113,1113,ECO_NAME,Baltic mixed forests,22
+Cirsium vulgare,native,1113,1113,ECO_NAME,Cantabrian mixed forests,21
+Cirsium vulgare,native,1113,1113,ECO_NAME,Alps conifer and mixed forests,21
+Cirsium vulgare,native,1113,1113,ECO_NAME,Western Siberian hemiboreal forests,18
+Cirsium vulgare,native,1113,1113,ECO_NAME,West Siberian taiga,18
+Cirsium vulgare,native,1113,1113,ECO_NAME,North Atlantic moist mixed forests,18
+Cirsium vulgare,native,1113,1113,ECO_NAME,Carpathian montane forests,17
+Cirsium vulgare,native,1113,1113,ECO_NAME,Caucasus mixed forests,17
+Cirsium vulgare,native,1113,1113,ECO_NAME,Kazakh steppe,16
+Cirsium vulgare,native,1113,1113,ECO_NAME,Northeast Spain and Southern France Mediterranean forests,15
+Cirsium vulgare,native,1113,1113,ECO_NAME,Italian sclerophyllous and semi-deciduous forests,14
+Cirsium vulgare,native,1113,1113,ECO_NAME,Tyrrhenian-Adriatic sclerophyllous and mixed forests,13
+Cirsium vulgare,native,1113,1113,ECO_NAME,Southwest Iberian Mediterranean sclerophyllous and mixed forests,10
+Cirsium vulgare,native,1113,1113,ECO_NAME,Balkan mixed forests,10
+Cirsium vulgare,native,1113,1113,ECO_NAME,Aegean and Western Turkey sclerophyllous and mixed forests,10
+Cirsium vulgare,native,1113,1113,ECO_NAME,Illyrian deciduous forests,9
+Cirsium vulgare,native,1113,1113,ECO_NAME,English Lowlands beech forests,9
+Cirsium vulgare,native,1113,1113,ECO_NAME,Iberian sclerophyllous and semi-deciduous forests,9
+Cirsium vulgare,native,1113,1113,ECO_NAME,South Siberian forest steppe,8
+Cirsium vulgare,native,1113,1113,ECO_NAME,Crimean Submediterranean forest complex,8
+Cirsium vulgare,native,1113,1113,ECO_NAME,Tian Shan foothill arid steppe,7
+Cirsium vulgare,native,1113,1113,ECO_NAME,Scandinavian Montane Birch forest and grasslands,7
+Cirsium vulgare,native,1113,1113,ECO_NAME,Urals montane forest and taiga,6
+Cirsium vulgare,native,1113,1113,ECO_NAME,Northwest Iberian montane forests,6
+Cirsium vulgare,native,1113,1113,ECO_NAME,Dinaric Mountains mixed forests,6
+Cirsium vulgare,native,1113,1113,ECO_NAME,Sayan montane conifer forests,5
+Cirsium vulgare,native,1113,1113,ECO_NAME,Gissaro-Alai open woodlands,5
+Cirsium vulgare,native,1113,1113,ECO_NAME,Tian Shan montane conifer forests,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Caledon conifer forests,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Iberian conifer forests,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Euxine-Colchic broadleaf forests,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Pyrenees conifer and mixed forests,4
+Cirsium vulgare,native,1113,1113,ECO_NAME,Eastern Mediterranean conifer-broadleaf forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Mediterranean woodlands and forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Southern Anatolian montane conifer and deciduous forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Caspian lowland desert,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Scandinavian coastal conifer forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Anatolian conifer and deciduous mixed forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Central Anatolian steppe and woodlands,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Pindus Mountains mixed forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Appenine deciduous montane forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,South Apennine mixed montane forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Po Basin mixed forests,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Kazakh upland steppe,3
+Cirsium vulgare,native,1113,1113,ECO_NAME,Northern Anatolian conifer and deciduous forests,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Altai montane forest and forest steppe,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Caspian Hyrcanian mixed forests,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Azerbaijan shrub desert and steppe,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Alai-Western Tian Shan steppe,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Tian Shan montane steppe and meadows,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Altai steppe and semi-desert,2
+Cirsium vulgare,native,1113,1113,ECO_NAME,Elburz Range forest steppe,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Southeast Iberian shrubs and woodlands,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Western Himalayan broadleaf forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Southwest Arabian Escarpment shrublands and woodlands,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Mediterranean High Atlas juniper steppe,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Cyprus Mediterranean forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Crete Mediterranean forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Zagros Mountains forest steppe,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Rodope montane mixed forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Central Asian northern desert,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Corsican montane broadleaf and mixed forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Eastern Anatolian deciduous forests,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Kazakh semi-desert,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Emin Valley steppe,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,Altai alpine meadow and tundra,1
+Cirsium vulgare,native,1113,1113,ECO_NAME,East Siberian taiga,1
+Cirsium vulgare,novel,190,189,REALM,Nearctic,135
+Cirsium vulgare,novel,190,189,REALM,Neotropic,28
+Cirsium vulgare,novel,190,189,REALM,Afrotropic,9
+Cirsium vulgare,novel,190,189,REALM,Australasia,5
+Cirsium vulgare,novel,190,189,REALM,Oceania,5
+Cirsium vulgare,novel,190,189,REALM,Unknown,3
+Cirsium vulgare,novel,190,189,REALM,Palearctic,3
+Cirsium vulgare,novel,190,189,REALM,Indomalayan,1
+Cirsium vulgare,novel,190,189,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",50
+Cirsium vulgare,novel,190,189,BIOME_NAME,Temperate Broadleaf & Mixed Forests,33
+Cirsium vulgare,novel,190,189,BIOME_NAME,Temperate Conifer Forests,31
+Cirsium vulgare,novel,190,189,BIOME_NAME,Tropical & Subtropical Moist Broadleaf Forests,21
+Cirsium vulgare,novel,190,189,BIOME_NAME,Montane Grasslands & Shrublands,15
+Cirsium vulgare,novel,190,189,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",12
+Cirsium vulgare,novel,190,189,BIOME_NAME,Deserts & Xeric Shrublands,9
+Cirsium vulgare,novel,190,189,BIOME_NAME,Boreal Forests/Taiga,6
+Cirsium vulgare,novel,190,189,BIOME_NAME,Tropical & Subtropical Dry Broadleaf Forests,5
+Cirsium vulgare,novel,190,189,BIOME_NAME,Unknown,3
+Cirsium vulgare,novel,190,189,BIOME_NAME,"Tropical & Subtropical Grasslands, Savannas & Shrublands",2
+Cirsium vulgare,novel,190,189,BIOME_NAME,Tropical & Subtropical Coniferous Forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Northern Shortgrass prairie,20
+Cirsium vulgare,novel,190,189,ECO_NAME,Arizona Mountains forests,15
+Cirsium vulgare,novel,190,189,ECO_NAME,Canadian Aspen forests and parklands,12
+Cirsium vulgare,novel,190,189,ECO_NAME,Western Great Lakes forests,10
+Cirsium vulgare,novel,190,189,ECO_NAME,New England-Acadian forests,8
+Cirsium vulgare,novel,190,189,ECO_NAME,Central Andean wet puna,7
+Cirsium vulgare,novel,190,189,ECO_NAME,California coastal sage and chaparral,7
+Cirsium vulgare,novel,190,189,ECO_NAME,Gulf of St. Lawrence lowland forests,6
+Cirsium vulgare,novel,190,189,ECO_NAME,Montana Valley and Foothill grasslands,5
+Cirsium vulgare,novel,190,189,ECO_NAME,Ethiopian montane grasslands and woodlands,5
+Cirsium vulgare,novel,190,189,ECO_NAME,Central Pacific Northwest coastal forests,4
+Cirsium vulgare,novel,190,189,ECO_NAME,Mid-Canada Boreal Plains forests,4
+Cirsium vulgare,novel,190,189,ECO_NAME,Magdalena Valley montane forests,4
+Cirsium vulgare,novel,190,189,ECO_NAME,Western shortgrass prairie,3
+Cirsium vulgare,novel,190,189,ECO_NAME,California Central Valley grasslands,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Mojave desert,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Northern Tallgrass prairie,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Great Basin shrub steppe,3
+Cirsium vulgare,novel,190,189,ECO_NAME,California montane chaparral and woodlands,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Hawai'i tropical dry forests,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Peruvian Yungas,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Northwest Andean montane forests,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Central Andean puna,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Unknown,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Cordillera Real montane forests,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Australian temperate forests,3
+Cirsium vulgare,novel,190,189,ECO_NAME,Northern Pacific Alaskan coastal forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Canadian forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Central-Southern US mixed grasslands,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Canadian Forest-Boreal transition,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Sierra Madre Occidental pine-oak forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Cascades forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Colorado Rockies forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Sierra Nevada forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Bolivian montane dry forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Cauca Valley montane forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Queensland tropical rain forests,2
+Cirsium vulgare,novel,190,189,ECO_NAME,Fynbos shrubland,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Mascarene forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Limpopo lowveld,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Kermadec Islands subtropical moist forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Sechura desert,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Chihuahuan desert,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Taiwan subtropical evergreen forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Hawai'i tropical moist forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,East Sudanian savanna,1
+Cirsium vulgare,novel,190,189,ECO_NAME,California interior chaparral and woodlands,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Madeira evergreen forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Central-Southern Cascades Forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Central Korean deciduous forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Nebraska Sand Hills mixed grasslands,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Northern California coastal forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Palouse prairie,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Wyoming Basin shrub steppe,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Ussuri broadleaf and mixed forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Eastern Great Lakes lowland forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,Northern Rockies conifer forests,1
+Cirsium vulgare,novel,190,189,ECO_NAME,British Columbia coastal conifer forests,1
+Cirsium vulgare,matched_novel,146,145,REALM,Nearctic,135
+Cirsium vulgare,matched_novel,146,145,REALM,Australasia,5
+Cirsium vulgare,matched_novel,146,145,REALM,Afrotropic,2
+Cirsium vulgare,matched_novel,146,145,REALM,Palearctic,2
+Cirsium vulgare,matched_novel,146,145,REALM,Neotropic,1
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",50
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Temperate Broadleaf & Mixed Forests,32
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Temperate Conifer Forests,31
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",12
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Deserts & Xeric Shrublands,8
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Boreal Forests/Taiga,6
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Tropical & Subtropical Moist Broadleaf Forests,3
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,Tropical & Subtropical Coniferous Forests,2
+Cirsium vulgare,matched_novel,146,145,BIOME_NAME,"Tropical & Subtropical Grasslands, Savannas & Shrublands",1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northern Shortgrass prairie,20
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Arizona Mountains forests,15
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Canadian Aspen forests and parklands,12
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Western Great Lakes forests,10
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,New England-Acadian forests,8
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,California coastal sage and chaparral,7
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Gulf of St. Lawrence lowland forests,6
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Montana Valley and Foothill grasslands,5
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Central Pacific Northwest coastal forests,4
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Mid-Canada Boreal Plains forests,4
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Western shortgrass prairie,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northern Tallgrass prairie,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Great Basin shrub steppe,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,California montane chaparral and woodlands,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Mojave desert,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Eastern Australian temperate forests,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,California Central Valley grasslands,3
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northern Pacific Alaskan coastal forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Eastern Canadian forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Eastern Canadian Forest-Boreal transition,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Central-Southern US mixed grasslands,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Sierra Nevada forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Queensland tropical rain forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Eastern Cascades forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Colorado Rockies forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Sierra Madre Occidental pine-oak forests,2
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northern California coastal forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Limpopo lowveld,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northwest Andean montane forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Fynbos shrubland,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,California interior chaparral and woodlands,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Palouse prairie,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Chihuahuan desert,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Nebraska Sand Hills mixed grasslands,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Central-Southern Cascades Forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Wyoming Basin shrub steppe,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Eastern Great Lakes lowland forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Ussuri broadleaf and mixed forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Madeira evergreen forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,British Columbia coastal conifer forests,1
+Cirsium vulgare,matched_novel,146,145,ECO_NAME,Northern Rockies conifer forests,1
+Cirsium vulgare,matched_analog,146,145,REALM,Nearctic,135
+Cirsium vulgare,matched_analog,146,145,REALM,Australasia,5
+Cirsium vulgare,matched_analog,146,145,REALM,Afrotropic,2
+Cirsium vulgare,matched_analog,146,145,REALM,Neotropic,1
+Cirsium vulgare,matched_analog,146,145,REALM,Palearctic,1
+Cirsium vulgare,matched_analog,146,145,REALM,Unknown,1
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Temperate Conifer Forests,45
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",33
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Temperate Broadleaf & Mixed Forests,30
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Deserts & Xeric Shrublands,16
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Boreal Forests/Taiga,8
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,"Mediterranean Forests, Woodlands & Scrub",7
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,"Tropical & Subtropical Grasslands, Savannas & Shrublands",3
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Montane Grasslands & Shrublands,1
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Tropical & Subtropical Moist Broadleaf Forests,1
+Cirsium vulgare,matched_analog,146,145,BIOME_NAME,Unknown,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,New England-Acadian forests,10
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Western Great Lakes forests,10
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Colorado Rockies forests,10
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Great Basin shrub steppe,9
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Canadian Aspen forests and parklands,9
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northern Rockies conifer forests,7
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Montana Valley and Foothill grasslands,7
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Colorado Plateau shrublands,6
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,South Central Rockies forests,5
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northern Shortgrass prairie,4
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Alberta-British Columbia foothills forests,4
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Gulf of St. Lawrence lowland forests,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Mid-Canada Boreal Plains forests,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,California interior chaparral and woodlands,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Brigalow tropical savanna,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Eastern Canadian forests,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Great Basin montane forests,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Western shortgrass prairie,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Wasatch and Uinta montane forests,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Central-Southern US mixed grasslands,3
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Nebraska Sand Hills mixed grasslands,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Midwest Canadian Shield forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northern Tallgrass prairie,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Eastern Australian temperate forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Central-Southern Cascades Forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Puget lowland forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Klamath-Siskiyou forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Sierra Nevada forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Eastern Great Lakes lowland forests,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,California montane chaparral and woodlands,2
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northwest Andean montane forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,California coastal sage and chaparral,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Edwards Plateau savanna,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Willamette Valley oak savanna,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northern California coastal forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Highveld grasslands,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Renosterveld shrubland,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Snake-Columbia shrub steppe,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Central Tallgrass prairie,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Upper Midwest US forest-savanna transition,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Unknown,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Eastern Canadian Forest-Boreal transition,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Madeira evergreen forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Northern Pacific Alaskan coastal forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,British Columbia coastal conifer forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Central Pacific Northwest coastal forests,1
+Cirsium vulgare,matched_analog,146,145,ECO_NAME,Fraser Plateau and Basin conifer forests,1
+Cirsium vulgare,both,13,13,REALM,Nearctic,10
+Cirsium vulgare,both,13,13,REALM,Australasia,1
+Cirsium vulgare,both,13,13,REALM,Afrotropic,1
+Cirsium vulgare,both,13,13,REALM,Oceania,1
+Cirsium vulgare,both,13,13,BIOME_NAME,Temperate Conifer Forests,5
+Cirsium vulgare,both,13,13,BIOME_NAME,"Temperate Grasslands, Savannas & Shrublands",3
+Cirsium vulgare,both,13,13,BIOME_NAME,Temperate Broadleaf & Mixed Forests,2
+Cirsium vulgare,both,13,13,BIOME_NAME,"Tropical & Subtropical Grasslands, Savannas & Shrublands",1
+Cirsium vulgare,both,13,13,BIOME_NAME,Tropical & Subtropical Dry Broadleaf Forests,1
+Cirsium vulgare,both,13,13,BIOME_NAME,Deserts & Xeric Shrublands,1
+Cirsium vulgare,both,13,13,ECO_NAME,Northern Shortgrass prairie,3
+Cirsium vulgare,both,13,13,ECO_NAME,Central Pacific Northwest coastal forests,2
+Cirsium vulgare,both,13,13,ECO_NAME,Arizona Mountains forests,2
+Cirsium vulgare,both,13,13,ECO_NAME,Eastern Australian temperate forests,1
+Cirsium vulgare,both,13,13,ECO_NAME,East Sudanian savanna,1
+Cirsium vulgare,both,13,13,ECO_NAME,Mojave desert,1
+Cirsium vulgare,both,13,13,ECO_NAME,Hawai'i tropical dry forests,1
+Cirsium vulgare,both,13,13,ECO_NAME,New England-Acadian forests,1
+Cirsium vulgare,both,13,13,ECO_NAME,Northern Pacific Alaskan coastal forests,1

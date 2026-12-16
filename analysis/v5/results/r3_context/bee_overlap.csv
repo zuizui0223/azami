@@ -1,0 +1,17 @@
+species,mode,source,target,level,n1,n2,shared,sorensen
+Cirsium arvense,same_cell,native,novel,bee_species,40,2,1,0.047619047619047616
+Cirsium arvense,same_cell,native,novel,genus,12,2,2,0.2857142857142857
+Cirsium arvense,same_cell,matched_analog,matched_novel,bee_species,2,2,0,0.0
+Cirsium arvense,same_cell,matched_analog,matched_novel,genus,1,2,1,0.6666666666666666
+Cirsium arvense,same_ecoregion,native,novel,bee_species,38,24,3,0.0967741935483871
+Cirsium arvense,same_ecoregion,native,novel,genus,11,10,6,0.5714285714285714
+Cirsium arvense,same_ecoregion,matched_analog,matched_novel,bee_species,22,24,22,0.9565217391304348
+Cirsium arvense,same_ecoregion,matched_analog,matched_novel,genus,10,10,10,1.0
+Cirsium vulgare,same_cell,native,novel,bee_species,33,14,1,0.0425531914893617
+Cirsium vulgare,same_cell,native,novel,genus,10,5,3,0.4
+Cirsium vulgare,same_cell,matched_analog,matched_novel,bee_species,14,13,5,0.37037037037037035
+Cirsium vulgare,same_cell,matched_analog,matched_novel,genus,6,4,2,0.4
+Cirsium vulgare,same_ecoregion,native,novel,bee_species,32,42,3,0.08108108108108109
+Cirsium vulgare,same_ecoregion,native,novel,genus,10,14,6,0.5
+Cirsium vulgare,same_ecoregion,matched_analog,matched_novel,bee_species,46,41,41,0.9425287356321839
+Cirsium vulgare,same_ecoregion,matched_analog,matched_novel,genus,15,14,14,0.9655172413793104

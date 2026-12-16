@@ -1,0 +1,19 @@
+species,mode,cohort,linked,covered,records,names,genera,apis_bombus
+Cirsium arvense,same_cell,native,1366,50,725,40,12,688
+Cirsium arvense,same_cell,novel,30,2,2,2,2,1
+Cirsium arvense,same_cell,matched_novel,30,2,2,2,2,1
+Cirsium arvense,same_cell,matched_analog,30,1,4,2,1,4
+Cirsium arvense,same_ecoregion,native,1366,440,693,38,11,658
+Cirsium arvense,same_ecoregion,novel,30,8,66,24,10,44
+Cirsium arvense,same_ecoregion,matched_novel,30,8,66,24,10,44
+Cirsium arvense,same_ecoregion,matched_analog,30,7,64,22,10,43
+Cirsium vulgare,same_cell,native,1113,42,403,33,10,377
+Cirsium vulgare,same_cell,novel,189,8,49,14,5,46
+Cirsium vulgare,same_cell,matched_novel,145,6,42,13,4,40
+Cirsium vulgare,same_cell,matched_analog,145,9,25,14,6,18
+Cirsium vulgare,same_cell,both,13,0,0,0,0,0
+Cirsium vulgare,same_ecoregion,native,1113,185,379,32,10,354
+Cirsium vulgare,same_ecoregion,novel,189,64,282,42,14,202
+Cirsium vulgare,same_ecoregion,matched_novel,145,59,281,41,14,202
+Cirsium vulgare,same_ecoregion,matched_analog,145,63,312,46,15,229
+Cirsium vulgare,same_ecoregion,both,13,2,75,18,9,46

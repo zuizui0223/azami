@@ -1,0 +1,9 @@
+species,reference,target,omit_Apis_Bombus,depth,mean_species,mean_genus
+Cirsium arvense,native,novel,False,66,0.11443150792666353,0.4548578150220935
+Cirsium arvense,native,novel,True,22,0.044731756729706064,0.48265784044386967
+Cirsium arvense,matched_analog,matched_novel,False,64,0.9520330917874554,0.995257309941524
+Cirsium arvense,matched_analog,matched_novel,True,21,0.9474130434782779,0.9906333333333361
+Cirsium vulgare,native,novel,False,282,0.07819551186938677,0.5044142198381297
+Cirsium vulgare,native,novel,True,25,0.0,0.38681283468853206
+Cirsium vulgare,matched_analog,matched_novel,False,281,0.9264217799414197,0.9427978501957665
+Cirsium vulgare,matched_analog,matched_novel,True,79,0.9312142135642111,0.9472473122529879
