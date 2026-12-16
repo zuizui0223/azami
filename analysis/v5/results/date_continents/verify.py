@@ -59,3 +59,32 @@ for r in support:
     if r['unit']=='tdwg_level3_code':
         eq(int(r['n']),int(base['introduced_regions']))
 print('Verified the non-Northern-American follow-up.')
+
+curve=read('curve.csv')
+limits=read('limits.csv')
+stages={'global','remove_introduced_7'}
+grid=set(range(0,101,5))|{1,2,3,4,96,97,98,99}
+arms={'native','introduced','difference'}
+eq(len(curve),58)
+eq(len(limits),48)
+assert {(r['stage'],int(r['pct'])) for r in curve}=={(s,k) for s in stages for k in grid}
+assert {(r['stage'],int(r['pct']),r['arm']) for r in limits}=={
+    (s,k,a) for s in stages for k in [0,25,50,75,90,95,99,100] for a in arms}
+for r in curve:
+    s,k=r['stage'],int(r['pct'])
+    ref=next(row for row in d if row['stage']==s)
+    eq(float(r['introduced'])-float(r['native']),float(r['difference']))
+    for side in ('native','introduced'):
+        assert 0<float(r[side+'_max'])<=1 and float(r[side+'_eff'])>=1
+    if k==100:
+        assert 0<=float(r['imbalance'])<=.001
+        for side in arms:
+            eq(float(r[side]),float(ref['between_month_adjusted_'+side]))
+    if k==0 and s=='remove_introduced_7':
+        for row in out:
+            if row['metric']=='between_month_adjusted':
+                eq(float(r[row['arm']]),float(row['raw']))
+for r in limits:
+    assert 180<=int(r['draws'])<=199 and 0<=int(r['positive'])<=int(r['draws'])
+    assert float(r['low'])<=float(r['high'])
+print('Verified 58 weighting scenarios and 48 spatial intervals.')
