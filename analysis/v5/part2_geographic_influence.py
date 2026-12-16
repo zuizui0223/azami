@@ -1,4 +1,4 @@
-"""Influence of continents and botanical regions. Only aggregate output."""
+"""Pacific Northwest regional mean shifts under alternative climate weights."""
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -23,7 +23,7 @@ def stats(g):
     dx=x-w@x
     return (w*dx)@y/((w*dx)@dx)
 
-def analyze(x,y,d,c,r,b,small,reps=199):
+def analyze(x,y,d,c,r,b,a,reps=99):
     assert np.isfinite(x).all() and np.isfinite(y).all()
     prior=.5/np.bincount(d)[d]
     sd=np.sqrt(prior@((x[:,0]-prior@x[:,0])**2))
@@ -53,79 +53,130 @@ def analyze(x,y,d,c,r,b,small,reps=199):
     north=(d==1)&(c==7)
     F=setup(full)
     E=setup(north|((d==0)&(c==1)))
-    from itertools import product
-    def prep(key):
-        ids,i=np.unique(key[north],return_inverse=True)
-        def agg(weights):
-            w=weights[north]
-            m=np.bincount(i,weights=w)
-            return (m/m.sum(),np.bincount(i,weights=w*z[north])/m,np.bincount(i,weights=w*y[north])/m)
-        return agg,ids,np.bincount(i)
-    geos={'TDWG3':prep(r),'5deg':prep(b),'2deg':prep(small)}
-    def split(A,B,ids,detail):
-        betas={}
-        extra={}
-        for h in product([0,1],repeat=3):
-            label=''.join(map(str,h))
-            w,u,v=[(A,B)[h[j]][j] for j in range(3)]
-            du=u-w@u
-            variance=w@(du*du)
-            betas[label]=((w*du)@v)/variance
-            if label in ('000','111'):
-                extra['var'+label]=variance
-                extra['cov'+label]=(w*du)@v
-                extra['ESS'+label]=1/(w@w)
-                if detail:
-                    # Each unordered pair contributes w_i w_j (x_i-x_j)(y_i-y_j) / Var(x).
-                    j,k=np.triu_indices(len(w),1)
-                    pair=w[j]*w[k]*(u[j]-u[k])*(v[j]-v[k])/variance
-                    assert abs(pair.sum()-betas[label])<1e-8
-                    g=np.select([np.isin(ids,['MAN','MIN','ONT','WIS']),np.isin(ids,['BRC','WAS','ORE']),ids=='CAL'],[0,1,2],3)
-                    for a in range(4):
-                        for h2 in range(a,4):
-                            mask=(np.minimum(g[j],g[k])==a)&(np.maximum(g[j],g[k])==h2)
-                            extra[f'pair{a}{h2}_{label}']=pair[mask].sum()
-        t=betas
-        total=t['111']-t['000']
-        mass=.5*((t['100']-t['000'])+(t['111']-t['011']))
-        climate=.25*sum(t[q+'1'+s]-t[q+'0'+s] for q in '01' for s in '01')
-        colour=.25*sum(t[q+s+'1']-t[q+s+'0'] for q in '01' for s in '01')
-        assert abs(mass+climate+colour-total)<1e-8
-        return dict(**t,**extra,total=total,mass=mass,means=total-mass,climate=climate,colour=colour,
-                    interaction=t['111']-t['011']-t['100']+t['000'])
-    def run(mult):
-        q,e=F(mult)
-        l,f=E(mult)
-        result={}
-        for key,(agg,ids,n) in geos.items():
-            A,B=agg(q),agg(l)
-            result[key]=split(A,B,ids,key=='TDWG3')
-            if key=='TDWG3':
-                mask=n>=20
-                def sub(t):
-                    w,u,v=t
-                    return w[mask]/w[mask].sum(),u[mask],v[mask]
-                result['n20']=split(sub(A),sub(B),ids[mask],False)
-                for a in range(4):
-                    for j in range(a,4):
-                        name=f'pair{a}{j}'
-                        result[key][name+'_delta']=result[key][name+'_111']-result[key][name+'_000']
-                result[key]['imbalance']=max(e,f)
-        return result
-    point=run(np.ones(len(d)))
-    rng=np.random.default_rng(20261217)
+    keep=north&np.isin(r,['BRC','WAS','ORE'])
+    f=a.loc[keep].copy()
+    lat=f.latitude.to_numpy(float)
+    lon=f.longitude.to_numpy(float)
+    dt=pd.to_datetime(f.observed_on,errors='coerce',format='mixed')
+    def cell(k):return np.floor(lat/k)*10000+np.floor(lon/k)
+    fields=dict(C=y[keep],DOY=dt.dt.dayofyear.to_numpy(float),year=dt.dt.year.to_numpy(float),
+                JJA_photo=dt.dt.month.isin([6,7,8]).to_numpy(float),west122=(lon< -122).astype(float),
+                annual_rad=f.chelsa_rsds_mean.to_numpy(float),BIO4=f.chelsa_bio04.to_numpy(float),
+                annual_rain=f.chelsa_bio12.to_numpy(float))
+    strata=dict(month=dt.dt.month.fillna(0).to_numpy(int),year=dt.dt.year.fillna(0).to_numpy(int),
+                fortnight=dt.dt.dayofyear.fillna(0).to_numpy(int)//14,
+                west122=fields['west122'],cell1=cell(1),cell025=cell(.25),cell01=cell(.1))
+    def bins(k,v):
+        fields[k]=v
+        strata[k]=np.searchsorted(np.unique(np.nanquantile(v,np.arange(1,10)/10)),v)
+        strata[k][~np.isfinite(v)]=-1
+    bins('annual_rad',fields['annual_rad'])
+    for key,v in world(lat,lon,out).items():bins(key,v)
+    if 'JJA_rain' in fields and 'elevation' in fields:
+        strata['rain_elev']=strata['JJA_rain']*100+strata['elevation']
+    if 'JJA_rain' in fields and 'JJA_rad' in fields:
+        strata['rain_rad']=strata['JJA_rain']*100+strata['JJA_rad']
+    specs={}
+    for k in ['WAS','ORE','BRC']:
+        m=r[keep]==k
+        specs[k]=(m,{n:np.unique(v[m],return_inverse=True)[1] for n,v in strata.items()})
+    def evaluate(mult,details=False):
+        w0,err=F(mult)
+        w1,err2=E(mult)
+        results={}
+        for k,(m,groups) in specs.items():
+            p=w0[keep][m];q=w1[keep][m]
+            p=p/p.sum();q=q/q.sum()
+            colour=y[keep][m]
+            diff=(q-p)@colour
+            vals={'C':diff}
+            for name,v in fields.items():
+                u=v[m]
+                good=np.isfinite(u)
+                if good.sum()<20:continue
+                h=p[good]/p[good].sum();j=q[good]/q[good].sum()
+                vals[name]=(j-h)@u[good]
+                if details:
+                    rows.append([k,name,len(p),good.sum(),p[good].sum(),q[good].sum(),h@u[good],j@u[good],h@colour[good],j@colour[good]])
+            for name,i in groups.items():
+                g,h=[np.bincount(i,weights=v) for v in (p,q)]
+                A,B=[np.bincount(i,weights=v*colour)/u for v,u in [(p,g),(q,h)]]
+                between=(h-g)@((A+B)/2)
+                within=((g+h)/2)@(B-A)
+                assert abs(between+within-diff)<1e-7
+                vals['between_'+name]=between
+                vals['within_'+name]=within
+                if details:
+                    overlaps.append([k,name,len(g),np.minimum(g,h).sum(),1/(g@g),1/(h@h),g.max(),h.max()])
+            if details:
+                for label,v in [('global',p),('Europe',q)]:
+                    top=np.argsort(-v)
+                    ess.append([k,label,1/(v@v),v.max(),v[top[:10]].sum(),np.median(colour),colour[np.argsort(colour)[np.searchsorted(np.cumsum(v[np.argsort(colour)]),.5)]]])
+            def cap(v):
+                a=np.minimum(v,np.quantile(v,.99))
+                return a/a.sum()
+            vals['cap99']=(cap(q)-cap(p))@colour
+            vals['trim_colour']=(q-p)@np.clip(colour,*np.quantile(colour,[.05,.95]))
+            for name in ['cell1','cell025']:
+                i=groups[name]
+                G,H=[np.bincount(i,weights=v) for v in (p,q)]
+                vals['delete_'+name+'_min']=np.min((q@colour-np.bincount(i,weights=q*colour))/(1-H)-(p@colour-np.bincount(i,weights=p*colour))/(1-G))
+            results[k]=vals
+        return results
+    rows=[];overlaps=[];ess=[]
+    base=evaluate(np.ones(len(d)),True)
+    pd.DataFrame(rows,columns='region field n valid mass_G mass_E G E C_G C_E'.split()).to_csv(out/'means.csv',index=False)
+    pd.DataFrame(overlaps,columns='region group n overlap ess_G ess_E max_G max_E'.split()).to_csv(out/'overlap.csv',index=False)
+    pd.DataFrame(ess,columns='region weight ess top1 top10 median weighted_median'.split()).to_csv(out/'support.csv',index=False)
+    rng=np.random.default_rng(20261218)
     draws=[]
-    for i in range(reps):
-        try:draws.append(run(rng.exponential(size=block.max()+1)[block]))
+    for _ in range(reps):
+        try:draws.append(evaluate(rng.exponential(size=block.max()+1)[block]))
         except (ValueError,ConvergenceWarning,np.linalg.LinAlgError):continue
     assert len(draws)>=.95*reps
-    rows=[]
-    for geo,t in point.items():
-        nreg=len(geos[geo][1]) if geo!='n20' else int(sum(geos['TDWG3'][2]>=20))
-        for metric,value in t.items():
-            lo,hi=np.quantile([a[geo][metric] for a in draws],[.025,.975])
-            rows.append(dict(geo=geo,regions=nreg,metric=metric,estimate=value,lo=lo,hi=hi,reps=len(draws)))
-    pd.DataFrame(rows).to_csv(out/'decomposition.csv',index=False)
+    summary=[]
+    for k,vals in base.items():
+        for n,v in vals.items():
+            lo,hi=np.quantile([s[k][n] for s in draws],[.025,.975])
+            summary.append([k,n,v,lo,hi,len(draws)])
+    pd.DataFrame(summary,columns='region field estimate lo hi reps'.split()).to_csv(out/'contrasts.csv',index=False)
+
+def world(lat,lon,out):
+    import requests,zipfile,hashlib,rasterio,tempfile
+    from rasterio.windows import Window
+    results={};receipts=[]
+    for kind,label in [('elev','elevation'),('prec','JJA_rain'),('srad','JJA_rad'),('tavg','JJA_temp')]:
+        for res in ['2.5m','5m']:
+            url=f'https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_{res}_{kind}.zip'
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    dest=Path(tmp)/'data.zip'
+                    digest=hashlib.sha256()
+                    with requests.get(url,stream=True,timeout=(15,60)) as response,dest.open('wb') as h:
+                        response.raise_for_status()
+                        for chunk in response.iter_content(1<<20):
+                            h.write(chunk);digest.update(chunk)
+                    with zipfile.ZipFile(dest) as arc:
+                        names=[n for n in arc.namelist() if n.endswith('.tif') and (kind=='elev' or n.endswith(('_06.tif','_07.tif','_08.tif')))]
+                        assert len(names)==(1 if kind=='elev' else 3)
+                        data=[]
+                        for name in names:
+                            path=Path(tmp)/'a.tif'
+                            with path.open('wb') as wh:wh.write(arc.read(name))
+                            with rasterio.open(path) as ds:
+                                assert ds.crs.to_epsg()==4326 and ds.width==(8640 if res=='2.5m' else 4320)
+                                i,j=map(np.asarray,rasterio.transform.rowcol(ds.transform,lon,lat))
+                                arr=ds.read(1,window=Window(j.min(),i.min(),np.ptp(j)+1,np.ptp(i)+1),masked=True).astype(float).filled(np.nan)
+                                data.append(arr[i-i.min(),j-j.min()]*ds.scales[0]+ds.offsets[0])
+                    v=np.sum(data,axis=0) if kind=='prec' else np.mean(data,axis=0)
+                    assert np.isfinite(v).sum()>len(v)*.7
+                    receipts.append([label,url,digest.hexdigest(),np.isfinite(v).sum(),'ok'])
+                    results[label]=v
+                    break
+            except Exception as exc:
+                receipts.append([label,url,'',0,type(exc).__name__])
+    pd.DataFrame(receipts,columns='field url sha256 n status'.split()).to_csv(out/'sources.csv',index=False)
+    return results
 def main():
     from .part2_vulgare_overlap import restore,U,P,SimpleNamespace
     root=Path('work/submission/private')
@@ -134,5 +185,5 @@ def main():
     assert len(a)==89810
     axes=sorted(U.A.AXES,key=lambda k:k!='chelsa_bio04')
     assert axes[0]=='chelsa_bio04'
-    analyze(a[axes].to_numpy(float),a.corolla_lab_chroma_median.to_numpy(float),a.range_state.eq('introduced').to_numpy(int),a.tdwg1.to_numpy(int),a.tdwg_level3_code.to_numpy(str),P.physical_blocks(a),np.floor((a.latitude.to_numpy(float)+90)/2)*180+np.floor(((a.longitude.to_numpy(float)+180)%360)/2))
+    analyze(a[axes].to_numpy(float),a.corolla_lab_chroma_median.to_numpy(float),a.range_state.eq('introduced').to_numpy(int),a.tdwg1.to_numpy(int),a.tdwg_level3_code.to_numpy(str),np.floor(a.latitude.to_numpy(float))*10000+np.floor(a.longitude.to_numpy(float)),a)
 if __name__=='__main__':main()
