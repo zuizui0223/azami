@@ -1,0 +1,19 @@
+name: Check archived geographic sensitivity contrasts
+on:
+  push:
+    branches: [analysis/date-chroma-full-20261216]
+    paths:
+      - 'analysis/v5/results/date_influence/**'
+      - .github/workflows/date-influence-tables.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/v5/results/date_influence
+      - run: python3 analysis/v5/results/date_influence/verify.py
