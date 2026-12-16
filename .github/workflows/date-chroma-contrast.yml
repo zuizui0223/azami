@@ -1,0 +1,99 @@
+name: Paired spatial refits for Northern American chroma contrasts
+on:
+  push:
+    branches: [analysis/date-chroma-full-20261216]
+    paths:
+      - .github/workflows/date-chroma-contrast.yml
+      - 'analysis/v5/date_contrast/**.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: azami-date-chroma-contrast
+  cancel-in-progress: false
+jobs:
+  test:
+    # Same scope as the successful protected-source MI job. The existing draft
+    # release assets require this scope even though this job only reads them.
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONPATH: .
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install inherited source and climate dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy==2.5.5' 'pandas==2.3.3' 'scipy==1.18.1' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' 'scikit-learn==1.10.0' pytest matplotlib geopandas pyogrio biopython ruff
+      - name: Check tie handling against exhaustive Euclidean distances
+        run: python -m analysis.v5.date_chroma.test_accelerated
+      - name: Retrieve three authenticated source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/submission/private/original.zip.enc
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original.zip.enc' | sha256sum -c -
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/submission/private/measurements.zip.enc
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/measurements.zip.enc' | sha256sum -c -
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip > work/submission/private/authority.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority.zip' | sha256sum -c -
+      - name: Restore annual CHELSA and check cross-region climate overlap
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.date_contrast.run prepare
+      - name: Publish descriptive overlap diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: climate-overlap
+          path: |
+            date_contrast_aggregates/overlap.csv
+            date_contrast_aggregates/source.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Refit 499 paired contrasts for C. vulgare (joint)
+        run: python -m analysis.v5.date_contrast.run 1 joint
+      - name: Publish primary contrast
+        uses: actions/upload-artifact@v4
+        with:
+          name: primary-contrast
+          path: |
+            date_contrast_aggregates/vulgare_joint.csv
+            date_contrast_aggregates/vulgare_joint.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Refit 499 paired contrasts for C. vulgare (color)
+        run: python -m analysis.v5.date_contrast.run 1 color
+      - name: Refit 499 paired contrasts for C. arvense (joint)
+        run: python -m analysis.v5.date_contrast.run 0 joint
+      - name: Refit 499 paired contrasts for C. arvense (color)
+        run: python -m analysis.v5.date_contrast.run 0 color
+      - name: Audit paired draws and aggregate tables
+        run: python -m analysis.v5.date_contrast.run audit
+      - name: Clear private working files
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - name: Publish validated cohort summaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: date-chroma-contrast
+          path: |
+            date_contrast_aggregates/*.csv
+            date_contrast_aggregates/*.json
+          if-no-files-found: error
+          retention-days: 30
