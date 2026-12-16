@@ -4,7 +4,7 @@ on:
     branches: [analysis/date-chroma-full-20261216]
     paths:
       - .github/workflows/date-chroma-continents.yml
-      - 'analysis/v5/date_continents/**'
+      - 'analysis/v5/date_continents/run.py'
 permissions:
   contents: read
   actions: read
