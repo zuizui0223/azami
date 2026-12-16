@@ -1,0 +1,19 @@
+name: Verify archived continental slope comparisons
+on:
+  push:
+    branches: [analysis/date-chroma-full-20261216]
+    paths:
+      - 'analysis/v5/results/date_continents/**'
+      - .github/workflows/date-continent-tables.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/v5/results/date_continents
+      - run: python3 analysis/v5/results/date_continents/verify.py

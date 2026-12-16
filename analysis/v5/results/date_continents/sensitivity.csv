@@ -1,0 +1,17 @@
+unit,mode,metric,n,minimum,maximum,positive
+tdwg_level3_code,fixed,between,30,2.3436207593,5.59964355795,30
+tdwg_level3_code,fixed,between_month_adjusted,30,1.78603602639,4.24200114173,30
+tdwg_level3_code,fixed,within_month,30,0.0676956983752,4.24419227517,30
+tdwg_level3_code,fixed,within_month_year,30,9.37689097595,13.3852269162,30
+tdwg_level3_code,refit,between,30,2.24317233264,5.82727646488,30
+tdwg_level3_code,refit,between_month_adjusted,30,1.85759126572,4.24818991967,30
+tdwg_level3_code,refit,within_month,30,-2.83826114176,4.96543042395,27
+tdwg_level3_code,refit,within_month_year,30,8.51451358502,18.8733493679,30
+block,fixed,between,56,2.34467075673,5.59964355795,56
+block,fixed,between_month_adjusted,56,1.61374965662,4.24200114173,56
+block,fixed,within_month,56,-0.888153474123,4.24419227517,55
+block,fixed,within_month_year,56,7.54916644406,13.3852269162,56
+block,refit,between,56,2.28364211203,5.82727646488,56
+block,refit,between_month_adjusted,56,1.88948440026,4.24818991967,56
+block,refit,within_month,56,-2.83826114176,4.96543042395,52
+block,refit,within_month_year,56,6.29662164631,18.8733493679,56
