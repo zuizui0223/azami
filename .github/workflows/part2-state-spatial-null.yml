@@ -2,7 +2,7 @@ name: Part II spatial validation of 27 states
 on:
   push:
     branches: [analysis/part2-state-spatial-null-20261216]
-    paths: ['.github/workflows/part2-state-spatial-null.yml','analysis/v5/state_spatial.py']
+    paths: ['.github/workflows/part2-state-spatial-null.yml','analysis/v5/state_spatial_climate.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
       - name: Verify fixed hard-state and missing-state contracts
         run: |
           python -m pip install --disable-pip-version-check ruff
-          python -m ruff check --select F821 analysis/v5/state_spatial.py
+          python -m ruff check --select F821 analysis/v5/state_spatial_climate.py
           python -m analysis.v5.part2_fixed_phenotype_state_niches --self-test
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
@@ -85,19 +85,19 @@ jobs:
                 flush=True)
           PY
 
-      - name: Replay all 432 state breadths and compute spatial diagnostics
+      - name: Attempt CHELSA replay and independently test WorldClim
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/zuizui0223/azami/actions/artifacts/16402494569/zip > work/submission/private/pr251.zip
           echo '678661afa97d0eae362dcc216ca4bb5e3afe7644c999cf33e0eb31c79cf42e94  work/submission/private/pr251.zip' | sha256sum -c -
           unset GH_TOKEN
-          python -m analysis.v5.state_spatial
+          python -m analysis.v5.state_spatial_climate
       - name: Clear private stage
         if: always()
         run: rm -rf work/submission/private work/submission/temp
       - uses: actions/upload-artifact@v4
         with:
           name: state-spatial-summary
-          path: work/submission/state_spatial/spatial.csv
+          path: work/submission/state_spatial/*.csv
           if-no-files-found: error
