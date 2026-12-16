@@ -1,0 +1,17 @@
+species,space,axis,center,sd
+Cirsium arvense,trait,angle,70.7490530112938,31.022618040993265
+Cirsium arvense,trait,chroma,20.318833679964392,6.368257935504273
+Cirsium arvense,trait,outline,1.0205462778059746,0.08973468569028129
+Cirsium arvense,climate_raw,chelsa_bio01,6.967679355783344,4.711786686603817
+Cirsium arvense,climate_raw,chelsa_bio04,867.7465226939972,286.58891629072156
+Cirsium arvense,climate_raw,chelsa_bio12,734.9011713030746,334.9584573115644
+Cirsium arvense,climate_raw,chelsa_bio15,34.97785505124451,19.97581439572734
+Cirsium arvense,climate_raw,chelsa_rsds_mean,11.677962298682283,2.5117299261746426
+Cirsium vulgare,trait,angle,62.89074704355402,26.089681780368974
+Cirsium vulgare,trait,chroma,29.89555009559587,9.449927691572908
+Cirsium vulgare,trait,outline,1.0189910596440348,0.08683819563212923
+Cirsium vulgare,climate_raw,chelsa_bio01,8.110601976639748,3.9437691706091655
+Cirsium vulgare,climate_raw,chelsa_bio04,787.9827493261456,253.96657925240314
+Cirsium vulgare,climate_raw,chelsa_bio12,784.9510332434861,342.67959867883064
+Cirsium vulgare,climate_raw,chelsa_bio15,31.14308176100629,13.24742314123026
+Cirsium vulgare,climate_raw,chelsa_rsds_mean,11.896584456424078,2.427477894107409
