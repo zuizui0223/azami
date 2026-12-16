@@ -66,7 +66,7 @@ def main():
         assert np.array_equal(cohorts[sp,'matched_analog'][1].block.to_numpy(),cohorts[sp,'matched_novel'][1].block.to_numpy())
     path=download('resolve.zip','https://storage.googleapis.com/teow2016/Ecoregions2017.zip','sha256','be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60')
     eco=gp.read_file('zip://'+str(path.resolve())).to_crs(4326)
-    eco=eco[eco.BIOME_NUM.astype(float).between(1,14)&(pd.to_numeric(eco.ECO_ID)>0)][['REALM','BIOME_NAME','ECO_NAME','ECO_ID','geometry']]
+    eco=eco[eco.BIOME_NUM.astype(float).between(1,14)&(pd.to_numeric(eco.ECO_ID)>0)][['REALM','BIOME_NUM','BIOME_NAME','ECO_NAME','ECO_ID','geometry']]
     assert eco.ECO_ID.nunique()==846 and eco.REALM.nunique()==8 and eco.BIOME_NUM.nunique()==14
     eco['geometry']=eco.geometry.make_valid()
     geo=[];mapped={};over=[]
