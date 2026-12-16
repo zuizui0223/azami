@@ -114,9 +114,29 @@ def compare(sp,fold,design,train,far,i,unit,x,y,u,rows):
                     lab=np.unique(u[ids],return_inverse=True)[1].ravel()
                     vals.append((dict(base,pool=pool,mode=mode,alpha=alpha,gn=gn,gi=gi,delta=gi-gn,
                              se_obs=np.linalg.norm(np.bincount(lab,weights=v))),v))
-        V=np.column_stack([v for _,v in vals])
-        for (r,_),s,t in zip(vals,spatial(V,500),spatial(V,1000)):
-            rows.append(dict(r,se500=s,se1000=t))
+        # Within-range distance gradients and adjusted contrast on matched records.
+        ell=np.log2(d[np.r_[a,b]])
+        ell-=ell.mean()
+        flag=np.repeat([0.,1.],m)
+        X=np.column_stack((np.ones(2*m),flag,ell*(1-flag),ell*flag))
+        L=np.linalg.pinv(X)
+        for r,_ in vals:
+            r.update(sdlog_n=ell[:m].std(),sdlog_i=ell[m:].std())
+        gradients=[]
+        for r,v in vals:
+            g=np.r_[r['gn']-m*v[:m],r['gi']+m*v[m:]]
+            coef=L@g
+            residual=g-X@coef
+            for j,name in enumerate(['adjusted','slope_n','slope_i'],1):
+                r[name]=coef[j]
+                gradients.append(L[j]*residual)
+        V=np.column_stack([v for _,v in vals]+gradients)
+        h500,h1000=spatial(V,500),spatial(V,1000)
+        for j,(r,_) in enumerate(vals):
+            for k,name in enumerate(['adjusted','slope_n','slope_i']):
+                r[name+'_se500']=h500[len(vals)+3*j+k]
+                r[name+'_se1000']=h1000[len(vals)+3*j+k]
+            rows.append(dict(r,se500=h500[j],se1000=h1000[j]))
 
 def sensitivity():
     from analysis.v5.seasonal_exposure import normals
