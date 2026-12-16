@@ -89,7 +89,7 @@ jobs:
                  'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
                 flush=True)
           PY
-      - name: Replay the original contrasts and isolate observation month
+      - name: Replay the original contrasts and isolate month and spatial coverage
         run: python -u -m analysis.v5.part2_r4_chroma_month
       - name: Remove runner-local source and intermediate data
         if: always()
@@ -103,6 +103,8 @@ jobs:
             work/submission/part2_r4_month/stages.csv
             work/submission/part2_r4_month/sensitivity.csv
             work/submission/part2_r4_month/support.csv
+            work/submission/part2_r4_month/geography.csv
+            work/submission/part2_r4_month/geography_omit.csv
             work/submission/part2_r4_month/receipt.json
           if-no-files-found: error
           retention-days: 30

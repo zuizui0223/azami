@@ -171,6 +171,86 @@ def influence(case, args, block, active, rows):
     return results
 
 
+def spatial_path(x, users, cell, block, month, mem, mode, lo, hi):
+    """Carry the fine grid's monthly totals back to its parent five-degree cells.
+
+    Once totals are fixed, restrict the records before rebalancing fine geography.
+    The path is descriptive. The intermediate steps are counterfactual weights.
+    """
+    u = np.unique(users, return_inverse=True)[1]
+    g = np.unique(cell, return_inverse=True)[1]
+    z = np.unique(block, return_inverse=True)[1]
+    assert np.unique(np.stack([g, z]), axis=1).shape[1] == len(np.unique(g))
+    fine = g*13 + month
+    coarse = z*13 + month
+    w = r.groupweights(u, mode)
+    arms = np.stack([w*mem, w*(1-mem)])
+    if np.min(arms.sum(axis=1)) < .05-EPS or not good(arms, u):
+        return {}, None
+    arms /= arms.sum(axis=1, keepdims=True)
+    _, a = distribution(u, coarse, arms)
+    _, d = distribution(u, fine, arms)
+    if a is None or d is None:
+        return {}, None
+    target = np.bincount(coarse, weights=d[0])
+    original = np.bincount(coarse, weights=a[0], minlength=len(target))
+    fine_support = d.sum(axis=0) > 0
+    shared = (target > 0) & (original > 0)
+    diagnostic = dict(common_parent_months=int(shared.sum()),
+                      coarse_mass_shared=original[shared].sum(),
+                      fine_mass_shared=target[shared].sum())
+    # Hold coarse-place by month targets constant throughout b -> c -> d.
+    b = fix_cells(arms, target[coarse] > 0, coarse, target)
+    c = fix_cells(arms, fine_support, coarse, target)
+    assert np.array_equal(c > 0, d > 0)
+    assert np.array_equal((c+d).sum(axis=0) > 0, fine_support)
+    for weights in (b, c, d):
+        for v in weights:
+            np.testing.assert_allclose(np.bincount(coarse, weights=v), target, atol=1e-10)
+    result = {}
+    for label, weights in [('coarse', a), ('parent_mix', b), ('fine_records', c), ('fine_match', d)]:
+        if not good(weights, u):
+            continue
+        values = describe(x, u, g, fine, weights, lo, hi)
+        values['fine_composition_gap_pp'] = values.pop('within_place_month_gap_pp')
+        pos = weights.sum(axis=0) > 0
+        values['parent_cells'] = len(np.unique(z[pos]))
+        values['parent_months'] = len(np.unique(coarse[pos]))
+        values.update(diagnostic)
+        result[label] = values
+    assert result['fine_match']['fine_composition_gap_pp'] < EPS
+    return result, fine_support
+
+
+def spatial_omissions(args):
+    full, active = spatial_path(*args)
+    if len(full) != 4:
+        return full, []
+    block = args[3]
+    trials = np.unique(block[active])
+    values = []
+    for b in trials:
+        keep = block != b
+        if not keep.any():
+            continue
+        partial = [x[keep] for x in args[:6]]+args[6:]
+        sub, _ = spatial_path(*partial)
+        if len(sub) == 4:
+            values.append(sub)
+    output = []
+    for field in ('variance_pct','high_pp','middle_pp'):
+        for first, last in [('coarse','fine_match'), ('coarse','fine_records'), ('fine_records','fine_match')]:
+            changes = np.array([z[last][field]-z[first][field] for z in values])
+            point = full[last][field]-full[first][field]
+            row = dict(outcome=field, first=first, last=last, change=point, attempted=len(trials),
+                       supported=len(values), unsupported=len(trials)-len(values))
+            if len(values):
+                row.update(minimum=changes.min(), maximum=changes.max(),
+                           reversals=int((point*changes < 0).sum()))
+            output.append(row)
+    return full, output
+
+
 def run():
     from analysis.v5 import part2_unconditioned_niche_phenotype as U
     from analysis.v5.part2_disjunct_local_frequency_redistribution import core, membership, grid_lookup
@@ -182,7 +262,7 @@ def run():
     a, b = r.regions(primary), r.regions(wide)
     scaled = U.F.zscale(native[r.AXES].to_numpy(float), wide[r.AXES].to_numpy(float))
     x, y, _ = U.pca3(*scaled)
-    data = dict(support=[], stages=[], sensitivity=[])
+    data = dict(support=[], stages=[], sensitivity=[], geography=[], geography_omit=[])
     for mode in ('record', 'observer'):
         w = r.groupweights(native.user_id.values, mode)
         origin, mask, mass = core(U, x, w, .95)
@@ -206,6 +286,11 @@ def run():
                         case = dict(sample=sample, region=reg, degrees=deg, mode=mode, assignment=assignment)
                         cell = r.grid(frame.latitude.values, frame.longitude.values, deg)
                         args = [frame.x.to_numpy(), frame.user_id.to_numpy(), cell, month, mem[ok], mode, lo, hi]
+                        if reg == r.SA and assignment == 'soft' and deg == 1:
+                            nested, omitted = spatial_omissions(args[:3]+[block]+args[3:])
+                            common = dict(sample=sample, region=reg, mode=mode, assignment=assignment)
+                            data['geography'].extend(dict(**common, step=k, **row) for k, row in nested.items())
+                            data['geography_omit'].extend(dict(**common, **row) for row in omitted)
                         status, rows, active = estimate(*args)
                         check_replay(case, status, rows, len(frame))
                         data['support'].append(dict(**case, region_n=len(mem), missing_date=int((~ok).sum()), **status))
@@ -223,12 +308,16 @@ def run():
 
 
 def validate():
-    assert {p.name for p in OUT.iterdir()} == {'stages.csv', 'support.csv', 'sensitivity.csv', 'receipt.json'}
+    assert {p.name for p in OUT.iterdir()} == {'stages.csv', 'support.csv', 'sensitivity.csv', 'geography.csv', 'geography_omit.csv', 'receipt.json'}
     allowed = dict(region={r.NA, r.SA}, sample={'S2','chroma'}, mode={'record','observer'},
                    assignment={'hard_grid','soft'}, step=set(LEVELS), outcome={'variance_pct','middle_pp','high_pp'},
                    test={'matched_month','change'}, status={'paired','pre_support','joint_support','region_support'})
     tables = {}
-    for name in ('support','stages','sensitivity'):
+    paths = {'coarse','parent_mix','fine_records','fine_match'}
+    allowed['step'] = allowed['step'] | paths
+    allowed['first'] = paths
+    allowed['last'] = paths
+    for name in ('support','stages','sensitivity','geography','geography_omit'):
         df = pd.read_csv(OUT/(name+'.csv'))
         for col in df.select_dtypes(exclude='number'):
             assert col in allowed and set(df[col]) <= allowed[col]
@@ -244,6 +333,17 @@ def validate():
     assert len(before) == s.status.eq('paired').sum() and len(z) == len(before)*6
     for column in ('records','observers','places','place_months'):
         assert before[column].equals(after[column])
+    geo = tables['geography']
+    for (sample, mode), df in geo.groupby(['sample','mode']):
+        subset = d[(d['sample']==sample) & (d['mode']==mode) & (d.assignment=='soft') &
+                   (d.region==r.SA) & (d.step=='matched_month')].set_index('degrees')
+        path = df.set_index('step')
+        for label, deg in [('coarse',5),('fine_match',1)]:
+            for field in ('records','observers','variance_pct','high_pp','middle_pp'):
+                np.testing.assert_allclose(path.at[label, field], subset.at[deg, field], atol=1.e-8)
+        if 'fine_records' in path.index:
+            for field in ('records','observers','places','place_months'):
+                assert path.at['fine_records',field] == path.at['fine_match',field]
     print('PASS original study, paired coverage, scope and aggregate checks')
 
 
@@ -265,6 +365,16 @@ def self_test():
             assert rows['before_month']['within_place_month_gap_pp'] > 20
             assert estimate(x, u, cell, np.arange(len(cell))%12+1, p, mode, 0, 8)[0]['status'] in ('paired','joint_support')
             assert estimate(x, u, cell, month, np.ones(len(p)), mode, 0, 8)[0]['status']=='region_support'
+    # With identical parent and fine boundaries the two estimates coincide.
+    exact, _ = spatial_path(x, u, cell, cell, month, prob, 'record', 0, 8)
+    assert len(exact) == 4
+    np.testing.assert_allclose([v['variance_pct'] for v in exact.values()], exact['fine_match']['variance_pct'], atol=EPS)
+    # A deliberately different mixture across subcells is removed by fine matching.
+    mix, summary = spatial_omissions([np.tile(np.arange(3),120)+cell*5, u, cell, cell//2, month,
+                                      np.clip(prob*.4 + cell*.2+.1,0,1), 'record', 0, 8])
+    assert len(mix)==4 and len(summary)==9
+    assert mix['fine_records']['fine_composition_gap_pp'] > 0
+    assert abs(mix['fine_match']['variance_pct']) < EPS
     print('PASS observed timing mixture and support tests')
 
 
