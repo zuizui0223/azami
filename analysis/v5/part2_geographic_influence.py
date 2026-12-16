@@ -31,6 +31,7 @@ def analyze(a,out,reps=1999):
     rows=[];info=[];regions=[]
     rng=np.random.default_rng(20261221)
     def compare(t,name,idx,grid=1,mode='minimum'):
+        print("Scenario",name,flush=True)
         arm=t.interior.to_numpy(int)
         ids=np.unique(idx,return_inverse=True)[1]
         j=ids*2+arm
@@ -87,8 +88,7 @@ def analyze(a,out,reps=1999):
         compare(h,'omit_'+reg,bins(h))
     # Maximum cardinality and, subject to it, minimum climate distance.
     from scipy.spatial import cKDTree
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import min_weight_full_bipartite_matching
+    from scipy.optimize import linear_sum_assignment
     for temp,rain in [(.5,12.5),(1,25),(2,50)]:
         A=[];B=[]
         for mo,t in g.groupby('month'):
@@ -97,12 +97,16 @@ def analyze(a,out,reps=1999):
             x=a[['JJA_temp','JJA_rain']].to_numpy()/[temp,rain]
             y=b[['JJA_temp','JJA_rain']].to_numpy()/[temp,rain]
             dist=cKDTree(x).sparse_distance_matrix(cKDTree(y),1,p=np.inf,output_type='coo_matrix')
-            n=len(x)
-            cost=np.sum((x[dist.row]-y[dist.col])**2,axis=1)+1e-8
-            G=coo_matrix((np.r_[cost,np.full(n,2*n+5)],(np.r_[dist.row,np.arange(n)],np.r_[dist.col,np.arange(n)+len(y)])),shape=(n,len(y)+n)).tocsr()
-            i,j=min_weight_full_bipartite_matching(G)
-            ok=j<len(y)
-            A.extend(a.index[i[ok]]);B.extend(b.index[j[ok]])
+            left,ir=np.unique(dist.row,return_inverse=True)
+            right,jr=np.unique(dist.col,return_inverse=True)
+            if not len(left):continue
+            n=len(left)
+            G=np.full((n,len(right)+n),np.inf)
+            G[np.arange(n),len(right)+np.arange(n)]=2*n+5
+            G[ir,jr]=np.sum((x[dist.row]-y[dist.col])**2,axis=1)
+            i,j=linear_sum_assignment(G)
+            ok=j<len(right)
+            A.extend(a.index[left[i[ok]]]);B.extend(b.index[right[j[ok]]])
         if len(A)<20:continue
         assert len(set(A+B))==2*len(A)
         assert np.all(g.loc[A,'month'].to_numpy()==g.loc[B,'month'].to_numpy())

@@ -1,4 +1,4 @@
-name: Part II geographic attribution of seasonality slopes
+name: Part II shared summer climate and colour comparison
 on:
   push:
     branches: [analysis/part2-seasonality-slopes-20261216]
@@ -9,7 +9,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: azami-part2-seasonality-attribution
+  group: azami-part2-summer-assignment
   cancel-in-progress: false
 jobs:
   test:
@@ -19,7 +19,7 @@ jobs:
       contents: write
       actions: read
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONPATH: .
