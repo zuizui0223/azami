@@ -24,109 +24,94 @@ def analyze(a,out,reps=1999):
     f['allNA']='NA'
     fields=['C','high','JJA_temp','JJA_rain','JJA_rad','elevation','chelsa_bio04']
     keep=f.dropna(subset=fields+['month','year']).copy()
-    for v in ['JJA_temp','JJA_rain']:
-        keep[v+'_median']=keep.groupby('region')[v].transform('median')
-    cold=keep.JJA_temp<keep.JJA_temp_median
-    wet=keep.JJA_rain>keep.JJA_rain_median
-    hot=keep.JJA_temp>keep.JJA_temp_median
-    dry=keep.JJA_rain<keep.JJA_rain_median
-    keep['band']=np.select([cold&wet,hot&dry,cold&dry,hot&wet],['CW','HD','CD','HW'],'tie')
-    keep['year5']=(keep.year//5)*5
-    g=keep.loc[keep.area!='Other'].copy()
-    resp=['C','high','q70','q90','JJA_temp','JJA_rain']
-    for q in (70,90):
-        g['q'+str(q)]=100*(g.C>=np.quantile(native,q/100)).astype(float)
-    # Shared coverage of absolute temperature and precipitation, without fitting colours.
-    cover=[]
-    for t,p in [(1,25),(2,50)]:
-        for shift in [0,.5]:
-            for bymonth in [False,True]:
-                bins=[np.floor(g.JJA_temp/t+shift),np.floor(g.JJA_rain/p+shift)]
-                if bymonth:bins.append(g.month)
-                counts=g.groupby(bins+['area']).size().unstack(fill_value=0)
-                both=counts.min(axis=1)>0
-                share=counts/counts.sum()
-                cover.append(dict(temp_width=t,rain_width=p,offset=shift,month=bymonth,overlap=share.min(axis=1).sum(),shared_bins=both.sum(),west=share.PNW[both].sum(),interior=share.Interior[both].sum()))
-    pd.DataFrame(cover).to_csv(out/'coverage.csv',index=False)
-    rows=[];support=[]
-    for grid in [1,2,5]:
-        rng=np.random.default_rng(20261220+grid)
-        block='b'+str(grid)
-        keys,idx=np.unique(g[block],return_inverse=True)
-        mult=np.vstack([np.ones(len(keys)),rng.exponential(size=(reps,len(keys)))])
-        g['block_index']=idx
-        panels={'month':['region','month']}
-        if grid==1:
-            panels.update(date=['region','month','year'],local=['region','month','b1'],region=['region'])
-        for spec,cols in panels.items():
-            data={}
-            for reg in west+inland:
-                t=g.loc[g.region.eq(reg)&g.band.isin(['CW','HD'])].copy()
-                if not len(t):continue
-                ids=pd.MultiIndex.from_frame(t[cols]).factorize()[0]
-                h=t.band.eq('CW').to_numpy(int)
-                n=ids.max()+1
-                j=ids*2+h
-                use=np.bincount(j,minlength=2*n).reshape(-1,2).min(axis=1)>0
-                take=use[ids]
-                if not take.any():continue
-                Y=t[resp].to_numpy(float)[take]
-                b=t.block_index.to_numpy(int)[take]
-                j=j[take]
-                def run(w):
-                    cnt=np.bincount(j,weights=w,minlength=2*n).reshape(n,2)[use]
-                    weight=cnt[:,0]*cnt[:,1]/cnt.sum(axis=1)
-                    means=np.stack([np.bincount(j,weights=w*v,minlength=2*n).reshape(n,2)[use]/cnt for v in Y.T])
-                    return np.r_[weight.sum(),(means[:,:,1]-means[:,:,0])@weight]
-                z=np.stack([run(m[b]) for m in mult])
-                data[reg]=(z,h[take],set(b))
-            def combine(regs,equal):
-                selected=[data[k] for k in regs if k in data]
-                if not selected:return None
-                vals=np.stack([v[0] for v in selected])
-                s=vals.sum(axis=0)
-                est=np.mean(vals[:,:,1:]/vals[:,:,:1],axis=0) if equal else s[:,1:]/s[:,:1]
-                target=np.concatenate([v[1] for v in selected])
-                return est,int(sum(target)),len(target)-int(sum(target)),len(set.union(*[v[2] for v in selected])),len(selected)
-            cases=[('all',[],False)]
-            if grid==1 and spec in ('month','local'):
-                cases+=[('equal_regions',[],True)]+[('omit_'+k,[k],False) for k in west+inland if k in data]+[('omit_WAS_ONT',['WAS','ONT'],False)]
-            for case,omit,equal in cases:
-                A=combine([k for k in west if k not in omit],equal)
-                B=combine([k for k in inland if k not in omit],equal)
-                if A is None or B is None:continue
-                if min(A[1],A[2],B[1],B[2])<15:continue
-                support.append([spec,grid,case,*A[1:],*B[1:]])
-                for side,D in [('PNW',A[0]),('Interior',B[0]),('interaction',A[0]-B[0])]:
-                    for k,key in enumerate(resp):
-                        lo,hi=np.quantile(D[1:,k],[.025,.975])
-                        rows.append([spec,grid,case,side,key,D[0,k],lo,hi,reps])
-    pd.DataFrame(rows,columns='adjust grid case area outcome estimate lo hi reps'.split()).to_csv(out/'interactions.csv',index=False)
-    pd.DataFrame(support,columns='adjust grid case westCW westHD westBlocks westRegions inlandCW inlandHD inlandBlocks inlandRegions'.split()).to_csv(out/'support.csv',index=False)
-    # The same absolute-unit summer slopes on both sides; joint covariance by shared 1-degree blocks.
-    regrows=[]
-    for spec,cols in [('state',['region','month']),('local',['region','month','b1'])]:
-        for model,feat in [('summer',['JJA_temp','JJA_rain']),('full',['JJA_temp','JJA_rain','JJA_rad','elevation'])]:
-            for omitted in [[],['WAS'],['ONT'],['WAS','ONT']]:
-                t=g.loc[~g.region.isin(omitted)].copy()
-                mat=t[feat+['C','high']].astype(float)
-                z=(mat-mat.groupby([t[k] for k in cols]).transform('mean')).to_numpy()
-                X=z[:,:len(feat)]/np.array([1,50,1000,100])[:len(feat)]
-                y=z[:,-2:]
-                J=t.area.eq('PNW').to_numpy()[:,None]
-                X=np.column_stack([X,X*J])
-                inv=np.linalg.pinv(X.T@X)
-                beta=inv@X.T@y
-                b=np.unique(t.b1,return_inverse=True)[1]
-                for col,key in enumerate(['C','high']):
-                    e=(y-X@beta)[:,col]
-                    scores=np.column_stack([np.bincount(b,weights=v*e) for v in X.T])
-                    se=np.sqrt(np.maximum(np.diag(inv@scores.T@scores@inv),0))
-                    for j,k in enumerate(feat):
-                        i=j+len(feat)
-                        delta=beta[i,col]
-                        regrows.append([spec,model,'_'.join(omitted) or 'none',key,k,beta[j,col]+delta,beta[j,col],delta,delta-1.96*se[i],delta+1.96*se[i]])
-    pd.DataFrame(regrows,columns='adjust model omit outcome variable west inland diff lo hi'.split()).to_csv(out/'continuous.csv',index=False)
+    g=keep[keep.area!='Other'].copy().reset_index(drop=True)
+    g['interior']=(g.area=='Interior').astype(int)
+    for q in (70,90):g['q'+str(q)]=100*(g.C>=np.quantile(native,q/100)).astype(float)
+    fields+=['year','q70','q90']
+    rows=[];info=[];regions=[]
+    rng=np.random.default_rng(20261221)
+    def compare(t,name,idx,grid=1,mode='minimum'):
+        arm=t.interior.to_numpy(int)
+        ids=np.unique(idx,return_inverse=True)[1]
+        j=ids*2+arm
+        cnt=np.bincount(j,minlength=ids.max()*2+2).reshape(-1,2)
+        both=cnt.min(axis=1)>0
+        use=both[ids]
+        selected=cnt[both].sum(axis=0)
+        if min(selected)<20:return
+        X=t[fields].to_numpy(float)[use]
+        block=np.unique(t['b'+str(grid)].to_numpy()[use],return_inverse=True)[1]
+        jj=np.cumsum(both)[ids[use]]*2-2+arm[use]
+        nn=int(both.sum())
+        def weight(w):
+            count=np.bincount(jj,weights=w,minlength=nn*2).reshape(nn,2)
+            if mode=='minimum':
+                z=np.min(count/np.bincount(arm),axis=1)
+            elif mode=='harmonic':
+                z=np.prod(count,axis=1)/count.sum(axis=1)
+            else:z=np.ones(nn)
+            return w*(z/z.sum())[jj//2]/count.ravel()[jj]
+        w=weight(np.ones(len(X)))
+        u=arm[use]
+        assert np.allclose(np.bincount(jj,weights=w).reshape(-1,2)[:,0],np.bincount(jj,weights=w).reshape(-1,2)[:,1])
+        vals=[]
+        for i,key in enumerate(['PNW','Interior']):
+            m=u==i
+            assert abs(w[m].sum()-1)<1e-8
+            mass=np.bincount(block[m],weights=w[m])
+            vals.append(w[m]@X[m])
+            info.append([name,key,nn,int(m.sum()),int((mass>0).sum()),1/(w[m]@w[m]),1/(mass@mass),mass.max(),w[m].max(),np.min(cnt/np.bincount(arm),axis=1).sum()])
+            for reg in np.unique(t.region.to_numpy()[use][m]):
+                mask=t.region.to_numpy()[use]==reg
+                regions.append([name,reg,int(mask.sum()),w[mask].sum()])
+        draws=np.array([(weight(rng.exponential(size=block.max()+1)[block])*(2*u-1))@X for _ in range(reps)])
+        for k,v in enumerate(fields):
+            lo,hi=np.quantile(draws[:,k],[.025,.975])
+            rows.append([name,v,vals[0][k],vals[1][k],vals[1][k]-vals[0][k],lo,hi,reps])
+    def bins(t,temp=1,rain=25,off=0,month=True):
+        cols=[np.floor(t.JJA_temp/temp+off),np.floor(t.JJA_rain/rain+off)]
+        if month:cols.append(t.month)
+        return pd.MultiIndex.from_arrays(cols).factorize()[0]
+    compare(g,'raw',np.zeros(len(g)))
+    compare(g,'month',g.month)
+    for temp,rain in [(1,25),(2,50),(.5,12.5)]:
+        for off in (0,.5):
+            for month in [True,False]:
+                name=f'bin{temp}_{rain}_{off}_'+('m' if month else 'all')
+                compare(g,name,bins(g,temp,rain,off,month))
+    for grid in [2,5]:compare(g,'block'+str(grid),bins(g),grid)
+    compare(g,'harmonic',bins(g),mode='harmonic')
+    compare(g,'equal_bins',bins(g),mode='equal')
+    for reg in west+inland+['both']:
+        h=g[~g.region.isin([reg] if reg!='both' else ['WAS','ONT'])]
+        compare(h,'omit_'+reg,bins(h))
+    # Maximum cardinality and, subject to it, minimum climate distance.
+    from scipy.spatial import cKDTree
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import min_weight_full_bipartite_matching
+    for temp,rain in [(.5,12.5),(1,25),(2,50)]:
+        A=[];B=[]
+        for mo,t in g.groupby('month'):
+            a=t[t.interior==0];b=t[t.interior==1]
+            if a.empty or b.empty:continue
+            x=a[['JJA_temp','JJA_rain']].to_numpy()/[temp,rain]
+            y=b[['JJA_temp','JJA_rain']].to_numpy()/[temp,rain]
+            dist=cKDTree(x).sparse_distance_matrix(cKDTree(y),1,p=np.inf,output_type='coo_matrix')
+            n=len(x)
+            cost=np.sum((x[dist.row]-y[dist.col])**2,axis=1)+1e-8
+            G=coo_matrix((np.r_[cost,np.full(n,2*n+5)],(np.r_[dist.row,np.arange(n)],np.r_[dist.col,np.arange(n)+len(y)])),shape=(n,len(y)+n)).tocsr()
+            i,j=min_weight_full_bipartite_matching(G)
+            ok=j<len(y)
+            A.extend(a.index[i[ok]]);B.extend(b.index[j[ok]])
+        if len(A)<20:continue
+        assert len(set(A+B))==2*len(A)
+        assert np.all(g.loc[A,'month'].to_numpy()==g.loc[B,'month'].to_numpy())
+        for key,delta in [('JJA_temp',temp),('JJA_rain',rain)]:
+            assert np.max(abs(g.loc[A,key].to_numpy()-g.loc[B,key].to_numpy()))<delta+1e-6
+        compare(g.loc[A+B],'pair'+str(temp),np.tile(np.arange(len(A)),2),mode='harmonic')
+    pd.DataFrame(rows,columns='method field west inland diff lo hi reps'.split()).to_csv(out/'contrasts.csv',index=False)
+    pd.DataFrame(info,columns='method area bins n blocks ess block_ess max_block max_record overlap'.split()).to_csv(out/'support.csv',index=False)
+    pd.DataFrame(regions,columns='method region n weight'.split()).to_csv(out/'composition.csv',index=False)
 def world(lat,lon,out):
     import requests,zipfile,hashlib,rasterio,tempfile
     from rasterio.windows import Window
