@@ -13,12 +13,12 @@ concurrency:
 jobs:
   unified:
     permissions:
-      contents: read
+      # Same draft release GET permission as PR251. No release changes.
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
-      GH_TOKEN: ${{ github.token }}
       PYTHONPATH: .
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -41,6 +41,7 @@ jobs:
           python -m analysis.v5.part2_fixed_phenotype_state_niches --self-test
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
+          GH_TOKEN: ${{ github.token }}
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
           AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
         run: |
@@ -85,9 +86,12 @@ jobs:
           PY
 
       - name: Replay all 432 state breadths and compute spatial diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/zuizui0223/azami/actions/artifacts/16402494569/zip > work/submission/private/pr251.zip
           echo '678661afa97d0eae362dcc216ca4bb5e3afe7644c999cf33e0eb31c79cf42e94  work/submission/private/pr251.zip' | sha256sum -c -
+          unset GH_TOKEN
           python -m analysis.v5.state_spatial
       - name: Clear private stage
         if: always()
