@@ -1,0 +1,7 @@
+species,term,expected,beta,aligned,cells,blocks,p,holm
+Cirsium arvense,BIO12_angle,1,0.006828994293045477,True,857,15,0.87768,1.0
+Cirsium arvense,RSDS_angle,-1,-0.01652976234935493,True,857,15,0.76838,1.0
+Cirsium arvense,BIO15_chroma,1,0.034407447492466325,True,857,15,0.03042,0.18252
+Cirsium vulgare,BIO12_angle,1,-0.0021706202949309124,False,1126,24,0.96172,1.0
+Cirsium vulgare,RSDS_angle,-1,-0.15253854151085317,True,1126,24,0.27354,1.0
+Cirsium vulgare,BIO15_chroma,1,0.0053716239144072035,True,1126,24,0.9216,1.0
