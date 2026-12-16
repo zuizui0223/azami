@@ -2,7 +2,7 @@ name: R3 paired rarity and directional tests
 on:
   push:
     branches: [analysis/r3-paired-rarity-20261217]
-    paths: ['analysis/v5/r3_replay.py','.github/workflows/r3-paired-rarity.yml','analysis/v5/r3_bridge.py','analysis/v5/r3_followup.py']
+    paths: ['analysis/v5/r3_structure.py','analysis/v5/r3_replay.py','.github/workflows/r3-paired-rarity.yml','analysis/v5/r3_bridge.py','analysis/v5/r3_followup.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,7 @@ jobs:
           python -m ruff check --select F821 analysis/v5/r3_bridge.py
           python -m analysis.v5.r3_bridge --self-test
           python -m analysis.v5.r3_followup
+          python -m analysis.v5.r3_structure
       - name: Retrieve only the encrypted original block-aligned hypervolume archive
         env:
           GH_TOKEN: ${{ github.token }}
@@ -66,6 +67,9 @@ jobs:
             work/submission/gaussian_membership_bridge/range_delta.csv
             work/submission/gaussian_membership_bridge/part1_direction.csv
             work/submission/gaussian_membership_bridge/rank.csv
+            work/submission/gaussian_membership_bridge/rarity.csv
+            work/submission/gaussian_membership_bridge/families.csv
+            work/submission/gaussian_membership_bridge/components.csv
           if-no-files-found: error
           retention-days: 30
 

@@ -47,8 +47,11 @@ def main():
         old=rank_test(sp,'knn',*knn,i.block.to_numpy())
         np.testing.assert_allclose(old['rho_within_region'],EXPECTED_RHO[(sp,3)],atol=6e-7,rtol=0)
         out['rank'].extend([old,rank_test(sp,'geographic_32_splits',*scores,i.block.to_numpy())])
+        from analysis.v5 import r3_structure
+        r3_structure.run(sp,y,yy,i.block.to_numpy(),splits,scores,out)
         tests.run(sp,n,i,x,y,xx,yy,splits,ev,out)
     tests.adjust(out)
+    r3_structure.finish(out)
     OUT.mkdir(parents=True,exist_ok=True)
     for key,rows in out.items():
         pd.DataFrame(rows).to_csv(OUT/(key+'.csv'),index=False)
