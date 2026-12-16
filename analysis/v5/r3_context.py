@@ -31,6 +31,7 @@ def recover(ref,pool):
     ok=(d[:,0]<1e-7)&(d[:,1]>1e-7)
     a=c.iloc[idx[ok,0]].copy()
     assert not a.duplicated(['i','j']).any()
+    a['pairorder']=np.where(ok)[0]
     return a
 def key(d):
     return np.minimum(np.floor(d.latitude+90),179)*360+np.floor((d.longitude+180)%360)
@@ -59,10 +60,15 @@ def main():
             c=recover(u,records(sp,'native',w,scale) if tag=='native' else pool)
             print(sp,tag,len(u),len(c),flush=True)
             cohorts[sp,tag]=(len(u),c)
+        for k,k2 in [('matched_analog','matched_novel'),('matched_novel','matched_analog')]:
+            N,c=cohorts[sp,k]
+            cohorts[sp,k]=N,c[c.pairorder.isin(cohorts[sp,k2][1].pairorder)].copy()
+        assert np.array_equal(cohorts[sp,'matched_analog'][1].block.to_numpy(),cohorts[sp,'matched_novel'][1].block.to_numpy())
     path=download('resolve.zip','https://storage.googleapis.com/teow2016/Ecoregions2017.zip','sha256','be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60')
     eco=gp.read_file('zip://'+str(path.resolve())).to_crs(4326)
-    eco=eco[eco.BIOME_NUM.astype(float).between(1,14)][['REALM','BIOME_NAME','ECO_NAME','ECO_ID','geometry']]
-    assert len(eco)==846
+    eco=eco[eco.BIOME_NUM.astype(float).between(1,14)&(pd.to_numeric(eco.ECO_ID)>0)][['REALM','BIOME_NAME','ECO_NAME','ECO_ID','geometry']]
+    assert eco.ECO_ID.nunique()==846 and eco.REALM.nunique()==8 and eco.BIOME_NUM.nunique()==14
+    eco['geometry']=eco.geometry.make_valid()
     geo=[];mapped={};over=[]
     for (sp,tag),(N,c) in cohorts.items():
         z=assign(c,eco)
@@ -80,6 +86,10 @@ def main():
                     over.append([sp,ref,tag,l,A.nunique(),B.nunique(),len(set(A)&set(B)),B.isin(A).mean(),D.min(axis=1).sum()])
     pd.DataFrame(geo,columns='species cohort original linked level name count'.split()).to_csv(OUT/'geography.csv',index=False)
     pd.DataFrame(over,columns='species reference target level n_ref n_target shared target_in_ref overlap'.split()).to_csv(OUT/'overlap.csv',index=False)
+    from analysis.v5.r3_beepool import compare
+    import traceback
+    try:compare(mapped,download,P,OUT)
+    except Exception:traceback.print_exc()
     path=download('links.csv','https://zenodo.org/records/18303036/files/GloBI_Curated.csv?download=1','md5','a8e280aad62f2f6d99ff00f84ef30cd1')
     links=[]
     for df in pd.read_csv(path,encoding='latin-1',chunksize=100000,dtype=str,keep_default_na=False,usecols=['plant_species','bee_species','interactionTypeName','x','y']):
@@ -107,4 +117,5 @@ def main():
                     comp.append([sp,mode,u,v,field,len(S),len(T2),len(S&T2),2*len(S&T2)/(len(S)+len(T2)) if S and T2 else None])
     for name,data,cols in [('bees',rows,'species mode cohort linked covered records names genera apis_bombus'),('bee_names',lists,'species mode cohort bee count'),('bee_overlap',comp,'species mode source target level n1 n2 shared sorensen')]:
         pd.DataFrame(data,columns=cols.split()).to_csv(OUT/(name+'.csv'),index=False)
+    assert (OUT/'bee_pool.csv').exists()
 if __name__=='__main__':main()
