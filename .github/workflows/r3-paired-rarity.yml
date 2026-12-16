@@ -2,7 +2,7 @@ name: R3 paired rarity and directional tests
 on:
   push:
     branches: [analysis/r3-paired-rarity-20261217]
-    paths: ['.github/workflows/r3-paired-rarity.yml','analysis/v5/r3_bridge.py','analysis/v5/r3_followup.py']
+    paths: ['analysis/v5/r3_replay.py','.github/workflows/r3-paired-rarity.yml','analysis/v5/r3_bridge.py','analysis/v5/r3_followup.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,54 +39,22 @@ jobs:
           python -m ruff check --select F821 analysis/v5/r3_bridge.py
           python -m analysis.v5.r3_bridge --self-test
           python -m analysis.v5.r3_followup
-      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+      - name: Retrieve only the encrypted original block-aligned hypervolume archive
         env:
           GH_TOKEN: ${{ github.token }}
-          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
-          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
         run: |
           set -euo pipefail
-          mkdir -p work/submission/private work/submission/public work/submission/temp
-          gh api -H "Accept: application/octet-stream" \
-            repos/zuizui0223/azami/releases/assets/658986481 \
-            > work/submission/private/original-metadata.aesgcm
-          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
-          gh api -H "Accept: application/octet-stream" \
-            repos/zuizui0223/azami/releases/assets/659010325 \
-            > work/submission/private/original-measurements.aesgcm
-          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
-          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
-            > work/submission/private/authority350.zip
-          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
-          python -m analysis.v4.native_introduced_opportunity \
-            --original work/submission/private/original-metadata.aesgcm \
-            --measurements work/submission/private/original-measurements.aesgcm \
-            --authority work/submission/private/authority350.zip \
-            --output work/submission/private/authority-public-stage \
-            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
-          python - <<'PY'
-          import os,io
-          import pandas as pd
-          from pathlib import Path
-          from analysis.v4.native_introduced_opportunity import (
-              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
-              MEASUREMENT_SHA,
-          )
-          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
-          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
-                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
-          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
-          if measured.obs_id.duplicated().any():
-              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
-          measured.to_csv('work/submission/private/original-measured.csv.gz',
-                          index=False,compression='gzip')
-          print({'original_measurement_rows':len(measured),
-                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
-                flush=True)
-          PY
+          mkdir -p work/submission/private
+          asset=$(gh api --paginate repos/zuizui0223/azami/releases?per_page=100 --jq '.[] | select(.tag_name=="private-v143-processed-20261202" and .draft==true) | .assets[] | select(.name=="hypervolume.zip.aesgcm") | .id')
+          [[ "$asset" =~ ^[0-9]+$ ]]
+          gh api -H "Accept: application/octet-stream" "repos/zuizui0223/azami/releases/assets/$asset" > work/submission/private/hv.sealed
+      - name: Authenticate processed archive in runner
+        env:
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: python -m analysis.v5.v143_archive_inputs open hypervolume --source work/submission/private/hv.sealed --output work/submission/private/archive
       - name: Evaluate Gaussian membership and reproduce the kNN reference
         run: |
-          python -m analysis.v5.r3_bridge
+          python -m analysis.v5.r3_replay
           cat work/submission/gaussian_membership_bridge/{range_delta,part1_direction}.csv
       - name: Clear private inputs
         if: always()
