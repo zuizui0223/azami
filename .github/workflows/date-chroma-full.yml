@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/date-chroma-full.yml
       - 'analysis/v5/date_chroma/**.py'
+      - 'analysis/v5/results/date_chroma/full/**'
 permissions:
   contents: read
   actions: read
@@ -75,6 +76,8 @@ jobs:
         run: rm -rf work/submission/private work/submission/temp
       - name: Check the two spatial refit series
         run: python -m analysis.v5.date_chroma.audit
+      - name: Verify both full tables and all spatial refit estimates against run 49672728837
+        run: python -m analysis.v5.date_chroma.verify_replay
       - name: Publish aggregate spatial resampling results
         uses: actions/upload-artifact@v4
         with:
@@ -82,4 +85,3 @@ jobs:
           path: date_boot/*/*.csv
           if-no-files-found: error
           retention-days: 30
-

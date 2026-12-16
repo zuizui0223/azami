@@ -1,0 +1,11 @@
+sample  model    group  taxa      n  timing_med  timing_low  timing_high  timing_pos  timing_mean  chroma_med  chroma_low  chroma_high  chroma_pos  chroma_mean  gap_med  gap_low  gap_high  gap_pos  gap_mean
+ joint analog eligible    37 142122    4.603953    1.044062    13.413984          26     6.099535   -1.908504   -2.766904     0.093008          13    -1.752036 6.861791 1.950961 13.649210       29  7.851570
+ joint analog nonfocal    35  65687    7.289102    0.086483    13.879162          24     6.322621   -1.925622   -3.484416    -0.191545          11    -1.895983 8.217608 2.952566 14.070707       27  8.218604
+
+        species       test     n   timing    chroma       gap
+Cirsium arvense     native 45875 1.233574  0.327565  0.906009
+Cirsium arvense introduced 40577 5.169829  0.098621  5.071208
+Cirsium arvense   transfer 40577 1.398199 -0.876449  2.274648
+Cirsium vulgare     native 30560 3.157476  1.206515  1.950961
+Cirsium vulgare introduced 44077 9.575459  1.328675  8.246784
+Cirsium vulgare   transfer 44077 7.915254 -2.357340 10.272594

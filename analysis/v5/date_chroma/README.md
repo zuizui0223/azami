@@ -1,5 +1,15 @@
 # Paired annual climate prediction of seasonal timing and corolla chroma
 
+[Part I reference CSV](../results/date_chroma/full/native_summary.csv) · [Part II reference CSV](../results/date_chroma/full/scores.csv) · [Both tables as printed](../results/date_chroma/full/log_tables.txt) · [Transfer refits](../results/date_chroma/full/refits.csv)
+
+## Full-data verification on GitHub Actions
+
+The [full workflow](../../../.github/workflows/date-chroma-full.yml) recomputes the results from the authenticated observations. After both sets of 499 spatial refits, it compares the new tables with [run 49672728837](https://github.com/zuizui0223/azami/actions/runs/49672728837) at commit `6ce2837c`. The final check uses every field in all 24 native summary rows, 146 prediction rows and 72 refit summaries. It checks categorical values, denominators and missing values exactly and compares floating-point estimates with absolute and relative tolerances of 1e-8. Each run prints the two primary tables and writes the interval estimates to the Actions summary.
+
+The first two CSVs come directly from the reference artifact `date-chroma-full`. The refit summary concatenates both species in `date-chroma-refits`. The reference tables are read exclusively by the verification step. A successful comparison establishes computational reproducibility on these observations. The comparison does not test for biological independence or exclude attenuation by measurement error.
+
+## Analysis design
+
 Re-evaluate the previously thinned sample design on the full native and focal introduced cohorts. The primary sample requires three usable floral traits, five annual CHELSA values and the original observation date. Dates are seasonal positions of photographic records with measurable corollas. Flowering onset, population ancestry and adaptation are unobserved.
 
 * Part I uses accepted taxa with at least 40 observations, 5 occupied 5-degree blocks, all three spatial folds represented and at least 15 training observations from two blocks per split after observer exclusion. The primary summary is the median of the within-taxon differences in prediction gain, giving taxa equal weight. A sensitivity excludes both focal species.
