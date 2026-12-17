@@ -165,17 +165,18 @@ def main():
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
-    from analysis.v4.s1_s2_restore_original_five import recover_original_five
     from analysis.v4.native_cached_climate import VARIABLES
     from analysis.v5.native_pca_env_fullcoverage import apply_original_five_CHELSA
     meta=Path('analysis/v4/environment_source_metadata.json')
-    try:
-        wild,audit=recover_original_five(wild,A.ROOT/'private/chelsa',meta)
-        print(audit['status'],list(VARIABLES),flush=True)
-    except Exception as ex:
-        print('CHELSA tiles unavailable',type(ex).__name__,'trying exact SHA-locked CHELSA full TIFFs',flush=True)
-        auth=A.authority_source((A.ROOT/'private/authority350.zip').read_bytes())
-        wild,_,_=apply_original_five_CHELSA(wild,A.background_mesh(auth),source_meta=meta,work=A.ROOT/'private/rasters')
+    import analysis.v5.native_pca_env_fullcoverage as full
+    def legacy_urls(key):
+        label={'bio01':'bio1','bio04':'bio4'}.get(key,key)
+        file='CHELSA_'+label+'_1981-2010_V.2.1.tif' if key!='rsds_mean' else 'CHELSA_rsds_1981-2010_mean_V.2.1.tif'
+        print('checking pinned original',file,flush=True)
+        return ['https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+file]
+    full.choose_url_paths=legacy_urls
+    auth=A.authority_source((A.ROOT/'private/authority350.zip').read_bytes())
+    wild,_,_=apply_original_five_CHELSA(wild,A.background_mesh(auth),source_meta=meta,work=A.ROOT/'private/rasters')
     assert set(A.AXES)==set(VARIABLES)
     cols=list(R.cols())
     ok=np.isfinite(wild[cols].to_numpy(float)).all(1)
