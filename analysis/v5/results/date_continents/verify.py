@@ -88,3 +88,24 @@ for r in limits:
     assert 180<=int(r['draws'])<=199 and 0<=int(r['positive'])<=int(r['draws'])
     assert float(r['low'])<=float(r['high'])
 print('Verified 58 weighting scenarios and 48 spatial intervals.')
+
+calendar=read('calendar.csv')
+coverage=read('coverage.csv')
+eq(len(calendar),30)
+eq(len(coverage),2)
+assert {r['arm']:int(r['n']) for r in coverage}=={'native':37104,'introduced':52706}
+for r in coverage:
+    assert 0<int(r['cell_n'])<=int(r['region_n'])<=int(r['n2016_25'])<=int(r['n'])
+    assert 2<=int(r['years'])<=int(r['last'])-int(r['first'])+1
+for r in calendar:
+    assert 190<=int(r['draws'])<=199 and float(r['low'])<=float(r['high'])
+    assert all(isfinite(float(r[k])) for k in ('estimate','low','high'))
+for mode,pct in [('raw',0),('overlap',100)]:
+    ref=next(r for r in curve if r['stage']=='global' and int(r['pct'])==pct)
+    est={(r['metric'],r['arm']):float(r['estimate']) for r in calendar if r['weight']==mode}
+    for arm in arms:
+        eq(est['month',arm],float(ref[arm]))
+        eq(est['month_year',arm]-est['month',arm],est['year_adjustment',arm])
+    for key in ['month','month_year','year_adjustment','region_month_per_year','cell_month_per_year']:
+        eq(est[key,'introduced']-est[key,'native'],est[key,'difference'])
+print('Verified calendar contrasts, repeated-area coverage and reference slopes.')
