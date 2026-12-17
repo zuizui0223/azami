@@ -19,11 +19,13 @@ jobs:
                       print(r.status,url,repr(data[:6] if b'II'==data[:2] else data),flush=True)
               except Exception as e:
                   print(url,str(e),e.read(200) if hasattr(e,'read') else '',flush=True)
-          urls=[]
-          for host in ['os.unil.cloud.switch.ch','os.zhdk.cloud.switch.ch']:
-              root='https://'+host+'/'
-              urls.append(root+'chelsa02/?list-type=2&prefix=chelsa/global/bioclim/bio01/1981-2010/&max-keys=3')
-              for v,file in [('bio01','CHELSA_bio01_1981-2010_V.2.1.tif'),('rsds','CHELSA_rsds_1981-2010_mean_V.2.1.tif')]:
-                  urls.extend([root+'chelsa02/chelsa/global/bioclim/'+v+'/1981-2010/'+file,root+'chelsav2/GLOBAL/climatologies/1981-2010/bio/'+file,root+'chelsa02/chelsa/global/climatologies/1981-2010/bio/'+file])
+          import xml.etree.ElementTree as ET
+          base="https://os.zhdk.cloud.switch.ch/chelsav2/"
+          for prefix in ["GLOBAL/climatologies/1981-2010/bio/","GLOBAL/climatologies/1981-2010/"]:
+              try:
+                  data=u.urlopen(base+"?list-type=2&prefix="+prefix+"&delimiter=/",timeout=30).read()
+                  print([e.text for e in ET.fromstring(data).iter() if e.tag.split('}')[-1] in ('Prefix','Key')][:100])
+              except Exception as e:print(str(e))
+          urls=[base+"GLOBAL/climatologies/1981-2010/bio/CHELSA_bio"+v+"_1981-2010_V.2.1.tif" for v in ['1','4','04','12','15']]
           with f.ThreadPoolExecutor(4) as ex:list(ex.map(check,urls))
           PY
