@@ -101,7 +101,7 @@ def spatial(data,eco,xyz,users,bee,scale):
         out[k]=[round(float((hi-lo)@b[sl]),5),round(float(np.exp(np.average(delta,weights=w))),5)]
     return dict(success=True,knots=len(cols),iqr_mean_and_variance_ratio=out)
 
-def run(sp,sn,si,lab,x,t,h0,h1,e1,y,z,dist):
+def run(sp,sn,si,x,t,h0,h1,e1,y,z,dist):
     print('computing',sp,flush=True)
     cr=rarity(x,t);tr=rarity(y,z)
     # Empirical low-density flags, NOT the original R hypervolume boundary.
@@ -114,7 +114,7 @@ def run(sp,sn,si,lab,x,t,h0,h1,e1,y,z,dist):
     assert np.isfinite(data).all()
     blocks=np.floor((si.latitude.to_numpy()+90)/5)*100+np.floor((si.longitude.to_numpy()+180)/5)
     print('SUPPORT',sp,len(sn),len(si),known.sum(),'nativeHex',len(donors),'targetHex',len(np.unique(h1[known])),'eco',len(np.unique(e1[known,0])),'blocks',len(np.unique(blocks[known])),flush=True)
-    for name,mask in [('all',np.ones(len(si),bool)),('joint',known),('core_out',lab==1),('core_out_joint',(lab==1)&known),('KDE_out',cr>cc),('KDE_in',cr<=cc)]:
+    for name,mask in [('all',np.ones(len(si),bool)),('joint',known),('KDE_out',cr>cc),('KDE_in',cr<=cc)]:
         print('TAIL',sp,name,int(mask.sum()),int(((tr>tc)&mask).sum()),flush=True)
     users=si.user_id.to_numpy()
     for name,mask in [('all',np.ones(len(si),bool)),('joint',known)]:
@@ -139,31 +139,33 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True);T.OUT=OUT
     grid,pr,tree,shared=T.source()
     assert len(shared)==3369 and len(grid)==2647
-    auth=A.authority_source((A.ROOT/"private/authority350.zip").read_bytes())
     wild=pd.read_csv(A.ROOT/"private/focal_wild.csv.gz",dtype={"obs_id":str,"user_id":str},low_memory=False)
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
-    wild["_cell"]=A.angular_cells(wild.latitude,wild.longitude)
-    ref_ids=wild.sort_values("obs_id").drop_duplicates(["taxon_name","range_state","_cell","user_id"]).obs_id
-    assert len(ref_ids)==144178
-    land=A.background_mesh(auth)
-    wild,land,_=A.apply_original_five_CHELSA(wild,land,source_meta=Path("analysis/v4/environment_source_metadata.json"),work=A.ROOT/"private/rasters")
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
+    from analysis.v5.seasonal_exposure import normals
+    cols=list(R.cols())
+    ok=np.isfinite(wild[cols].to_numpy(float)).all(1)
+    for c in cols:
+        if 'angle' in c or 'orientation' in c:ok &= wild[c].between(0,180).to_numpy()
+    w=wild.loc[ok & wild.range_state.isin(['native','introduced'])].sort_values('obs_id').reset_index(drop=True)
+    data=normals(w,A.ROOT/'temp')
+    temp,rain,sun=[data[a].astype(float) for a in ['tavg','prec','srad']]
+    annual=np.column_stack([temp.mean(1),temp.std(1),rain.sum(1),100*rain.std(1)/(1+rain.mean(1)),sun.mean(1)])
+    valid=np.isfinite(annual).all(1)
+    print("WorldClim sensitivity, no PCA core selection",flush=True)
     items=[];sites=set()
-    for sp,f in wild.groupby("taxon_name",sort=True):
-        env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
-        sn,si,lab,x,t=T.cohort(sp,f.sort_values("obs_id",kind="stable"),env,ref_ids)
-        frame=pd.concat((sn,si),ignore_index=True);n=len(sn)
-        ab,dates=B.exposure(frame);assert np.isfinite(ab).all()
-        mu,sd=B.scale_exposure(ab[:n],C.cellweights(sn));ab=(ab-mu)/sd
+    for sp in sorted(w.taxon_name.unique()):
+        n,i=[np.flatnonzero((w.taxon_name==sp)&(w.range_state==r)&valid) for r in ['native','introduced']]
+        assert (len(n),len(i))=={'Cirsium arvense':(45875,40577),'Cirsium vulgare':(30560,44077)}[sp]
+        sn,si=w.iloc[n],w.iloc[i]
+        x,t=F.zscale(annual[n],annual[i])
         a,b=T.assign(grid,sn),T.assign(grid,si);sites.update(a);sites.update(b)
-        eco,rc=ECO.assign(frame,C.ECO_ROOT);assert rc["status"]=="SOURCE_GATE_PASSED"
-        items.append((sp,sn,si,lab,x,t,ab[:n],ab[n:],a,b,eco[:n],eco[n:]))
-    assert sum(len(k[1])+len(k[2]) for k in items)==161089
+        eco,rc=ECO.assign(si,C.ECO_ROOT);assert rc["status"]=="SOURCE_GATE_PASSED"
+        items.append((sp,sn,si,x,t,a,b,eco))
     dist,row=T.distances(pr,tree,shared,sorted(sites-{""}))
-    out={k:[] for k in ("folds","support","context","scores","gains","mean_profiles")}
-    for i,(sp,sn,si,lab,x,t,s,u,a,b,e0,e1) in enumerate(items):
+    for sp,sn,si,x,t,a,b,e1 in items:
         h0=np.array([row.get(k,-1) for k in a]);h1=np.array([row.get(k,-1) for k in b])
-        y,z=F.zscale(sn[R.cols()].to_numpy(float),si[R.cols()].to_numpy(float))
-        run(sp,sn,si,lab,x,t,h0,h1,e1,y,z,dist)
+        y,z=F.zscale(sn[cols].to_numpy(float),si[cols].to_numpy(float))
+        run(sp,sn,si,x,t,h0,h1,e1,y,z,dist)
 if __name__=='__main__':main()
