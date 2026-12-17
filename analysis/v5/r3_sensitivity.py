@@ -165,18 +165,28 @@ def main():
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
-    from analysis.v5.seasonal_exposure import normals
+    from analysis.v4.s1_s2_restore_original_five import recover_original_five
+    from analysis.v4.native_cached_climate import VARIABLES
+    from analysis.v5.native_pca_env_fullcoverage import apply_original_five_CHELSA
+    meta=Path('analysis/v4/environment_source_metadata.json')
+    try:
+        wild,audit=recover_original_five(wild,A.ROOT/'private/chelsa',meta)
+        print(audit['status'],list(VARIABLES),flush=True)
+    except Exception as ex:
+        print('CHELSA tiles unavailable',type(ex).__name__,'trying exact SHA-locked CHELSA full TIFFs',flush=True)
+        auth=A.authority_source((A.ROOT/'private/authority350.zip').read_bytes())
+        wild,_,_=apply_original_five_CHELSA(wild,A.background_mesh(auth),source_meta=meta,work=A.ROOT/'private/rasters')
+    assert set(A.AXES)==set(VARIABLES)
     cols=list(R.cols())
     ok=np.isfinite(wild[cols].to_numpy(float)).all(1)
     for c in cols:
         if 'angle' in c or 'orientation' in c:ok &= wild[c].between(0,180).to_numpy()
     w=wild.loc[ok & wild.range_state.isin(['native','introduced'])].sort_values('obs_id').reset_index(drop=True)
-    data=normals(w,A.ROOT/'temp')
-    temp,rain,sun=[data[a].astype(float) for a in ['tavg','prec','srad']]
-    annual=np.column_stack([temp.mean(1),temp.std(1),rain.sum(1),100*rain.std(1)/(1+rain.mean(1)),sun.mean(1)])
+    annual=w[list(A.AXES)].to_numpy(float)
     valid=np.isfinite(annual).all(1)
-    print("WorldClim sensitivity, no PCA core selection",flush=True)
+    print("CHELSA v2.1 only, 5D continuous native density, no PCA core selection",flush=True)
     items=[];sites=set()
+    print('eligible all traits',len(w),'finite CHELSA',int(valid.sum()),flush=True)
     for sp in sorted(w.taxon_name.unique()):
         n,i=[np.flatnonzero((w.taxon_name==sp)&(w.range_state==r)&valid) for r in ['native','introduced']]
         assert (len(n),len(i))=={'Cirsium arvense':(45875,40577),'Cirsium vulgare':(30560,44077)}[sp]
