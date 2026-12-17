@@ -1,0 +1,29 @@
+name: Check public CHELSA v2.1 file locations
+on:
+  push:
+    branches: [analysis/r3-continuous-context-20261217]
+    paths: ['.github/workflows/r3-chelsa-availability.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve public CHELSA source paths only
+        run: |
+          python3 - <<'PY'
+          import urllib.request as u, concurrent.futures as f
+          def check(url):
+              try:
+                  with u.urlopen(u.Request(url,headers={'Range':'bytes=0-511'}),timeout=25) as r:
+                      data=r.read(440)
+                      print(r.status,url,repr(data[:6] if b'II'==data[:2] else data),flush=True)
+              except Exception as e:
+                  print(url,str(e),e.read(200) if hasattr(e,'read') else '',flush=True)
+          urls=[]
+          for host in ['os.unil.cloud.switch.ch','os.zhdk.cloud.switch.ch']:
+              root='https://'+host+'/'
+              urls.append(root+'chelsa02/?list-type=2&prefix=chelsa/global/bioclim/bio01/1981-2010/&max-keys=3')
+              for v,file in [('bio01','CHELSA_bio01_1981-2010_V.2.1.tif'),('rsds','CHELSA_rsds_1981-2010_mean_V.2.1.tif')]:
+                  urls.extend([root+'chelsa02/chelsa/global/bioclim/'+v+'/1981-2010/'+file,root+'chelsav2/GLOBAL/climatologies/1981-2010/bio/'+file,root+'chelsa02/chelsa/global/climatologies/1981-2010/bio/'+file])
+          with f.ThreadPoolExecutor(4) as ex:list(ex.map(check,urls))
+          PY
