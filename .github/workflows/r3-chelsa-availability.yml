@@ -1,4 +1,4 @@
-name: Check public CHELSA v2.1 file locations
+name: Identify public CHELSA 2.1 legacy raster release
 on:
   push:
     branches: [analysis/r3-continuous-context-20261217]
@@ -8,24 +8,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Resolve public CHELSA source paths only
+      - run: pip install rasterio requests
+      - name: Compute SHA256 and inspect original CHELSA raster headers
         run: |
-          python3 - <<'PY'
-          import urllib.request as u, concurrent.futures as f
-          def check(url):
-              try:
-                  with u.urlopen(u.Request(url,headers={'Range':'bytes=0-511'}),timeout=25) as r:
-                      data=r.read(440)
-                      print(r.status,url,repr(data[:6] if b'II'==data[:2] else data),flush=True)
-              except Exception as e:
-                  print(url,str(e),e.read(200) if hasattr(e,'read') else '',flush=True)
-          import xml.etree.ElementTree as ET
-          base="https://os.zhdk.cloud.switch.ch/chelsav2/"
-          for prefix in ["GLOBAL/climatologies/1981-2010/bio/","GLOBAL/climatologies/1981-2010/"]:
-              try:
-                  data=u.urlopen(base+"?list-type=2&prefix="+prefix+"&delimiter=/",timeout=30).read()
-                  print([e.text for e in ET.fromstring(data).iter() if e.tag.split('}')[-1] in ('Prefix','Key')][:100])
-              except Exception as e:print(str(e))
-          urls=[base+"GLOBAL/climatologies/1981-2010/bio/CHELSA_bio"+v+"_1981-2010_V.2.1.tif" for v in ['1','4','04','12','15']]
-          with f.ThreadPoolExecutor(4) as ex:list(ex.map(check,urls))
+          python - <<'PY'
+          import rasterio,requests,hashlib
+          for key in ['bio1','bio4','bio12','bio15','rsds']:
+              url='https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_'+key+'_1981-2010_'+('mean_' if key=='rsds' else '')+'V.2.1.tif'
+              h=hashlib.sha256()
+              with requests.get(url,stream=True,timeout=120) as r,open("check.tif","wb") as f:
+                  r.raise_for_status()
+                  for b in r.iter_content(2**20):
+                      h.update(b);f.write(b)
+              with rasterio.open("check.tif") as ds:
+                  print("RASTER",key,h.hexdigest(),ds.shape,list(ds.transform)[:6],ds.crs,ds.scales,ds.offsets,ds.nodata,ds.dtypes,ds.tags().get("units"),ds.tags().get("long_name"),flush=True)
           PY
