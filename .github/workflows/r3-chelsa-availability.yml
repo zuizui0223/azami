@@ -1,4 +1,4 @@
-name: Identify public CHELSA 2.1 legacy raster release
+name: CHELSA public data provenance
 on:
   push:
     branches: [analysis/r3-continuous-context-20261217]
@@ -8,18 +8,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install rasterio requests
-      - name: Compute SHA256 and inspect original CHELSA raster headers
-        run: |
-          python - <<'PY'
-          import rasterio,requests,hashlib
-          for key in ['bio1','bio4','bio12','bio15','rsds']:
-              url='https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_'+key+'_1981-2010_'+('mean_' if key=='rsds' else '')+'V.2.1.tif'
-              h=hashlib.sha256()
-              with requests.get(url,stream=True,timeout=120) as r,open("check.tif","wb") as f:
-                  r.raise_for_status()
-                  for b in r.iter_content(2**20):
-                      h.update(b);f.write(b)
-              with rasterio.open("check.tif") as ds:
-                  print("RASTER",key,h.hexdigest(),ds.shape,list(ds.transform)[:6],ds.crs,ds.scales,ds.offsets,ds.nodata,ds.dtypes,ds.tags().get("units"),ds.tags().get("long_name"),flush=True)
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as u,re,html
+          url='https://www.chelsa-climate.org/datasets/chelsa_bioclim'
+          for loc in [url,'https://envicloud.wsl.ch/','https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio01/1981-2010/CHELSA_bio01_1981-2010_V.2.1.tif']:
+           try:
+            with u.urlopen(u.Request(loc,headers={'Range':'bytes=0-255'} if loc.endswith('tif') else {}),timeout=30) as f:
+             s=html.unescape(f.read(2000000).decode(errors='ignore'))
+             print('PUBLIC',loc,f.status,len(s),re.findall(r'(?:https://envicloud[^" <>]+|src="[^"]+js")',s)[:15],s[:10])
+           except Exception as e:print('PUBLIC',str(e))
           PY
