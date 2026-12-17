@@ -23,7 +23,16 @@ def traits():
     print('pollimetry',hashlib.sha256(raw).hexdigest(),d.shape,list(d),flush=True)
     assert len(d)==4434
     g=d.Genus.astype(str).str.strip();s=d.Species.astype(str).str.strip()
-    name=(g+' '+s).where(~s.str.contains(' '),s)
+    assert hashlib.sha256(raw).hexdigest()=='ad3bbeded37c28977f94c9a0cac52fd265cc9448d425e5f0bb14c667965d3ca0'
+    import re
+    def canon(gen,sp):
+        gen=gen.strip().capitalize()
+        tok=re.findall('[a-z]+',sp.lower())
+        if tok and tok[0]==gen.lower():tok=tok[1:]
+        if len(tok)!=1 or tok[0] in ('sp','spp','nan'):return None
+        return gen+' '+tok[0]
+    name=pd.Series([canon(a,b) for a,b in zip(g,s)],index=d.index)
+    print('Public names',list(zip(g,s,name))[:3],s.unique()[:10],flush=True)
     size=pd.to_numeric(d.IT,errors='coerce')
     return size[size>0].groupby(name).median()
 def roster(t):
@@ -78,7 +87,7 @@ def model(sp,a,Y,C,bee,mode,k,rows):
         E[~tr]=Y[~tr]-X[~tr]@coef
     R=(E**2).sum(1)
     F=signs(len(keys))
-    for spec in ['climate','joint','same_grid']:
+    for spec in (['climate','same_grid'] if mode=='all_grids' else ['climate','joint','same_grid']):
         Q=np.c_[R,Z]
         if spec=='climate':Q=Q[:,:2]
         if spec=='same_grid':
@@ -96,7 +105,9 @@ def model(sp,a,Y,C,bee,mode,k,rows):
 def main():
     O.mkdir(exist_ok=True,parents=True)
     t=traits();roster(t)
+    print('ITD names',t.index[:6],len(t),flush=True)
     grid,v=load_grid(download,P)
+    print(v.species.unique()[:5],len(set(v.species)&set(t.index)),flush=True)
     W=pd.read_csv(P/'focal_wild.csv.gz',dtype={'obs_id':str,'user_id':str},low_memory=False)
     M=pd.read_csv(P/'original-measured.csv.gz',dtype={'obs_id':str},usecols=['obs_id',*T])
     W=W.drop(columns=T,errors='ignore').merge(M,on='obs_id',validate='one_to_one')
@@ -122,8 +133,12 @@ def main():
             mu=ref.mean(0);sd=ref.std(0)
             r-=density((ref-mu)/sd,(ct[0]-mu)/sd)[0]
         i['cl']=rankdata(r[ct[1].ravel()])/len(i)
+        h=i.dropna(subset=['hexid']).copy()
+        model(sp,h,(h[T].to_numpy()-n[T].mean().to_numpy())/n[T].std().to_numpy(),h.cl.to_numpy(),np.zeros((len(h),0)),'all_grids',300,rows)
+        pd.DataFrame(rows).to_csv(O/'partial.csv',index=False)
         ids=[j for j in n.hexid.dropna().unique() if len(sizes.get(j,[]))>=3]
         dest=[j for j in i.hexid.dropna().unique() if len(sizes.get(j,[]))>=3]
+        if not ids or not dest:continue
         X=mat.loc[ids].to_numpy(float);Y=mat.loc[dest].to_numpy(float)
         tax=(1-Y@X.T/np.minimum(Y.sum(1)[:,None],X.sum(1))).mean(1)
         dist=[np.mean([wasserstein_distance(sizes[u],sizes[j]) for j in ids]) for u in dest]
@@ -134,10 +149,13 @@ def main():
         for mode,k in [('observer',300),('observer',600),('photo',300),('five',300)]:
             q=i.dropna(subset=['tax','size','coverage']).copy()
             if mode=='five':q=q[q.hexid.map(lambda u:len(sizes[u]))>=5]
+            if len(q)<100:continue
             audit.append([sp,mode,k,len(n),len(i),len(ids),len(q),q.hexid.nunique(),q.coverage.median(),q.tax.mean(),q['size'].mean(),q.cl.corr(q['size'])])
             model(sp,q,(q[T].to_numpy()-n[T].mean().to_numpy())/scale,q.cl.to_numpy(),q[['tax','size','coverage']].to_numpy(),mode,k,rows)
     for mode,k in set((r['mode'],r['km']) for r in rows):
         adjust([r for r in rows if r['mode']==mode and r['km']==k])
     pd.DataFrame(rows).to_csv(O/'field.csv',index=False)
+    (O/'partial.csv').unlink()
+    assert len(audit)>0
     pd.DataFrame(audit,columns='species mode km native introduced native_grids usable grids median_size_coverage mean_tax mean_W1 corr_rarity_W1'.split()).to_csv(O/'coverage.csv',index=False)
 if __name__=='__main__':main()
