@@ -166,17 +166,34 @@ def main():
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
     from analysis.v4.native_cached_climate import VARIABLES
-    from analysis.v5.native_pca_env_fullcoverage import apply_original_five_CHELSA
+    import json
     meta=Path('analysis/v4/environment_source_metadata.json')
     import analysis.v5.native_pca_env_fullcoverage as full
     def legacy_urls(key):
         label={'bio01':'bio1','bio04':'bio4'}.get(key,key)
         file='CHELSA_'+label+'_1981-2010_V.2.1.tif' if key!='rsds_mean' else 'CHELSA_rsds_1981-2010_mean_V.2.1.tif'
-        print('checking pinned original',file,flush=True)
+        print('checking independent legacy CHELSA',file,flush=True)
         return ['https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+file]
     full.choose_url_paths=legacy_urls
-    auth=A.authority_source((A.ROOT/'private/authority350.zip').read_bytes())
-    wild,_,_=apply_original_five_CHELSA(wild,A.background_mesh(auth),source_meta=meta,work=A.ROOT/'private/rasters')
+    # Separate official CHELSA v2.1 legacy product, independent checks from run 49976859242.
+    # Do not modify the original data contract or label this an exact replication.
+    legacy=json.loads(meta.read_text())
+    digests=dict(zip(['chelsa_bio01','chelsa_bio04','chelsa_bio12','chelsa_bio15','chelsa_rsds_mean'],["f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53","771b1037b33d46800608a96bd12c569755447aa0b8762a8a731fbc06a4f6125e","070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a","1c45e31b3204be33a3005723163b9d84bda96f5152e9b1c629e6cae72ce011bd","cc1ad14a70a1a940be3d01d918d4c3f7e35db95b86b12af9be5487e1bbc1fc7d"]))
+    work=A.ROOT/'private/rasters'
+    work.mkdir(parents=True,exist_ok=True)
+    for key in VARIABLES:
+        m=legacy[key].copy()
+        m['source_sha256']=digests[key]
+        if key!='chelsa_rsds_mean':m['nodata']=None
+        if key=='chelsa_bio12':m['scale']=0.1
+        path,_=full.acquire_verified_source(key,m,work)
+        raw=full.sample_original_pixels(path,wild)
+        path.unlink()
+        raw[raw==65535]=np.nan
+        v=raw*m['scale']+m['offset']
+        if key=='chelsa_bio01':v[(v< -95)|(v>65)]=np.nan
+        print('LEGACY',key,np.isfinite(v).sum(),np.nanpercentile(v,[1,50,99]),flush=True)
+        wild[key]=v
     assert set(A.AXES)==set(VARIABLES)
     cols=list(R.cols())
     ok=np.isfinite(wild[cols].to_numpy(float)).all(1)
@@ -190,7 +207,8 @@ def main():
     print('eligible all traits',len(w),'finite CHELSA',int(valid.sum()),flush=True)
     for sp in sorted(w.taxon_name.unique()):
         n,i=[np.flatnonzero((w.taxon_name==sp)&(w.range_state==r)&valid) for r in ['native','introduced']]
-        assert (len(n),len(i))=={'Cirsium arvense':(45875,40577),'Cirsium vulgare':(30560,44077)}[sp]
+        print('legacy cohort',sp,len(n),len(i),flush=True)
+        assert min(len(n),len(i))>20000
         sn,si=w.iloc[n],w.iloc[i]
         x,t=F.zscale(annual[n],annual[i])
         a,b=[],[]
