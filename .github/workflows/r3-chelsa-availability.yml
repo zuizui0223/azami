@@ -10,12 +10,11 @@ jobs:
     steps:
       - run: |
           python3 - <<'PY'
-          import urllib.request as u,re,html
-          url='https://www.chelsa-climate.org/datasets/chelsa_bioclim'
-          for loc in [url,'https://envicloud.wsl.ch/','https://os.unil.cloud.switch.ch/chelsa02/chelsa/global/bioclim/bio01/1981-2010/CHELSA_bio01_1981-2010_V.2.1.tif']:
+          import urllib.request as u, concurrent.futures as f
+          def check(v):
+           url='https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/bioclim/'+v+'/1981-2010/CHELSA_'+v+'_1981-2010_V.2.1.tif'
            try:
-            with u.urlopen(u.Request(loc,headers={'Range':'bytes=0-255'} if loc.endswith('tif') else {}),timeout=30) as f:
-             s=html.unescape(f.read(2000000).decode(errors='ignore'))
-             print('PUBLIC',loc,f.status,len(s),re.findall(r'(?:https://envicloud[^" <>]+|src="[^"]+js")',s)[:15],s[:10])
-           except Exception as e:print('PUBLIC',str(e))
+            with u.urlopen(u.Request(url,headers={'Range':'bytes=0-100'}),timeout=30) as r:print('PUBLIC',v,r.status,r.headers.get('Content-Range'),r.read(4))
+           except Exception as e:print('PUBLIC',v,str(e))
+          with f.ThreadPoolExecutor(4) as e:list(e.map(check,['bio01','bio04','bio12','bio15']))
           PY
