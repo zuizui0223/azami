@@ -101,12 +101,14 @@ def spatial(data,eco,xyz,users,bee,scale):
         out[k]=[round(float((hi-lo)@b[sl]),5),round(float(np.exp(np.average(delta,weights=w))),5)]
     return dict(success=True,knots=len(cols),iqr_mean_and_variance_ratio=out)
 
-def run(sp,sn,si,x,t,h0,h1,e1,y,z,dist):
+def run(sp,sn,si,lab,x,t,h0,h1,e1,y,z,dist):
     print('computing',sp,flush=True)
     cr=rarity(x,t);tr=rarity(y,z)
     # Empirical low-density flags, NOT the original R hypervolume boundary.
     tc=np.quantile(rarity(y,y,True),.95)
     cc=np.quantile(rarity(x,x,True),.95)
+    print("CORE",sp,[(k,int((lab==k).sum()),int(((lab==k)&(tr>tc)).sum())) for k in [0,1,-1]],flush=True)
+    print("SCORES",sp,"climate",cc,np.quantile(cr,[.05,.5,.95]),"trait",tc,np.quantile(tr,[.05,.5,.95]),flush=True)
     geo=np.log1p(R.km(cKDTree(R.unit(sn.latitude,sn.longitude)).query(R.unit(si.latitude,si.longitude))[0]))
     if dist is None or not (e1[:,0]!=ECO.MISSING).any():
         print("REDUCED only",sp,len(sn),len(si),flush=True)
@@ -165,62 +167,40 @@ def main():
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()
     measured=A.load_three_axis(A.ROOT/"private/original-measured.csv.gz")
     wild=wild.drop(columns=[k for k in measured if k!="obs_id"],errors="ignore").merge(measured,on="obs_id",how="left",validate="one_to_one")
-    from analysis.v4.native_cached_climate import VARIABLES
-    import json
-    meta=Path('analysis/v4/environment_source_metadata.json')
     import analysis.v5.native_pca_env_fullcoverage as full
-    def legacy_urls(key):
-        label={'bio01':'bio1','bio04':'bio4'}.get(key,key)
-        file='CHELSA_'+label+'_1981-2010_V.2.1.tif' if key!='rsds_mean' else 'CHELSA_rsds_1981-2010_mean_V.2.1.tif'
-        print('checking independent legacy CHELSA',file,flush=True)
-        return ['https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'+file]
-    full.choose_url_paths=legacy_urls
-    # Separate official CHELSA v2.1 legacy product, independent checks from run 49976859242.
-    # Do not modify the original data contract or label this an exact replication.
-    legacy=json.loads(meta.read_text())
-    digests=dict(zip(['chelsa_bio01','chelsa_bio04','chelsa_bio12','chelsa_bio15','chelsa_rsds_mean'],["f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53","771b1037b33d46800608a96bd12c569755447aa0b8762a8a731fbc06a4f6125e","070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a","1c45e31b3204be33a3005723163b9d84bda96f5152e9b1c629e6cae72ce011bd","cc1ad14a70a1a940be3d01d918d4c3f7e35db95b86b12af9be5487e1bbc1fc7d"]))
-    work=A.ROOT/'private/rasters'
-    work.mkdir(parents=True,exist_ok=True)
-    for key in VARIABLES:
-        m=legacy[key].copy()
-        m['source_sha256']=digests[key]
-        if key!='chelsa_rsds_mean':m['nodata']=None
-        if key=='chelsa_bio12':m['scale']=0.1
-        path,_=full.acquire_verified_source(key,m,work)
-        raw=full.sample_original_pixels(path,wild)
-        path.unlink()
-        raw[raw==65535]=np.nan
-        v=raw*m['scale']+m['offset']
-        if key=='chelsa_bio01':v[(v< -95)|(v>65)]=np.nan
-        print('LEGACY',key,np.isfinite(v).sum(),np.nanpercentile(v,[1,50,99]),flush=True)
-        wild[key]=v
-    assert set(A.AXES)==set(VARIABLES)
-    cols=list(R.cols())
-    ok=np.isfinite(wild[cols].to_numpy(float)).all(1)
-    for c in cols:
-        if 'angle' in c or 'orientation' in c:ok &= wild[c].between(0,180).to_numpy()
-    w=wild.loc[ok & wild.range_state.isin(['native','introduced'])].sort_values('obs_id').reset_index(drop=True)
-    annual=w[list(A.AXES)].to_numpy(float)
-    valid=np.isfinite(annual).all(1)
-    print("CHELSA v2.1 only, 5D continuous native density, no PCA core selection",flush=True)
+    from analysis.v4.native_climate_source_archive import choose_url_paths
+    def official_urls(key):
+        if key=='rsds_mean':
+            return [choose_url_paths(key)[0]]*2
+        file=f'CHELSA_{key}_1981-2010_V.2.1.tif'
+        return [f'https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/bioclim/{key}/1981-2010/{file}']*2
+    full.choose_url_paths=official_urls
+    auth=A.authority_source((A.ROOT/'private/authority350.zip').read_bytes())
+    wild['_cell']=A.angular_cells(wild.latitude,wild.longitude)
+    ids=wild.sort_values('obs_id').drop_duplicates(['taxon_name','range_state','_cell','user_id']).obs_id
+    assert len(ids)==144178
+    land=A.background_mesh(auth)
+    wild,land,receipt=full.apply_original_five_CHELSA(wild,land,source_meta=Path('analysis/v4/environment_source_metadata.json'),work=A.ROOT/'private/rasters')
+    for key,info in receipt.items():
+        print('VERIFIED',key,info['source_SHA256'],info['wild_pixels_finite'],info['background_pixels_finite'],flush=True)
+    assert len(receipt)==5
     items=[];sites=set()
-    print('eligible all traits',len(w),'finite CHELSA',int(valid.sum()),flush=True)
-    for sp in sorted(w.taxon_name.unique()):
-        n,i=[np.flatnonzero((w.taxon_name==sp)&(w.range_state==r)&valid) for r in ['native','introduced']]
-        print('legacy cohort',sp,len(n),len(i),flush=True)
-        assert min(len(n),len(i))>20000
-        sn,si=w.iloc[n],w.iloc[i]
-        x,t=F.zscale(annual[n],annual[i])
+    cols=list(R.cols())
+    for sp,f in wild.groupby('taxon_name',sort=True):
+        env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
+        sn,si,lab,x,t=T.cohort(sp,f.sort_values("obs_id",kind="stable"),env,ids)
+        print('ROSTER',sp,len(sn),len(si),int((lab==1).sum()),flush=True)
         a,b=[],[]
         if bee_ok:
             a,b=T.assign(grid,sn),T.assign(grid,si);sites.update(a);sites.update(b)
         eco=np.full((len(si),3),ECO.MISSING,object)
         if eco_ok:
             eco,rc=ECO.assign(si,C.ECO_ROOT);assert rc["status"]=="SOURCE_GATE_PASSED"
-        items.append((sp,sn,si,x,t,a,b,eco))
+        items.append((sp,sn,si,lab,x,t,a,b,eco))
     dist,row=T.distances(pr,tree,shared,sorted(sites-{""})) if bee_ok else (None,{})
-    for sp,sn,si,x,t,a,b,e1 in items:
+    for sp,sn,si,lab,x,t,a,b,e1 in items:
         h0=np.array([row.get(k,-1) for k in a]);h1=np.array([row.get(k,-1) for k in b])
         y,z=F.zscale(sn[cols].to_numpy(float),si[cols].to_numpy(float))
-        run(sp,sn,si,x,t,h0,h1,e1,y,z,dist)
+        run(sp,sn,si,lab,x,t,h0,h1,e1,y,z,dist)
 if __name__=='__main__':main()
+
