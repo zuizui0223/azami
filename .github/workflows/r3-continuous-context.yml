@@ -2,7 +2,7 @@ name: R3 continuous novelty and bee context
 on:
   push:
     branches: [analysis/r3-continuous-context-20261217]
-    paths: ['.github/workflows/r3-continuous-context.yml','analysis/v5/r3_context.py']
+    paths: ['.github/workflows/r3-continuous-context.yml','analysis/v5/r3_sensitivity.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,11 +37,15 @@ jobs:
       - name: Test leave-one-out scores and within-ecoregion estimation
         run: |
           python -m pip install --disable-pip-version-check ruff
-          python -m ruff check --select F821 analysis/v5/r3_context.py
-          python -m analysis.v5.r3_context --test
+          python -m ruff check --select F821 analysis/v5/r3_sensitivity.py
+          python -m analysis.v5.r3_sensitivity --test
       - name: Validate published bee grid and species universe before private restoration
+        id: bees
+        continue-on-error: true
         run: python -m analysis.v5.part2_biotic_distribution_response --source-only
       - name: Acquire and validate public RESOLVE ecoregions before outcomes
+        id: eco
+        continue-on-error: true
         run: python -m analysis.v5.v19_resolve_context --acquire work/submission/private/resolve2017 --require-source
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
@@ -88,7 +92,10 @@ jobs:
                 flush=True)
           PY
       - name: Fit R3 and print aggregate estimates only
-        run: python -m analysis.v5.r3_context
+        env:
+          BEE_STATUS: ${{ steps.bees.outcome }}
+          ECO_STATUS: ${{ steps.eco.outcome }}
+        run: python -m analysis.v5.r3_sensitivity
       - name: Remove private working files
         if: always()
         run: rm -rf work/submission/private
