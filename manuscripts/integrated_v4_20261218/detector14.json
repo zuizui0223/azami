@@ -1,0 +1,15 @@
+{
+  "images": 1000,
+  "species": 323,
+  "blocks": 85,
+  "assignments": {
+    "annotator_1": 1000,
+    "annotator_2": 250
+  },
+  "double": 250,
+  "template_rows": 0,
+  "audit_threshold": 0.01,
+  "production_threshold": 0.25,
+  "checkpoint_matches": true,
+  "dimensions_verified": true
+}
