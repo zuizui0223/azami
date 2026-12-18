@@ -11,10 +11,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   geometry:
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     env:
-      GH_TOKEN: ${{ github.token }}
       PYTHONPATH: .
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -47,6 +49,7 @@ jobs:
           python -m analysis.v5.part2_conditional_climate_hypervolume --self-test
       - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
         env:
+          GH_TOKEN: ${{ github.token }}
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
           AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
         run: |
@@ -90,6 +93,8 @@ jobs:
                 flush=True)
           PY
       - name: Retrieve immutable PR218 A, D1, PR253 continuous benchmarks
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/zuizui0223/azami/actions/artifacts/16363638749/zip > work/submission/private/pr218a_reference.zip
           echo 'ccac0c789d45929a450bc61c9acae19c936fd1442e47b3db16981947a3472e0f  work/submission/private/pr218a_reference.zip' | sha256sum -c -
