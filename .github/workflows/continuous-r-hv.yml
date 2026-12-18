@@ -28,8 +28,12 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
+      - name: Install geospatial runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgdal-dev libgeos-dev libproj-dev libudunits2-dev
       - name: Install R hypervolume
-        run: Rscript -e 'install.packages("hypervolume", Ncpus=3); library(hypervolume); print(packageVersion("hypervolume"))'
+        run: Rscript -e 'install.packages("hypervolume", repos=Sys.getenv("RSPM"), Ncpus=3); library(hypervolume); print(packageVersion("hypervolume"))'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
