@@ -72,6 +72,14 @@ def main(mode):
     cb=read(private/'PR253_continuous.zip',SHA_C,'summary.csv')
     cb=cb.loc[cb.projection.eq('joint')].set_index(['species','background','adjustment'])
     assert len(cb)==10 and cb.index.is_unique
+    import analysis.v5.native_pca_env_fullcoverage as full
+    from analysis.v4.native_climate_source_archive import choose_url_paths
+    def official_urls(key):
+        if key=='rsds_mean':
+            return [choose_url_paths(key)[0]]*2
+        file=f'CHELSA_{key}_1981-2010_V.2.1.tif'
+        return [f'https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/bioclim/{key}/1981-2010/{file}']*2
+    full.choose_url_paths=official_urls
     auth=A.authority_source((private/'authority350.zip').read_bytes())
     wild=pd.read_csv(private/'focal_wild.csv.gz',dtype={'obs_id':str,'user_id':str},low_memory=False)
     assert len(wild)==297622 and wild.obs_id.is_unique and wild.user_id.notna().all()

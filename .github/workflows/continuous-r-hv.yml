@@ -106,6 +106,9 @@ jobs:
         run: python -m analysis.v5.r_nodes
       - name: Fit paired R hypervolumes
         run: Rscript analysis/v5/r_nodes.R
+      - name: Remove private inputs and climate mixtures
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
       - uses: actions/upload-artifact@v4
         with:
           name: continuous-r-hv
