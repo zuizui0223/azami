@@ -1,0 +1,39 @@
+suppressPackageStartupMessages(library(hypervolume))
+cat("R",R.version.string,"hypervolume",as.character(packageVersion("hypervolume")),"\n")
+x <- as.matrix(read.delim("work/submission/private/r_nodes.tsv",header=FALSE))
+stopifnot(nrow(x)%%512==0,ncol(x)==11,all(is.finite(x)))
+vol <- function(z,s){
+  set.seed(s)
+  colnames(z)<-c("PC1","PC2","PC3")
+  b<-estimate_bandwidth(z,method="fixed",value=rep(.5,3))
+  h<-hypervolume_gaussian(z,name="climate",samples.per.point=24L,
+      kde.bandwidth=b,sd.count=3,quantile.requested=.95,
+      quantile.requested.type="probability",verbose=FALSE)
+  stopifnot(is.finite(h@Volume),h@Volume>0)
+  h@Volume
+}
+calc<-function(i){
+ d<-x[(i-1)*512+seq_len(512),,drop=FALSE]
+ stopifnot(nrow(unique(d[,1:5]))==1)
+ a<-vol(d[,6:8],10000+2*i)
+ b<-vol(d[,9:11],10001+2*i)
+ data.frame(species=c("CA","CV")[1+d[1,1]],background=c("raw","buffer200km","full_WCVP")[1+d[1,2]],
+ rep_id=d[1,3],scope=ifelse(d[1,4]<0,"marginal","conditional"),stratum=d[1,5],N=a,I=b,ratio=b/a)
+}
+ids<-seq_len(nrow(x)/512)
+ans<-parallel::mclapply(ids,calc,mc.cores=min(3L,parallel::detectCores()),mc.set.seed=FALSE)
+stopifnot(all(vapply(ans,is.data.frame,logical(1))))
+d<-do.call(rbind,ans)
+summ<-function(u){
+ data.frame(u[1,c("species","background","scope")],n=nrow(u),mean_ratio=mean(u$ratio),
+ ratio_of_means=mean(u$I)/mean(u$N),fraction_above_one=mean(u$ratio>1),
+ rep0=mean(u$ratio[u$rep_id==0]),rep1=mean(u$ratio[u$rep_id==1]),
+ gain=mean(u$ratio[u$stratum==1]),loss=mean(u$ratio[u$stratum== -1]),
+ package=as.character(packageVersion("hypervolume")))
+}
+res<-do.call(rbind,lapply(split(d,list(d$species,d$background,d$scope),drop=TRUE),summ))
+stopifnot(nrow(res)==8,all(res$n[res$scope=="conditional"]>=120))
+write.csv(res,"work/submission/r_hv_summary.csv",row.names=FALSE)
+cat("R_HV_BEGIN\n")
+write.csv(res,stdout(),row.names=FALSE)
+cat("R_HV_END\n")
