@@ -1,5 +1,5 @@
 """Re-use PR288 source locks and continuous quadrature. Only temporary climate-centre arrays leave Python."""
-from analysis.v5.part2_conditional_climate_hypervolume import (J, arm, ptrait, local, seed, close, strata, read, SHA_A, SHA_D, SHA_C, TOL)
+from analysis.v5.part2_conditional_climate_hypervolume import (GROUPS, J, arm, ptrait, local, seed, close, strata, read, SHA_A, SHA_D, SHA_C, TOL)
 from pathlib import Path
 import numpy as np
 import pandas as pd
