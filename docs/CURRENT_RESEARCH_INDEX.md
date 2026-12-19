@@ -37,3 +37,6 @@ PR numbers refer to this repository. Preserve null results, superseded estimates
 
 ## Maintenance
 Update this index when a manuscript or scientific result is adopted. Record commit, cohort, estimand, uncertainty, workflow run and superseded claim. Keep historical versions accessible.
+
+## Outcome-level review
+[Part II evidence ledger (ten PRs)](PART2_EVIDENCE_LEDGER_20261219.md): source PR descriptions reviewed, reported outcomes and limitations classified; independent artifact replay and remaining PRs pending.
