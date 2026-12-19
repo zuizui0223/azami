@@ -50,7 +50,17 @@ def main():
     ref_ids=wild.sort_values('obs_id').drop_duplicates(['taxon_name','range_state','_cell','user_id']).obs_id
     assert len(ref_ids)==144178
     land=A.background_mesh(auth)
-    wild,land,_=A.apply_original_five_CHELSA(wild,land,source_meta=Path('analysis/v4/environment_source_metadata.json'),work=private/'rasters')
+    import analysis.v5.native_pca_env_fullcoverage as full
+    from analysis.v4.native_climate_source_archive import choose_url_paths
+    def official_urls(key):
+        if key=='rsds_mean':
+            return [choose_url_paths(key)[0]]*2
+        file=f'CHELSA_{key}_1981-2010_V.2.1.tif'
+        return [f'https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/bioclim/{key}/1981-2010/{file}']*2
+    full.choose_url_paths=official_urls
+
+    wild,land,receipt=full.apply_original_five_CHELSA(wild,land,source_meta=Path('analysis/v4/environment_source_metadata.json'),work=private/'rasters')
+    for k,v in receipt.items():print("VERIFIED",k,v["source_SHA256"])
     measured=A.load_three_axis(private/'original-measured.csv.gz')
     wild=wild.drop(columns=[k for k in measured if k!='obs_id'],errors='ignore').merge(measured,on='obs_id',how='left',validate='one_to_one')
     total=0;out=[];checks=[]
