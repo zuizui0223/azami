@@ -1,9 +1,17 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Current working paper — V14.3 (2026-12-02)**  
+> **Latest working manuscript: integrated v21 (2026-12-20)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
+>
+> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v21.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v21.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+>
+> Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates. Independent image adjudication remains pending.
+
+## Historical baseline — V14.3
+
+> **Previous working paper — V14.3 (2026-12-02)**  
 > *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles*. A Research Article candidate for **Global Ecology and Biogeography (GEB)**, not submitted or published. V14.3 retains **two parts and four main-text results**, with R1 and R2 adopted on 9 December 2026 and R3/R4 unchanged. The analysis and result crosswalk were merged into `main` in [PR #175](https://github.com/zuizui0223/azami/pull/175). The author working Word manuscript and integrated SI are maintained outside this public repository.
 >
-> **現在地：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。主結果1は種内変異の優占（70.5%）と種間の弱い気候–形質分布対応、種内地域間の対応は未確証。主結果2は降水量・日射量と頭花の向きの対照的な地域対応、および降水季節性と彩度の対応です（2026-12-09確定、探索的関連）。旧V4の3結果構成は現在の原稿ではありません。
+> **旧版：V14.3。** 在来域の気候と花形質の対応（Part I）から、新規気候への進出に伴う形質空間の共有・表現型頻度の再配分（Part II）へ。主結果1は種内変異の優占（70.5%）と種間の弱い気候–形質分布対応、種内地域間の対応は未確証。主結果2は降水量・日射量と頭花の向きの対照的な地域対応、および降水季節性と彩度の対応です（2026-12-09確定、探索的関連）。旧V4の3結果構成は現在の原稿ではありません。
 
 ## Start here
 

@@ -1,0 +1,71 @@
+{
+  "weight_bytes": 5457498,
+  "weight_sha256": "4078e0510532852681b65ee529cd82237b649ec99b17c4ca5f1da460a62d2bed",
+  "training": {
+    "target": "visible_capitulum",
+    "epochs": 40,
+    "initialization": "yolo11n.pt",
+    "batch": 8,
+    "device": "cpu",
+    "imgsz": 640,
+    "ultralytics_version": "8.4.87",
+    "training_labels": "open-vocabulary pseudo-label proposals only"
+  },
+  "pseudo_labels": {
+    "created_at_utc": "2026-07-04T00:08:33.017232+00:00",
+    "n_open_vocab_proposal_rows": 1183,
+    "n_pseudo_boxes_after_score_threshold": 331,
+    "n_pseudo_labeled_images": 270,
+    "n_train_images": 211,
+    "n_val_images": 59,
+    "n_images_skipped_missing_after_restore": 0,
+    "min_score": 0.35,
+    "max_boxes_per_image": 8,
+    "metric_interpretation": "Any validation metric from this dataset is agreement with pseudo-labels, not detector accuracy against independent human labels.",
+    "semantic_status": "provisional pseudo-label dataset; not human-labeled ground truth"
+  },
+  "summary": {
+    "n_shards": 100,
+    "n_queue_photos": 777766,
+    "n_queue_observations": 460036,
+    "n_queue_species": 288,
+    "n_detected_photos": 637745,
+    "n_no_detection_photos": 139797,
+    "n_failed_screening_photos": 224,
+    "n_observations_with_detected_heads": 406582,
+    "n_detected_heads": 1255791,
+    "n_colour_usable": 1053623,
+    "n_shape_usable": 952578,
+    "n_orientation_usable": 863191
+  },
+  "merge_git": "0397943e9339b23feb176beb6f117ee6530ff2f8",
+  "traits": {
+    "orientation_angle_degrees": {
+      "numeric_heads": 863191,
+      "obs_with_value": 317900,
+      "obs_with_multiple_usable_photos": 96889,
+      "different_from_median_of_photo_medians": 60945,
+      "obs_checked_including_missing": 406582,
+      "count_or_median_mismatches": 0
+    },
+    "corolla_lab_chroma": {
+      "numeric_heads": 1053623,
+      "obs_with_value": 347608,
+      "obs_with_multiple_usable_photos": 113104,
+      "different_from_median_of_photo_medians": 75475,
+      "obs_checked_including_missing": 406582,
+      "count_or_median_mismatches": 0
+    },
+    "shape_aspect_ratio": {
+      "numeric_heads": 952578,
+      "obs_with_value": 327755,
+      "obs_with_multiple_usable_photos": 102552,
+      "different_from_median_of_photo_medians": 66222,
+      "obs_checked_including_missing": 406582,
+      "count_or_median_mismatches": 0
+    }
+  },
+  "multiple_detected_photos": 137492,
+  "min_stored_confidence": 0.2500002384185791,
+  "orientation_reference": "exif_oriented_image_vertical"
+}
