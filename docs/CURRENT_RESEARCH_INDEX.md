@@ -1,18 +1,19 @@
-# Current research index — 2026-12-19
+# Current research index — 2026-12-20
 
 ## Version authority
-- Latest working manuscript: [v20 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v20.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v20.docx), originating in [PR #332](https://github.com/zuizui0223/azami/pull/332).
+- Latest working manuscript: [v21 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v21.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v21.docx), originating in [PR #332](https://github.com/zuizui0223/azami/pull/332).
+- [v21 manuscript audit](../manuscripts/integrated_v4_20261218/V21_AUDIT.md) covers the narrative revision, numerical checks and citation matching.
 - Main's previous scientific baseline: V14.3, adopted R1/R2 on 9 December. Preserve its crosswalk and numerical files; do not confuse it with the current working manuscript.
 - v19 annual five-axis KDE: [estimates](../manuscripts/integrated_v4_20261218/annual5_v19.csv), [notes](../manuscripts/integrated_v4_20261218/V19_NOTES.md), [run](https://github.com/zuizui0223/azami/actions/runs/50451192517).
-- v20 is not submitted or published. This index does not certify all source runs or manuscript claims.
+- v21 is not submitted or published. This index does not certify all source runs or manuscript claims.
 
 ## Evidence crosswalk
 | Result | Evidence | Interpretation boundary |
 |---|---|---|
 | R1 | [Adopted R1](../manuscripts/r1_adopted_20261209/README.md) | Observed within-taxon image variance, not genetic variance; weak among-taxon climate association |
 | R2 | [Adopted R2](../manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) | Exploratory regional associations; not confirmed selection or causal responses |
-| R3 | v19 annual KDE and v20 manuscript above | Climate overlap 0.084 CA, 0.109 CV; distinguish climate occupancy from trait overlap |
-| R4 | v20 Table 3 and Supplement S1 | Availability-matched CV whole-species and matched-flower volume ratios 1.009 and 1.087; do not infer adaptation from occupancy |
+| R3 | v19 annual KDE and v21 manuscript above | Climate overlap 0.084 CA, 0.109 CV; distinguish climate occupancy from trait overlap |
+| R4 | v21 Table 3 and Supplement S1 | Availability-matched CV whole-species and matched-flower volume ratios 1.009 and 1.087; do not infer adaptation from occupancy |
 
 ## Exploratory PR routing (initial title-based inventory)
 These are candidate evidence sources, not verified outcomes or automatic merge approvals. Inspect outputs, cohort, correction family and CI before adoption.
