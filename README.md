@@ -1,12 +1,12 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v26 submission candidate (2026-12-21)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v27 submission candidate (2026-12-21)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [GEB v26 package](manuscripts/integrated_v4_20261218/GEB_v26/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v26/Cirsium_GEB_v26_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v26/Cirsium_GEB_v26_Supporting.pdf) · [v25 archive](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+> [GEB v27 package](manuscripts/integrated_v4_20261218/GEB_v27/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v27/Cirsium_GEB_v27_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v26/Cirsium_GEB_v26_Supporting.pdf) · [v25 archive](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
 >
 > Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
 
-## Current findings (GEB v26; estimates unchanged from v25)
+## Current findings (GEB v27; estimates unchanged from v25)
 
 | Result | Main finding |
 | --- | --- |
