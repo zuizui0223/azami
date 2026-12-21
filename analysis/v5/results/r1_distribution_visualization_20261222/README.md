@@ -1,0 +1,6 @@
+# Real-data R1 visualization result — 2026-12-22
+Run 50834352913 succeeded; artifact 17452033586 SHA256 5bd33e593dbb970bd6f23b294950453afa8becb5085a6ab34402fd9e76f49dd0 independently verified. Authenticated cohort: 157,822 records, 242 taxa, 29,161 pairs. Historical average density overlap 0.3829954574 and raw Pearson r 0.1432583419 reproduced.
+
+- [All-pair density plot](r1_all_pairs.png): mean floral overlap rises from 0.371 in the 0–0.1 climate affinity bin to 0.496 in the 0.7–0.8 bin (23,716 vs 150 pairs); sparsely represented highest-affinity bins should not be overinterpreted. Descriptive, not a replacement for adjusted R1.
+- [Climate-contrast examples](r1_climate_contrast_examples.png): all three independently selected shared-anchor comparisons shown. Low vs high climate affinity floral overlap: 0.826 vs 0.510, 0.599 vs 0.682, 0.842 vs 0.617. Thus only one of three increases. Illustrative examples show that substantial resemblance can occur even across dissimilar climates; not a direct visualization of a universally positive relationship.
+- Recommendation: use the all-pair density plot if adding a compact R1 main panel. Do not use only the favorable example. Keep the full examples in supplementary/working materials unless explicitly discussing widespread shared floral variation. No manuscript or adopted estimates changed.

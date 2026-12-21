@@ -1,0 +1,20 @@
+{
+  "observations": 157822,
+  "taxa": 242,
+  "pairs": 29161,
+  "raw_correlation": 0.14325834189616385,
+  "mean_overlap": 0.3829954574230352,
+  "supported_taxa": 81,
+  "climate_quantiles": {
+    "lower20": 0.0009752812470931238,
+    "upper20": 0.15562579332718413,
+    "low_median": 0.0,
+    "high_median": 0.3321583084108765
+  },
+  "more_similar_climate_higher_overlap": 1,
+  "comparisons": 3,
+  "selection": "Climate affinity, n and broad geographic support only; disjoint three-taxon examples, no phenotypes used to select.",
+  "visualization": "50 and 95% HDR contours of marginalized angle\u2013chroma KDE; annotation is original full three-trait overlap. Raw pair summary is descriptive; adjusted R1 unchanged.",
+  "source_sha256": "342d78e9a8a960e8d9bdcf0bc2cdacd13bee48214a8b962419d5a71d5aef46ed",
+  "no_individual_records_or_internal_keys": true
+}
