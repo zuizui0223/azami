@@ -1,0 +1,3 @@
+# R1 visualization — fixed display-only comparison
+
+Replays the archived authenticated 157,822 observations and 242 taxa using the original R1 feature scales, bandwidth, KDE grids and overlap calculation. The full all-pair density map contextualizes three disjoint shared-anchor contrasts selected before using trait values (climate affinity, partner counts, geographic similarity). No individual rows, coordinates, internal taxon identifiers or full pair matrices are exported. Scientific names on the example plots label aggregate densities only. No adopted primary inference or manuscript changes. Assess visual value before integrating.
