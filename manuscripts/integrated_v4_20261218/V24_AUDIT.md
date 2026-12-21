@@ -16,3 +16,7 @@ The genus supplies comparable heads, repeated morphologies in a radiation, and i
 ## Verification
 
 237-word abstract by whitespace count. All 15 table XML elements, six embedded figures, Methods and Results paragraphs, v23 sampling caveat and supplements match v23. Three new citations and DOI links. PDF 36 pages. No new fit. R2 remains exploratory under the existing Holm and geographic checks.
+
+## Final revision, 21 December
+
+Restored the large-scale-photographs title from v22. The conclusion explicitly addresses the prediction of a strong, uniform developmental response and frames differentiation over generations as consistent with the evidence. Winston et al. (2017), p. 82, reports mid-1800s introduction of bull thistle; the USDA Forest Service [FEIS review](https://research.fs.usda.gov/feis/species-reviews/cirvul) places eastern introductions in colonial times and western introductions later. The text now refers to presence by the nineteenth century without asserting a precise first arrival. The abstract is unchanged pending journal selection. Four body paragraphs changed (title, subtitle, history, conclusion). Table XML, embedded media and key numerical strings checked; 36-page PDF rendered and reviewed.

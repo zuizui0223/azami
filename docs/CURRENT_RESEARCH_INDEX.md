@@ -1,4 +1,4 @@
-# Current research index — 2026-12-20
+# Current research index — 2026-12-21
 
 ## Version authority
 - Latest working manuscript: [v24 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.docx), based on v23 from [PR #336](https://github.com/zuizui0223/azami/pull/336).
