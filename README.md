@@ -1,10 +1,24 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: integrated v23 (2026-12-20)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: integrated v24 (2026-12-21)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v23.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v23.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
 >
 > Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
+
+## Current findings (integrated v24)
+
+| Result | Main finding |
+| --- | --- |
+| R1 | 157,822 native observations from 242 taxa; 70.5% of observed multivariate variance within taxa; modest positive climate–floral resemblance consistent with convergence. |
+| R2 | Exploratory regional gradients in rainfall–angle, radiation–angle and rainfall seasonality–chroma motivate hypotheses about protection, display and pigmentation. |
+| R3 | Across 161,089 observations of two species, floral overlaps were 0.955 and 0.938, compared with annual climate overlaps of 0.084 and 0.109. Flowers beyond the native climatic core covered 88.0% and 92.6% of native floral volume. |
+| R4 | With full-range availability matching, climate volume at matched floral combinations decreased by 10.5% in CA and increased by 8.7% in CV; familiar combinations accounted for most floral frequency redistribution. |
+
+See the [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
+
+<details>
+<summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
 
 ## Historical baseline — V14.3
 
@@ -114,3 +128,5 @@ Image-referenced angle is not gravity-referenced posture; photographic C* is not
 Original software remains MIT ([LICENSE](LICENSE)); prior CC BY 4.0 approval concerns only author-controlled, legally redistributable aggregate outputs, not all original photographs, observations, or row-level processed data. See [NOTICE](NOTICE.md) and the [V14.3 rights checkpoint](manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md). A historical licence string is not a current authorization. No V14.3 public-data DOI or anonymous reviewer access link is established. Do not publish an unpublished draft, disclose encryption keys, release restricted material or submit the paper without author approval.
 
 **Historical versions:** the [October V4 scope lock and 3-result article](manuscripts/v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md), [V4 analysis](analysis/v4/README.md), [V4 deposit candidate](docs/ZENODO_V4_RELEASE_HANDOFF.md), and [historical repository map](docs/REPOSITORY_MAP.md) remain available for provenance. They are not the current article structure or a substitute for V14.3 evidence. Keep scientific results stable and record any new verification or revised interpretation through reviewable changes.
+
+</details>
