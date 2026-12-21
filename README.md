@@ -1,10 +1,10 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: integrated v22 (2026-12-20)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: integrated v23 (2026-12-20)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
 >
-> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v22.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v22.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v23.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v23.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
 >
-> Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates. Independent image adjudication remains pending.
+> Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
 
 ## Historical baseline — V14.3
 
