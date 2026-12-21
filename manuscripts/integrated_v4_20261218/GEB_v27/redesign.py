@@ -49,7 +49,7 @@ for x in [.264]:
 f.text(.5,.70,'Eligible head measurements → observation-level medians → multivariate distributions',ha='center',fontsize=9.3,color=navy,fontweight='bold')
 # maps: published coarse count cells, different explicitly labeled cohorts
 norm=LogNorm(vmin=5,vmax=13285); cmap=plt.get_cmap('viridis')
-for j,(pn,title,sub) in enumerate([('a','B  Native regional analysis','153,843 records · 63 taxa'),('b','C  Focal-species sampling','144,178 records · 2 species (coverage reference)')]):
+for j,(pn,title,sub) in enumerate([('a','B  Native regional analysis','153,843 records · 63 taxa'),('b','C  Focal-species sampling','161,089 analysed · 2 species; map: 144,178 reference')]):
  x=.06+j*.465
  a=f.add_axes([x,.435,.445,.205]);a.set_xlim(-180,180);a.set_ylim(-60,85);a.set_aspect('equal');a.set_facecolor('#F7FAFA')
  for part in land:a.add_patch(Polygon(part,facecolor='#E4E8E5',edgecolor='#BCC6C1',lw=.25))
@@ -74,11 +74,13 @@ a.spines['left'].set_visible(False)
 # Move chart right to leave label room
 a.set_position([.205,.145,.245,.14])
 b=f.add_axes([.60,.145,.35,.14])
-beta=[.037183781237295876,.044043,.034072];lo=[.019746297879887405,.022776,-.007229];hi=[.054621264594704344,.065309,.075373]
+beta=[.037183781237295876];lo=[.019746297879887405];hi=[.054621264594704344]
 b.axvline(0,color='#859393',ls='--',lw=.8)
-for y,v,l,h in zip([2,1,0],beta,lo,hi):
- b.errorbar(v,y,xerr=[[v-l],[h-v]],fmt='o',color=teal if y==2 else '#819A9A',capsize=2.5,markersize=5,lw=1.3)
-b.set_yticks([2,1,0],['All taxa','No outline','≥40 records'],fontsize=8);b.set_ylim(-.5,2.5);b.set_xlim(-.02,.084);b.set_xticks([0,.04,.08]);b.set_xlabel('Climate affinity → floral overlap (β)',fontsize=8);b.spines['left'].set_visible(False);b.tick_params(axis='y',length=0)
+for y,v,l,h in zip([0],beta,lo,hi):
+ b.errorbar(v,y,xerr=[[v-l],[h-v]],fmt='o',color=teal,capsize=3.5,markersize=7,lw=2)
+ b.text(v,.34,'β = 0.037',ha='center',color=teal,weight='bold',fontsize=9)
+ b.text(v,-.35,'95% block-deletion interval',ha='center',fontsize=7.5,color=navy)
+b.set_yticks([]);b.set_ylim(-.75,.75);b.set_xlim(-.01,.065);b.set_xticks([0,.02,.04,.06]);b.set_xlabel('Climate affinity → floral overlap (β)',fontsize=8);b.spines['left'].set_visible(False);b.tick_params(axis='y',length=0)
 f.text(.035,.306,'Observed sharing',fontsize=9,weight='bold');f.text(.54,.306,'Adjusted climate–floral association',fontsize=9,weight='bold')
 f.text(.06,.061,'70.5% of multivariate photographic variance occurs within taxa',fontsize=10.2,fontweight='bold',color=teal)
 f.text(.06,.037,'Equal taxon weighting; resampling interval 66.6–74.2%. Variation and pairwise overlap are distinct quantities.',fontsize=7.9,color=navy)
@@ -89,12 +91,13 @@ tag(ax,'Regional floral gradients across native ranges')
 ys=np.array([2,1,0]);v=np.array([[.117,-.190,.206],[.183,-.045,.226]])
 lo=np.array([[.005,-.343,.090],[.001,-.266,.063]]);hi=np.array([[.229,-.037,.322],[.365,.175,.389]])
 ax.axvline(0,color='#809292',ls='--',lw=1)
-for j,(col,marker,lab) in enumerate([(teal,'o','1° primary'),(rust,'s','5° sensitivity')]):
- ax.errorbar(v[j],ys+(.13 if j==0 else -.13),xerr=[v[j]-lo[j],hi[j]-v[j]],fmt=marker,color=col,capsize=3.5,markersize=6,lw=1.5,label=lab)
+ax.errorbar(v[0],ys,xerr=[v[0]-lo[0],hi[0]-v[0]],fmt='o',color=teal,capsize=3.5,markersize=7,lw=1.8)
+for y,z in zip(ys,v[0]):
+ ax.text(z,y+.17,f'{z:+.3f}',ha='center',fontsize=9,color=teal,weight='bold')
 ax.set_yticks(ys,['Rainfall → head angle','Radiation → head angle','Rainfall seasonality → chroma'])
 ax.set_ylim(-.55,2.55);ax.set_xlim(-.42,.44);ax.set_xlabel('Standardized partial coefficient')
 ax.text(-.41,2.36,'More upward / less chromatic',fontsize=8,color='#536467');ax.text(.43,2.36,'More downward / more chromatic',fontsize=8,color='#536467',ha='right')
-ax.legend(frameon=False,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.22));save(f,2)
+f.text(.65,.045,'Primary regional analysis: 1° cells · 63 taxa',ha='center',fontsize=8,color=navy);save(f,2)
 # R3: directly compare two species in aligned panels; explicitly mark dimensionality.
 f,axs=plt.subplots(2,2,figsize=(7.5,5.3),gridspec_kw={'height_ratios':[1.1,1]})
 f.subplots_adjust(left=.25,right=.95,top=.91,bottom=.13,hspace=.70,wspace=.32)
@@ -128,7 +131,7 @@ p=list(d.paragraphs)
 def replace(i,s):
  p[i].clear();p[i].add_run(s)
 # insert source-based descriptive result and retain the original adopted model interpretation
-replace(61,'Across the 29,161 taxon pairs, floral densities shared an average of 38.3% of their probability mass and, on average, 73.7% of the smaller 95% floral region was contained in the larger (Fig. 1D). For each 0.1 increase in climate affinity, floral overlap increased by 0.52 percentage points after accounting for geographic distance, sampling and taxonomic section (Fig. 1D, Table S3). The association persisted without outline. The estimate for well-sampled taxa was similar but its wider interval included zero.')
+replace(61,'Across the 29,161 taxon pairs, floral densities shared an average of 38.3% of their probability mass and, on average, 73.7% of the smaller 95% floral region was contained in the larger (Fig. 1D). For each 0.1 increase in climate affinity, floral overlap increased by 0.52 percentage points after accounting for geographic distance, sampling and taxonomic section (Fig. 1D, Table S3). The association persisted without outline; sensitivity estimates are reported in Table S3.')
 replace(64,p[64].text.replace('Fig. 1)', 'Fig. 1D)'))
 replace(67,p[67].text.replace('Fig. 2B','Fig. 2'))
 replace(71,p[71].text.replace('Fig. 3A','Fig. 3A,B'))
@@ -141,8 +144,8 @@ for i,x in enumerate(p[:60]):
  if '157,822' in x.text and '242' in x.text and i>12:
   x.add_run(' Figure 1B,C shows the geographic sampling of the regional native analysis and a separate deduplicated focal-species coverage reference.');break
 caps=[
-'Figure 1. Photographic phenotyping and intertaxon resemblance. (A) Archived detector box and continuous outputs for a photographed C. pannonicum head (image-referenced angle, photographic chroma and projected outline ratio). The image-top arrow is a reference direction, not a gravity axis. Example membership in the current cohort is not asserted. Photo © Bobo-X, CC BY 4.0 (https://www.inaturalist.org/photos/532420148; https://creativecommons.org/licenses/by/4.0/), cropped and annotated. (B) Native 1° regional cohort, 153,843 records; 153,738 displayed. (C) Archived focal-species coverage after observer–cell deduplication and before complete-trait filtering, 144,178 records; 144,002 displayed; this is not the current R3/R4 analytical denominator. Overlapping cohorts; 5° counts ≥5 only; Natural Earth land. (D) Across all 29,161 taxon pairs, mean density overlap and mean fraction of the smaller 95% highest-density region (HDR) contained in the larger region; descriptive, not independent pairs. Adjusted among-taxon coefficients with block-deletion intervals are shown for the original model and two sensitivities. Within-taxon variance is a separate partition.',
-'Figure 2. Exploratory regional gradients in native thistles. Standardized partial coefficients and conditional pointwise 95% intervals for 1° and 5° analyses, accounting for four other annual climatic variables. Positive angle coefficients indicate more downward image-referenced heads; positive chroma coefficients indicate greater photographic chroma. The 30 tests did not pass Holm correction; the two supports are not independent.',
+'Figure 1. Photographic phenotyping and intertaxon resemblance. (A) Archived detector box and continuous outputs for a photographed C. pannonicum head (image-referenced angle, photographic chroma and projected outline ratio). The image-top arrow is a reference direction, not a gravity axis. Example membership in the current cohort is not asserted. Photo © Bobo-X, CC BY 4.0 (https://www.inaturalist.org/photos/532420148; https://creativecommons.org/licenses/by/4.0/), cropped and annotated. (B) Native 1° regional cohort, 153,843 records; 153,738 displayed. (C) Archived focal-species coverage after observer–cell deduplication and before complete-trait filtering, 144,178 records; 144,002 displayed; this is not the current R3/R4 analytical denominator. Overlapping cohorts; 5° counts ≥5 only; Natural Earth land. (D) Across all 29,161 taxon pairs, mean density overlap and mean fraction of the smaller 95% highest-density region (HDR) contained in the larger region; descriptive, not independent pairs. The adjusted among-taxon coefficient for the primary model is shown with its block-deletion interval (sensitivities in Table S3). Within-taxon variance is a separate partition.',
+'Figure 2. Exploratory regional gradients in native thistles. Standardized partial coefficients and conditional pointwise 95% intervals for the primary 1° analysis, accounting for four other annual climatic variables. Positive angle coefficients indicate more downward image-referenced heads; positive chroma coefficients indicate greater photographic chroma. The three illustrated gradients are exploratory (none passed Holm correction across 30 tests); 5° estimates are given in Table S4.',
 'Figure 3. Floral distributions persist across contrasting climates. (A,B) Native–introduced density overlap for each species; the three-dimensional annual comparison and five-variable sensitivity are distinguished. (C,D) Bidirectional coverage of the native 95% floral region and that of introduced observations outside the native climatic core (exterior).',
 'Figure 4. Climatic breadth and redistribution of familiar heads. (A) Percentage change in five-dimensional 95% climate volume (100 × [introduced/native ratio − 1]) after full-range availability matching, for the species and at matched floral combinations. Table 1 includes alternative backgrounds. (B) Fraction of the integrated absolute density difference within the intersection of the two 95% floral regions, not total floral mass.'
 ]
