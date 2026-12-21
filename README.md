@@ -1,12 +1,12 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: integrated v24 (2026-12-21)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: integrated v25 (2026-12-21)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v24.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+> [PDF](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Word](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.docx) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
 >
 > Part I retains adopted R1/R2. Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
 
-## Current findings (integrated v24)
+## Current findings (integrated v25)
 
 | Result | Main finding |
 | --- | --- |
@@ -15,7 +15,7 @@
 | R3 | Across 161,089 observations of two species, floral overlaps were 0.955 and 0.938, compared with annual climate overlaps of 0.084 and 0.109. Flowers beyond the native climatic core covered 88.0% and 92.6% of native floral volume. |
 | R4 | With full-range availability matching, climate volume at matched floral combinations decreased by 10.5% in CA and increased by 8.7% in CV; familiar combinations accounted for most floral frequency redistribution. |
 
-See the [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
+See the [v25 supplement notes](manuscripts/integrated_v4_20261218/V25_AUDIT.md) and [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
