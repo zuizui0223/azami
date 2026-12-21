@@ -1,7 +1,8 @@
 # Current research index — 2026-12-21
 
 ## Version authority
-- Latest working manuscript: [v25 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.docx), based on v24 from [PR #337](https://github.com/zuizui0223/azami/pull/337).
+- GEB Research Article submission candidate: [v26 package and preflight](../manuscripts/integrated_v4_20261218/GEB_v26/README.md). Target GEB; no submission performed; estimates unchanged from v25.
+- Preceding integrated manuscript: [v25 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.docx), based on v24 from [PR #337](https://github.com/zuizui0223/azami/pull/337).
 - [v25 supplement notes](../manuscripts/integrated_v4_20261218/V25_AUDIT.md) record retained and archived supporting analyses.
 - [v24 revision notes](../manuscripts/integrated_v4_20261218/V24_AUDIT.md) cover the two timescales, sources and checks.
 - [v22 revision notes](../manuscripts/integrated_v4_20261218/V22_AUDIT.md) document the joint distribution framework and the R2 to R4 revisions.
