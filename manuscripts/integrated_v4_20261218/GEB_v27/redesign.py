@@ -32,7 +32,7 @@ land=json.loads(land_path.read_text().replace('\n',''))['parts']
 rows=list(csv.DictReader(cells.open()))
 assert sum(int(r['records']) for r in rows if r['panel']=='a')==153738
 assert sum(int(r['records']) for r in rows if r['panel']=='b')==144002
-# Figure 1. Study coverage and real photographic method are connected directly to the R1 comparative result.
+# Figure 1. Study coverage and real photographic method.
 f=plt.figure(figsize=(7.5,7.9))
 f.text(.06,.98,'A  From field photographs to continuous floral traits',fontsize=11,fontweight='bold',va='top')
 crops=[(100,580,642,942),(129,1260,612,1950),(1693,1260,2176,1950),(2475,1260,2958,1950)]
@@ -62,29 +62,13 @@ for j,(pn,title,sub) in enumerate([('a','B  Native regional analysis','153,843 r
  f.text(x,.666,title,fontweight='bold',fontsize=10,va='top');f.text(x,.644,sub,fontsize=8.3,va='top')
 cax=f.add_axes([.28,.426,.43,.009]);cb=f.colorbar(pc,cax=cax,orientation='horizontal',ticks=[5,50,500,5000]);cb.ax.set_xticklabels(['5','50','500','5,000']);cb.ax.tick_params(labelsize=7,length=2);cb.outline.set_visible(False)
 f.text(.495,.39,'Records per 5° cell (cells with <5 omitted)',ha='center',fontsize=8)
-# R1 large panel, descriptive and adjusted results separated
-f.text(.06,.365,'D  Floral forms shared among 242 taxa',fontweight='bold',fontsize=11,va='top')
-f.text(.06,.338,'157,822 native observations · 29,161 taxon pairs',color=navy,fontsize=9,va='top')
-a=f.add_axes([.065,.145,.37,.15])
-num=[38.29954574,73.68088894]; labels=['Mean shared density','Smaller HDR contained']
-a.barh([1,0],num,color=[teal,navy],height=.46)
-for y,v in zip([1,0],num):a.text(v+2,y,f'{v:.1f}%',va='center',fontweight='bold',fontsize=9)
-a.set_xlim(0,100);a.set_yticks([1,0],labels,fontsize=8);a.tick_params(axis='y',length=0);a.set_xlabel('Pair-average (%)',fontsize=8);a.set_xticks([0,50,100])
-a.spines['left'].set_visible(False)
-# Move chart right to leave label room
-a.set_position([.205,.145,.245,.14])
-b=f.add_axes([.60,.145,.35,.14])
-beta=[.037183781237295876];lo=[.019746297879887405];hi=[.054621264594704344]
-b.axvline(0,color='#859393',ls='--',lw=.8)
-for y,v,l,h in zip([0],beta,lo,hi):
- b.errorbar(v,y,xerr=[[v-l],[h-v]],fmt='o',color=teal,capsize=3.5,markersize=7,lw=2)
- b.text(v,.34,'β = 0.037',ha='center',color=teal,weight='bold',fontsize=9)
- b.text(v,-.35,'95% block-deletion interval',ha='center',fontsize=7.5,color=navy)
-b.set_yticks([]);b.set_ylim(-.75,.75);b.set_xlim(-.01,.065);b.set_xticks([0,.02,.04,.06]);b.set_xlabel('Climate affinity → floral overlap (β)',fontsize=8);b.spines['left'].set_visible(False);b.tick_params(axis='y',length=0)
-f.text(.035,.306,'Observed sharing',fontsize=9,weight='bold');f.text(.54,.306,'Adjusted climate–floral association',fontsize=9,weight='bold')
-f.text(.06,.061,'70.5% of multivariate photographic variance occurs within taxa',fontsize=10.2,fontweight='bold',color=teal)
-f.text(.06,.037,'Equal taxon weighting; resampling interval 66.6–74.2%. Variation and pairwise overlap are distinct quantities.',fontsize=7.9,color=navy)
-save(f,1)
+# The introductory figure shows method and scope only. R1 results remain in text and Table S3.
+f.text(.5,.355,'Intertaxon analysis: 157,822 native observations · 242 taxa · 29,161 taxon pairs',ha='center',fontsize=9.1,color=navy,fontweight='bold')
+from matplotlib.transforms import Bbox
+crop=Bbox.from_extents(0,7.9*.32,7.5,7.9)
+f.savefig(out/'Fig1.png',facecolor='white',dpi=300,bbox_inches=crop)
+f.savefig(out/'Fig1.pdf',facecolor='white',bbox_inches=crop)
+plt.close(f)
 # R2: large, directionally interpretable plots instead of combining R1 and R2.
 f,ax=plt.subplots(figsize=(7.5,3.8));f.subplots_adjust(left=.34,right=.96,bottom=.23,top=.88)
 tag(ax,'Regional floral gradients across native ranges')
@@ -155,4 +139,5 @@ for i,idx in enumerate([160,163,166,169]):
  replace(idx+1,caps[i]);p[idx-1].paragraph_format.page_break_before=True
 for rid,rel in list(d.part.rels.items()):
  if rel.reltype.endswith('/image') and not d.part.element.xpath(f'.//*[@r:embed="{rid}"]'):d.part.drop_rel(rid)
-d.save(out/'Cirsium_GEB_v27_Main.docx')
+from reframe_r2 import revise
+revise(d).save(out/'Cirsium_GEB_v27_Main.docx')
