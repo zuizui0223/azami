@@ -1,7 +1,7 @@
-# Current research index — 2026-12-21
+# Current research index — 2026-12-22
 
 ## Version authority
-- GEB Research Article submission candidate: [v27 revised figures and manuscript](../manuscripts/integrated_v4_20261218/GEB_v27/README.md); [v26 preflight](../manuscripts/integrated_v4_20261218/GEB_v26/README.md). Target GEB; no submission performed; estimates unchanged from v25.
+- GEB Research Article submission candidate: [v28 revised figures and manuscript](../manuscripts/integrated_v4_20261218/GEB_v28/README.md); [v26 preflight](../manuscripts/integrated_v4_20261218/GEB_v26/README.md). Target GEB; no submission performed; estimates unchanged from v25.
 - Preceding integrated manuscript: [v25 PDF](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf), [Word](../manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.docx), based on v24 from [PR #337](https://github.com/zuizui0223/azami/pull/337).
 - [v25 supplement notes](../manuscripts/integrated_v4_20261218/V25_AUDIT.md) record retained and archived supporting analyses.
 - [v24 revision notes](../manuscripts/integrated_v4_20261218/V24_AUDIT.md) cover the two timescales, sources and checks.
@@ -15,7 +15,7 @@
 | Result | Evidence | Interpretation boundary |
 |---|---|---|
 | R1 | [Adopted R1](../manuscripts/r1_adopted_20261209/README.md) | Observed within-taxon image variance, not genetic variance; weak among-taxon climate association |
-| R2 | [Adopted R2](../manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) | Exploratory regional associations; not confirmed selection or causal responses |
+| R2 | [Adopted R2](../manuscripts/v5_two_part_20261126/V143_R2_COMPACT_METHODS_RESULTS.md) | Main within-taxon regional climatic gradients; associations rather than causal responses |
 | R3 | v19 annual KDE and v25 manuscript above | Climate overlap 0.084 CA, 0.109 CV; distinguish climate occupancy from trait overlap |
 | R4 | v25 Table 3 and Supplement S1 | Availability-matched CV whole-species and matched-flower volume ratios 1.009 and 1.087; do not infer adaptation from occupancy |
 
