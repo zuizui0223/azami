@@ -1,8 +1,17 @@
-# GEB v29 visual refinement — working branch
+# GEB v29 — real-data visual refinement
 
-Based on merged GEB v28. Main results are unchanged; no new inferential tests.
+Working Research Article candidate based on merged v28. All R1–R4 estimates and the biological narrative are unchanged. The five figures have been revised and the updated 19-page main manuscript rendered and inspected. The six-page supporting information remains identical to v28.
 
-- [Fig. 2](Fig2.pdf): descriptive full-pair plot with adjusted coefficient and actual per-bin pair counts. Within-taxon variance retained.
-- [Fig. 3](Fig3.pdf): three adopted regional gradients with weighted means of actual partial residuals. All 15 original 1-degree coefficients were reproduced from the 157,822-observation authenticated native cohort; 1-degree support: 63 taxa, 7,117 taxon-cells, 153,843 observations. [Aggregate bins](r2_partial_bins.csv). [Replay run](https://github.com/zuizui0223/azami/actions/runs/50975854882); artifact 17511518974, SHA256 b4e74493ff6c6cdf136b4e9f8d6723798f95ef1096f7a77f4bcf0ab708c4e7fe.
-- [Part II replay retry](https://github.com/zuizui0223/azami/actions/runs/50976409119) restores the focal source before computing separate range maps and two-dimensional density-difference grids. No raw records are exported.
-- Planned final plots and scoped manuscript caption changes are in build_v29.py. Final main and SI follow verification.
+- [Main Word](Cirsium_GEB_v29_Main.docx) / [Main PDF](Cirsium_GEB_v29_Main.pdf)
+- [Supporting Word](../GEB_v28/Cirsium_GEB_v28_Supporting.docx) / [Supporting PDF](../GEB_v28/Cirsium_GEB_v28_Supporting.pdf) (unchanged)
+- [Cover letter](../GEB_v26/Cirsium_GEB_v26_Cover_letter.docx) (unchanged)
+
+| Figure | Vector PDF | Image | Change |
+|---|---|---|---|
+| 1 | [PDF](Fig1.pdf) | [PNG](Fig1.png) | Enlarged actual photo examples; separate native and introduced reference maps |
+| 2 | [PDF](Fig2.pdf) | [PNG](Fig2.png) | Adjusted coefficient and actual log-scaled pair counts; preserve within-taxon variance |
+| 3 | [PDF](Fig3.pdf) | [PNG](Fig3.png) | Actual weighted binned partial residuals for all three primary regional gradients; direction glyphs |
+| 4 | [PDF](Fig4.pdf) | [PNG](Fig4.png) | Common axes within rows, nested translucent marginal density regions |
+| 5 | [PDF](Fig5.pdf) | [PNG](Fig5.png) | Neutral species rows and numerical ranges; native/introduced density difference within shared floral space |
+
+[Evidence and rebuild record](REPLAY_AND_DESIGN.md). No raw data released, journal submission or main merge performed for this follow-up.

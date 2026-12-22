@@ -49,12 +49,12 @@ def fig1():
     assert old.records.sum()==153738 and maps.records.min()>=5
     f=plt.figure(figsize=(7.5,6.5))
     f.text(.055,.97,'(a) From field photographs to continuous floral traits',weight='bold',fontsize=12)
-    crops=[(100,580,642,942),(129,1260,612,1950),(1693,1260,2176,1950),(2475,1260,2958,1950)]
+    crops=[(270,625,595,895),(129,1260,612,1950),(1693,1260,2176,1950),(2475,1260,2958,1950)]
     names=['Head detection','Image-referenced angle','Corolla chroma','Projected outline']
     vals=['Detector box','0.7°','C* = 33.3','Ratio = 1.59']
     for j,(crop,n,v) in enumerate(zip(crops,names,vals)):
         x=.055+j*.235
-        a=f.add_axes([x,.60,.195,.285]);a.imshow(im.crop(crop));a.axis('off')
+        a=f.add_axes([x,.625,.195,.255]);a.imshow(im.crop(crop));a.axis('off')
         if j in [1,2,3]:a.add_patch(Rectangle((0,.90),.105,.10,transform=a.transAxes,facecolor='white',edgecolor='none',zorder=4))
         if j==1:a.annotate('',xy=(.06,.92),xytext=(.06,.50),xycoords='axes fraction',arrowprops=dict(arrowstyle='-|>',lw=1.5,color='white'),zorder=5)
         f.text(x+.0975,.9,n,ha='center',weight='bold',fontsize=9)
@@ -85,8 +85,8 @@ def fig1():
         x0=-lim+23;y0=-ylim+16;length=5000/111.195*cos30
         a.plot([x0,x0+length],[y0,y0],color=navy,lw=1)
         if j==0:a.text(x0+length/2,y0+4,'5,000 km',ha='center',fontsize=6)
-        cb=f.add_axes([x+.035,.14,.215,.013]);b=f.colorbar(pc,cax=cb,orientation='horizontal',ticks=[5,50,500,5000]);b.ax.tick_params(labelsize=6,length=1,pad=1)
-    f.text(.5,.092,'5° cell counts (cells with <5 omitted)',ha='center',fontsize=8)
+        cb=f.add_axes([x+.035,.14,.215,.013]);b=f.colorbar(pc,cax=cb,orientation='horizontal',ticks=[5,50,500,5000]);b.set_ticks([5,50,500,5000]);b.set_ticklabels(['5','50','500','5k']);b.ax.tick_params(labelsize=7,length=1,pad=1)
+    f.text(.5,.085,'5° cell counts (cells with <5 omitted)',ha='center',fontsize=8)
     f.text(.5,.057,'Intertaxon: 157,822 observations · 242 taxa · 29,161 pairs',ha='center',weight='bold',fontsize=10,color=navy)
     f.text(.5,.02,'Focal species: 161,089 analysed observations',ha='center',fontsize=9,color=navy)
     save(f,1)
@@ -152,7 +152,8 @@ def fig4(ds):
             ax=axs[i,j];xx,yy=d[kind+'_x'],d[kind+'_y']
             for rr,col in [('native',native),('introduced',introduced)]:
                 z=d[kind+'_'+rr];lo,hi=cut(z,.95),cut(z,.5)
-                ax.contourf(xx,yy,z.T,levels=[lo,hi,z.max()+1e-10],colors=[col,col],alpha=.15)
+                ax.contourf(xx,yy,z.T,levels=[lo,z.max()+1e-10],colors=[col],alpha=.13)
+                ax.contourf(xx,yy,z.T,levels=[hi,z.max()+1e-10],colors=[col],alpha=.25)
                 ax.contour(xx,yy,z.T,levels=[lo,hi],colors=col,linewidths=[1,1.8])
             ax.set(xlim=br[:2],ylim=br[2:])
             ax.set_xlabel('Image angle (standardized)' if i==0 else 'Native climate PC1')
@@ -163,7 +164,7 @@ def fig4(ds):
     f.text(.5,.022,'Marginal 50% and 95% density regions; overlap refers to full-dimensional spaces.',ha='center',fontsize=8)
     save(f,4)
 def fig5(ds):
-    f=plt.figure(figsize=(7.5,6.6));gs=f.add_gridspec(2,2,height_ratios=[.72,1.1],left=.15,right=.95,bottom=.16,top=.93,hspace=.53,wspace=.24)
+    f=plt.figure(figsize=(7.5,6.8));gs=f.add_gridspec(2,2,height_ratios=[.72,1.1],left=.15,right=.95,bottom=.20,top=.93,hspace=.64,wspace=.24)
     a=f.add_subplot(gs[0,:]);a.axvline(0,color='#9CA3A4',lw=1,ls='--')
     for j,(v,ran) in enumerate([([-14.3,-10.5],[-12.4,-9.3]),([.9,8.7],[7.2,9.6])]):
         a.plot(v,[j,j],color=navy,lw=1.8);a.scatter(v[0],j,s=52,fc='white',ec=navy,zorder=4)
@@ -186,10 +187,10 @@ def fig5(ds):
         ax.set(xlim=br[:2],ylim=br[2:],xlabel='Image angle (standardized)')
         if j==0:ax.set_ylabel('Corolla chroma (standardized)')
         else:ax.tick_params(labelleft=False)
-        panel(ax,f'({chr(98+j)}) '+('$C. arvense$' if j==0 else '$C. vulgare$'))
-        ax.text(.04,.96,f'{[83.8,89.2][j]:.1f}% inside shared 3D region',transform=ax.transAxes,va='top',fontsize=8,bbox=dict(fc='white',ec='none',alpha=.85,pad=2))
-    cax=f.add_axes([.29,.078,.45,.018]);cb=f.colorbar(pc,cax=cax,orientation='horizontal');cb.ax.tick_params(labelsize=7)
-    f.text(.515,.045,'Native excess ← Density difference (introduced − native) → Introduced excess',ha='center',fontsize=8)
+        ax.set_title(f'({chr(98+j)}) '+('$C. arvense$' if j==0 else '$C. vulgare$'),loc='left',weight='bold',pad=23)
+        ax.text(0,1.015,f'{[83.8,89.2][j]:.1f}% of absolute change in shared 3D region',transform=ax.transAxes,va='bottom',fontsize=8)
+    cax=f.add_axes([.29,.10,.45,.018]);cb=f.colorbar(pc,cax=cax,orientation='horizontal');cb.ax.tick_params(labelsize=7)
+    f.text(.515,.047,'Native excess ← Density difference (introduced − native) → Introduced excess',ha='center',fontsize=8)
     f.text(.515,.015,'Dashed: intersection of marginal 95% floral regions',ha='center',fontsize=8,color=navy)
     save(f,5)
 def docx():
@@ -199,9 +200,13 @@ def docx():
     2:"Figure 2. Climatic affinity and shared floral variation. (a) All 29,161 native Cirsium taxon pairs worldwide. Hexagons show pair counts on a logarithmic colour scale, and points show mean three-dimensional floral-density overlap within intervals of five-dimensional climate affinity. The count strip shows support by climate-affinity bin. The adjusted coefficient and 95% interval are from the adopted model (Table S4.1), not the descriptive binned line. (b) Percentage of standardized observed variance occurring within taxa among 242 taxa, multivariate and by trait.",
     3:"Figure 3. Regional climatic gradients in floral traits within native Cirsium worldwide. Open points are weighted mean partial residuals from sampled 1° taxon–cell medians, centered within each taxon and draw and binned by weighted climate decile. The original equal-pair/equal-draw weights are retained. Lines show the adopted standardized partial coefficients (β), adjusting for the other four annual climatic variables, and shading propagates conditional pointwise 95% coefficient intervals. Larger angle indicates more downward image-referenced presentation. SD = standard deviation. Estimates at 5° are in Table S4.2.",
     4:"Figure 4. Floral distributions of Cirsium arvense and C. vulgare persist across contrasting climates in their global native and introduced ranges. (a,b) Marginal density regions of image-referenced angle and chroma; outline is integrated out of the original three-dimensional floral kernel density estimate. (c,d) Marginal density in the first two native climate principal components (PCs), smoothed using bandwidth 0.5 on a 0.25 grid. Darker inner and lighter outer regions enclose 50% and 95% of marginal density, respectively; axes within each row share display limits. Overlap values refer to full three-dimensional floral and five-dimensional annual climatic spaces. Each species uses its own standardization and climate axes. Seasonal overlap and reciprocal coverage are reported in the text and Appendix S2.",
-    5:"Figure 5. Climatic breadth and redistribution of familiar heads of Cirsium arvense and C. vulgare across global native and introduced ranges. (a) Percentage change in five-dimensional 95% climate volume (100 × [introduced/native ratio − 1]) after full-range availability matching, for the whole species (open) and matched floral combinations (filled). Bars show the numerical range across three integration batches for matched forms, not sampling uncertainty. (b,c) Introduced minus native marginal floral probability density (outline integrated out), with the intersection of marginal 95% density regions shown by a dashed contour. The percentages refer to the integrated absolute density difference within the shared full three-dimensional floral region, rather than the two-dimensional display."
+    5:"Figure 5. Climatic breadth and redistribution of familiar heads of Cirsium arvense and C. vulgare across global native and introduced ranges. (a) Percentage change in five-dimensional 95% climate volume (100 × [introduced/native ratio − 1]) after full-range availability matching, for the whole species (open) and matched floral combinations (filled). Bars show the numerical range across three integration batches for matched forms, not sampling uncertainty. (b,c) Introduced minus native marginal floral probability density per standardized angle × chroma unit (outline integrated out; common colour scale), with the intersection of marginal 95% density regions shown by a dashed contour. The percentages refer to the integrated absolute density difference within the shared full three-dimensional floral region, rather than the two-dimensional display."
     }
     p=list(d.paragraphs)
+    for par in p:
+        for r in par.runs:
+            if 'Fig. 5b)' in r.text:r.text=r.text.replace('Fig. 5b)','Fig. 5b,c)')
+    assert any('Fig. 5b,c)' in par.text for par in p)
     for i in range(1,6):
         k=next(j for j,x in enumerate(p) if x.text==f'Figure {i}')
         p[k+1].clear();p[k+1].alignment=WD_ALIGN_PARAGRAPH.CENTER;p[k+1].add_run().add_picture(str(out/f'Fig{i}.png'),width=Inches(6.2 if i!=2 else 5.7))
