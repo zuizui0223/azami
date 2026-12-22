@@ -1,10 +1,10 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v34 (2026-12-22; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v35 (2026-12-22; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [v34 package](manuscripts/integrated_v4_20261218/GEB_v34/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v34/Cirsium_GEB_v34_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v34/Cirsium_GEB_v34_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
+> [v35 package](manuscripts/integrated_v4_20261218/GEB_v35/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v35/Cirsium_GEB_v35_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v35/Cirsium_GEB_v35_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v34)
+## Current findings (GEB v35)
 
 | Result | Main finding |
 | --- | --- |
@@ -13,7 +13,7 @@
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary coefficients. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-Measurement result and three ecological results, four figures. Conditional climate breadth appears only in Appendix S2; former R4b is not included. See the [v34 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v34/README.md). Historical materials below are retained for reproducibility.
+Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Conditional climate breadth appears only in Appendix S2; former R4b is not included. See the [v35 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v35/README.md). Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>

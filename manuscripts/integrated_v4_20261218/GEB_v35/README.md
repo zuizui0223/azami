@@ -1,0 +1,7 @@
+# GEB v35 — convergence, floral function and introductions as a natural experiment
+
+Based on GEB v34, 22 December 2026. The principal ecological story is climatic resemblance among taxa (R1) and the three functionally interpretable within-taxon gradients (R2: rainfall–orientation, radiation–orientation, rainfall seasonality–chroma). R3 uses cross-continental introduction as a natural experiment over centuries, contrasting with genus diversification, to test the prediction of wholesale distributional displacement under strong, broadly directional developmental plasticity. The observed persistence is consistent with longer-term differentiation; the design does not identify genotype-specific reaction norms or establish genetic evolution.
+
+The opening question, structured abstract, introduction, R2–R3 bridge, discussion and conclusion were revised. Existing title, methods, numerical results, four figures, references and supporting information are unchanged. The photographic pipeline (M) enables the comparisons and reveals intraspecific distributions rather than species averages. Abstract 272 words including section labels. Main PDF 16 pages. SI and figures identical to v34.
+
+Run `python revise_v35.py` beside the GEB_v34 package to reproduce the Word revision; render the main Word document with LibreOffice for PDF. See [v34 evidence](../GEB_v34/README.md) for measurement validation and exact archive replay. Author review and submission-specific metadata remain pending.
