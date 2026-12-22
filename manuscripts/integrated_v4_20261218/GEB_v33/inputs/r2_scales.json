@@ -1,0 +1,23 @@
+{
+  "global_mean": {
+    "chelsa_bio12": 1028.5760457073127,
+    "chelsa_bio01": 9.51258087398391,
+    "chelsa_rsds_mean": 15.537046697205918,
+    "orientation_image_vertical_angle": 66.10275655977252,
+    "corolla_lab_chroma": 26.282042639684896,
+    "capitulum_outline_aspect_ratio": 1.0289119105649664,
+    "chelsa_bio04": 739.3566133953387,
+    "chelsa_bio15": 45.27728467140523
+  },
+  "global_sd": {
+    "chelsa_bio12": 624.998181916738,
+    "chelsa_bio01": 6.135360548700282,
+    "chelsa_rsds_mean": 3.314108059422947,
+    "orientation_image_vertical_angle": 30.454325021765506,
+    "corolla_lab_chroma": 9.820116577336599,
+    "capitulum_outline_aspect_ratio": 0.09474584903806538,
+    "chelsa_bio04": 259.7344721794668,
+    "chelsa_bio15": 25.17901328417566
+  },
+  "equal_taxon_total_weight": true
+}

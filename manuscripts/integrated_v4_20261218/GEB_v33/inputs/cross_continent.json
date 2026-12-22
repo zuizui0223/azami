@@ -1,0 +1,32 @@
+{
+  "NA_taxa": 101,
+  "OW_taxa": 135,
+  "pairs": 13635,
+  "beta": 0.032851333624193374,
+  "lo": 0.009392675064601286,
+  "hi": 0.05630999218378546,
+  "blocks_total": 150,
+  "blocks_success": 150,
+  "affinity_range": [
+    0.0,
+    0.8116582492485319
+  ],
+  "mean_overlap": 0.3816138823863603,
+  "gate": true,
+  "fixed_columns": [
+    "intercept",
+    "log_min_n",
+    "log_max_n",
+    "log_min_n_sq",
+    "log_max_n_sq",
+    "log_n_product",
+    "geographic_rms",
+    "one_mapped",
+    "both_mapped",
+    "climate_affinity"
+  ],
+  "dropped": [
+    "same_known_section"
+  ],
+  "metric": "trait_density_overlap"
+}
