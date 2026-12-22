@@ -1,3 +1,5 @@
+> **Superseded for manuscript review by [GEB v30](../GEB_v30/README.md).** The analysis evidence and reproducible aggregates below remain authoritative.
+
 # GEB v29 — real-data visual refinement
 
 Working Research Article candidate based on merged v28. All R1–R4 estimates and the biological narrative are unchanged. The five figures have been revised and the updated 19-page main manuscript rendered and inspected. The six-page supporting information remains identical to v28.
