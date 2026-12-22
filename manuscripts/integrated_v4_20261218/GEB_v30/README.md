@@ -1,3 +1,5 @@
+> **Superseded by [GEB v31](../GEB_v31/README.md)** for manuscript review.
+
 # GEB v30 — publication-oriented figure layout
 
 Supersedes v29 for review. The v29 estimates and aggregate inputs remain unchanged; see ../GEB_v29/REPLAY_AND_DESIGN.md.
