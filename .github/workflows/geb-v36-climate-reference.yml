@@ -10,7 +10,7 @@ permissions:
 jobs:
   part2:
     permissions:
-      contents: read
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
