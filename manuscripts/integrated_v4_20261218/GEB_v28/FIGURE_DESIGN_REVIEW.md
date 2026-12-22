@@ -22,3 +22,6 @@ These are comparisons of published figure captions and available figure descript
 - Fig 5 aligns range-level and matched-flower climate breadth, with a zero reference; frequency redistribution has its own panel.
 - The focal-species density replay succeeded ([Actions run 50837928572](https://github.com/zuizui0223/azami/actions/runs/50837928572), [source](https://github.com/zuizui0223/azami/blob/9ac4e48c4e539457588996a6a84d7e981292ae77/analysis/v5/plot_part2_distribution_examples.py)). All 161,089 original observations were restored, and full floral overlap reproduced at 0.95477199 and 0.93760724; shared-region absolute difference fractions also reproduced (0.83812721 and 0.89162793). Only aggregate density figures and this receipt are carried into v28. The climate projection is a descriptive smoothed two-PC display, not the full five-dimensional metric; the full climate overlap values are from the adopted five-axis KDE.
 - Main estimates, interpretation and SI unchanged. The five figure references have been renumbered and supporting Word text checked for main figure references (none).
+
+
+Final production-format pass: see [FINAL_CHECK.md](FINAL_CHECK.md). Supporting Information was renumbered and revised alongside the main file; the earlier visual-design decisions above remain historical.

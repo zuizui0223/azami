@@ -2,7 +2,7 @@
 
 > **Latest working manuscript: GEB v28 submission candidate (2026-12-22)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [GEB v28 package](manuscripts/integrated_v4_20261218/GEB_v28/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v28/Cirsium_GEB_v28_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v26/Cirsium_GEB_v26_Supporting.pdf) · [v25 archive](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
+> [GEB v28 package](manuscripts/integrated_v4_20261218/GEB_v28/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v28/Cirsium_GEB_v28_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v28/Cirsium_GEB_v28_Supporting.pdf) · [v25 archive](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
 >
 > Part I presents the photographic method and scope, full-pair floral resemblance (R1), and three within-taxon regional gradients (R2). Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
 
@@ -15,7 +15,7 @@
 | R3 | Across 161,089 observations of two species, floral overlaps were 0.955 and 0.938, compared with annual climate overlaps of 0.084 and 0.109. Flowers beyond the native climatic core covered 88.0% and 92.6% of native floral volume. |
 | R4 | With full-range availability matching, climate volume at matched floral combinations decreased by 10.5% in CA and increased by 8.7% in CV; familiar combinations accounted for most floral frequency redistribution. |
 
-See the [v25 supplement notes](manuscripts/integrated_v4_20261218/V25_AUDIT.md) and [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
+See the [v28 final review](manuscripts/integrated_v4_20261218/GEB_v28/FINAL_CHECK.md), [v25 supplement notes](manuscripts/integrated_v4_20261218/V25_AUDIT.md) and [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
