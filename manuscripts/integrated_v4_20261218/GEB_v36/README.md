@@ -1,0 +1,13 @@
+# GEB v36 — floral convergence, functional gradients, and introductions as a natural experiment
+
+Revision of v35. R1 and all three R2 associations remain the ecological core; R3 is a complementary cross-continental natural experiment testing the strong uniform developmental-response prediction. M documents the photographic phenotype pipeline and its ability to retain observed within-taxon distributions. Chroma is more stable than image-referenced angle. R2 pooled effects are not exclusive or universal: 27/56, 29/56 and 34/56 estimable taxon slopes agree in direction with the rainfall–angle, radiation–angle and rainfall-seasonality–chroma contrasts, respectively. These focal contrasts were selected retrospectively, as disclosed in Appendix S4.
+
+## Independent botanical orientation extension
+- Japanese NSM roster (41 new taxa; 18 upright, 23 nodding) fixed before opening native angle data; six ambiguous/conflicting descriptions excluded. Two newly labelled taxa had at least five eligible records, both upright, so the Japanese extension alone is not testable. [Run 51000669567](https://github.com/zuizui0223/azami/actions/runs/51000669567).
+- Global flora roster (13 new taxa; four nodding, nine upright) fixed before its replay; six eligible (one nodding, five upright). [Run 51001367378](https://github.com/zuizui0223/azami/actions/runs/51001367378).
+- Combined verified native archive: 5 nodding and 14 upright taxa; medians 84.51 and 75.28 degrees; pairwise ordering 78.57%; one-sided Monte Carlo permutation P=0.07887 (99,999 draws). This is descriptive evidence of relative orientation, not an absolute-angle calibration. Figure 1 retains the separate original full-archive contrast (11 taxa); the expanded native replay is reported in text and Appendix S1. Source URLs and exact-name rules in the locked rosters; aggregate results are in `results/`.
+
+## R3 baseline
+Geographical native holdout floral overlap: CA median 0.897, range 0.679–0.964 (18 blocks); CV median 0.917, range 0.821–0.952 (11 blocks). Between-range floral overlap 0.955 and 0.938 is within these ranges. Random equal-depth native–native overlap is higher (Appendix S2). Five-axis climate overlap for the same holdouts is being recomputed ([run 51000986448](https://github.com/zuizui0223/azami/actions/runs/51000986448)); do not infer its result until completed. Original source restored successfully after initial 403 and permission correction. No new climate holdout estimates are claimed in this version.
+
+Manuscript and SI rendered (16 and 10 pages); four existing figures retained. Abstract 280 words including headings. Reproduction script `revise_v36.py` uses the v35 source and preserves figure files. Draft for author review; no main merge.
