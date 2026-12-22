@@ -1,3 +1,5 @@
+> **Superseded for manuscript review by [GEB v32](../GEB_v32/README.md).**
+
 # GEB v31 — four principal results
 
 Review candidate; supersedes v30. No new model, no changed ecological estimates.
