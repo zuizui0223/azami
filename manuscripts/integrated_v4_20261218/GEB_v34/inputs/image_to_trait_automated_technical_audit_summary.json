@@ -1,0 +1,37 @@
+{
+  "analysis_id": "image_to_trait_automated_technical_audit_2026-09-01",
+  "status": "completed_results_reported_assets_materialized",
+  "human_ground_truth_used": false,
+  "mirror_audit": {
+    "n_capitula": 6626,
+    "usable_fraction": {
+      "colour": 0.872,
+      "outline": 0.804,
+      "orientation": 0.692
+    },
+    "orientation_discrepancy_p95_degrees_after_qc": 4.67
+  },
+  "perturbation_audit": {
+    "n_capitula": 100,
+    "n_source_assigned_taxa": 100,
+    "n_automated_perturbations": 9,
+    "execution_failures": 0,
+    "colour_summary": "generally stable",
+    "outline_half_resolution_spearman_rho_approx": 0.69,
+    "orientation_bbox_shift_5pct_spearman_rho": 0.758,
+    "orientation_bbox_shift_5pct_error_p95_degrees": 54.1
+  },
+  "claim_boundary": "technical repeatability and perturbation robustness of image-defined traits; biological accuracy against physical traits and human-ground-truth detector precision/recall were not evaluated",
+  "historical_materialized_commit": "09beddc723667275e5d7afb70d0ee0e53fe2e3d7",
+  "figure_numbering_context": "Figures S1-S2 under the frozen first-citation numbering used by the analysis outputs",
+  "main_text_edit_record": "retrospective nine-predictor collinearity/VIF diagnostic was excluded from the Main manuscript at author request; the machine-readable diagnostic remains in analysis_outputs and primary model definitions/results are unchanged",
+  "figure_layout_edit": "Figures S1-S2 use quantitative panels only; panel labels are aligned to a common far-left figure coordinate",
+  "repository_files": [
+    "reproducibility/figures/Figure_S1_v2_image_to_trait_technical_audit.png",
+    "reproducibility/figures/Figure_S1_v2_image_to_trait_technical_audit.pdf",
+    "reproducibility/figures/Figure_S2_v2_image_to_trait_perturbation_audit.png",
+    "reproducibility/figures/Figure_S2_v2_image_to_trait_perturbation_audit.pdf",
+    "analysis/figures/run_image_to_trait_perturbation_audit.py"
+  ]
+}
+

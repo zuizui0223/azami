@@ -1,18 +1,19 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v33 (2026-12-22; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v34 (2026-12-22; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [v33 package](manuscripts/integrated_v4_20261218/GEB_v33/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v33/Cirsium_GEB_v33_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v33/Cirsium_GEB_v33_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
+> [v34 package](manuscripts/integrated_v4_20261218/GEB_v34/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v34/Cirsium_GEB_v34_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v34/Cirsium_GEB_v34_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v33)
+## Current findings (GEB v34)
 
 | Result | Main finding |
 | --- | --- |
-| R1 | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Adjusted floral overlap increases 4.7 percentage points across a 0.9 climatic affinity contrast; the relationship also persists across 13,635 North America–Old World taxon pairs. |
+| M | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Repeated-photo and botanical comparisons characterize trait reliability. |
+| R1 | Adjusted floral overlap increases 4.7 percentage points across a 0.9 climatic affinity contrast; the relationship also persists across 13,635 North America–Old World taxon pairs. |
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary coefficients. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-Three main results, four figures. Conditional climate breadth appears only in Appendix S2; former R4b is not included. See the [v33 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v33/README.md). Historical materials below are retained for reproducibility.
+Measurement result and three ecological results, four figures. Conditional climate breadth appears only in Appendix S2; former R4b is not included. See the [v34 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v34/README.md). Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
