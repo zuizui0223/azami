@@ -91,7 +91,7 @@ jobs:
           if-no-files-found: error
   part2:
     permissions:
-      contents: read
+      contents: write
       actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
@@ -124,14 +124,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work/submission/private work/submission/public work/submission/temp
+          echo "Restoring original metadata release asset"
           gh api -H "Accept: application/octet-stream" \
             repos/zuizui0223/azami/releases/assets/658986481 \
             > work/submission/private/original-metadata.aesgcm
           echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          echo "Restoring original measurement release asset"
           gh api -H "Accept: application/octet-stream" \
             repos/zuizui0223/azami/releases/assets/659010325 \
             > work/submission/private/original-measurements.aesgcm
           echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          echo "Restoring original authority artifact"
           gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
             > work/submission/private/authority350.zip
           echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
