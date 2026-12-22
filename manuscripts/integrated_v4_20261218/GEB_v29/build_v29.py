@@ -95,7 +95,7 @@ def fig2():
     # a separate logarithmic count strip using authenticated bin counts.
     b=pd.read_csv(src/'r1_all_pair_bins.csv');assert b.n.sum()==29161
     f,a=plt.subplots(figsize=(6.604,1.2));f.subplots_adjust(left=.092,right=.833,bottom=.28,top=.88)
-    a.bar(b.climate,b.n,width=.065,color='#9DAAAD');a.set_yscale('log');a.set_xlim(0,1);a.set_ylim(15,50000)
+    a.bar(np.arange(.05,1,.1),b.n,width=.085,color='#9DAAAD');a.set_yscale('log');a.set_xlim(0,1);a.set_ylim(15,50000)
     a.set_xticks(np.arange(0,1.01,.2));a.set_xticklabels([]);a.set_yticks([100,1000,10000],['100','1k','10k']);a.set_ylabel('Pairs / bin',fontsize=8)
     a.tick_params(labelsize=7);f.savefig(out/'bin_counts.pdf');plt.close(f)
     with fitz.open(src/'r1_all_pairs.pdf') as top,fitz.open(src/'variance_panel.pdf') as bottom,fitz.open(out/'bin_counts.pdf') as strip:
@@ -115,8 +115,9 @@ def fig3():
     rel=[('annual_rain','Annual rainfall','Head angle',.117065,.004679,.229450,navy),('radiation','Solar radiation','Head angle',-.190036,-.343041,-.037030,navy),('precipitation_seasonality','Rainfall seasonality','Corolla chroma',.205943,.089850,.322036,purple)]
     f,axs=plt.subplots(1,3,figsize=(7.5,3.8),sharey=True)
     f.subplots_adjust(left=.17,right=.98,bottom=.21,top=.80,wspace=.26)
-    mx=np.ceil(max(abs(d.climate.min()),abs(d.climate.max()))*2)/2
-    ym=np.ceil(max(abs(d.partial_residual).max(),mx*.36)*2)/2
+    mx=np.ceil(max(abs(d.climate.min()),abs(d.climate.max()))*5)/5
+    edge=max(max(abs(d[d.axis==k].climate.min()),abs(d[d.axis==k].climate.max()))*max(abs(lo),abs(hi)) for k,_,_,_,lo,hi,_ in rel)
+    ym=np.ceil((max(abs(d.partial_residual).max(),edge)+.035)*10)/10
     for j,(a,(key,ttl,trait,b,lo,hi,col)) in enumerate(zip(axs,rel)):
         t=d[d.axis==key].sort_values('climate');assert len(t)>=5
         np.testing.assert_allclose(t.beta,b,rtol=0,atol=1e-6)
@@ -129,12 +130,13 @@ def fig3():
         a.text(.04,.86,f'β = {b:+.3f}',transform=a.transAxes,va='top',fontsize=8)
         a.set(xlim=(-mx,mx),ylim=(-ym,ym))
     axs[0].set_ylabel('Partial trait change (SD)')
-    f.text(.015,.69,'More\ndownward',fontsize=7,ha='left',color=navy)
-    f.text(.015,.29,'More\nupward',fontsize=7,ha='left',color=navy)
+    f.text(.009,.695,'More\ndownward',fontsize=6.5,ha='left',color=navy)
+    f.text(.009,.29,'More\nupward',fontsize=6.5,ha='left',color=navy)
     # Simple directional head silhouettes, not photos or extra measurements.
     for y,dy in [(.62,-.017),(.25,.017)]:
         f.add_artist(Line2D([.038,.038],[y-dy,y],transform=f.transFigure,lw=1.5,color='#54704C'))
-        f.add_artist(Ellipse((.038,y+dy*.55),.018,.026,transform=f.transFigure,facecolor=purple,edgecolor=navy,lw=.5))
+        f.add_artist(Ellipse((.038,y+dy*.35),.018,.023,transform=f.transFigure,facecolor='#54704C',edgecolor=navy,lw=.5))
+        for dx in [-.006,-.003,0,.003,.006]:f.add_artist(Line2D([.038+dx,.038+dx*1.3],[y+dy*.65,y+dy*1.15],transform=f.transFigure,color=purple,lw=1.4))
     f.text(.56,.935,'Regional climatic gradients within native thistles',ha='center',weight='bold',fontsize=12)
     f.text(.56,.12,'Climate (SD; centered within sampled taxon)',ha='center')
     f.legend(handles=[Line2D([],[],marker='o',markerfacecolor='white',markeredgecolor=navy,color='none',label='Weighted mean partial residual'),Line2D([],[],color=navy,label='Adopted coefficient'),Patch(color=navy,alpha=.18,label='Pointwise 95% interval')],loc='lower center',ncol=3,fontsize=8,frameon=False)
@@ -193,7 +195,7 @@ def fig5(ds):
 def docx():
     d=Document(src/'Cirsium_GEB_v28_Main.docx')
     caps={
-    1:"Figure 1. Photographic phenotyping and global geographical sampling of Cirsium. (a) Archived example of C. pannonicum (Bobo-X, iNaturalist photo 532420148, CC BY 4.0); arrow shows the image reference, not a calibrated gravity axis. Angle, CIELAB chroma and projected outline ratio are extracted from photographs without physical calibration. Usable heads are aggregated to observation medians. (b) Native regional analysis (153,843 observations, 63 taxa). (c) Native and introduced focal-species reference coverage (144,178 observer–cell records before complete-trait filtering; 161,089 observations in the final analytical cohort). Maps show counts ≥5 per 5° cell on a Lambert cylindrical equal-area projection (standard parallel 30°; scale bar refers to the equator); Natural Earth land. The native intertaxon analysis includes 157,822 observations from 242 taxa.",
+    1:"Figure 1. Photographic phenotyping and global geographical sampling of Cirsium. (a) Archived example of C. pannonicum; photo © Bobo-X, CC BY 4.0 (https://www.inaturalist.org/photos/532420148; https://creativecommons.org/licenses/by/4.0/), cropped and annotated; arrow shows the image reference, not a calibrated gravity axis. Angle, CIELAB chroma and projected outline ratio are extracted from photographs without physical calibration. Usable heads are aggregated to observation medians. (b) Native regional analysis (153,843 observations, 63 taxa). (c) Native and introduced focal-species reference coverage (144,178 observer–cell records before complete-trait filtering; 161,089 observations in the final analytical cohort). Maps show counts ≥5 per 5° cell on a Lambert cylindrical equal-area projection (standard parallel 30°; scale bar refers to the equator); Natural Earth land. The native intertaxon analysis includes 157,822 observations from 242 taxa.",
     2:"Figure 2. Climatic affinity and shared floral variation. (a) All 29,161 native Cirsium taxon pairs worldwide. Hexagons show pair counts on a logarithmic colour scale, and points show mean three-dimensional floral-density overlap within intervals of five-dimensional climate affinity. The count strip shows support by climate-affinity bin. The adjusted coefficient and 95% interval are from the adopted model (Table S4.1), not the descriptive binned line. (b) Percentage of standardized observed variance occurring within taxa among 242 taxa, multivariate and by trait.",
     3:"Figure 3. Regional climatic gradients in floral traits within native Cirsium worldwide. Open points are weighted mean partial residuals from sampled 1° taxon–cell medians, centered within each taxon and draw and binned by weighted climate decile. The original equal-pair/equal-draw weights are retained. Lines show the adopted standardized partial coefficients (β), adjusting for the other four annual climatic variables, and shading propagates conditional pointwise 95% coefficient intervals. Larger angle indicates more downward image-referenced presentation. SD = standard deviation. Estimates at 5° are in Table S4.2.",
     4:"Figure 4. Floral distributions of Cirsium arvense and C. vulgare persist across contrasting climates in their global native and introduced ranges. (a,b) Marginal density regions of image-referenced angle and chroma; outline is integrated out of the original three-dimensional floral kernel density estimate. (c,d) Marginal density in the first two native climate principal components (PCs), smoothed using bandwidth 0.5 on a 0.25 grid. Darker inner and lighter outer regions enclose 50% and 95% of marginal density, respectively; axes within each row share display limits. Overlap values refer to full three-dimensional floral and five-dimensional annual climatic spaces. Each species uses its own standardization and climate axes. Seasonal overlap and reciprocal coverage are reported in the text and Appendix S2.",
