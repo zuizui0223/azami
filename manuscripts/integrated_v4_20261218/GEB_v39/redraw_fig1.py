@@ -53,7 +53,7 @@ cb=f.add_axes([.27,.517,.46,.023]);b=f.colorbar(pc,cax=cb,orientation='horizonta
 f.text(.5,.452,'Observations per 5° cell',ha='center',fontsize=8)
 for i,sp in enumerate(['Cirsium arvense','Cirsium vulgare']):
     x=.055+i*.48
-    f.text(x,.393,f"({chr(99+i)}) "+r"$\it{"+sp.replace(' ','\ ')+"}$",weight='bold',fontsize=10)
+    f.text(x,.393,f"({chr(99+i)}) "+r"$\it{"+sp.replace(' ',r'\ ')+"}$",weight='bold',fontsize=10)
     f.text(x,.354,f"{expected[sp,'native']:,} native · {expected[sp,'introduced']:,} introduced",fontsize=8)
     a=f.add_axes([x+.045,.105,.405,.22]);base(a,labels=True)
     subset=cells[cells.species==sp]
