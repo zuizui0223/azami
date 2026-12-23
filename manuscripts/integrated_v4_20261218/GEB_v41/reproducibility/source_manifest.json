@@ -1,0 +1,138 @@
+{
+  "commit": "684687e8f4a698d596ef8aaced2977579072408f",
+  "files": [
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v41/focal_range_cells_5deg.csv",
+      "name": "data/M_focal_map_cells.csv",
+      "git_blob": "f38d8f9f41dd8648f9393967e98584b8bc22dbf4",
+      "sha256": "47d9df1a6b230ea1a6fed995047bcec0c8d8eaa952ce76704c79bfaa17f1059d",
+      "bytes": 13181
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v41/focal_range_totals.csv",
+      "name": "data/M_focal_map_totals.csv",
+      "git_blob": "d978bf2908bc4cc7a099b391103c52769dc85ab0",
+      "sha256": "a2017f3541b5d9f4424bbbed2b8d7b3effcaf9dac90aed4a0379af9d7a6e3005",
+      "bytes": 228
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v41/native_map.csv",
+      "name": "data/M_native_map_cells.csv",
+      "git_blob": "86606d888dc93c8a86848d8e4146502b2064fe18",
+      "sha256": "40d929c66be8040dd03a2568faee1688d131cacca3ecbf15139a659d03b13c63",
+      "bytes": 2390
+    },
+    {
+      "source": "manuscripts/r1_adopted_20261209/figure2_data.csv",
+      "name": "data/M_R1_variance_and_coefficients.csv",
+      "git_blob": "47652907c026fa928cb706a361e08bb7368c7a31",
+      "sha256": "173d51b7c73c026a6af157aa229b59f7e8186596bffe90778464f9b3cf826571",
+      "bytes": 573
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v33/inputs/cross_continent.json",
+      "name": "data/R1_cross_continent.json",
+      "git_blob": "5e359fb5702982009d5b0dee8001049358098995",
+      "sha256": "e0e31cee0d0f0c264c1b8a742950a40dfb1b93876a9a367fc20631628ea89553",
+      "bytes": 611
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v29/r1_all_pair_bins.csv",
+      "name": "data/R1_pair_bins.csv",
+      "git_blob": "928a9481a5b622e048679cd2657754e66e88e276",
+      "sha256": "e21ebb2d86c2b65da60e7e3e8d29256a7a42747b2025c65f19316926b4a3cef8",
+      "bytes": 838
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v41/r2_intervals.csv",
+      "name": "data/R2_coefficients.csv",
+      "git_blob": "fa74ea1dacc5b2fdb8e745ecbff5e2f6c420cf74",
+      "sha256": "43ca2edf9462c02cc7cd2d095a5c4af574173e3d086a0e9b152f0618b88956d5",
+      "bytes": 5008
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v33/inputs/r2_partial_bins.csv",
+      "name": "data/R2_partial_residual_bins.csv",
+      "git_blob": "5cf692529ba91563cd5c7c181c85128fdff53d62",
+      "sha256": "bc051152e29a1f07294eb2ea449cedaf8c34a4c006078907c884cca08f6f5a74",
+      "bytes": 3368
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v33/inputs/r2_scales.json",
+      "name": "data/R2_scales.json",
+      "git_blob": "45e462a6c164a7e9fb810ecf342e5630def8d477",
+      "sha256": "2af8fddd48044e5877de769803325132b2b171d11b2e159f80c9f49d409e17e8",
+      "bytes": 808
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v33/inputs/r2_taxon_signs.csv",
+      "name": "data/R2_taxon_sign_counts.csv",
+      "git_blob": "c18029d6bafd31f24c3b16cbe9bcc5e890033b4c",
+      "sha256": "da0b8a8b9ba462fc7ec3febe1112b121e487c2d3e8c7c2ac7c0d1b4507ca7025",
+      "bytes": 239
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/annual5_v19.csv",
+      "name": "data/R3_annual_climate_overlap.csv",
+      "git_blob": "a14e613717f77e14650e5e0fcd45a1f57b9ef837",
+      "sha256": "9efb112a3ab3b4e2d895a15b54bb93fc79905409466f48eb02cd713313f73625",
+      "bytes": 5460
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v29/inputs/report.csv",
+      "name": "data/R3_floral_overlap.csv",
+      "git_blob": "4f2fe250153dc557bf4342db9fd0762e5fdc457f",
+      "sha256": "4d1e69cd5f2c47bbb58858ab9bcb2d13620da9da67218ffddd1c934d63fdd4e8",
+      "bytes": 209
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v29/inputs/marginal_grids_0.npz",
+      "name": "data/R3_marginal_grids_0.npz",
+      "git_blob": "e456f4e833b2addd049835dda95febcdc7cd3b97",
+      "sha256": "0c962b2af11acc4a3e62467769f54aee610105a1b38519f0d27412b4798d2ee8",
+      "bytes": 79299
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v29/inputs/marginal_grids_1.npz",
+      "name": "data/R3_marginal_grids_1.npz",
+      "git_blob": "b3dde17f66d5b6b440c48c7bb776da99d20d1308",
+      "sha256": "dcc859e08abf018108300df29d1b8e9d2c4d2e32398e7faf8c25a42652c5dad8",
+      "bytes": 67512
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v36/results/overlap_reference_climate.csv",
+      "name": "data/R3_native_reference.csv",
+      "git_blob": "144dc4b0ff8a1cce6fae6bd2bd01dd141922f557",
+      "sha256": "32c2247c6f8d79646768b24b5d03fabd5e534b2d43d7c815f64a20b5203ed8f4",
+      "bytes": 9542
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v41/Table_S1_1_botanical_reference.csv",
+      "name": "data/S1_botanical_reference.csv",
+      "git_blob": "8161aa8b10a72a7ab664ce8e558b6386face1058",
+      "sha256": "e26170d190ff83304263080be5d874247aa8430a079dc939c061708ccdcb1d4a",
+      "bytes": 1415
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v34/inputs/reference_summary.json",
+      "name": "data/S1_botanical_summary.json",
+      "git_blob": "6acdef419571a8ffae01c84521b9bab7fe130f46",
+      "sha256": "f1d190e83bb5b78316674e1d7ff7d1137f242fde885db8f4b4932b941e67d4d4",
+      "bytes": 583
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v36/results/global_summary.json",
+      "name": "data/S1_expanded_orientation_summary.json",
+      "git_blob": "ea8258d2a16e94798ec5de423178a7b27eed138c",
+      "sha256": "4964f9c375b80d8049059338f829eb5ed1fc5a9787f11804cf9f607093af4159",
+      "bytes": 753
+    },
+    {
+      "source": "manuscripts/integrated_v4_20261218/GEB_v34/inputs/nested_variance.csv",
+      "name": "data/S1_nested_variance.csv",
+      "git_blob": "f61ff608e8b09b1c23e8180b004696fc1707cb71",
+      "sha256": "9a22f9db9ab94997996c63b8cc2ac66eee82f7236c22948f757569dea73b3d30",
+      "bytes": 1080
+    }
+  ]
+}
