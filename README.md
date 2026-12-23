@@ -1,19 +1,19 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v37 (2026-12-23; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v38 (2026-12-23; draft PR #340)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
 >
-> [v37 package](manuscripts/integrated_v4_20261218/GEB_v37/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v37/Cirsium_GEB_v37_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v37/Cirsium_GEB_v37_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
+> [v38 package](manuscripts/integrated_v4_20261218/GEB_v38/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v38/Cirsium_GEB_v38_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v38/Cirsium_GEB_v38_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v37)
+## Current findings (GEB v38)
 
 | Result | Main finding |
 | --- | --- |
-| Method (Fig. 1) | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Independent botanical comparisons support relative trait differentiation; 19 taxa in the expanded orientation replay. Photo-variance and technical checks are in Appendix S1. |
+| Method (Fig. 1) | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Fig. 1 shows the photographic workflow and native sampling scope. Botanical comparisons and measurement checks are in Appendix S1. |
 | R1 | Adjusted floral overlap increases 4.7 percentage points across a 0.9 climatic affinity contrast; the relationship also persists across 13,635 North America–Old World taxon pairs. |
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary coefficients; pooled gradients vary among taxa. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Floral overlaps fall within native geographical holdout ranges. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v37 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v37/README.md). Historical materials below are retained for reproducibility.
+Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v38 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v38/README.md). Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
