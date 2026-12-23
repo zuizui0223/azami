@@ -14,39 +14,10 @@ from docx.shared import Inches
 here=Path(__file__).resolve().parent
 src=here.parent/'v36'
 if not src.exists():src=here.parent/'GEB_v36'
-# Use archived full-range primary estimates and same geographic holdout rows from v36.
-data=pd.read_csv(src/'results/overlap_reference_climate.csv')
-fig,ax=plt.subplots(figsize=(7.4,3.7))
-fig.subplots_adjust(left=.26,right=.93,top=.84,bottom=.23)
-teal='#386b72';orange='#b35d27'
-for j,(species,clim,floral) in enumerate([('Cirsium arvense',.084,.955),('Cirsium vulgare',.109,.938)]):
-    h=data[(data.species==species)&(data.kind=='native_geographic_holdout')]
-    assert len(h)==[18,11][j]
-    for k,(col,val) in enumerate([('annual_climate_overlap',clim),('native_native_overlap',floral)]):
-        y=3.4-j*2.2-k*.80
-        x=h[col].to_numpy()*100
-        jitter=np.linspace(-.095,.095,len(x))
-        ax.plot([x.min(),x.max()],[y,y],lw=3,color='#b9d0d0',zorder=1,solid_capstyle='round')
-        ax.scatter(x,y+jitter,s=17,facecolor='white',edgecolor=teal,linewidth=.75,zorder=2)
-        ax.vlines(np.median(x),y-.18,y+.18,color=teal,lw=2,zorder=3)
-        ax.scatter([100*val],[y],s=76,marker='D',facecolor=orange,edgecolor='white',lw=.8,zorder=5)
-        ax.text(100*val, y+.30,f'{100*val:.1f}%',ha='center',va='bottom',fontsize=11,color=orange,fontweight='bold',clip_on=False)
-    ax.text(-.37,3.95-j*2.2, species, transform=ax.get_yaxis_transform(),fontsize=11,fontstyle='italic',fontweight='bold',va='center')
-    for k,label in enumerate(['Annual climate','Flower-head traits']):
-        ax.text(-.025,3.4-j*2.2-k*.80,label,transform=ax.get_yaxis_transform(),ha='right',va='center',fontsize=10)
-ax.axhline(2.0,color='#d8d8d8',lw=.8)
-ax.set(xlim=(-2,102),ylim=(-.05,4.2),yticks=[],xticks=[0,20,40,60,80,100],xlabel='Distribution overlap (%)')
-ax.grid(axis='x',color='#e4e4e4',linewidth=.7); ax.set_axisbelow(True)
-for spine in ['left','right','top']:ax.spines[spine].set_visible(False)
-ax.spines['bottom'].set_color('#888')
-ax.tick_params(axis='x',labelsize=10,length=3)
-ax.legend(handles=[Line2D([0],[0],marker='o',color='#b9d0d0',markeredgecolor=teal,markerfacecolor='white',label='Native geographic holdouts',markersize=5,lw=2),
-                   Line2D([0],[0],marker='|',color=teal,label='Native median',markersize=11,lw=0,markeredgewidth=2),
-                   Line2D([0],[0],marker='D',color=orange,label='Native vs introduced',markersize=7,lw=0)],
-          loc='upper center',bbox_to_anchor=(.5,-.24),frameon=False,ncol=3,fontsize=9,columnspacing=1.2,handletextpad=.35)
-fig.savefig(here/'Fig4.png',dpi=450,bbox_inches='tight',pad_inches=.1)
-fig.savefig(here/'Fig4.pdf',bbox_inches='tight',pad_inches=.1)
-plt.close(fig)
+# Restore the v36 density-contour figure at the author's request.
+import shutil
+shutil.copyfile(src/'Fig4.png',here/'Fig4.png')
+if (src/'Fig4.pdf').exists():shutil.copyfile(src/'Fig4.pdf',here/'Fig4.pdf')
 
 d=Document(src/'Cirsium_GEB_v36_Main.docx');p=d.paragraphs
 def setp(i,text,label=None,paras=p):
@@ -100,22 +71,12 @@ setp(81,'If regional gradients arose predominantly through strong, uniform devel
 setp(82,'Heterogeneous plasticity, selection on standing variation (Barrett & Schluter 2008) and multiple introduction histories (Dlugosch & Parker 2008) could coexist with such persistence.')
 setp(83,'Common gardens revealed parallel latitudinal gradients in some traits of native and introduced C. arvense (Hodgins et al. 2020), whereas thermal optima and breadths of Mimulus guttatus remained similar after more than two centuries of introduction (Querns et al. 2022). Reciprocal common gardens with rainfall, light and watering treatments would separate inherited and developmental contributions to floral gradients.')
 setp(87,'Thistles in similar climates shared more floral diversity, consistent with convergence. Opposing orientation gradients and seasonal chroma variation suggest distinct functions of floral protection, display and pigmentation. Across continents, floral persistence in unfamiliar climates argues against strong, uniform developmental plasticity alone and is consistent with longer-term differentiation.')
-setp(145,'Figure 4. Floral distributions persist despite contrasting climates after introduction. Orange diamonds and labels show native–introduced overlap for three floral traits and five annual climate variables. Open circles show the corresponding comparisons between individual 20° native geographic holdouts and their remaining native observations (18 in C. arvense; 11 in C. vulgare); pale lines span the observed range and dark ticks indicate medians. All overlaps use a common scale; holdouts provide a descriptive benchmark, not a null test (Appendix S2).')
 # Explicitly remove redundant paragraphs and one no-longer-cited reference.
 for i in [25,26,27,28,29,30,32,36,39,47,49,50,55,84,85,93]:remove(p[i])
 # Keep the classification and volume calculation specifics available in SI (transferred below).
 for a in d.paragraphs:
     if 'Appendix S4' in a.text or 'Table S4.' in a.text:
         for r in a.runs:r.text=r.text.replace('Appendix S4','Appendix S3').replace('Table S4.','Table S3.')
-# Replace only Fig4 drawing: preserve existing paragraph and width.
-a=p[144]
-for r in a.runs:
-    if r._r.xpath('.//w:drawing'):
-        for blip in r._r.xpath('.//a:blip'):
-            rid=blip.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed')
-            if rid:d.part.drop_rel(rid)
-        r._r.getparent().remove(r._r)
-a.add_run().add_picture(str(here/'Fig4.png'),width=Inches(6.52))
 d.save(here/'Cirsium_GEB_v37_Main.docx')
 si=Document(src/'Cirsium_GEB_v36_Supporting.docx');sp=si.paragraphs
 setp(27,sp[27].text.replace('reported in M','reported in the photographic phenotyping results'),paras=sp)
