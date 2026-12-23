@@ -1,0 +1,4 @@
+axis,trait,eligible,estimable,same_sign,opposite_sign,zero,median
+annual_rain,angle,63,56,27,29,0,-0.0070342770125814864
+radiation,angle,63,56,29,27,0,-0.03532491492428355
+precipitation_seasonality,chroma,63,56,34,22,0,0.12465056156460413

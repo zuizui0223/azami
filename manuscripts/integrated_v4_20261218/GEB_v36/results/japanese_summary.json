@@ -1,0 +1,22 @@
+[
+  {
+    "scope": "prior",
+    "n_nodding": 4,
+    "n_upright": 7,
+    "median_nodding": 86.21287279482269,
+    "median_upright": 76.59159526058598,
+    "difference": 9.621277534236711,
+    "p_one_sided": 0.13109,
+    "ordering": 0.7857142857142857
+  },
+  {
+    "scope": "combined",
+    "n_nodding": 4,
+    "n_upright": 9,
+    "median_nodding": 86.21287279482269,
+    "median_upright": 77.61888839456009,
+    "difference": 8.593984400262599,
+    "p_one_sided": 0.12831,
+    "ordering": 0.7222222222222222
+  }
+]

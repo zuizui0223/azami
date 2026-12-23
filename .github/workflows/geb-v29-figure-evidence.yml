@@ -1,0 +1,176 @@
+name: GEB v29 real-data figure evidence
+on:
+  push:
+    branches: [manuscript/geb-v29-figure-evidence-20261222]
+    paths: ['.github/workflows/geb-v29-figure-evidence.yml','manuscripts/integrated_v4_20261218/GEB_v29/r2_partial_bins.py','manuscripts/integrated_v4_20261218/GEB_v29/part2_marginal_grids.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  r2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d485c24ce0ed63835d46ffd0b7ea735dfc88a6d0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: v29_source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source restore dependencies
+        run: |
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' pytest
+      - name: Verify projection and Vecchia covariance algebra before private data access
+        run: python -m analysis.v5.part1_v143_v18_regional_covariance --self-test
+      - name: Restore and verify original S1 archive and exact historical receipt
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/bio18_geo/private work/bio18_geo/receipt work/bio18_geo/public
+          gh run download 39408603488 --repo zuizui0223/azami --name v4-native-observation-input-encrypted --dir work/bio18_geo/private
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root = Path("work/bio18_geo")
+          preseal = Path("analysis/v5/provenance/native_39408603488_preseal_receipt_from_log.json")
+          receipt = json.loads(preseal.read_text())
+          assert receipt["native_observations"] == 313350
+          assert receipt["prepared_table_sha256"] == "8ceed49e4ac73b31f9a5c726ca84f4198bfc3c51e9ee43303e29524e915a5c29"
+          assert len(receipt["endpoints"]) == 27
+          sealed = (root/"private/native-observation-measurements.csv.gz.aesgcm").read_bytes()
+          # The original replay producer appended these fields in this exact order.
+          receipt["encrypted_table_sha256"] = hashlib.sha256(sealed).hexdigest()
+          receipt["encrypted_table_aad"] = "azami-v4-prepared-observations-v1"
+          receipt["github_commit"] = "e6be824ffe7c37a5711c1430d0671d6e85de2bf7"
+          raw = (json.dumps(receipt, indent=2)+"\n").encode()
+          reconstructed_sha = hashlib.sha256(raw).hexdigest()
+          expected = "246a5ea9643617c6dc766e0b8d27a444a5496afe150d7768032740cf6a53f0a6"
+          if reconstructed_sha != expected:
+              raise SystemExit("HISTORICAL_RECEIPT_HASH_MISMATCH: "+reconstructed_sha)
+          (root/"receipt/measurement_receipt.json").write_bytes(raw)
+          print("PASS byte-identical historical receipt", reconstructed_sha, flush=True)
+          try:
+              clear = AESGCM(bytes.fromhex(os.environ["AZAMI_METADATA_KEY"])).decrypt(
+                  sealed[:12], sealed[12:], receipt["encrypted_table_aad"].encode())
+          except Exception:
+              raise SystemExit("ORIGINAL_S1_AUTHENTICATION_FAILED") from None
+          assert hashlib.sha256(clear).hexdigest() == receipt["prepared_table_sha256"]
+          (root/"private/native-original.csv.gz").write_bytes(clear)
+          print("PASS original decrypted input SHA256", receipt["prepared_table_sha256"], flush=True)
+          PY
+          test "$(git hash-object analysis/v4/environment_source_metadata.json)" = c5896914f051bb7706d6be1ffeebe8a55dd1fdc1
+          python -m analysis.v4.decode_environment \
+            --table work/bio18_geo/private/native-original.csv.gz \
+            --receipt work/bio18_geo/receipt/measurement_receipt.json \
+            --metadata analysis/v4/environment_source_metadata.json \
+            --output work/bio18_geo/private/decoded
+      - name: Recover real weighted partial-residual summaries
+        run: |
+          python v29_source/manuscripts/integrated_v4_20261218/GEB_v29/r2_partial_bins.py --source work/bio18_geo/private/decoded/observations.csv.gz --receipt work/bio18_geo/private/decoded/measurement_receipt.json --out work/bio18_geo/public/fig3
+      - name: Delete private data
+        if: always()
+        run: rm -rf work/bio18_geo/private work/bio18_geo/receipt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v29-r2-aggregate
+          path: work/bio18_geo/public/fig3/r2_partial_bins.csv
+          if-no-files-found: error
+  part2:
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9ac4e48c4e539457588996a6a84d7e981292ae77
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: v29_source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source dependencies and test climate-only source-gate contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' 'shapely>=2,<3' 'rasterio>=1.4,<2' 'requests>=2.31,<3' scikit-learn pytest matplotlib geopandas pyogrio biopython
+      - name: Restore original confidential WCVP-native and explicitly introduced S2 sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/submission/private work/submission/public work/submission/temp
+          echo "Restoring original metadata release asset"
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/658986481 \
+            > work/submission/private/original-metadata.aesgcm
+          echo 'dfa98fa162a8029cb6477adf4c26ffc5819cc916a0513d32da14d78d845ab4b0  work/submission/private/original-metadata.aesgcm' | sha256sum -c -
+          echo "Restoring original measurement release asset"
+          gh api -H "Accept: application/octet-stream" \
+            repos/zuizui0223/azami/releases/assets/659010325 \
+            > work/submission/private/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/submission/private/original-measurements.aesgcm' | sha256sum -c -
+          echo "Restoring original authority artifact"
+          gh api repos/zuizui0223/azami/actions/artifacts/12244160272/zip \
+            > work/submission/private/authority350.zip
+          echo 'ec0e3b67c2fb81d4d1dd8a9215585e4523abcbf8085959854ec80dc826a56ca1  work/submission/private/authority350.zip' | sha256sum -c -
+          python -m analysis.v4.native_introduced_opportunity \
+            --original work/submission/private/original-metadata.aesgcm \
+            --measurements work/submission/private/original-measurements.aesgcm \
+            --authority work/submission/private/authority350.zip \
+            --output work/submission/private/authority-public-stage \
+            --private-focal-all-wild-output work/submission/private/focal_wild.csv.gz
+          python - <<'PY'
+          import os,io
+          import pandas as pd
+          from pathlib import Path
+          from analysis.v4.native_introduced_opportunity import (
+              decrypt_checked, MEASUREMENT_AAD, MEASUREMENT_SEALED_SHA,
+              MEASUREMENT_SHA,
+          )
+          src=Path('work/submission/private/original-measurements.aesgcm').read_bytes()
+          clear=decrypt_checked(src,os.environ['AZAMI_MEASUREMENTS_KEY'],
+                                MEASUREMENT_SEALED_SHA,MEASUREMENT_SHA,MEASUREMENT_AAD)
+          measured=pd.read_csv(io.BytesIO(clear),dtype={'obs_id':str},low_memory=False)
+          if measured.obs_id.duplicated().any():
+              raise ValueError('UNVERIFIED_OR_DUPLICATE_ORIGINAL_COLOUR_MEASUREMENTS')
+          measured.to_csv('work/submission/private/original-measured.csv.gz',
+                          index=False,compression='gzip')
+          print({'original_measurement_rows':len(measured),
+                 'source_colour_fields':[c for c in measured if 'chroma' in c or 'lightness' in c]},
+                flush=True)
+          PY
+      - name: Evaluate five-axis KDE and paired conditional volumes
+        run: python -u v29_source/manuscripts/integrated_v4_20261218/GEB_v29/part2_marginal_grids.py
+      - name: Clear temporary and private inputs
+        if: always()
+        run: rm -rf work/submission/private work/submission/temp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v29-part2-aggregate
+          path: work/submission/part2_viz/*
+          if-no-files-found: error

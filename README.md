@@ -1,21 +1,19 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v28 submission candidate (2026-12-22)** — *Flower-head diversity in thistles from large-scale photographs — across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v39 (2026-12-23; PR #340)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
 >
-> [GEB v28 package](manuscripts/integrated_v4_20261218/GEB_v28/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v28/Cirsium_GEB_v28_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v28/Cirsium_GEB_v28_Supporting.pdf) · [v25 archive](manuscripts/integrated_v4_20261218/Cirsium_integrated_v25.pdf) · [Current research and evidence index](docs/CURRENT_RESEARCH_INDEX.md)
->
-> Part I presents the photographic method and scope, full-pair floral resemblance (R1), and three within-taxon regional gradients (R2). Part II uses the updated five-axis annual climate KDE and availability-matched comparisons. The following V14.3 baseline is retained for provenance; its R3/R4 estimates are not the current manuscript estimates.
+> [v39 package](manuscripts/integrated_v4_20261218/GEB_v39/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v39/Cirsium_GEB_v39_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v39/Cirsium_GEB_v39_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v28; estimates unchanged from v25)
+## Current findings (GEB v39)
 
 | Result | Main finding |
 | --- | --- |
-| R1 | 157,822 native observations from 242 taxa; 70.5% of observed multivariate variance within taxa; modest positive climate–floral resemblance consistent with convergence. |
-| R2 | Three main regional gradients connect rainfall–angle, radiation–angle and rainfall seasonality–chroma to protection, display and pigmentation. |
-| R3 | Across 161,089 observations of two species, floral overlaps were 0.955 and 0.938, compared with annual climate overlaps of 0.084 and 0.109. Flowers beyond the native climatic core covered 88.0% and 92.6% of native floral volume. |
-| R4 | With full-range availability matching, climate volume at matched floral combinations decreased by 10.5% in CA and increased by 8.7% in CV; familiar combinations accounted for most floral frequency redistribution. |
+| Method (Fig. 1) | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Fig. 1 shows the photographic workflow, native sampling scope, and species-specific native/introduced maps. Botanical comparisons and measurement checks are in Appendix S1. |
+| R1 | Adjusted floral overlap increases 4.7 percentage points across a 0.9 climatic affinity contrast; the relationship also persists across 13,635 North America–Old World taxon pairs. |
+| R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary 1° coefficients with pointwise 95% intervals; pooled gradients vary among taxa. |
+| R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Floral overlaps fall within native geographical holdout ranges. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-See the [v28 final review](manuscripts/integrated_v4_20261218/GEB_v28/FINAL_CHECK.md), [v25 supplement notes](manuscripts/integrated_v4_20261218/V25_AUDIT.md) and [v24 revision notes](manuscripts/integrated_v4_20261218/V24_AUDIT.md) and [research index](docs/CURRENT_RESEARCH_INDEX.md) for provenance and current submission tasks. The historical material below describes earlier estimates and is retained for reproducibility.
+Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v39 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v39/README.md). Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
