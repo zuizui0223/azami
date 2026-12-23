@@ -8,7 +8,7 @@
 
 | Result | Main finding |
 | --- | --- |
-| Method (Fig. 1) | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Repeated-photo and botanical comparisons characterize trait reliability: 19 taxa in the expanded native orientation replay. |
+| Method (Fig. 1) | 157,822 native observations, 242 taxa; 70.5% of observed variance within taxa. Independent botanical comparisons support relative trait differentiation; 19 taxa in the expanded orientation replay. Photo-variance and technical checks are in Appendix S1. |
 | R1 | Adjusted floral overlap increases 4.7 percentage points across a 0.9 climatic affinity contrast; the relationship also persists across 13,635 North America–Old World taxon pairs. |
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary coefficients; pooled gradients vary among taxa. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Floral overlaps fall within native geographical holdout ranges. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
