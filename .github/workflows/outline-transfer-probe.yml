@@ -1,0 +1,32 @@
+name: Protected Drive transfer probe
+on:
+  push:
+    branches: [analysis/outline-segmentation-benchmark-20261225]
+    paths: ['analysis/outline_transfer/probe.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cryptography requests
+      - name: Restore ephemeral sealed key
+        run: |
+          run=$(python -c 'import json; print(int(json.load(open("analysis/outline_transfer/probe.json"))["key_run"]))')
+          gh run download "$run" --repo zuizui0223/azami --name outline-transfer-key-sealed --dir work/key
+      - name: Verify authorized private Drive chunk via sealed temporary transfer
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python analysis/outline_transfer/receive.py analysis/outline_transfer/probe.json work/key/transfer-key.aesgcm work/probe.zip --probe
+      - if: always()
+        run: rm -rf work
