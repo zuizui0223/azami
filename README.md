@@ -1,10 +1,10 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v41 (2026-12-23; adopted one-panel Fig. 2)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v42 (2026-12-25; expanded methods and ecological interpretation)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
 >
-> [v41 package](manuscripts/integrated_v4_20261218/GEB_v41/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v41/Cirsium_GEB_v41_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v41/Cirsium_GEB_v41_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
+> [v42 package](manuscripts/integrated_v4_20261218/GEB_v42/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v41)
+## Current findings (GEB v42)
 
 | Result | Main finding |
 | --- | --- |
@@ -13,7 +13,7 @@
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary 1° coefficients with pointwise 95% intervals; pooled gradients vary among taxa. Only chroma survives the full 15-combination Holm sensitivity. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Floral overlaps fall within native geographical holdout ranges. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v41 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v41/README.md). Historical materials below are retained for reproducibility.
+Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 is the cross-continental natural experiment testing strong uniform developmental plasticity. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v42 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v42/README.md). Results, all four figures and SI are unchanged from [v41](manuscripts/integrated_v4_20261218/GEB_v41/README.md). Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
