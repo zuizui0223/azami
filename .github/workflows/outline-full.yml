@@ -28,9 +28,19 @@ jobs:
       - name: Restore original detector head source (read-only)
         env:
           GH_TOKEN: ${{ github.token }}
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
           AZAMI_EXHAUSTIVE_ARCHIVE_URL: ${{ secrets.AZAMI_EXHAUSTIVE_ARCHIVE_URL }}
           AZAMI_DRIVE_ACCESS_TOKEN: ${{ secrets.AZAMI_DRIVE_ACCESS_TOKEN }}
-        run: python analysis/outline_remeasurement/restore_head_archive.py work/private/exhaustive.zip legacy/v3/reproducibility/durable_archive_manifest.json
+        run: |
+          set -euo pipefail
+          if [ -s analysis/outline_transfer/full.json ]; then
+            key_run=$(python -c 'import json; print(json.load(open("analysis/outline_transfer/full.json"))["key_run"])')
+            gh run download "$key_run" --repo "${{ github.repository }}" --name outline-transfer-key-sealed --dir work/key
+            python analysis/outline_transfer/receive.py analysis/outline_transfer/full.json work/key/transfer-key.aesgcm work/private/exhaustive.zip
+            rm -rf work/key
+          else
+            python analysis/outline_remeasurement/restore_head_archive.py work/private/exhaustive.zip legacy/v3/reproducibility/durable_archive_manifest.json
+          fi
       - name: Seal exact head manifests, source records remain private
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
