@@ -1,5 +1,7 @@
 # Azami | Global photographic phenotyping of thistles
 
+> **2026-12-25 outline audit:** V49 is not submission-ready. An axis-rotation defect and foreground masking issues were confirmed. [Diagnostic checkpoint and two-trait KDE revision](manuscripts/integrated_v4_20261218/GEB_v50_audit/README.md). Historical manuscript and estimates are preserved pending correction.
+
 > **Latest working manuscript: GEB v49 (2026-12-25; five figures: photographic pipeline and KDE overlap)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
 >
 > [v49 package](manuscripts/integrated_v4_20261218/GEB_v49/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v49/Cirsium_GEB_v49_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v49/Cirsium_GEB_v49_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
