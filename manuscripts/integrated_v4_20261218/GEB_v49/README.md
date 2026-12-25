@@ -1,0 +1,23 @@
+# GEB v49 — photographic pipeline, observed pair example, and KDE overlap (2026-12-25)
+
+[Main PDF](Cirsium_GEB_v49_Main.pdf) · [Main Word](Cirsium_GEB_v49_Main.docx) · [SI PDF](Cirsium_GEB_v49_Supporting.pdf) · [SI Word](Cirsium_GEB_v49_Supporting.docx)
+
+[Fig. 1](Fig1.pdf) · [Fig. 2](Fig2.pdf) · [Fig. 3](Fig3.pdf) · [Fig. 4](Fig4.pdf) · [Fig. 5](Fig5.pdf)
+
+Revision of v48, with no ecological refits; Fig. 2 and Fig. 4 byte-identical and SI unchanged. Figure 1 restores the complete detection-to-numerical-phenotype workflow with the actual archived production example, and keeps the four high-resolution illustrations. Fig. 3 connects an observed taxon-pair KDE to the all-pair association. Fig. 5 restores the original intuitive marginal contours but now also shows the actual pointwise-minimum shared density and overlap definition.
+
+## Fig. 1 provenance
+- The original photo 532420148 is [Bobo-X, iNaturalist, CC BY 4.0](https://www.inaturalist.org/photos/532420148), cropped/annotated; [license](https://creativecommons.org/licenses/by/4.0/). Source JPEG is included, as is its SHA256 in the figure builder.
+- Detector confidence 0.88 and overlays/crop are from the actual archived source composite [Figure_1_real_photo_measurement_provenance.png](../../../legacy/v3/reproducibility/figures/source/Figure_1_real_photo_measurement_provenance.png); source SHA verified. Archived numeric values 0.732°, 33.2866 C*, 1.59259 H/W are from its [measurement CSV](../../../legacy/v3/reproducibility/figures/source/Figure_1_real_photo_measurement_provenance.csv). Older orientation text on the raster was excluded by cropping; no detector inference or axis was invented. Fig. 1b remains the manually localized high-resolution illustration with real production v2 computations and reflection checks, not a detector validation sample. See [v48 photo metadata](../GEB_v48/figure1_examples.json).
+- The full pipeline, original code and aggregation trace are recorded in [v47](../GEB_v47/README.md). Raw-photo-to-detection-to-crop-to-trait values are shown with a single actual production example; the higher-resolution views illustrate method behavior and are not ecological inputs.
+
+## Fig. 3 provenance
+- Archived source  ed291a423bec93e5b1fe04b91a4c22759473abdc, analysis/v5/results/r1_distribution_visualization_20261222. Pair example: first upper-climate-affinity pair in the archived, climate-only selected three-pair contrast set (C. undulatum, C. drummondii), affinity 0.3349115848973773; full floral overlap 0.5096357064129209. This is an example of the overlap estimand, **not** a selected favorable contrast; the original contrast with its lower-affinity counterpart decreases rather than increases. All three archived contrasts remain accessible. Actual archived marginal contour panel is cropped, not reconstructed or simulated.
+- All 29,161 pair bins and IQR are real archived data. The adjusted +4.7 pp [2.5, 6.8] is the adopted model contrast from affinity 0 to 0.9; shading instead denotes the descriptive bin IQR.
+
+## Fig. 5 provenance
+- Actual verified marginal KDE grids from [v29 inputs](../GEB_v29/REPLAY_AND_DESIGN.md), derived from all 161,089 observations. Unit-sum grids: floral 2D overlap 96.0831142% and 93.9285527%; annual 2D climate overlap 24.5868363% and 38.0201953%. These are descriptive projections; the actual 3D/5D overlap values remain unchanged (95.5/93.8 and 8.4/10.9%). The 3-PC equal-dimensional sensitivity remains 24.8/38.0% (not the 2D values). Pointwise minimum is the actual shared marginal density, not just the contour intersection. Purple levels start at 7% of maximum shared density within each row for legibility; overlap is summed on the **full grid**, not only the colored regions or cropped plot limits. PCA-env core classification remains separate.
+- Published precedent: Blonder et al. 2014 GEB, doi:10.1111/geb.12146 (multidimensional hypervolume projected into pairwise axes); Broennimann et al. 2012 GEB, doi:10.1111/j.1466-8238.2011.00698.x (ordination and niche overlap). Conventional one-dimensional KDE overlap shades the integral of the pointwise minimum; the two-dimensional view here extends that visualization without implying that marginal area equals the full-dimensional integral.
+
+## Replay
+Run `python build_fig1.py` and `python redraw_results.py` from this folder (requires the v48 photo sources as described in v48; archived composite is read from its legacy location). All grids and archived R1 pair graphic are included via original verified blob IDs. Run `python revise_v49.py` and render DOCX with LibreOffice. Main PDF is 16 pages; Fig. 1, 3 and 5 pages inspected for fit and legibility, Fig. 2 and 4 embedded bytes verified unchanged.
