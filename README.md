@@ -1,10 +1,10 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v43 (2026-12-25; integrated photographic ecology and streamlined interpretation)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
+> **Latest working manuscript: GEB v44 (2026-12-25; final ecological narrative: climatic convergence and phenotypic novelty)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Not submitted or published.
 >
-> [v43 package](manuscripts/integrated_v4_20261218/GEB_v43/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
+> [v44 package](manuscripts/integrated_v4_20261218/GEB_v44/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v44/Cirsium_GEB_v44_Main.pdf) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v44/Cirsium_GEB_v44_Supporting.pdf) · [v28 main-branch archive](manuscripts/integrated_v4_20261218/GEB_v28/README.md)
 
-## Current findings (GEB v43)
+## Current findings (GEB v44)
 
 | Result | Main finding |
 | --- | --- |
@@ -13,7 +13,7 @@
 | R2 | Three focal regional gradients: rainfall–angle, radiation–angle (opposite directions), and rainfall seasonality–chroma. Figure 3 shows all 15 primary 1° coefficients with pointwise 95% intervals; pooled gradients vary among taxa. Only chroma survives the full 15-combination Holm sensitivity. |
 | R3 | 161,089 observations of two species: floral overlaps 0.955 and 0.938 versus annual climate overlap 0.084 and 0.109. Floral overlaps fall within native geographical holdout ranges. Flowers beyond the native climatic core cover 88.0% and 92.6% of native floral volume. |
 
-Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 uses introductions as a cross-continental natural experiment asking whether unfamiliar climates reshape floral distributions. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v43 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v43/README.md). Estimates and all four figures are unchanged from [v42](manuscripts/integrated_v4_20261218/GEB_v42/README.md) and [v41](manuscripts/integrated_v4_20261218/GEB_v41/README.md); two existing sensitivity and variation summaries are documented in SI. Historical materials below are retained for reproducibility.
+Photographic phenotyping enables the central ecological findings (R1 convergence-consistent resemblance and R2 three functionally interpretable gradients); R3 uses introductions as a cross-continental natural experiment asking whether climatic novelty entails floral novelty while holding species identity fixed. Four figures. Fig. 4 shows the original floral and climate density contours; native geographic holdouts are reported in the Results and SI. Conditional climate breadth and geographic transfer are archived in v36 rather than the submission SI. See the [v44 evidence and revision notes](manuscripts/integrated_v4_20261218/GEB_v44/README.md). Estimates, four figures and SI are unchanged from [v43](manuscripts/integrated_v4_20261218/GEB_v43/README.md); the numerical baseline is [v42](manuscripts/integrated_v4_20261218/GEB_v42/README.md) and [v41](manuscripts/integrated_v4_20261218/GEB_v41/README.md). The two archived sensitivity and variation summaries remain in SI. Historical materials below are retained for reproducibility.
 
 <details>
 <summary>Historical V14.3 manuscript, results and repository documentation (superseded where v24 differs)</summary>
