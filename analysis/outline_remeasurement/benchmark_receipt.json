@@ -1,0 +1,10 @@
+{
+  "n": 100,
+  "n_matched": 98,
+  "reference_sha256": "9c85275fcffb94c06443eb0670b9aeca707ada7ae73f6f08f27e7911493988f3",
+  "model": "facebook/sam2.1-hiera-tiny",
+  "model_commit": "de431c4043854a71d8101e17995dfe596bf101a5",
+  "torch": "2.7.1+cpu",
+  "opencv": "5.1.0",
+  "seconds": 304.44183458399857
+}

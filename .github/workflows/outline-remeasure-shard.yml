@@ -1,0 +1,57 @@
+name: Outline remeasurement shard
+on:
+  workflow_call:
+    inputs:
+      group:
+        required: true
+        type: number
+      method:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+    secrets:
+      AZAMI_METADATA_KEY:
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: outline-encrypted-manifests
+          path: work/sealed
+      - name: Install fixed measurement stack
+        run: |
+          python -m pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+          if [ "${{ inputs.method }}" = sam2 ]; then
+            python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+            python -m pip install transformers==4.57.6
+          fi
+      - name: Remeasure archived detector-positive heads; preserve failure rows
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          first=$((2 * ${{ inputs.group }}))
+          for shard in "$first" "$((first + 1))"; do
+            input=$(printf 'work/sealed/head-%04d.aesgcm' "$shard")
+            python analysis/outline_remeasurement/remeasure_outline.py measure "$input" "work/results/$shard" --shard "$shard" --method "${{ inputs.method }}" --revision "${{ inputs.revision }}"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outline-shard-group-${{ inputs.group }}
+          path: work/results/
+          retention-days: 90
+          if-no-files-found: error

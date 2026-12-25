@@ -1,0 +1,166 @@
+name: Outline remeasurement protected source and gated full run
+on:
+  push:
+    branches: [analysis/outline-segmentation-benchmark-20261225]
+    paths:
+      - 'analysis/outline_remeasurement/**'
+      - '.github/workflows/outline-full.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: outline-remeasurement-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse authenticated sealed manifests from completed 20-part restoration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/sealed
+          gh api repos/zuizui0223/azami/actions/artifacts/17834070847/zip > work/sealed.zip
+          echo 'cfbe9e9696849e0c951bbca713a632fba384342e3ec5e36c7f79603716008c72  work/sealed.zip' | sha256sum -c -
+          unzip -q work/sealed.zip -d work/sealed
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('work/sealed')
+          r=json.loads((p/'partition_receipt.json').read_text())
+          assert (r['heads'],r['photos'],r['nshards'])==(1255791,637745,512)
+          assert len(list(p.glob('head-*.aesgcm')))==512
+          print('Verified original sealed archive partition receipt.')
+          PY
+          rm work/sealed.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outline-encrypted-manifests
+          path: work/sealed/
+          retention-days: 30
+          if-no-files-found: error
+  canary:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+      method: ${{ steps.gate.outputs.method }}
+      revision: ${{ steps.gate.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        name: Check completed paired segmentation benchmark
+        run: |
+          python - <<'PY'
+          import json,os
+          g=json.load(open('analysis/outline_remeasurement/benchmark_gate.json'))
+          if g.get('status')!='passed':
+              print('Benchmark not yet passed; no production remeasurement.')
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('ready=false\n')
+          else:
+              assert g['n_matched']>=90 and g['method'] in ('sam2','grabcut')
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                  print('ready=true',file=f);print('method='+g['method'],file=f);print('revision='+g['model_revision'],file=f)
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          name: outline-encrypted-manifests
+          path: work/sealed
+      - name: Install fixed measurement stack
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          python -m pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+          if [ "${{ steps.gate.outputs.method }}" = sam2 ]; then
+            python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+            python -m pip install transformers==4.57.6
+          fi
+      - name: Measure a fixed 128-head canary on original image URLs
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python analysis/outline_remeasurement/remeasure_outline.py measure work/sealed/head-0000.aesgcm work/results --shard 0 --limit 128 --method "${{ steps.gate.outputs.method }}" --revision "${{ steps.gate.outputs.revision }}"
+          python - <<'PY'
+          import json
+          r=json.load(open('work/results/receipt.json'))
+          assert r['n_input']==128
+          assert 1-r['counts'].get('download_failed',0)/128>=.90, 'Canary image retrieval below 90%'
+          # Operational non-catastrophic processing gate, not a measurement accuracy claim.
+          # Failed contours remain explicit; paired observation coverage is checked downstream.
+          assert r['counts'].get('measured',0)/128>=.75, 'Canary valid projected outline yield below 75%'
+          assert r['seconds']/128*6000<5*3600, 'Canary runtime too long for planned CPU shards'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.ready == 'true'
+        with:
+          name: outline-canary
+          path: work/results/
+          retention-days: 30
+  plan:
+    needs: canary
+    if: needs.canary.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.shards.outputs.matrix }}
+    steps:
+      - id: shards
+        run: |
+          python - <<'PY'
+          import json,os
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps(list(range(256))),file=f)
+          PY
+  full:
+    needs: [canary, plan]
+    if: needs.canary.outputs.ready == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/outline-remeasure-shard.yml
+    with:
+      group: ${{ matrix.group }}
+      method: ${{ needs.canary.outputs.method }}
+      revision: ${{ needs.canary.outputs.revision }}
+    secrets: inherit
+  aggregate:
+    needs: full
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: outline-shard-*
+          path: work/shards
+          merge-multiple: false
+      - name: Seal observation medians only after every original head is accounted for
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python analysis/outline_remeasurement/aggregate_shards.py work/shards work/final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outline-observations-encrypted
+          path: work/final/
+          retention-days: 90
+          if-no-files-found: error
