@@ -52,6 +52,30 @@ def grab(im,b):
  cv2.grabCut(image,mask,(x,y,X-x,Y-y),bg,fg,5,cv2.GC_INIT_WITH_RECT)
  m=np.isin(mask,[1,3]);n,l,s,c=cv2.connectedComponentsWithStats(m.astype('uint8'),8)
  return l==1+np.argmax(s[1:,4]) if n>1 else np.zeros_like(m)
+def seeded(im,b):
+    rgb=np.array(im);image=cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR)
+    x,y,X,Y=b;w=X-x;h=Y-y
+    if min(w,h)<8:return np.zeros(rgb.shape[:2],bool)
+    mask=np.zeros(rgb.shape[:2],np.uint8)
+    mask[y:Y,x:X]=cv2.GC_PR_FGD
+    # Minimal sure-foreground core and a probable-background inner rim.
+    cx=(x+X)//2;cy=(y+Y)//2
+    kx=max(1,int(w*.10));ky=max(1,int(h*.10))
+    cv2.ellipse(mask,(cx,cy),(kx,ky),0,0,360,cv2.GC_FGD,-1)
+    seed=mask==cv2.GC_FGD
+    bg=np.zeros((1,65),np.float64);fg=bg.copy();cv2.setRNGSeed(20261225)
+    try:cv2.grabCut(image,mask,None,bg,fg,5,cv2.GC_INIT_WITH_MASK)
+    except cv2.error:return np.zeros_like(mask,bool)
+    m=np.isin(mask,[1,3]);n,l,s,c=cv2.connectedComponentsWithStats(m.astype('uint8'),8)
+    if n<=1:return np.zeros_like(mask,bool)
+    # Select component overlapping seed; reject seed-only and near-full-box masks.
+    ids=l[seed];ids=ids[ids>0]
+    if not len(ids):return np.zeros_like(mask,bool)
+    m=l==np.bincount(ids).argmax()
+    area=m.sum()
+    if area<max(20,3*seed.sum(),.08*w*h) or area>.98*w*h:return np.zeros_like(m,bool)
+    return m
+
 def get_sam(revision):
  import torch
  from transformers import Sam2Model,Sam2Processor
@@ -82,12 +106,16 @@ def remeasure(path,out,shard,method,revision,limit):
    z={k:row[k] for k in KEY+['photo_id','obs_id']}
    try:
     c,b=crop(im,[row[k] for k in BOX]);mask=run(c,b);ratio=projected(mask)
+    route='rectangle' if method=='grabcut' else 'sam2'
+    if method=='grabcut' and not np.isfinite(ratio):
+     mask=seeded(c,b);ratio=projected(mask);route='seeded_rescue'
+    z['segmentation_route']=route
     z.update(status='measured' if np.isfinite(ratio) else 'mask_failed',projected_axis_extent_ratio=ratio,mask_fraction=float(mask.mean()),mask_edge_fraction=float(np.concatenate((mask[0],mask[-1],mask[:,0],mask[:,-1])).mean()))
    except Exception:z['status']='measurement_failed'
    rows.append(z)
  result=pd.DataFrame(rows);assert len(result)==len(df)
  seal(gzip.compress(result.to_csv(index=False).encode(),mtime=0),out/f'outline-{shard:04d}.aesgcm',f'azami-outline-output-{shard}')
- counts=result.status.value_counts().to_dict();receipt=dict(shard=shard,method=method,model_revision=revision,n_input=len(df),counts=counts,seconds=time.monotonic()-start,limit=limit)
+ counts=result.status.value_counts().to_dict();routes=result.groupby(['status','segmentation_route']).size().to_dict() if 'segmentation_route' in result else {};receipt=dict(shard=shard,method=method,model_revision=revision,n_input=len(df),counts=counts,segmentation_routes={str(k):int(v) for k,v in routes.items()},seconds=time.monotonic()-start,limit=limit)
  (out/'receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt))
 if __name__=='__main__':
  p=argparse.ArgumentParser();s=p.add_subparsers(dest='mode',required=True)

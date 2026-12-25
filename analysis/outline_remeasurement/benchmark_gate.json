@@ -3,8 +3,8 @@
   "method": "grabcut",
   "n_screened": 100,
   "n_matched": 98,
-  "model_revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+  "model_revision": "grabcut-rectangle-then-seeded-v1",
   "reference_sha256": "9c85275fcffb94c06443eb0670b9aeca707ada7ae73f6f08f27e7911493988f3",
-  "rule": "At least +0.05 mean IoU and 10% lower median absolute log-ratio error vs geometry-fixed legacy. Prefer GrabCut if within 0.03 IoU and 0.02 median log-ratio error of SAM2. At least 95% finite ratios. Practical pilot gate, not a test of anatomical accuracy.",
-  "qualification": "Single visual coarse polygon envelope per selected head; projected 2D shape only; not representative detection audit. Original detector boxes matched after reference was locked. Full data canary and source authentication still required."
+  "rule": "Original benchmark passed. Local production-crop replay of the fixed reference sample: fallback only when original rectangle GrabCut fails; 98/98 finite versus 97/98, mean IoU 0.675814 versus 0.672608, median absolute log ratio error 0.097241 versus 0.101545. No claim of accuracy on the 29 failed canary cases. Gate distinguishes image retrieval from usable contour yield.",
+  "qualification": "Only one reference case required rescue; rescue-specific performance uncertain. Weakly constrained projection; no anatomical validation. Every source head attempted and failure retained. Old and new paired observation cohorts required."
 }
