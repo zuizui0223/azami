@@ -1,0 +1,4 @@
+annotation_unit_id,taxon_name,obs_id,photo_id,colour_status,shape_status,orientation_status,orientation_angle_degrees,corolla_lab_chroma,shape_aspect_ratio
+ch1atlas_0002870_head_01,Cirsium pannonicum,295734197,532420148,usable,usable,usable,0.7320090994773131,33.2866325378418,1.5925925925925926
+ch1atlas_0002331_head_01,Cirsium mohavense,3483362,4051162,usable,usable,usable,111.14776417508116,7.810249805450439,1.011494252873563
+ch1atlas_0003663_head_02,Cirsium subcoriaceum,264903671,475732253,usable,usable,usable,113.28441865604998,16.278820037841797,1.1403508771929824
