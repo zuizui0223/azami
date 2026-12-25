@@ -1,0 +1,166 @@
+name: Paired outline axis timing pilot
+on:
+  push:
+    branches: [analysis/outline-axis-only-pilot-20261225]
+    paths: ['.github/workflows/outline-axis-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched-photo-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same CPU dependencies as production
+        run: python -m pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+      - name: Reuse the existing authenticated archive without touching the full run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/sealed
+          gh api repos/zuizui0223/azami/actions/artifacts/17834070847/zip > work/sealed.zip
+          echo 'cfbe9e9696849e0c951bbca713a632fba384342e3ec5e36c7f79603716008c72  work/sealed.zip' | sha256sum -c -
+          unzip -q work/sealed.zip head-0011.aesgcm head-0057.aesgcm head-0103.aesgcm head-0151.aesgcm head-0207.aesgcm head-0263.aesgcm head-0347.aesgcm head-0463.aesgcm -d work/sealed
+          rm work/sealed.zip
+      - name: Compare shared image retrieval, geometry-only and production GrabCut
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python - <<'PY'
+          import gzip
+          import importlib.util
+          import io
+          import json
+          import math
+          import sys
+          import time
+          from collections import Counter
+          from pathlib import Path
+          
+          import cv2
+          import numpy as np
+          import pandas as pd
+          import requests
+          from PIL import Image
+          
+          sys.path.insert(0, "analysis/outline_remeasurement")
+          import remeasure_outline as prod
+          
+          
+          def summarize(pairs):
+              if not pairs:
+                  return {"n_paired": 0, "median_signed_log_ratio": None,
+                          "median_abs_log_ratio": None, "fraction_at_least_20pct_apart": None}
+              delta = np.array([math.log(a / b) for a, b in pairs])
+              return {"n_paired": len(pairs), "median_signed_log_ratio": float(np.median(delta)),
+                      "median_abs_log_ratio": float(np.median(np.abs(delta))),
+                      "fraction_at_least_20pct_apart": float(np.mean(np.abs(delta) >= math.log(1.2)))}
+          
+          
+          def legacy_mask(legacy, bgr):
+              mask, _ = legacy.central_foreground(bgr)
+              size = max(3, int(round(min(mask.shape) * .055)) | 1)
+              element = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+              body = cv2.morphologyEx(mask, cv2.MORPH_OPEN, element)
+              body = cv2.morphologyEx(body, cv2.MORPH_CLOSE, element)
+              return legacy.largest_central_component(body).astype(bool)
+          
+          
+          def main():
+              cv2.setNumThreads(1)
+              spec = importlib.util.spec_from_file_location("legacy", "legacy/ch1_global/v2/52_measure_primary_traits_continuous.py")
+              legacy = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(legacy)
+              frames = []
+              for shard in (11, 57, 103, 151, 207, 263, 347, 463):
+                  data = prod.unseal(Path(f"work/sealed/head-{shard:04d}.aesgcm"), f"azami-outline-input-{shard}")
+                  rows = pd.read_csv(io.BytesIO(gzip.decompress(data)), dtype=str)
+                  photos = rows.groupby("photo_id", sort=True).sample(n=1, random_state=20261225 + shard)
+                  frames.append(photos.sample(n=16, random_state=20261225))
+              batch = pd.concat(frames, ignore_index=True)
+              assert len(batch) == batch.photo_id.nunique() == 128
+              counts, seconds = Counter(), Counter()
+              agreements, old_comparison = [], []
+              session = requests.Session()
+              session.headers["User-Agent"] = "Cirsium-photo-research/1.0 (paired outline pilot)"
+              for i, row in enumerate(batch.to_dict("records")):
+                  start = time.perf_counter()
+                  try:
+                      res = session.get(row["selected_image_url"], timeout=(6, 15))
+                      res.raise_for_status()
+                      with Image.open(io.BytesIO(res.content)) as decoded:
+                          im = decoded.convert("RGB")
+                  except Exception:
+                      seconds["fetch_decode"] += time.perf_counter() - start
+                      counts["download_failed"] += 1
+                      continue
+                  seconds["fetch_decode"] += time.perf_counter() - start
+                  start = time.perf_counter()
+                  try:
+                      crop, box = prod.crop(im, [row[k] for k in prod.BOX])
+                  except Exception:
+                      seconds["crop"] += time.perf_counter() - start
+                      counts["crop_failed"] += 1
+                      continue
+                  seconds["crop"] += time.perf_counter() - start
+                  bgr = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2BGR)
+                  values = {}
+                  # Alternate method order to reduce warmed-cache effects.
+                  order = ("axis_only", "grabcut") if i % 2 == 0 else ("grabcut", "axis_only")
+                  for method in order:
+                      start = time.perf_counter()
+                      try:
+                          if method == "axis_only":
+                              ratio = prod.projected(legacy_mask(legacy, bgr))
+                          else:
+                              ratio = prod.projected(prod.grab(crop, box))
+                              if not np.isfinite(ratio):
+                                  counts["rescue_tried"] += 1
+                                  ratio = prod.projected(prod.seeded(crop, box))
+                                  if np.isfinite(ratio):
+                                      counts["rescue_measured"] += 1
+                          if np.isfinite(ratio) and ratio > 0:
+                              counts[method + "_finite"] += 1
+                              values[method] = ratio
+                      except (ValueError, cv2.error, np.linalg.LinAlgError):
+                          counts[method + "_exception"] += 1
+                      seconds[method] += time.perf_counter() - start
+                  if len(values) == 2:
+                      agreements.append((values["axis_only"], values["grabcut"]))
+                  try:
+                      old = legacy.finite_mean(
+                          legacy.shape_measurement(bgr).get("aspect_ratio"),
+                          legacy.shape_measurement(cv2.flip(bgr, 1)).get("aspect_ratio"))
+                      if "axis_only" in values and np.isfinite(old) and old > 0:
+                          old_comparison.append((values["axis_only"], old))
+                  except (ValueError, cv2.error, np.linalg.LinAlgError):
+                      counts["legacy_original_exception"] += 1
+              shared = seconds["fetch_decode"] + seconds["crop"]
+              receipt = {"n_input": len(batch), "counts": dict(counts),
+                         "wall_seconds": dict(seconds),
+                         "estimated_same_inputs_seconds": {k: shared + seconds[k] for k in ("axis_only", "grabcut")},
+                         "axis_only_vs_grabcut": summarize(agreements),
+                         "axis_only_vs_original": summarize(old_comparison),
+                         "scope": "One head per archive-selected photo, timing and agreement only; no ground truth or ecological refits."}
+              print(json.dumps(receipt, allow_nan=False))
+              Path("axis-pilot-receipt.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+              if len(agreements) < 30:
+                  raise SystemExit("Fewer than 30 mutually measurable heads")
+          
+          if __name__ == "__main__":
+              main()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outline-axis-pilot-aggregate
+          path: axis-pilot-receipt.json
+          if-no-files-found: ignore
+          retention-days: 30
