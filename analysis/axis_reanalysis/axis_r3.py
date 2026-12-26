@@ -73,7 +73,8 @@ def main():
     for k,v in receipt.items():print("VERIFIED",k,v["source_SHA256"])
     measured=A.load_three_axis(private/'original-measured.csv.gz')
     wild=wild.drop(columns=[k for k in measured if k!='obs_id'],errors='ignore').merge(measured,on='obs_id',how='left',validate='one_to_one')
-    outline_field='shape_aspect_ratio_median'
+    # The frozen observation model reads head-count-gated scan columns, not raw medians.
+    outline_field='scan_capitulum_outline_aspect_ratio'
     assert outline_field in R.cols() and outline_field in measured.columns
     axis=read_axis(private/'axis'); total=0;out=[]
     for sp,g in wild.groupby('taxon_name',sort=True):
