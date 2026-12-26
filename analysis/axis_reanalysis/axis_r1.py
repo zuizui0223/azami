@@ -24,7 +24,7 @@ def fit(d,raw,reference,comparison):
     if section is not None:K.append(section)
     X,names,_=A.design(n,i,j,C[i,j],rms[i,j],lab)
     Kde=[D.hdr(v[:,5:],.25) for v in z]
-    yy=np.array([D.trait_pair(Kde[u],Kde[v])[0] for u,v in zip(i,j)])
+    yy=np.array([D.trait_pair(Kde[u],Kde[v])[F.METRICS.index("trait_density_overlap")] for u,v in zip(i,j)])
     cs,ys=float(C[i,j].std()),float(yy.std())
     assert cs>0 and ys>0
     X[:,-1]=(C[i,j]-C[i,j].mean())/cs
@@ -34,8 +34,10 @@ def fit(d,raw,reference,comparison):
     row=dict(comparison=comparison,taxa=k,records=len(d),pairs=len(i),
              pp_per_point9=90*point*ys/cs,gate=bool(o["gate"]))
     if comparison=="historical_full":
-        assert 4.55<row["pp_per_point9"]<4.85 and o["gate"], "R1_ARCHIVED_POINT_NOT_REPRODUCED"
-    if o["gate"]:
+        print("R1_HISTORICAL_GATE",json.dumps(row),flush=True)
+        np.testing.assert_allclose(row["pp_per_point9"],90*0.051758321652732905,atol=.002,rtol=0)
+        assert o["gate"], "R1_ARCHIVED_COVARIANCE_NOT_ADMISSIBLE"
+    if o["gate"] and comparison!="historical_full":
         vals=R.full_deletion(X,y,i,j,k,names,blocks,K,o)
         row.update(deletion_fits=len(vals),valid_deletion_fits=int(vals.valid.sum()))
         if vals.valid.all() and len(vals)>=A.MIN_BLOCKS:
