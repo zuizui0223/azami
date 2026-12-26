@@ -2,7 +2,7 @@ name: Axis-only reanalysis R1 and R2 fixed observations
 on:
   push:
     branches: [analysis/axis-only-r1-r3-replay-20261226]
-    paths: ['.github/workflows/axis-reanalysis-r1-r2.yml','analysis/axis_reanalysis/axis_r1.py','analysis/axis_reanalysis/axis_r2.py']
+    paths: ['.github/workflows/axis-reanalysis-r1-r2.yml','analysis/axis_reanalysis/axis_r1.py','analysis/axis_reanalysis/axis_r2.py','analysis/axis_reanalysis/axis_join.py']
 permissions:
   contents: read
   actions: read
