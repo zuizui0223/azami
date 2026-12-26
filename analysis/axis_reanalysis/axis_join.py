@@ -22,14 +22,15 @@ def read_axis(root):
     print("AXIS_RECEIPT",json.dumps({k:meta[k] for k in ("heads","photos","observations","observations_with_shape","statuses","method")}),flush=True)
     return axis[NEW]
 
-def pair(d, ids, axis):
+def pair(d, ids, axis, field=AXIS):
+    assert field in d.columns
     assert d.index.equals(ids.index) and ids.is_unique and ids.notna().all()
     obtained=ids.map(axis)
     usable=np.isfinite(obtained)&obtained.gt(0)
     a=d.loc[usable].copy()
     b=a.copy()
-    b[AXIS]=obtained.loc[usable].to_numpy()
-    assert a.index.equals(b.index) and a.drop(columns=AXIS).equals(b.drop(columns=AXIS))
+    b[field]=obtained.loc[usable].to_numpy()
+    assert a.index.equals(b.index) and a.drop(columns=field).equals(b.drop(columns=AXIS))
     return a,b,dict(historical=len(d),matched=len(a),unmatched_id=int((~ids.isin(axis.index)).sum()),invalid_axis=int((ids.isin(axis.index)&~usable).sum()))
 
 def selftest():
@@ -45,6 +46,8 @@ def selftest():
         pass
     else:
         raise AssertionError("duplicate ID allowed")
+    _, alt, _=pair(d.rename(columns={AXIS:"shape_aspect_ratio_median"}),ids,m,field="shape_aspect_ratio_median")
+    assert alt["shape_aspect_ratio_median"].tolist()==[1.5,2.5]
     print("PASS keyed pairing, no new rows, missing axis, unchanged other traits")
 
 if __name__=="__main__":
