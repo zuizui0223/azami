@@ -30,7 +30,7 @@ def pair(d, ids, axis, field=AXIS):
     a=d.loc[usable].copy()
     b=a.copy()
     b[field]=obtained.loc[usable].to_numpy()
-    assert a.index.equals(b.index) and a.drop(columns=field).equals(b.drop(columns=AXIS))
+    assert a.index.equals(b.index) and a.drop(columns=field).equals(b.drop(columns=field))
     return a,b,dict(historical=len(d),matched=len(a),unmatched_id=int((~ids.isin(axis.index)).sum()),invalid_axis=int((ids.isin(axis.index)&~usable).sum()))
 
 def selftest():
