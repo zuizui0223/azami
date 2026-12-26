@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist
-from axis_join import AXIS, pair, read_axis
+from axis_join import pair, read_axis
 H=.5
 def density(z,x,w):
     ans=[]
@@ -73,7 +73,8 @@ def main():
     for k,v in receipt.items():print("VERIFIED",k,v["source_SHA256"])
     measured=A.load_three_axis(private/'original-measured.csv.gz')
     wild=wild.drop(columns=[k for k in measured if k!='obs_id'],errors='ignore').merge(measured,on='obs_id',how='left',validate='one_to_one')
-    assert AXIS in R.cols()
+    outline_field='shape_aspect_ratio_median'
+    assert outline_field in R.cols() and outline_field in measured.columns
     axis=read_axis(private/'axis'); total=0;out=[]
     for sp,g in wild.groupby('taxon_name',sort=True):
         env,_=N._background_species_audit(auth,land.dropna(subset=list(N.VARIABLES)),sp,land)
@@ -97,7 +98,7 @@ def main():
         assert abs(ov-[.955,.938][j])<.002
         rows=[]
         for fr, part in (("native",sn),("introduced",si)):
-            old,new,cov=pair(part,part.obs_id,axis)
+            old,new,cov=pair(part,part.obs_id,axis,field=outline_field)
             assert len(old)>=100
             rows.append((old,new,cov))
         ln,lm=map(lambda v:len(v[0]),rows)
