@@ -1,0 +1,38 @@
+name: Render final GrabCut Figure 1
+on:
+  push:
+    branches: [analysis/outline-segmentation-benchmark-20261225]
+    paths: ['.github/workflows/grabcut-fig1-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography matplotlib
+      - run: python manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/build_fig1_grabcut.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrabCut-Fig1-final
+          path: |
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.png
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.pdf
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut_provenance.json
+      - name: Commit verified figure outputs only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.png manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.pdf manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut_provenance.json
+          git commit -m "Render Fig 1 with actual GrabCut outlines"
+          git push origin HEAD:${{ github.ref_name }}

@@ -56,6 +56,7 @@ def figure():
             if np.isfinite(ratio):raw=im;break
         except Exception:continue
     if raw is None:raise RuntimeError("No archived detector example could be measured")
+    production=dict(photo_id=r['photo_id'],bbox=b,taxon=r['taxon_name'],attribution=r['photo_attribution'],license=r['photo_license_code'],route=route,ratio=ratio,angle=float(r['orientation_angle_degrees']),chroma=float(r['corolla_lab_chroma']),image_url=r['medium_image_url'])
     axs=[fig.add_subplot(top[0,j]) for j in range(5)]
     for a in axs:strip(a)
     axs[0].imshow(raw);axs[0].set_title('Field photo',fontsize=9)
@@ -76,19 +77,31 @@ def figure():
         im=source_example(m);b=m['measurement']['bbox'];cr,bb=crop(im,b);mask,route=segment(cr,bb)
         ratio=projected(mask);rgb=np.array(cr);bgr=cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR)
         old,quality=V.MEASURE.central_foreground(bgr);o=measures(bgr,old.astype(bool));n=measures(bgr,mask)
-        a=fig.add_subplot(bot[0,j]);a.imshow(cr);strip(a);a.set_title(title,fontsize=9.5,fontweight='bold')
-        # Actual v2 signed-axis geometry is illustrative; archived value uses original context and reflection averaging.
-        if o['axis'] is not None:
-            center=o['center'];v=o['axis']*min(cr.size)*.28
-            a.annotate('',xy=center+v,xytext=center-v*.35,arrowprops=dict(arrowstyle='-|>',lw=2,color='white'))
-            a.annotate('',xy=center+[0,-np.linalg.norm(v)],xytext=center,arrowprops=dict(arrowstyle='->',lw=1,color='white',linestyle='--'))
+        # Original v48 context-scaled axis and pixel selection, computed on the uncompressed crop.
+        ox,oy,OX,OY=b;w,h=im.size;dx=OX-ox;dy=OY-oy
+        def pad(p):return (max(0,int(ox-p*dx)),max(0,int(oy-p*dy)),min(w,int(OX+p*dx)),min(h,int(OY+p*dy)))
+        legacy=np.asarray(im.crop(pad(.12)));legacy_bgr=cv2.cvtColor(legacy,cv2.COLOR_RGB2BGR)
+        context=im.crop(pad(1.5));scale=min(1.,320/max(context.size))
+        head=cv2.resize(legacy_bgr,None,fx=scale,fy=scale,interpolation=cv2.INTER_AREA) if scale<1 else legacy_bgr
+        fg,_=V.MEASURE.central_foreground(head);ys,xs=np.nonzero(fg)
+        center,eig,_=cv2.PCACompute2(np.column_stack([xs,ys]).astype(np.float32),mean=None,maxComponents=2)
+        axis=eig[0].astype(float);axis/=np.linalg.norm(axis);fl,_,_=V._exclusive_colour_masks(head,fg);fy,fx=np.nonzero(fl);center=center[0]
+        axis*=1 if np.median((np.column_stack([fx,fy])-center)@axis)>=0 else -1
+        measured=math.degrees(math.acos(np.clip(-axis[1],-1,1)))
+        assert abs(measured-m['measurement']['original_angle'])<.05
+        a=fig.add_subplot(bot[0,j]);a.imshow(legacy);strip(a);a.set_title(title,fontsize=9.5,fontweight='bold')
+        lh,lw=legacy.shape[:2];hh,hw=head.shape[:2];c=center*np.array([lw/hw,lh/hh]);v=axis*np.array([lw/hw,lh/hh])*min(hw,hh)*.35
+        a.annotate('',xy=c+v,xytext=c-v*.35,arrowprops=dict(arrowstyle='-|>',lw=2,color='white'))
+        a.annotate('',xy=c+[0,-np.linalg.norm(v)],xytext=c,arrowprops=dict(arrowstyle='->',lw=1,color='white',linestyle='--'))
         a.text(.5,-.10,f"Angle {m['measurement']['angle']:.0f}°",transform=a.transAxes,ha='center',va='top',fontsize=9)
         a=fig.add_subplot(bot[1,j]);strip(a)
-        gray=cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY);vis=np.repeat((gray*.20+255*.8).astype('uint8')[:,:,None],3,axis=2);vis[o['selected']]=rgb[o['selected']]
+        oldfg,_=V.MEASURE.central_foreground(legacy_bgr);fl,ms,ch=V._exclusive_colour_masks(legacy_bgr,oldfg)
+        top=sorted(ms,key=lambda k:(-int(ms[k].sum()),k))[0];selected=ms['redmagenta'] if top=='redmagenta' else fl
+        gray=cv2.cvtColor(legacy,cv2.COLOR_RGB2GRAY);vis=np.repeat((gray*.20+255*.8).astype('uint8')[:,:,None],3,axis=2);vis[selected]=legacy[selected]
         a.imshow(vis);a.text(.5,-.10,f"C* {m['measurement']['chroma']:.1f}",transform=a.transAxes,ha='center',va='top',fontsize=9)
         a=fig.add_subplot(bot[2,j]);strip(a);overlay(a,cr,mask,True);a.text(.5,-.10,f'Ratio {ratio:.2f}' if np.isfinite(ratio) else 'No usable outline',transform=a.transAxes,ha='center',va='top',fontsize=9,color=C,fontweight='bold')
         records.append(dict(photo_id=m['photo_id'],taxon=m['taxon'],source_sha256=m['sha256'],attribution=m['attribution'],license=m['license_url'],manual_bbox=b,legacy_angle=m['measurement']['angle'],legacy_chroma=m['measurement']['chroma'],grabcut_ratio=None if not np.isfinite(ratio) else ratio,route=route,candidate_angle=None if not np.isfinite(n['angle']) else n['angle'],candidate_chroma=None if not np.isfinite(n['chroma']) else n['chroma']))
     fig.text(.045,.018,'Angle & chroma: archived v2  •  Ratio: GrabCut PCA-frame extent  •  Head crops shown with manual localization in (b)',fontsize=8,color='#444')
     fig.savefig(D/'Fig1_GrabCut.png',dpi=320);fig.savefig(D/'Fig1_GrabCut.pdf',dpi=320)
-    (D/'Fig1_GrabCut_provenance.json').write_text(json.dumps(dict(production=dict(photo_id=r['photo_id'],bbox=b if False else [float(r['bbox_'+k]) for k in ['x1','y1','x2','y2']],taxon=r['taxon_name'],attribution=r['photo_attribution'],license=r['photo_license_code'],route=route if False else 'see source record',ratio=float(axs[4].texts[-1].get_text()),image_url=r['medium_image_url']),examples=records),indent=2,ensure_ascii=False))
+    (D/'Fig1_GrabCut_provenance.json').write_text(json.dumps(dict(production=production,examples=records),indent=2,ensure_ascii=False))
 if __name__=='__main__':figure()
