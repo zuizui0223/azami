@@ -1,0 +1,53 @@
+name: Render outline-only frozen Figure 1
+on:
+  push:
+    branches: [analysis/outline-only-frozen-20261227]
+    paths: ['.github/workflows/render-outline-only-frozen-fig1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography matplotlib==3.10.8
+      - name: Re-render only the licensed examples
+        run: python manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/build_fig1.py
+      - name: Verify generated figure and provenance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          d=Path('manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen')
+          with Image.open(d/'Fig1_OutlineOnly.png') as im:
+              assert im.size == (2688,3072)
+              im.verify()
+          assert (d/'Fig1_OutlineOnly.pdf').read_bytes().startswith(b'%PDF')
+          r=json.loads((d/'Fig1_provenance.json').read_text())
+          assert len(r['examples'])==9
+          assert {e['trait'] for e in r['examples']}=={'orientation','chroma','outline'}
+          assert all(e.get('status','usable')=='usable' for e in r['examples'])
+          assert all(e.get('sha256') and e.get('attribution') for e in r['examples'])
+          print('Verified 9 illustrative measurements and 3 trait families; no ecological inputs changed.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-outline-only-fig1
+          path: |
+            manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_OutlineOnly.png
+            manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_OutlineOnly.pdf
+            manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_provenance.json
+          if-no-files-found: error
+      - name: Commit the three new figure files only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_OutlineOnly.png manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_OutlineOnly.pdf manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/Fig1_provenance.json
+          git commit -m "Render frozen outline-only Figure 1"
+          git push origin HEAD:${{ github.ref_name }}

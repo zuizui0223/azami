@@ -1,0 +1,149 @@
+{
+  "production": {
+    "photo_id": 4051162,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4051162/medium.jpg",
+    "bbox": [
+      177.53538513183594,
+      85.44254302978516,
+      291.3375549316406,
+      177.423095703125
+    ],
+    "taxon": "Cirsium mohavense",
+    "attribution": "no rights reserved",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "eadd1f0294ebb435388e5ba0c70d27b3200fd5faf4d0a0c06cc7718397d7ff14"
+  },
+  "examples": [
+    {
+      "name": "japonicum",
+      "taxon": "Cirsium japonicum",
+      "photo_id": 715873792,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715873792/large.jpg",
+      "license": "cc-by",
+      "attribution": "(c) florawhite, some rights reserved (CC BY)",
+      "sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+      "measurement": {
+        "bbox": [
+          215,
+          263,
+          590,
+          755
+        ]
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "japonicum",
+      "taxon": "Cirsium japonicum japonicum",
+      "photo_id": 662625154,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662625154/large.jpg",
+      "license": "cc-by",
+      "attribution": "(c) りなべる, some rights reserved (CC BY)",
+      "sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+      "measurement": {
+        "bbox": [
+          355,
+          183,
+          725,
+          535
+        ]
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "photo_id": 314147098,
+      "taxon": "Cirsium vulgare",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314147098/medium.jpg",
+      "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "22069d249675b94668db729ec0cd981b0f0b123bcc223f8a82ce3b997569213e",
+      "size": [
+        375,
+        500
+      ],
+      "bbox_normalized": [
+        0.18,
+        0.36,
+        0.6,
+        0.82
+      ]
+    },
+    {
+      "photo_id": 295954464,
+      "taxon": "Cirsium japonicum fukienense",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/295954464/medium.jpg",
+      "attribution": "(c) 胡正恆(Jackson Hu), some rights reserved (CC BY)",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "1a603252241fc44c96616dbd00dbc8afc07ebc9e289d8d6e44e8269fc6d6fc60",
+      "size": [
+        454,
+        500
+      ],
+      "bbox_normalized": [
+        0.38,
+        0.72,
+        0.61,
+        0.94
+      ]
+    },
+    {
+      "photo_id": 141264914,
+      "taxon": "Cirsium vulgare",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141264914/medium.jpg",
+      "attribution": "(c) Mark Partington, some rights reserved (CC BY)",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b15d97ab9d3e161c9841cb98d896c03fa9651533e77fa4640cad3338fd739bdb",
+      "size": [
+        375,
+        500
+      ],
+      "bbox_normalized": [
+        0.21,
+        0.18,
+        0.36,
+        0.42
+      ]
+    },
+    {
+      "name": "mohavense",
+      "taxon": "Cirsium mohavense",
+      "photo_id": 698838342,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698838342/large.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+      "sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+      "measurement": {
+        "bbox": [
+          121,
+          110,
+          760,
+          705
+        ]
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "photo_id": 298009577,
+      "taxon": "Cirsium horridulum",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/298009577/medium.jpg",
+      "attribution": "(c) Chase Mathey, some rights reserved (CC BY)",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "09d0b80f227ee56978c142a1a2880b5ef17f91386136dbeb8c731b6c8d86e917",
+      "size": [
+        375,
+        500
+      ],
+      "bbox_normalized": [
+        0.21,
+        0.3,
+        0.6,
+        0.81
+      ]
+    }
+  ]
+}
