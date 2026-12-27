@@ -1,0 +1,32 @@
+name: Experimental organ segmentation with anatomical prior
+on:
+  push:
+    branches: [analysis/organ-segmentation-rd-20261227]
+    paths: ['.github/workflows/organ-segmentation-prior.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  segmentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography matplotlib scikit-learn==1.8.0 scipy==1.17.0 joblib
+      - name: Train and validate anatomical prior model
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python analysis/outline_ecology/organ_segmentation/evaluate_shape_prior.py analysis/outline_ecology/organ_segmentation/manifest.json --cache work/organ-cache --out work/organ-output
+      - name: Replay three original Fig1 development examples
+        run: python analysis/outline_ecology/organ_segmentation/examples.py manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/figure1_examples.json work/organ-output/model-2.joblib --cache work/organ-cache --out work/organ-output --shape
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organ-segmentation-shape-prior
+          path: work/organ-output
+          if-no-files-found: error

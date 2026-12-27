@@ -1,0 +1,1300 @@
+[
+  {
+    "index": 59,
+    "photo_id": 298009577,
+    "taxon": "Cirsium horridulum",
+    "group": "pale",
+    "fold": 0,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        28528,
+        91,
+        324
+      ],
+      [
+        285,
+        8561,
+        55
+      ],
+      [
+        49,
+        0,
+        8440
+      ]
+    ],
+    "chroma": 25.806976318359375,
+    "angle": 5.09173837210187,
+    "ratio": 2.033170576677054,
+    "chroma_abs_error": 0.7271039103904684,
+    "angle_abs_error": 2.7772459852969926
+  },
+  {
+    "index": 24,
+    "photo_id": 295954464,
+    "taxon": "Cirsium japonicum fukienense",
+    "group": "pale",
+    "fold": 1,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7013,
+        0,
+        3
+      ],
+      [
+        335,
+        6336,
+        22
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "chroma": 10.0,
+    "angle": 14.868487604011637,
+    "ratio": 1.1428812706876819,
+    "chroma_abs_error": 0.2956301409870008,
+    "angle_abs_error": null
+  },
+  {
+    "index": 19,
+    "photo_id": 557120892,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "fold": 2,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7885,
+        0,
+        303
+      ],
+      [
+        102,
+        1341,
+        237
+      ],
+      [
+        0,
+        0,
+        988
+      ]
+    ],
+    "chroma": 16.6433162689209,
+    "angle": 6.790131381083449,
+    "ratio": 1.8313559379330484,
+    "chroma_abs_error": 1.7957726456648757,
+    "angle_abs_error": 2.736215624429274
+  },
+  {
+    "index": 81,
+    "photo_id": 407890146,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "fold": 2,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7816,
+        0,
+        257
+      ],
+      [
+        49,
+        2007,
+        142
+      ],
+      [
+        171,
+        0,
+        489
+      ]
+    ],
+    "chroma": 31.256999969482422,
+    "angle": 18.6856134267207,
+    "ratio": 1.6047844552174118,
+    "chroma_abs_error": 0.2408751309407755,
+    "angle_abs_error": 4.665457232157777
+  },
+  {
+    "index": 1,
+    "photo_id": 539220766,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "fold": 3,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        24536,
+        0,
+        50
+      ],
+      [
+        1360,
+        7556,
+        670
+      ],
+      [
+        0,
+        5,
+        2020
+      ]
+    ],
+    "chroma": 6.082762718200684,
+    "angle": 13.871083647742193,
+    "ratio": 1.134852133521099,
+    "chroma_abs_error": 0.9172372817993164,
+    "angle_abs_error": 12.800662845126366
+  },
+  {
+    "index": 3,
+    "photo_id": 678896316,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "fold": 3,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7877,
+        0,
+        120
+      ],
+      [
+        475,
+        2906,
+        1388
+      ],
+      [
+        0,
+        0,
+        258
+      ]
+    ],
+    "chroma": 8.5440034866333,
+    "angle": 8.226969902576625,
+    "ratio": 1.244927136326001,
+    "chroma_abs_error": 0.05872211239473124,
+    "angle_abs_error": 1.2864803859362768
+  },
+  {
+    "index": 74,
+    "photo_id": 525809525,
+    "taxon": "Cirsium undulatum",
+    "group": "pigmented",
+    "fold": 4,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        3511,
+        31,
+        15
+      ],
+      [
+        0,
+        551,
+        0
+      ],
+      [
+        0,
+        4,
+        417
+      ]
+    ],
+    "chroma": 41.72529220581055,
+    "angle": 5.093289150668912,
+    "ratio": 1.091005243364026,
+    "chroma_abs_error": 8.524085899793903,
+    "angle_abs_error": 3.808689990910454
+  },
+  {
+    "index": 25,
+    "photo_id": 407708488,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        3456,
+        15,
+        0
+      ],
+      [
+        0,
+        677,
+        0
+      ],
+      [
+        0,
+        0,
+        774
+      ]
+    ],
+    "chroma": 60.87692642211914,
+    "angle": 1.9064265562059597,
+    "ratio": 1.5120982988877085,
+    "chroma_abs_error": 9.847892418228554,
+    "angle_abs_error": 0.48403963514520054
+  },
+  {
+    "index": 26,
+    "photo_id": 141264914,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        4419,
+        97,
+        2
+      ],
+      [
+        35,
+        1735,
+        1
+      ],
+      [
+        543,
+        0,
+        1666
+      ]
+    ],
+    "chroma": 35.142555236816406,
+    "angle": 0.5436435881796038,
+    "ratio": 2.072968447551362,
+    "chroma_abs_error": 4.669503237972357,
+    "angle_abs_error": 0.0714177844189775
+  },
+  {
+    "index": 27,
+    "photo_id": 304189130,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        41421,
+        5,
+        17
+      ],
+      [
+        73,
+        19682,
+        0
+      ],
+      [
+        1244,
+        68,
+        7034
+      ]
+    ],
+    "chroma": 47.92702865600586,
+    "angle": 1.8625598528050669,
+    "ratio": 1.0055168610812142,
+    "chroma_abs_error": 10.124672438794107,
+    "angle_abs_error": 0.8646052682985504
+  },
+  {
+    "index": 28,
+    "photo_id": 716367904,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7115,
+        4,
+        97
+      ],
+      [
+        5,
+        721,
+        0
+      ],
+      [
+        0,
+        40,
+        285
+      ]
+    ],
+    "chroma": 27.73084831237793,
+    "angle": 3.6840187178692845,
+    "ratio": 1.209675418651241,
+    "chroma_abs_error": 6.576334535979697,
+    "angle_abs_error": 1.4994718714945403
+  },
+  {
+    "index": 31,
+    "photo_id": 406720754,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        20819,
+        18,
+        687
+      ],
+      [
+        62,
+        5024,
+        0
+      ],
+      [
+        1959,
+        0,
+        2720
+      ]
+    ],
+    "chroma": 48.166378021240234,
+    "angle": 11.811731937530888,
+    "ratio": 1.3810268683158413,
+    "chroma_abs_error": 3.6891906286164584,
+    "angle_abs_error": 11.199858871797042
+  },
+  {
+    "index": 34,
+    "photo_id": 732292550,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        19142,
+        127,
+        304
+      ],
+      [
+        64,
+        4666,
+        0
+      ],
+      [
+        107,
+        103,
+        3698
+      ]
+    ],
+    "chroma": 40.70626449584961,
+    "angle": 13.057250849893615,
+    "ratio": 1.4925946563662398,
+    "chroma_abs_error": 6.304372598323027,
+    "angle_abs_error": 11.556758616558083
+  },
+  {
+    "index": 37,
+    "photo_id": 566380708,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        14959,
+        1,
+        0
+      ],
+      [
+        0,
+        5344,
+        5
+      ],
+      [
+        147,
+        45,
+        4084
+      ]
+    ],
+    "chroma": 52.32590103149414,
+    "angle": 3.992155995147789,
+    "ratio": 1.177568297886925,
+    "chroma_abs_error": 5.725800063305826,
+    "angle_abs_error": 2.1974866890700655
+  },
+  {
+    "index": 42,
+    "photo_id": 716761528,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        11242,
+        4,
+        1
+      ],
+      [
+        0,
+        1691,
+        0
+      ],
+      [
+        870,
+        115,
+        2328
+      ]
+    ],
+    "chroma": 34.01470184326172,
+    "angle": 8.543708051500456,
+    "ratio": 2.2046261810844086,
+    "chroma_abs_error": 6.838694588369272,
+    "angle_abs_error": 1.8240273257466644
+  },
+  {
+    "index": 46,
+    "photo_id": 1491664,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        7915,
+        145,
+        1
+      ],
+      [
+        0,
+        1252,
+        0
+      ],
+      [
+        0,
+        31,
+        1060
+      ]
+    ],
+    "chroma": 32.015621185302734,
+    "angle": 8.802112896789549,
+    "ratio": 1.270987001704667,
+    "chroma_abs_error": 20.681627319718856,
+    "angle_abs_error": 4.310197120498309
+  },
+  {
+    "index": 57,
+    "photo_id": 5970271,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        24433,
+        45,
+        7
+      ],
+      [
+        0,
+        4401,
+        0
+      ],
+      [
+        955,
+        0,
+        7863
+      ]
+    ],
+    "chroma": 46.22769546508789,
+    "angle": 86.1616280299625,
+    "ratio": 1.1248289855890274,
+    "chroma_abs_error": 6.203211450585428,
+    "angle_abs_error": 2.0342362953652753
+  },
+  {
+    "index": 63,
+    "photo_id": 314147098,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        29247,
+        28,
+        0
+      ],
+      [
+        0,
+        6512,
+        0
+      ],
+      [
+        5913,
+        1447,
+        668
+      ]
+    ],
+    "chroma": 46.010868072509766,
+    "angle": 171.8979274135493,
+    "ratio": 0.8254192426208149,
+    "chroma_abs_error": 6.998565050284519,
+    "angle_abs_error": 7.389338889257488
+  },
+  {
+    "index": 68,
+    "photo_id": 418044966,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        29055,
+        99,
+        54
+      ],
+      [
+        0,
+        7827,
+        63
+      ],
+      [
+        1011,
+        83,
+        7910
+      ]
+    ],
+    "chroma": 49.92995071411133,
+    "angle": 12.52481997661259,
+    "ratio": 1.518820741170534,
+    "chroma_abs_error": 5.540762279323324,
+    "angle_abs_error": 8.05987481705814
+  },
+  {
+    "index": 71,
+    "photo_id": 44229463,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        19634,
+        0,
+        0
+      ],
+      [
+        0,
+        5005,
+        0
+      ],
+      [
+        1038,
+        27,
+        3276
+      ]
+    ],
+    "chroma": 40.360870361328125,
+    "angle": 14.580082471879852,
+    "ratio": 1.1669878619021905,
+    "chroma_abs_error": 9.156803251231665,
+    "angle_abs_error": 0.22074592763522105
+  },
+  {
+    "index": 82,
+    "photo_id": 309033390,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        31396,
+        401,
+        431
+      ],
+      [
+        0,
+        8289,
+        0
+      ],
+      [
+        1921,
+        1811,
+        307
+      ]
+    ],
+    "chroma": 37.58989334106445,
+    "angle": 92.56996590057993,
+    "ratio": 1.074076306416684,
+    "chroma_abs_error": 17.328227529919474,
+    "angle_abs_error": 56.27476170522341
+  },
+  {
+    "index": 83,
+    "photo_id": 154172081,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "fold": 5,
+    "mode": "RGB/context+GrabCut+anatomy",
+    "cm": [
+      [
+        14966,
+        598,
+        193
+      ],
+      [
+        0,
+        6147,
+        103
+      ],
+      [
+        728,
+        4,
+        452
+      ]
+    ],
+    "chroma": 55.56977462768555,
+    "angle": 10.012725464266198,
+    "ratio": 1.2703073295793716,
+    "chroma_abs_error": 14.064986806529191,
+    "angle_abs_error": 3.615681405686126
+  },
+  {
+    "index": 1,
+    "photo_id": 539220766,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        24586,
+        0,
+        0
+      ],
+      [
+        2501,
+        6962,
+        123
+      ],
+      [
+        0,
+        31,
+        1994
+      ]
+    ],
+    "chroma": 6.082762718200684,
+    "angle": 13.649967301264322,
+    "ratio": 1.1420385865208051,
+    "chroma_abs_error": 0.9172372817993164,
+    "angle_abs_error": 12.579546498648496
+  },
+  {
+    "index": 3,
+    "photo_id": 678896316,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        7997,
+        0,
+        0
+      ],
+      [
+        753,
+        764,
+        3252
+      ],
+      [
+        258,
+        0,
+        0
+      ]
+    ],
+    "chroma": 5.0,
+    "angle": 17.804772103660387,
+    "ratio": 1.073606773924807,
+    "chroma_abs_error": 3.4852813742385695,
+    "angle_abs_error": 10.864282587020039
+  },
+  {
+    "index": 19,
+    "photo_id": 557120892,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        8188,
+        0,
+        0
+      ],
+      [
+        291,
+        1243,
+        146
+      ],
+      [
+        988,
+        0,
+        0
+      ]
+    ],
+    "chroma": 16.401220321655273,
+    "angle": 44.082950685549136,
+    "ratio": 1.2307737291121148,
+    "chroma_abs_error": 2.0378685929305007,
+    "angle_abs_error": 40.02903492889496
+  },
+  {
+    "index": 24,
+    "photo_id": 295954464,
+    "taxon": "Cirsium japonicum fukienense",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        7009,
+        1,
+        6
+      ],
+      [
+        707,
+        5206,
+        780
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "chroma": 10.0,
+    "angle": 30.85843699699492,
+    "ratio": 1.1738019963076485,
+    "chroma_abs_error": 0.2956301409870008,
+    "angle_abs_error": null
+  },
+  {
+    "index": 25,
+    "photo_id": 407708488,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        3469,
+        2,
+        0
+      ],
+      [
+        0,
+        591,
+        86
+      ],
+      [
+        774,
+        0,
+        0
+      ]
+    ],
+    "chroma": 67.89698028564453,
+    "angle": 37.26349686712111,
+    "ratio": 1.5108790621003305,
+    "chroma_abs_error": 2.8278385547031633,
+    "angle_abs_error": 34.873030675769954
+  },
+  {
+    "index": 26,
+    "photo_id": 141264914,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        4513,
+        5,
+        0
+      ],
+      [
+        55,
+        1231,
+        485
+      ],
+      [
+        2066,
+        0,
+        143
+      ]
+    ],
+    "chroma": 40.70626449584961,
+    "angle": 0.6208553283714223,
+    "ratio": 1.120208909236956,
+    "chroma_abs_error": 0.894206021060846,
+    "angle_abs_error": 0.14862952461079604
+  },
+  {
+    "index": 27,
+    "photo_id": 304189130,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        41443,
+        0,
+        0
+      ],
+      [
+        468,
+        19287,
+        0
+      ],
+      [
+        4159,
+        0,
+        4187
+      ]
+    ],
+    "chroma": 52.430908203125,
+    "angle": 8.435406121359286,
+    "ratio": 1.0074953209588415,
+    "chroma_abs_error": 5.6207928916749665,
+    "angle_abs_error": 7.43745153685277
+  },
+  {
+    "index": 28,
+    "photo_id": 716367904,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        7213,
+        3,
+        0
+      ],
+      [
+        8,
+        718,
+        0
+      ],
+      [
+        130,
+        41,
+        154
+      ]
+    ],
+    "chroma": 28.635643005371094,
+    "angle": 14.335131410419596,
+    "ratio": 1.186474449820775,
+    "chroma_abs_error": 5.671539842986533,
+    "angle_abs_error": 12.150584564044852
+  },
+  {
+    "index": 31,
+    "photo_id": 406720754,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        21524,
+        0,
+        0
+      ],
+      [
+        243,
+        4428,
+        415
+      ],
+      [
+        4679,
+        0,
+        0
+      ]
+    ],
+    "chroma": 51.62363815307617,
+    "angle": 28.219013120110144,
+    "ratio": 1.2998675891262683,
+    "chroma_abs_error": 0.2319304967805209,
+    "angle_abs_error": 5.2074223107822135
+  },
+  {
+    "index": 34,
+    "photo_id": 732292550,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        19559,
+        1,
+        13
+      ],
+      [
+        527,
+        4174,
+        29
+      ],
+      [
+        3334,
+        0,
+        574
+      ]
+    ],
+    "chroma": 46.957427978515625,
+    "angle": 11.173900221839416,
+    "ratio": 1.3841377758489832,
+    "chroma_abs_error": 0.05320911565701181,
+    "angle_abs_error": 9.673407988503884
+  },
+  {
+    "index": 37,
+    "photo_id": 566380708,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        14960,
+        0,
+        0
+      ],
+      [
+        20,
+        5131,
+        198
+      ],
+      [
+        1259,
+        0,
+        3017
+      ]
+    ],
+    "chroma": 55.803226470947266,
+    "angle": 7.737417975879916,
+    "ratio": 1.1115258658813416,
+    "chroma_abs_error": 2.248474623852701,
+    "angle_abs_error": 5.942748669802193
+  },
+  {
+    "index": 42,
+    "photo_id": 716761528,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        11247,
+        0,
+        0
+      ],
+      [
+        27,
+        1563,
+        101
+      ],
+      [
+        3219,
+        0,
+        94
+      ]
+    ],
+    "chroma": 39.88732147216797,
+    "angle": 1.6093343930546802,
+    "ratio": 1.0095372262030669,
+    "chroma_abs_error": 0.9660749594630218,
+    "angle_abs_error": 5.110346332699112
+  },
+  {
+    "index": 46,
+    "photo_id": 1491664,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        8045,
+        16,
+        0
+      ],
+      [
+        1,
+        987,
+        264
+      ],
+      [
+        1084,
+        7,
+        0
+      ]
+    ],
+    "chroma": 50.80354309082031,
+    "angle": 99.45129876421285,
+    "ratio": 1.3777263695596804,
+    "chroma_abs_error": 1.8937054142012784,
+    "angle_abs_error": 94.95938298792161
+  },
+  {
+    "index": 57,
+    "photo_id": 5970271,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        24438,
+        39,
+        8
+      ],
+      [
+        11,
+        3932,
+        458
+      ],
+      [
+        8818,
+        0,
+        0
+      ]
+    ],
+    "chroma": 48.60041046142578,
+    "angle": 133.04367289703237,
+    "ratio": 2.095486417955629,
+    "chroma_abs_error": 3.8304964542475375,
+    "angle_abs_error": 44.84780857170459
+  },
+  {
+    "index": 59,
+    "photo_id": 298009577,
+    "taxon": "Cirsium horridulum",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        28943,
+        0,
+        0
+      ],
+      [
+        812,
+        7782,
+        307
+      ],
+      [
+        2596,
+        0,
+        5893
+      ]
+    ],
+    "chroma": 25.317977905273438,
+    "angle": 9.025000828104682,
+    "ratio": 1.9344623145730016,
+    "chroma_abs_error": 0.2381054973045309,
+    "angle_abs_error": 6.710508441299805
+  },
+  {
+    "index": 63,
+    "photo_id": 314147098,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        29275,
+        0,
+        0
+      ],
+      [
+        49,
+        5287,
+        1176
+      ],
+      [
+        8009,
+        19,
+        0
+      ]
+    ],
+    "chroma": 52.40229034423828,
+    "angle": 9.324983959312075,
+    "ratio": 1.7172125033023362,
+    "chroma_abs_error": 0.6071427785560033,
+    "angle_abs_error": 169.9622823434947
+  },
+  {
+    "index": 68,
+    "photo_id": 418044966,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        29208,
+        0,
+        0
+      ],
+      [
+        188,
+        6025,
+        1677
+      ],
+      [
+        8945,
+        0,
+        59
+      ]
+    ],
+    "chroma": 56.603885650634766,
+    "angle": 30.897029978039107,
+    "ratio": 1.210360751144066,
+    "chroma_abs_error": 1.133172657200113,
+    "angle_abs_error": 26.432084818484654
+  },
+  {
+    "index": 71,
+    "photo_id": 44229463,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        19634,
+        0,
+        0
+      ],
+      [
+        6,
+        4143,
+        856
+      ],
+      [
+        4330,
+        0,
+        11
+      ]
+    ],
+    "chroma": 41.72529220581055,
+    "angle": 47.24818746189634,
+    "ratio": 1.4279846686780946,
+    "chroma_abs_error": 7.792381406749243,
+    "angle_abs_error": 32.88885091765171
+  },
+  {
+    "index": 74,
+    "photo_id": 525809525,
+    "taxon": "Cirsium undulatum",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        3549,
+        8,
+        0
+      ],
+      [
+        3,
+        488,
+        60
+      ],
+      [
+        417,
+        0,
+        4
+      ]
+    ],
+    "chroma": 46.50794219970703,
+    "angle": 3.9758654827680315,
+    "ratio": 1.5667240515530718,
+    "chroma_abs_error": 3.7414359058974185,
+    "angle_abs_error": 2.691266323009573
+  },
+  {
+    "index": 81,
+    "photo_id": 407890146,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        8071,
+        0,
+        2
+      ],
+      [
+        173,
+        1954,
+        71
+      ],
+      [
+        573,
+        0,
+        87
+      ]
+    ],
+    "chroma": 31.256999969482422,
+    "angle": 20.205188725313764,
+    "ratio": 1.4352826991859648,
+    "chroma_abs_error": 0.2408751309407755,
+    "angle_abs_error": 3.145881933564713
+  },
+  {
+    "index": 82,
+    "photo_id": 309033390,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        32213,
+        15,
+        0
+      ],
+      [
+        12,
+        7336,
+        941
+      ],
+      [
+        3664,
+        375,
+        0
+      ]
+    ],
+    "chroma": 52.63079071044922,
+    "angle": 37.83037344111166,
+    "ratio": 1.1785816927019763,
+    "chroma_abs_error": 2.287330160534708,
+    "angle_abs_error": 111.01435416469168
+  },
+  {
+    "index": 83,
+    "photo_id": 154172081,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "mode": "GrabCut+anatomical split",
+    "cm": [
+      [
+        15343,
+        56,
+        358
+      ],
+      [
+        0,
+        5864,
+        386
+      ],
+      [
+        1178,
+        0,
+        6
+      ]
+    ],
+    "chroma": 65.0,
+    "angle": 26.463530029987925,
+    "ratio": 1.345884286242168,
+    "chroma_abs_error": 4.634761434214738,
+    "angle_abs_error": 20.066485971407854
+  }
+]

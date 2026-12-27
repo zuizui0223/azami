@@ -8,11 +8,12 @@ from PIL import Image,ImageOps
 import matplotlib;matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from organ_segmenter import *
+from organ_shape_prior import features_with_anatomy
 ROOT=Path(__file__).resolve().parent.parent
 for q in [ROOT,ROOT/'analysis/outline_ecology']:sys.path.insert(0,str(q))
 from grabcut_trait_pilot import crop,segment
 from corolla_anatomy_v2 import estimate
-p=argparse.ArgumentParser();p.add_argument('metadata',type=Path);p.add_argument('model',type=Path);p.add_argument('--cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.cache.mkdir(exist_ok=True,parents=True);a.out.mkdir(exist_ok=True,parents=True)
+p=argparse.ArgumentParser();p.add_argument('metadata',type=Path);p.add_argument('model',type=Path);p.add_argument('--cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--shape',action='store_true');a=p.parse_args();a.cache.mkdir(exist_ok=True,parents=True);a.out.mkdir(exist_ok=True,parents=True)
 M=[x for x in json.loads(a.metadata.read_text()) if x['photo_id'] in [715873792,662625154,698838342]]
 fig,axs=plt.subplots(len(M),5,figsize=(11,7),squeeze=False);model=joblib.load(a.model);results=[]
 for j,m in enumerate(M):
@@ -21,7 +22,7 @@ for j,m in enumerate(M):
   r=requests.get(m['url'],timeout=(10,60));r.raise_for_status();file.write_bytes(r.content)
  raw=file.read_bytes();assert hashlib.sha256(raw).hexdigest()==m['sha256']
  im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB');cr,bb=crop(im,m['measurement']['bbox']);rgb=np.array(cr);bgr=cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR)
- g,_=segment(cr,bb);bw,gw=resize_work(bgr,g);labels,probs=predict(model,features(bw,gw),bgr.shape[:2]);t=masks_and_traits(bgr,labels)
+ g,_=segment(cr,bb);bw,gw=resize_work(bgr,g);labels,probs=predict(model,features_with_anatomy(bgr,g,estimate(bgr,g)) if a.shape else features(bw,gw),bgr.shape[:2]);t=masks_and_traits(bgr,labels)
  vis=rgb.copy()
  for i,key in enumerate(['head','crown','involucre']):
   mask=t[key];v=rgb.copy();v[~mask]=(v[~mask]*.25+175).astype('uint8');axs[j,i+2].imshow(v)

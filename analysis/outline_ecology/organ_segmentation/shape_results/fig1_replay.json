@@ -1,0 +1,26 @@
+[
+  {
+    "photo_id": 715873792,
+    "credit": "(c) florawhite, some rights reserved (CC BY)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "chroma": 32.24903106689453,
+    "angle": 15.45320845930834,
+    "projected_ratio": 1.4465257886376204
+  },
+  {
+    "photo_id": 662625154,
+    "credit": "(c) \u308a\u306a\u3079\u308b, some rights reserved (CC BY)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "chroma": 48.332183837890625,
+    "angle": 87.29748027715898,
+    "projected_ratio": 1.0869009911926004
+  },
+  {
+    "photo_id": 698838342,
+    "credit": "(c) Spencer Hurt, some rights reserved (CC BY)",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "chroma": 11.180339813232422,
+    "angle": 2.4296461505444045,
+    "projected_ratio": 0.9776405484575611
+  }
+]
