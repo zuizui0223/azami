@@ -9,3 +9,5 @@ This is the fixed intermediate analysis, independent of the concurrent colour-me
 - **Reproduction**: from the pinned source checkout, run `python manuscripts/integrated_v4_20261218/GEB_v52_OutlineOnly_Frozen/build_fig1.py` (Python 3.12; numpy 2.3.5, OpenCV 5.1.0.95, Pillow 13.0.0, pandas, cryptography, requests, matplotlib 3.10.8). Photo hashes are checked before rendering. The figure source is a separate output; it does not modify frozen ecological datasets.
 
 Concurrent method-improvement run [52045133238](https://github.com/zuizui0223/azami/actions/runs/52045133238) remains separate and must not overwrite this fixed baseline.
+
+- **Main-text and caption update:** [MANUSCRIPT_METHODS.md](MANUSCRIPT_METHODS.md) contains the code-checked replacement Methods, Fig. 1 caption, matched-result comparison and an explicit list of stale v49 statements/figures requiring recalculation. The complete v49 Word/PDF has not been replaced by a mixed-version draft.
