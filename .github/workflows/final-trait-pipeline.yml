@@ -16,6 +16,10 @@ env:
   PYTHONUNBUFFERED: '1'
 jobs:
   canary:
+    # Historical encrypted release asset requires the same job-scoped contents permission as the successful R3 replay.
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -140,6 +144,9 @@ jobs:
           retention-days: 90
           if-no-files-found: error
   aggregate:
+    permissions:
+      contents: write
+      actions: read
     needs: full
     runs-on: ubuntu-latest
     timeout-minutes: 90
