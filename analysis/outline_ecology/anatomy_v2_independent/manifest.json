@@ -1,0 +1,1548 @@
+[
+  {
+    "obs_id": 299303876,
+    "photo_id": 539220766,
+    "taxon": "Cirsium pitcheri",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/539220766/medium.jpg",
+    "attribution": "(c) Justin Donahue, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "cf796ca81701c35e9518932d0450fe4523f08cf524221f18c7063cca0b27f0be",
+    "size": [
+      375,
+      500
+    ],
+    "index": 1,
+    "bbox_normalized": [
+      0.35,
+      0.23,
+      0.83,
+      0.58
+    ],
+    "poly": [
+      [
+        0.08,
+        0.27
+      ],
+      [
+        0.22,
+        0.16
+      ],
+      [
+        0.55,
+        0.12
+      ],
+      [
+        0.76,
+        0.15
+      ],
+      [
+        0.9,
+        0.31
+      ],
+      [
+        0.86,
+        0.44
+      ],
+      [
+        0.72,
+        0.53
+      ],
+      [
+        0.54,
+        0.6
+      ],
+      [
+        0.36,
+        0.58
+      ],
+      [
+        0.19,
+        0.49
+      ],
+      [
+        0.08,
+        0.43
+      ]
+    ],
+    "base": [
+      0.5,
+      0.81
+    ],
+    "tip": [
+      0.49,
+      0.26
+    ],
+    "group": "pale"
+  },
+  {
+    "obs_id": 371571929,
+    "photo_id": 678896316,
+    "taxon": "Cirsium pitcheri",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/678896316/medium.jpg",
+    "attribution": "(c) Brandon Corder, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "e2bc24c7209abb88eafe7d4a43392dc087677366eb4a26bb90343147d7cea2c9",
+    "size": [
+      375,
+      500
+    ],
+    "index": 3,
+    "bbox_normalized": [
+      0.54,
+      0.3,
+      0.8,
+      0.53
+    ],
+    "poly": [
+      [
+        0.08,
+        0.35
+      ],
+      [
+        0.25,
+        0.18
+      ],
+      [
+        0.49,
+        0.09
+      ],
+      [
+        0.73,
+        0.18
+      ],
+      [
+        0.87,
+        0.3
+      ],
+      [
+        0.91,
+        0.48
+      ],
+      [
+        0.83,
+        0.65
+      ],
+      [
+        0.62,
+        0.74
+      ],
+      [
+        0.39,
+        0.74
+      ],
+      [
+        0.16,
+        0.58
+      ]
+    ],
+    "base": [
+      0.6,
+      0.83
+    ],
+    "tip": [
+      0.53,
+      0.34
+    ],
+    "group": "pale"
+  },
+  {
+    "obs_id": 308782304,
+    "photo_id": 557120892,
+    "taxon": "Cirsium oleraceum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/557120892/medium.jpg",
+    "attribution": "(c) Thomas Ebner, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d8aa5e8dd0b8ef9cb34f30d710d8b1baf18c0b3711628cd5614b7cbb3d389e10",
+    "size": [
+      375,
+      500
+    ],
+    "index": 19,
+    "bbox_normalized": [
+      0.46,
+      0.24,
+      0.65,
+      0.48
+    ],
+    "poly": [
+      [
+        0.14,
+        0.3
+      ],
+      [
+        0.24,
+        0.22
+      ],
+      [
+        0.43,
+        0.16
+      ],
+      [
+        0.64,
+        0.17
+      ],
+      [
+        0.76,
+        0.26
+      ],
+      [
+        0.7,
+        0.42
+      ],
+      [
+        0.57,
+        0.53
+      ],
+      [
+        0.27,
+        0.51
+      ],
+      [
+        0.17,
+        0.44
+      ]
+    ],
+    "base": [
+      0.51,
+      0.83
+    ],
+    "tip": [
+      0.45,
+      0.33
+    ],
+    "group": "pale"
+  },
+  {
+    "obs_id": 170619027,
+    "photo_id": 295954464,
+    "taxon": "Cirsium japonicum fukienense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/295954464/medium.jpg",
+    "attribution": "(c) \u80e1\u6b63\u6046(Jackson Hu), some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1a603252241fc44c96616dbd00dbc8afc07ebc9e289d8d6e44e8269fc6d6fc60",
+    "size": [
+      454,
+      500
+    ],
+    "index": 24,
+    "bbox_normalized": [
+      0.38,
+      0.72,
+      0.61,
+      0.94
+    ],
+    "poly": [
+      [
+        0.07,
+        0.41
+      ],
+      [
+        0.19,
+        0.25
+      ],
+      [
+        0.31,
+        0.16
+      ],
+      [
+        0.51,
+        0.11
+      ],
+      [
+        0.71,
+        0.17
+      ],
+      [
+        0.86,
+        0.32
+      ],
+      [
+        0.92,
+        0.5
+      ],
+      [
+        0.85,
+        0.68
+      ],
+      [
+        0.72,
+        0.84
+      ],
+      [
+        0.49,
+        0.89
+      ],
+      [
+        0.27,
+        0.79
+      ],
+      [
+        0.13,
+        0.67
+      ]
+    ],
+    "base": null,
+    "tip": null,
+    "group": "pale"
+  },
+  {
+    "obs_id": 229670716,
+    "photo_id": 407708488,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/407708488/medium.jpeg",
+    "attribution": "(c) Petr Harant, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "021122a5e2b007f5a99512aaaebd08d8d5fc89fd5d0d9f0df02436d71a6962dd",
+    "size": [
+      375,
+      500
+    ],
+    "index": 25,
+    "bbox_normalized": [
+      0.45,
+      0.23,
+      0.59,
+      0.38
+    ],
+    "poly": [
+      [
+        0.16,
+        0.26
+      ],
+      [
+        0.32,
+        0.17
+      ],
+      [
+        0.63,
+        0.13
+      ],
+      [
+        0.81,
+        0.23
+      ],
+      [
+        0.86,
+        0.34
+      ],
+      [
+        0.72,
+        0.43
+      ],
+      [
+        0.43,
+        0.44
+      ],
+      [
+        0.22,
+        0.38
+      ]
+    ],
+    "base": [
+      0.47,
+      0.8
+    ],
+    "tip": [
+      0.5,
+      0.29
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 85819028,
+    "photo_id": 141264914,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141264914/medium.jpg",
+    "attribution": "(c) Mark Partington, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "b15d97ab9d3e161c9841cb98d896c03fa9651533e77fa4640cad3338fd739bdb",
+    "size": [
+      375,
+      500
+    ],
+    "index": 26,
+    "bbox_normalized": [
+      0.21,
+      0.18,
+      0.36,
+      0.42
+    ],
+    "poly": [
+      [
+        0.09,
+        0.24
+      ],
+      [
+        0.27,
+        0.17
+      ],
+      [
+        0.51,
+        0.15
+      ],
+      [
+        0.74,
+        0.2
+      ],
+      [
+        0.88,
+        0.28
+      ],
+      [
+        0.84,
+        0.38
+      ],
+      [
+        0.72,
+        0.47
+      ],
+      [
+        0.48,
+        0.51
+      ],
+      [
+        0.24,
+        0.45
+      ],
+      [
+        0.09,
+        0.37
+      ]
+    ],
+    "base": [
+      0.5,
+      0.89
+    ],
+    "tip": [
+      0.49,
+      0.32
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 175060558,
+    "photo_id": 304189130,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/304189130/medium.jpeg",
+    "attribution": "(c) Zeke Marshall, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1b54189b50f7b20137f2d215290cbf66688b1a98f5fb8238dd7346db41e27daf",
+    "size": [
+      375,
+      500
+    ],
+    "index": 27,
+    "bbox_normalized": [
+      0.21,
+      0.14,
+      0.85,
+      0.64
+    ],
+    "poly": [
+      [
+        0.13,
+        0.27
+      ],
+      [
+        0.26,
+        0.15
+      ],
+      [
+        0.4,
+        0.1
+      ],
+      [
+        0.58,
+        0.1
+      ],
+      [
+        0.74,
+        0.2
+      ],
+      [
+        0.87,
+        0.32
+      ],
+      [
+        0.85,
+        0.45
+      ],
+      [
+        0.71,
+        0.58
+      ],
+      [
+        0.52,
+        0.61
+      ],
+      [
+        0.32,
+        0.59
+      ],
+      [
+        0.18,
+        0.49
+      ],
+      [
+        0.1,
+        0.37
+      ]
+    ],
+    "base": [
+      0.48,
+      0.87
+    ],
+    "tip": [
+      0.49,
+      0.32
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 390986074,
+    "photo_id": 716367904,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/716367904/medium.jpg",
+    "attribution": "(c) Will Linnard, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1d063050328ebdd768f08c926d8db651d221c0e4c6f1af414a9ceaf0d62792f6",
+    "size": [
+      500,
+      500
+    ],
+    "index": 28,
+    "bbox_normalized": [
+      0.56,
+      0.08,
+      0.71,
+      0.25
+    ],
+    "poly": [
+      [
+        0.22,
+        0.27
+      ],
+      [
+        0.36,
+        0.21
+      ],
+      [
+        0.69,
+        0.19
+      ],
+      [
+        0.82,
+        0.27
+      ],
+      [
+        0.79,
+        0.39
+      ],
+      [
+        0.62,
+        0.44
+      ],
+      [
+        0.38,
+        0.44
+      ],
+      [
+        0.23,
+        0.37
+      ]
+    ],
+    "base": [
+      0.54,
+      0.78
+    ],
+    "tip": [
+      0.52,
+      0.32
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 229147412,
+    "photo_id": 406720754,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/406720754/medium.jpeg",
+    "attribution": "(c) Corinne Benavides, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d69f7dd8eb810e47186ddd63e4c984baeae7a9daf3b99de01a226e596b55dcdb",
+    "size": [
+      333,
+      500
+    ],
+    "index": 31,
+    "bbox_normalized": [
+      0.24,
+      0.47,
+      0.66,
+      0.85
+    ],
+    "poly": [
+      [
+        0.08,
+        0.26
+      ],
+      [
+        0.28,
+        0.17
+      ],
+      [
+        0.44,
+        0.12
+      ],
+      [
+        0.63,
+        0.16
+      ],
+      [
+        0.72,
+        0.25
+      ],
+      [
+        0.7,
+        0.39
+      ],
+      [
+        0.57,
+        0.44
+      ],
+      [
+        0.38,
+        0.51
+      ],
+      [
+        0.2,
+        0.48
+      ],
+      [
+        0.09,
+        0.39
+      ]
+    ],
+    "base": [
+      0.72,
+      0.83
+    ],
+    "tip": [
+      0.42,
+      0.31
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 399151086,
+    "photo_id": 732292550,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/732292550/medium.jpg",
+    "attribution": "(c) Patrice Dupont, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "60969a8ee7fbba776ddc5675f0bc03775d9bf55790660ed355551ac7470e5423",
+    "size": [
+      375,
+      500
+    ],
+    "index": 34,
+    "bbox_normalized": [
+      0.38,
+      0.28,
+      0.73,
+      0.63
+    ],
+    "poly": [
+      [
+        0.05,
+        0.36
+      ],
+      [
+        0.16,
+        0.25
+      ],
+      [
+        0.32,
+        0.15
+      ],
+      [
+        0.54,
+        0.13
+      ],
+      [
+        0.67,
+        0.21
+      ],
+      [
+        0.68,
+        0.33
+      ],
+      [
+        0.62,
+        0.46
+      ],
+      [
+        0.43,
+        0.53
+      ],
+      [
+        0.24,
+        0.54
+      ],
+      [
+        0.12,
+        0.47
+      ]
+    ],
+    "base": [
+      0.38,
+      0.88
+    ],
+    "tip": [
+      0.4,
+      0.31
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 313625530,
+    "photo_id": 566380708,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/566380708/medium.jpg",
+    "attribution": "(c) Justin Donahue, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7b908cf297f6117919e9adc3e5ca9f9a64a6388c899b03d95fa0de3cba423788",
+    "size": [
+      375,
+      500
+    ],
+    "index": 37,
+    "bbox_normalized": [
+      0.34,
+      0.43,
+      0.68,
+      0.75
+    ],
+    "poly": [
+      [
+        0.1,
+        0.34
+      ],
+      [
+        0.23,
+        0.2
+      ],
+      [
+        0.42,
+        0.15
+      ],
+      [
+        0.64,
+        0.16
+      ],
+      [
+        0.79,
+        0.24
+      ],
+      [
+        0.86,
+        0.38
+      ],
+      [
+        0.82,
+        0.49
+      ],
+      [
+        0.65,
+        0.54
+      ],
+      [
+        0.36,
+        0.53
+      ],
+      [
+        0.15,
+        0.48
+      ]
+    ],
+    "base": [
+      0.5,
+      0.86
+    ],
+    "tip": [
+      0.48,
+      0.35
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 391192330,
+    "photo_id": 716761528,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/716761528/medium.jpg",
+    "attribution": "(c) Robert Roach, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a87196c9e1f73a28d4a532ff0a7901c7afbff13abed2a38b8c2993c8a14b88b9",
+    "size": [
+      375,
+      500
+    ],
+    "index": 42,
+    "bbox_normalized": [
+      0.44,
+      0.16,
+      0.66,
+      0.48
+    ],
+    "poly": [
+      [
+        0.26,
+        0.25
+      ],
+      [
+        0.42,
+        0.17
+      ],
+      [
+        0.65,
+        0.15
+      ],
+      [
+        0.83,
+        0.22
+      ],
+      [
+        0.87,
+        0.31
+      ],
+      [
+        0.74,
+        0.4
+      ],
+      [
+        0.47,
+        0.42
+      ],
+      [
+        0.3,
+        0.38
+      ]
+    ],
+    "base": [
+      0.45,
+      0.84
+    ],
+    "tip": [
+      0.58,
+      0.28
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 1181318,
+    "photo_id": 1491664,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1491664/medium.JPG",
+    "attribution": "(c) Lisa Bennett, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bd32637d41596af2eb2327f077a36ac80037f4a567b8b079a318d67e00c3685f",
+    "size": [
+      387,
+      500
+    ],
+    "index": 46,
+    "bbox_normalized": [
+      0.44,
+      0.13,
+      0.64,
+      0.34
+    ],
+    "poly": [
+      [
+        0.19,
+        0.27
+      ],
+      [
+        0.36,
+        0.18
+      ],
+      [
+        0.62,
+        0.17
+      ],
+      [
+        0.78,
+        0.25
+      ],
+      [
+        0.81,
+        0.38
+      ],
+      [
+        0.64,
+        0.46
+      ],
+      [
+        0.34,
+        0.47
+      ],
+      [
+        0.22,
+        0.39
+      ]
+    ],
+    "base": [
+      0.45,
+      0.79
+    ],
+    "tip": [
+      0.5,
+      0.32
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 4905633,
+    "photo_id": 5970271,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5970271/medium.jpeg",
+    "attribution": "(c) Steve DeGrace, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "fc59d4560d5e6bb671914045bad27744e2da85e3e497e03b730f271ca062e685",
+    "size": [
+      500,
+      281
+    ],
+    "index": 57,
+    "bbox_normalized": [
+      0.27,
+      0.23,
+      0.66,
+      0.81
+    ],
+    "poly": [
+      [
+        0.17,
+        0.22
+      ],
+      [
+        0.24,
+        0.12
+      ],
+      [
+        0.33,
+        0.15
+      ],
+      [
+        0.39,
+        0.31
+      ],
+      [
+        0.4,
+        0.5
+      ],
+      [
+        0.35,
+        0.68
+      ],
+      [
+        0.27,
+        0.84
+      ],
+      [
+        0.19,
+        0.77
+      ],
+      [
+        0.12,
+        0.58
+      ],
+      [
+        0.12,
+        0.36
+      ]
+    ],
+    "base": [
+      0.79,
+      0.51
+    ],
+    "tip": [
+      0.26,
+      0.49
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 171718621,
+    "photo_id": 298009577,
+    "taxon": "Cirsium horridulum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/298009577/medium.jpg",
+    "attribution": "(c) Chase Mathey, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "09d0b80f227ee56978c142a1a2880b5ef17f91386136dbeb8c731b6c8d86e917",
+    "size": [
+      375,
+      500
+    ],
+    "index": 59,
+    "bbox_normalized": [
+      0.21,
+      0.3,
+      0.6,
+      0.81
+    ],
+    "poly": [
+      [
+        0.13,
+        0.22
+      ],
+      [
+        0.25,
+        0.14
+      ],
+      [
+        0.51,
+        0.11
+      ],
+      [
+        0.72,
+        0.13
+      ],
+      [
+        0.86,
+        0.24
+      ],
+      [
+        0.83,
+        0.36
+      ],
+      [
+        0.67,
+        0.44
+      ],
+      [
+        0.5,
+        0.49
+      ],
+      [
+        0.29,
+        0.45
+      ],
+      [
+        0.16,
+        0.34
+      ]
+    ],
+    "base": [
+      0.52,
+      0.85
+    ],
+    "tip": [
+      0.48,
+      0.28
+    ],
+    "group": "pale"
+  },
+  {
+    "obs_id": 180356283,
+    "photo_id": 314147098,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314147098/medium.jpg",
+    "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "22069d249675b94668db729ec0cd981b0f0b123bcc223f8a82ce3b997569213e",
+    "size": [
+      375,
+      500
+    ],
+    "index": 63,
+    "bbox_normalized": [
+      0.18,
+      0.36,
+      0.6,
+      0.82
+    ],
+    "poly": [
+      [
+        0.12,
+        0.75
+      ],
+      [
+        0.24,
+        0.66
+      ],
+      [
+        0.47,
+        0.61
+      ],
+      [
+        0.67,
+        0.61
+      ],
+      [
+        0.84,
+        0.68
+      ],
+      [
+        0.88,
+        0.78
+      ],
+      [
+        0.73,
+        0.88
+      ],
+      [
+        0.49,
+        0.91
+      ],
+      [
+        0.24,
+        0.88
+      ],
+      [
+        0.13,
+        0.82
+      ]
+    ],
+    "base": [
+      0.5,
+      0.22
+    ],
+    "tip": [
+      0.49,
+      0.77
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 235093022,
+    "photo_id": 418044966,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418044966/medium.jpg",
+    "attribution": "(c) Franco Folini, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "5dc4818c36d07c335cafb9480fe6625511cbd8d808544f7d979a2a2b6fe9e7b1",
+    "size": [
+      375,
+      500
+    ],
+    "index": 68,
+    "bbox_normalized": [
+      0.38,
+      0.36,
+      0.82,
+      0.82
+    ],
+    "poly": [
+      [
+        0.24,
+        0.24
+      ],
+      [
+        0.35,
+        0.17
+      ],
+      [
+        0.65,
+        0.15
+      ],
+      [
+        0.84,
+        0.24
+      ],
+      [
+        0.89,
+        0.38
+      ],
+      [
+        0.79,
+        0.46
+      ],
+      [
+        0.57,
+        0.52
+      ],
+      [
+        0.34,
+        0.49
+      ],
+      [
+        0.22,
+        0.42
+      ]
+    ],
+    "base": [
+      0.51,
+      0.89
+    ],
+    "tip": [
+      0.57,
+      0.34
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 28375948,
+    "photo_id": 44229463,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44229463/medium.jpeg",
+    "attribution": "(c) kitbeard, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "64d0796d5bbe5e20604383d748ad027e9c93f41cb8f7a5627ff861af981f3b22",
+    "size": [
+      500,
+      375
+    ],
+    "index": 71,
+    "bbox_normalized": [
+      0.57,
+      0.07,
+      0.88,
+      0.5
+    ],
+    "poly": [
+      [
+        0.23,
+        0.24
+      ],
+      [
+        0.34,
+        0.13
+      ],
+      [
+        0.59,
+        0.1
+      ],
+      [
+        0.78,
+        0.16
+      ],
+      [
+        0.88,
+        0.3
+      ],
+      [
+        0.86,
+        0.43
+      ],
+      [
+        0.73,
+        0.51
+      ],
+      [
+        0.49,
+        0.49
+      ],
+      [
+        0.29,
+        0.41
+      ]
+    ],
+    "base": [
+      0.43,
+      0.89
+    ],
+    "tip": [
+      0.59,
+      0.29
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 292201530,
+    "photo_id": 525809525,
+    "taxon": "Cirsium undulatum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/525809525/medium.jpg",
+    "attribution": "(c) Jes Gray, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "1609763d7eee15140c9cc2ad59374fe5e1ec6f93bf5fdb457d4452e0ab9602b7",
+    "size": [
+      281,
+      500
+    ],
+    "index": 74,
+    "bbox_normalized": [
+      0.4,
+      0.23,
+      0.61,
+      0.35
+    ],
+    "poly": [
+      [
+        0.19,
+        0.26
+      ],
+      [
+        0.32,
+        0.17
+      ],
+      [
+        0.65,
+        0.16
+      ],
+      [
+        0.8,
+        0.27
+      ],
+      [
+        0.81,
+        0.37
+      ],
+      [
+        0.64,
+        0.46
+      ],
+      [
+        0.35,
+        0.45
+      ],
+      [
+        0.22,
+        0.37
+      ]
+    ],
+    "base": [
+      0.51,
+      0.75
+    ],
+    "tip": [
+      0.5,
+      0.31
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 229768037,
+    "photo_id": 407890146,
+    "taxon": "Cirsium oleraceum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/407890146/medium.jpeg",
+    "attribution": "(c) Maria Kohanovskaya, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "61b748f8b657ace596dda8d280edb345dae1528f3ebcab1679b3bf5868799d43",
+    "size": [
+      375,
+      500
+    ],
+    "index": 81,
+    "bbox_normalized": [
+      0.44,
+      0.22,
+      0.65,
+      0.44
+    ],
+    "poly": [
+      [
+        0.13,
+        0.29
+      ],
+      [
+        0.21,
+        0.2
+      ],
+      [
+        0.46,
+        0.19
+      ],
+      [
+        0.65,
+        0.25
+      ],
+      [
+        0.76,
+        0.41
+      ],
+      [
+        0.73,
+        0.55
+      ],
+      [
+        0.6,
+        0.67
+      ],
+      [
+        0.38,
+        0.64
+      ],
+      [
+        0.22,
+        0.52
+      ],
+      [
+        0.14,
+        0.4
+      ]
+    ],
+    "base": [
+      0.65,
+      0.81
+    ],
+    "tip": [
+      0.4,
+      0.4
+    ],
+    "group": "pale"
+  },
+  {
+    "obs_id": 177664187,
+    "photo_id": 309033390,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309033390/medium.jpg",
+    "attribution": "(c) pollenizeowen, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "0db85b68a156b6252bb1e602f9aeacbd1925bdcd148a886c65e20042330f7f25",
+    "size": [
+      375,
+      500
+    ],
+    "index": 82,
+    "bbox_normalized": [
+      0.18,
+      0.53,
+      0.68,
+      0.92
+    ],
+    "poly": [
+      [
+        0.12,
+        0.49
+      ],
+      [
+        0.3,
+        0.39
+      ],
+      [
+        0.44,
+        0.39
+      ],
+      [
+        0.56,
+        0.44
+      ],
+      [
+        0.66,
+        0.57
+      ],
+      [
+        0.67,
+        0.72
+      ],
+      [
+        0.58,
+        0.83
+      ],
+      [
+        0.38,
+        0.88
+      ],
+      [
+        0.21,
+        0.8
+      ],
+      [
+        0.1,
+        0.66
+      ]
+    ],
+    "base": [
+      0.64,
+      0.23
+    ],
+    "tip": [
+      0.37,
+      0.66
+    ],
+    "group": "pigmented"
+  },
+  {
+    "obs_id": 93056089,
+    "photo_id": 154172081,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/154172081/medium.jpeg",
+    "attribution": "(c) Jean Sorensen, some rights reserved (CC BY)",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "89b429072edd1597be681caed58a6db28ba5d3f16e1e13ff050d8e1b15d50681",
+    "size": [
+      500,
+      375
+    ],
+    "index": 83,
+    "bbox_normalized": [
+      0.52,
+      0.19,
+      0.82,
+      0.53
+    ],
+    "poly": [
+      [
+        0.1,
+        0.32
+      ],
+      [
+        0.22,
+        0.21
+      ],
+      [
+        0.46,
+        0.19
+      ],
+      [
+        0.66,
+        0.25
+      ],
+      [
+        0.76,
+        0.37
+      ],
+      [
+        0.76,
+        0.55
+      ],
+      [
+        0.65,
+        0.68
+      ],
+      [
+        0.44,
+        0.72
+      ],
+      [
+        0.23,
+        0.68
+      ],
+      [
+        0.1,
+        0.52
+      ]
+    ],
+    "base": [
+      0.47,
+      0.88
+    ],
+    "tip": [
+      0.43,
+      0.46
+    ],
+    "group": "pigmented"
+  }
+]

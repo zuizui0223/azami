@@ -1,0 +1,274 @@
+{
+  "all": {
+    "n": 22,
+    "chroma_error": {
+      "common_n": 22,
+      "legacy": {
+        "n": 22,
+        "median": 5.382256792018108,
+        "common_median": 5.382256792018108,
+        "common_mean": 6.9290246297536475
+      },
+      "grabcut_old": {
+        "n": 22,
+        "median": 1.6564608096307651,
+        "common_median": 1.6564608096307651,
+        "common_mean": 2.484253547204075
+      },
+      "anatomy": {
+        "n": 22,
+        "median": 1.7897356214275675,
+        "common_median": 1.7897356214275675,
+        "common_mean": 2.189362277769935
+      }
+    },
+    "angle_error": {
+      "common_n": 6,
+      "legacy": {
+        "n": 18,
+        "median": 4.828742998332499,
+        "common_median": 3.7790324971777607,
+        "common_mean": 5.7436996762790935
+      },
+      "grabcut_old": {
+        "n": 9,
+        "median": 53.7199774234078,
+        "common_median": 46.730038684099114,
+        "common_mean": 53.76121953408349
+      },
+      "anatomy": {
+        "n": 21,
+        "median": 12.150584564044852,
+        "common_median": 9.430546502672328,
+        "common_mean": 16.311726174384052
+      }
+    },
+    "inside_envelope": {
+      "common_n": 22,
+      "legacy": {
+        "n": 22,
+        "median": 0.7046216995209418,
+        "common_median": 0.7046216995209418,
+        "common_mean": 0.6901727282984439
+      },
+      "grabcut_old": {
+        "n": 22,
+        "median": 0.9566284111701053,
+        "common_median": 0.9566284111701053,
+        "common_mean": 0.934987058763297
+      },
+      "anatomy": {
+        "n": 22,
+        "median": 0.9691136615320943,
+        "common_median": 0.9691136615320943,
+        "common_mean": 0.9532564849016375
+      }
+    },
+    "conditional_envelope_retention": {
+      "common_n": 22,
+      "legacy": {
+        "n": 22,
+        "median": 0.9262297518335094,
+        "common_median": 0.9262297518335094,
+        "common_mean": 0.84062112202378
+      },
+      "grabcut_old": {
+        "n": 22,
+        "median": 0.9483928501737903,
+        "common_median": 0.9483928501737903,
+        "common_mean": 0.8527706764987577
+      },
+      "anatomy": {
+        "n": 22,
+        "median": 0.8488308358177754,
+        "common_median": 0.8488308358177754,
+        "common_mean": 0.8225441057893549
+      }
+    }
+  },
+  "pale": {
+    "n": 6,
+    "chroma_error": {
+      "common_n": 6,
+      "legacy": {
+        "n": 6,
+        "median": 2.0300683451539765,
+        "common_median": 2.0300683451539765,
+        "common_mean": 2.701829995491577
+      },
+      "grabcut_old": {
+        "n": 6,
+        "median": 0.777654968552703,
+        "common_median": 0.777654968552703,
+        "common_mean": 1.0084143543092032
+      },
+      "anatomy": {
+        "n": 6,
+        "median": 0.6419677112771285,
+        "common_median": 0.6419677112771285,
+        "common_mean": 1.0723301802773333
+      }
+    },
+    "angle_error": {
+      "common_n": 2,
+      "legacy": {
+        "n": 4,
+        "median": 8.60128085043407,
+        "common_median": 9.163658195202059,
+        "common_mean": 9.163658195202059
+      },
+      "grabcut_old": {
+        "n": 3,
+        "median": 9.373157257605532,
+        "common_median": 73.90570731360795,
+        "common_mean": 73.90570731360795
+      },
+      "anatomy": {
+        "n": 5,
+        "median": 10.864282587020039,
+        "common_median": 23.369771685097383,
+        "common_mean": 23.369771685097383
+      }
+    },
+    "inside_envelope": {
+      "common_n": 6,
+      "legacy": {
+        "n": 6,
+        "median": 0.6910143466185498,
+        "common_median": 0.6910143466185498,
+        "common_mean": 0.7139947816011699
+      },
+      "grabcut_old": {
+        "n": 6,
+        "median": 0.9671413844589847,
+        "common_median": 0.9671413844589847,
+        "common_mean": 0.937744232483019
+      },
+      "anatomy": {
+        "n": 6,
+        "median": 0.9937453032803962,
+        "common_median": 0.9937453032803962,
+        "common_mean": 0.9899681937851311
+      }
+    },
+    "conditional_envelope_retention": {
+      "common_n": 6,
+      "legacy": {
+        "n": 6,
+        "median": 0.4654862730389028,
+        "common_median": 0.4654862730389028,
+        "common_mean": 0.5842780038550769
+      },
+      "grabcut_old": {
+        "n": 6,
+        "median": 0.4919573561625804,
+        "common_median": 0.4919573561625804,
+        "common_mean": 0.5952841629768468
+      },
+      "anatomy": {
+        "n": 6,
+        "median": 0.877232476161513,
+        "common_median": 0.877232476161513,
+        "common_mean": 0.7644262890030521
+      }
+    }
+  },
+  "pigmented": {
+    "n": 16,
+    "chroma_error": {
+      "common_n": 16,
+      "legacy": {
+        "n": 16,
+        "median": 8.248343216577016,
+        "common_median": 8.248343216577016,
+        "common_mean": 8.514222617601924
+      },
+      "grabcut_old": {
+        "n": 16,
+        "median": 2.283095864801929,
+        "common_median": 2.283095864801929,
+        "common_mean": 3.037693244539652
+      },
+      "anatomy": {
+        "n": 16,
+        "median": 2.040398074199679,
+        "common_median": 2.040398074199679,
+        "common_mean": 2.608249314329661
+      }
+    },
+    "angle_error": {
+      "common_n": 4,
+      "legacy": {
+        "n": 14,
+        "median": 4.574709683710049,
+        "common_median": 0.8761388004345507,
+        "common_mean": 4.03372041681761
+      },
+      "grabcut_old": {
+        "n": 6,
+        "median": 63.39858908562831,
+        "common_median": 42.455006719768754,
+        "common_mean": 43.68897564432126
+      },
+      "anatomy": {
+        "n": 16,
+        "median": 16.108535267726353,
+        "common_median": 9.046666616923522,
+        "common_mean": 12.782703419027388
+      }
+    },
+    "inside_envelope": {
+      "common_n": 16,
+      "legacy": {
+        "n": 16,
+        "median": 0.7165961250401003,
+        "common_median": 0.7165961250401003,
+        "common_mean": 0.6812394583099218
+      },
+      "grabcut_old": {
+        "n": 16,
+        "median": 0.940305352269994,
+        "common_median": 0.940305352269994,
+        "common_mean": 0.933953118618401
+      },
+      "anatomy": {
+        "n": 16,
+        "median": 0.9440380647844353,
+        "common_median": 0.9440380647844353,
+        "common_mean": 0.9394895940703276
+      }
+    },
+    "conditional_envelope_retention": {
+      "common_n": 16,
+      "legacy": {
+        "n": 16,
+        "median": 0.9494974768166854,
+        "common_median": 0.9494974768166854,
+        "common_mean": 0.9367497913370438
+      },
+      "grabcut_old": {
+        "n": 16,
+        "median": 0.9594078496774051,
+        "common_median": 0.9594078496774051,
+        "common_mean": 0.9493281190694743
+      },
+      "anatomy": {
+        "n": 16,
+        "median": 0.8410991823350117,
+        "common_median": 0.8410991823350117,
+        "common_mean": 0.8443382870842184
+      }
+    }
+  },
+  "posthoc_hybrid_angle": {
+    "n": 21,
+    "median": 5.482625611575971,
+    "mean": 7.6457984463792945,
+    "fallback_n": 3,
+    "fallback_errors": [
+      12.579546498648496,
+      7.43745153685277,
+      20.066485971407854
+    ]
+  }
+}

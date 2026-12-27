@@ -1,0 +1,1124 @@
+[
+  {
+    "photo_id": 539220766,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "reference_chroma": 7.0710678118654755,
+    "reference_angle": 1.0704208026158264,
+    "crop_size": [
+      223,
+      217
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 10.0,
+      "angle": null,
+      "chroma_error": 2.9289321881345245,
+      "angle_error": null,
+      "inside_envelope": 0.6981903093987157,
+      "conditional_envelope_retention": 0.4701730418943534,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 6.324555397033691,
+      "angle": 6.7196158862349735,
+      "chroma_error": 0.7465124148317841,
+      "angle_error": 5.649195083619147,
+      "inside_envelope": 0.9571689736223558,
+      "conditional_envelope_retention": 0.41723588342440804,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 6.082762530298219,
+      "angle": 13.649967301264322,
+      "chroma_error": 0.9883052815672562,
+      "angle_error": 12.579546498648496,
+      "inside_envelope": 0.9739506172839506,
+      "conditional_envelope_retention": 0.8981102003642987,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 13.649967301264322,
+      "angle_error": 12.579546498648496,
+      "route": "anatomical_fallback_candidate"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 69.5875096990243,
+      "sign_cue": -70.09682849952057,
+      "anisotropy": 1.956823605031607,
+      "cut": 0.5833333333333333,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 678896316,
+    "taxon": "Cirsium pitcheri",
+    "group": "pale",
+    "reference_chroma": 8.0,
+    "reference_angle": 6.940489516640349,
+    "crop_size": [
+      121,
+      142
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 8.602325439453125,
+      "angle": 18.04426137663183,
+      "chroma_error": 0.602325439453125,
+      "angle_error": 11.103771859991483,
+      "inside_envelope": 0.856503913529631,
+      "conditional_envelope_retention": 0.4523755910830894,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 8.602325439453125,
+      "angle": null,
+      "chroma_error": 0.602325439453125,
+      "angle_error": null,
+      "inside_envelope": 1.0,
+      "conditional_envelope_retention": 0.30331006530060795,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 5.0,
+      "angle": 17.804772103660387,
+      "chroma_error": 3.0,
+      "angle_error": 10.864282587020039,
+      "inside_envelope": 1.0,
+      "conditional_envelope_retention": 0.19117315919837874,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 18.04426137663183,
+      "angle_error": 11.103771859991483,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 30.427079409806637,
+      "sign_cue": -26.98115690740588,
+      "anisotropy": 1.2196992643532074,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 557120892,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "reference_chroma": 18.439088914585774,
+    "reference_angle": 4.053915756654175,
+    "crop_size": [
+      88,
+      149
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 24.698177337646484,
+      "angle": 10.152705597530833,
+      "chroma_error": 6.25908842306071,
+      "angle_error": 6.098789840876658,
+      "inside_envelope": 0.6838383838383838,
+      "conditional_envelope_retention": 0.4254473161033797,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 18.867961883544922,
+      "angle": 142.49217312626453,
+      "chroma_error": 0.4288729689591477,
+      "angle_error": 138.43825736961037,
+      "inside_envelope": 0.993514915693904,
+      "conditional_envelope_retention": 0.5076209410205434,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 16.401219466856727,
+      "angle": 44.082950685549136,
+      "chroma_error": 2.0378694477290473,
+      "angle_error": 40.02903492889496,
+      "inside_envelope": 0.9977426636568849,
+      "conditional_envelope_retention": 0.878727634194831,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 10.152705597530833,
+      "angle_error": 6.098789840876658,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 11.92800353685855,
+      "sign_cue": 9.651581140271649,
+      "anisotropy": 1.9865875753474123,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 295954464,
+    "taxon": "Cirsium japonicum fukienense",
+    "group": "pale",
+    "reference_chroma": 10.295630140987,
+    "reference_angle": null,
+    "crop_size": [
+      129,
+      137
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 10.0,
+      "angle": 154.20813013459517,
+      "chroma_error": 0.2956301409870008,
+      "angle_error": null,
+      "inside_envelope": 0.9664469742360695,
+      "conditional_envelope_retention": 0.4607995041834521,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 9.486832618713379,
+      "angle": 157.93963253767285,
+      "chroma_error": 0.8087975222736219,
+      "angle_error": null,
+      "inside_envelope": 0.9771137952956135,
+      "conditional_envelope_retention": 0.4762937713046173,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 10.0,
+      "angle": 30.85843699699492,
+      "chroma_error": 0.2956301409870008,
+      "angle_error": null,
+      "inside_envelope": 0.9914108187134503,
+      "conditional_envelope_retention": 0.8405639913232104,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 154.20813013459517,
+      "angle_error": null,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 15.862135129581425,
+      "sign_cue": -16.17804797656562,
+      "anisotropy": 1.4086331786833775,
+      "cut": 0.7916666666666666,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 407708488,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 70.7248188403477,
+    "reference_angle": 2.3904661913511602,
+    "crop_size": [
+      66,
+      93
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 60.14149856567383,
+      "angle": 0.356119273947692,
+      "chroma_error": 10.583320274673866,
+      "angle_error": 2.034346917403468,
+      "inside_envelope": 0.7679324894514767,
+      "conditional_envelope_retention": 0.9388830347734457,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 65.29930877685547,
+      "angle": null,
+      "chroma_error": 5.425510063492226,
+      "angle_error": null,
+      "inside_envelope": 0.9349112426035503,
+      "conditional_envelope_retention": 0.9989462592202318,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 67.89698078707183,
+      "angle": 37.26349686712111,
+      "chroma_error": 2.827838053275869,
+      "angle_error": 34.873030675769954,
+      "inside_envelope": 0.919431279620853,
+      "conditional_envelope_retention": 0.8177028451001054,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 0.356119273947692,
+      "angle_error": 2.034346917403468,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 22.178693318013977,
+      "sign_cue": 31.203154723138468,
+      "anisotropy": 2.260589398114805,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 141264914,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 39.395431207184416,
+    "reference_angle": 0.4722258037606263,
+    "crop_size": [
+      70,
+      149
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 36.2353401184082,
+      "angle": 1.9315009572394894,
+      "chroma_error": 3.1600910887762126,
+      "angle_error": 1.4592751534788633,
+      "inside_envelope": 0.7516099356025759,
+      "conditional_envelope_retention": 0.7792143212332173,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 40.49691390991211,
+      "angle": 0.8204233165052233,
+      "chroma_error": 1.1014827027276937,
+      "angle_error": 0.348197512744597,
+      "inside_envelope": 0.9571347997743936,
+      "conditional_envelope_retention": 0.843858776727996,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 40.70626487409524,
+      "angle": 0.6208553283714223,
+      "chroma_error": 1.310833666910824,
+      "angle_error": 0.14862952461079604,
+      "inside_envelope": 0.9673990077958894,
+      "conditional_envelope_retention": 0.6787667826951765,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 1.9315009572394894,
+      "angle_error": 1.4592751534788633,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 63.51400019449811,
+      "sign_cue": -72.87446017101608,
+      "anisotropy": 1.3352175821893146,
+      "cut": 0.5833333333333333,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 304189130,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 57.48912940721924,
+    "reference_angle": 0.9979545845065164,
+    "crop_size": [
+      297,
+      310
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 52.801513671875,
+      "angle": null,
+      "chroma_error": 4.687615735344238,
+      "angle_error": null,
+      "inside_envelope": 0.9079710144927536,
+      "conditional_envelope_retention": 0.8664310954063604,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 56.080299377441406,
+      "angle": 54.717932007914314,
+      "chroma_error": 1.4088300297778318,
+      "angle_error": 53.7199774234078,
+      "inside_envelope": 0.9774506149832277,
+      "conditional_envelope_retention": 0.8721679484514654,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 52.43090691567332,
+      "angle": 8.435406121359286,
+      "chroma_error": 5.058222491545919,
+      "angle_error": 7.43745153685277,
+      "inside_envelope": 0.9869054659119709,
+      "conditional_envelope_retention": 0.9712741633755976,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 8.435406121359286,
+      "angle_error": 7.43745153685277,
+      "route": "anatomical_fallback_candidate"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 65.77973057997153,
+      "sign_cue": 102.99644691141613,
+      "anisotropy": 1.2196590947010535,
+      "cut": 0.29166666666666663,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 716367904,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 34.30718284835763,
+    "reference_angle": 2.184546846374744,
+    "crop_size": [
+      93,
+      106
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 37.2155876159668,
+      "angle": 16.403568808380925,
+      "chroma_error": 2.90840476760917,
+      "angle_error": 14.219021962006181,
+      "inside_envelope": 0.3539559785841761,
+      "conditional_envelope_retention": 0.9924098671726755,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 28.017850875854492,
+      "angle": 86.27146695696744,
+      "chroma_error": 6.289331972503135,
+      "angle_error": 84.0869201105927,
+      "inside_envelope": 0.867330016583748,
+      "conditional_envelope_retention": 0.9924098671726755,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 28.635642126552707,
+      "angle": 14.335131410419596,
+      "chroma_error": 5.67154072180492,
+      "angle_error": 12.150584564044852,
+      "inside_envelope": 0.8804440649017934,
+      "conditional_envelope_retention": 0.9781783681214421,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 16.403568808380925,
+      "angle_error": 14.219021962006181,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 65.68904350114106,
+      "sign_cue": 89.7069093018218,
+      "anisotropy": 1.6676603705515345,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 406720754,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 51.73973328110612,
+    "reference_angle": 23.01159080932793,
+    "crop_size": [
+      173,
+      235
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 50.990196228027344,
+      "angle": 18.335925554585277,
+      "chroma_error": 0.7495370530787753,
+      "angle_error": 4.675665254742654,
+      "inside_envelope": 0.9240631163708086,
+      "conditional_envelope_retention": 0.9189234092041867,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 51.6623649597168,
+      "angle": null,
+      "chroma_error": 0.07736832138932215,
+      "angle_error": null,
+      "inside_envelope": 0.9688266199649738,
+      "conditional_envelope_retention": 0.9190895497590962,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 51.62363799656123,
+      "angle": 28.219013120110144,
+      "chroma_error": 0.11609528454489038,
+      "angle_error": 5.2074223107822135,
+      "inside_envelope": 0.984093522422384,
+      "conditional_envelope_retention": 0.8531317494600432,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 18.335925554585277,
+      "angle_error": 4.675665254742654,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 34.4131576163086,
+      "sign_cue": 45.30433454986541,
+      "anisotropy": 1.8737030266874601,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 732292550,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 46.32493928760188,
+    "reference_angle": 1.500492233335531,
+    "crop_size": [
+      162,
+      217
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 35.1710090637207,
+      "angle": 6.983117844911502,
+      "chroma_error": 11.153930223881176,
+      "angle_error": 5.482625611575971,
+      "inside_envelope": 0.41201899227552974,
+      "conditional_envelope_retention": 0.9574944071588367,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 45.617977142333984,
+      "angle": null,
+      "chroma_error": 0.7069621452678945,
+      "angle_error": null,
+      "inside_envelope": 0.9057384111666379,
+      "conditional_envelope_retention": 0.9798657718120806,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 46.95742752749558,
+      "angle": 11.173900221839416,
+      "chroma_error": 0.6324882398937035,
+      "angle_error": 9.673407988503884,
+      "inside_envelope": 0.9652615144418423,
+      "conditional_envelope_retention": 0.9220730797912006,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 6.983117844911502,
+      "angle_error": 5.482625611575971,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 56.41946384334418,
+      "sign_cue": 67.94736922127049,
+      "anisotropy": 2.155852964330261,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 566380708,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 57.38466694161429,
+    "reference_angle": 1.7946693060777232,
+    "crop_size": [
+      159,
+      199
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 51.61395263671875,
+      "angle": 1.501666858687485,
+      "chroma_error": 5.770714304895542,
+      "angle_error": 0.2930024473902382,
+      "inside_envelope": 0.8001961265015936,
+      "conditional_envelope_retention": 0.9124330583297149,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 55.803226470947266,
+      "angle": 0.9715759771329223,
+      "chroma_error": 1.581440470667026,
+      "angle_error": 0.8230933289448009,
+      "inside_envelope": 0.9774133663366337,
+      "conditional_envelope_retention": 0.9144594007815893,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 55.80322571321482,
+      "angle": 7.737417975879916,
+      "chroma_error": 1.5814412283994699,
+      "angle_error": 5.942748669802193,
+      "inside_envelope": 0.9744344592500774,
+      "conditional_envelope_retention": 0.910261977131278,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 1.501666858687485,
+      "angle_error": 0.2930024473902382,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 62.437302680884564,
+      "sign_cue": 99.14404150833101,
+      "anisotropy": 1.4910809298314258,
+      "cut": 0.4583333333333333,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 716761528,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 39.84971769034255,
+    "reference_angle": 6.719680725753792,
+    "crop_size": [
+      101,
+      199
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 33.241539001464844,
+      "angle": 2.2459266130763478,
+      "chroma_error": 6.608178688877707,
+      "angle_error": 4.473754112677444,
+      "inside_envelope": 0.5975885455915599,
+      "conditional_envelope_retention": 0.9829706717123936,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 38.11823654174805,
+      "angle": null,
+      "chroma_error": 1.7314811485945043,
+      "angle_error": null,
+      "inside_envelope": 0.9373591707976566,
+      "conditional_envelope_retention": 0.9839167455061495,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 39.887323622848406,
+      "angle": 1.6093343930546802,
+      "chroma_error": 0.03760593250585487,
+      "angle_error": 5.110346332699112,
+      "inside_envelope": 0.9989023051591658,
+      "conditional_envelope_retention": 0.8609271523178808,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 2.2459266130763478,
+      "angle_error": 4.473754112677444,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 36.960180088606535,
+      "sign_cue": -36.11200501024999,
+      "anisotropy": 1.2406586083682791,
+      "cut": 0.7916666666666666,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 1491664,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 52.69724850502159,
+    "reference_angle": 4.49191577629124,
+    "crop_size": [
+      96,
+      130
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 33.105892181396484,
+      "angle": 6.363749292998487,
+      "chroma_error": 19.591356323625106,
+      "angle_error": 1.8718335167072473,
+      "inside_envelope": 0.5577741407528641,
+      "conditional_envelope_retention": 0.9668797210923882,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 47.01063537597656,
+      "angle": null,
+      "chroma_error": 5.686613129045028,
+      "angle_error": null,
+      "inside_envelope": 0.9192751235584844,
+      "conditional_envelope_retention": 0.9726902963393376,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 50.80354318352215,
+      "angle": 99.45129876421285,
+      "chroma_error": 1.8937053214994393,
+      "angle_error": 94.95938298792161,
+      "inside_envelope": 0.8964357767316745,
+      "conditional_envelope_retention": 0.7745496804183614,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 6.363749292998487,
+      "angle_error": 1.8718335167072473,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 28.18435563096778,
+      "sign_cue": -18.136009700550417,
+      "anisotropy": 2.201466858021217,
+      "cut": 0.7916666666666666,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 5970271,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 52.009614495783374,
+    "reference_angle": 88.19586432532778,
+    "crop_size": [
+      242,
+      202
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 50.21951675415039,
+      "angle": 68.8309411386297,
+      "chroma_error": 1.7900977416329837,
+      "angle_error": 19.36492318669808,
+      "inside_envelope": 0.7221391604370327,
+      "conditional_envelope_retention": 0.969602005640865,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 49.20365905761719,
+      "angle": null,
+      "chroma_error": 2.805955438166187,
+      "angle_error": null,
+      "inside_envelope": 0.9432515337423313,
+      "conditional_envelope_retention": 0.9636477593230962,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 48.60041152089147,
+      "angle": 133.04367289703237,
+      "chroma_error": 3.4092029748919046,
+      "angle_error": 44.84780857170459,
+      "inside_envelope": 0.9302244649382286,
+      "conditional_envelope_retention": 0.8376684424945158,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 68.8309411386297,
+      "angle_error": 19.36492318669808,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 17.77044882406033,
+      "sign_cue": 15.447788616861658,
+      "anisotropy": 4.488025676177393,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 298009577,
+    "taxon": "Cirsium horridulum",
+    "group": "pale",
+    "reference_chroma": 25.317977802344327,
+    "reference_angle": 2.314492386804877,
+    "crop_size": [
+      182,
+      316
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 24.1867733001709,
+      "angle": 14.543018936332336,
+      "chroma_error": 1.1312045021734285,
+      "angle_error": 12.228526549527459,
+      "inside_envelope": 0.4822025745567823,
+      "conditional_envelope_retention": 0.8954569190600522,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 23.76972770690918,
+      "angle": 11.68764964441041,
+      "chroma_error": 1.5482500954351472,
+      "angle_error": 9.373157257605532,
+      "inside_envelope": 0.7425456877204232,
+      "conditional_envelope_retention": 0.9675195822454308,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 25.317977802344327,
+      "angle": 9.025000828104682,
+      "chroma_error": 0.0,
+      "angle_error": 6.710508441299805,
+      "inside_envelope": 0.9960797878473423,
+      "conditional_envelope_retention": 0.9022454308093995,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 14.543018936332336,
+      "angle_error": 12.228526549527459,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 52.196444925807214,
+      "sign_cue": -43.91275161469982,
+      "anisotropy": 5.812598212024346,
+      "cut": 0.4583333333333333,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 314147098,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 52.009614495783374,
+    "reference_angle": 179.28726630280678,
+    "crop_size": [
+      195,
+      285
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 48.30113983154297,
+      "angle": 171.03239463756762,
+      "chroma_error": 3.7084746642404056,
+      "angle_error": 8.254871665239165,
+      "inside_envelope": 0.7524414962225907,
+      "conditional_envelope_retention": 0.9474308769431589,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 50.2493782043457,
+      "angle": null,
+      "chroma_error": 1.7602362914376712,
+      "angle_error": null,
+      "inside_envelope": 0.9642252840222383,
+      "conditional_envelope_retention": 0.9467188797911475,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 52.40229002629561,
+      "angle": 9.324983959312075,
+      "chroma_error": 0.3926755305122356,
+      "angle_error": 169.9622823434947,
+      "inside_envelope": 0.950116806376254,
+      "conditional_envelope_retention": 0.8204580515011274,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 171.03239463756762,
+      "angle_error": 8.254871665239165,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 19.872187611390935,
+      "sign_cue": 23.583836907770714,
+      "anisotropy": 3.012466173397098,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 418044966,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 54.91812087098393,
+    "reference_angle": 4.464945159554452,
+    "crop_size": [
+      204,
+      285
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 43.8292121887207,
+      "angle": 8.352393112328306,
+      "chroma_error": 11.088908682263224,
+      "angle_error": 3.8874479527738544,
+      "inside_envelope": 0.6800537273337811,
+      "conditional_envelope_retention": 0.9612733171127331,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 53.600372314453125,
+      "angle": null,
+      "chroma_error": 1.3177485565308018,
+      "angle_error": null,
+      "inside_envelope": 0.9725398121682319,
+      "conditional_envelope_retention": 0.9658353609083536,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 56.60388679233962,
+      "angle": 30.897029978039107,
+      "chroma_error": 1.6857659213556957,
+      "angle_error": 26.432084818484654,
+      "inside_envelope": 0.9708283152682992,
+      "conditional_envelope_retention": 0.7355028386050284,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 8.352393112328306,
+      "angle_error": 3.8874479527738544,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 51.30615865453733,
+      "sign_cue": 71.71978249761821,
+      "anisotropy": 1.5679452269837242,
+      "cut": 0.29166666666666663,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 44229463,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 48.79549159502341,
+    "reference_angle": 14.35933654424463,
+    "crop_size": [
+      192,
+      200
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 33.241539001464844,
+      "angle": 14.522918648639791,
+      "chroma_error": 15.553952593558563,
+      "angle_error": 0.16358210439516085,
+      "inside_envelope": 0.6245123831987662,
+      "conditional_envelope_retention": 0.9515640766902119,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 44.55333709716797,
+      "angle": 103.85702816924756,
+      "chroma_error": 4.242154497855438,
+      "angle_error": 89.49769162500293,
+      "inside_envelope": 0.9644832605531295,
+      "conditional_envelope_retention": 0.955167940031714,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 41.72529209005013,
+      "angle": 47.24818746189634,
+      "chroma_error": 7.070199504973274,
+      "angle_error": 32.88885091765171,
+      "inside_envelope": 0.9379593231926167,
+      "conditional_envelope_retention": 0.7911200807265388,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 14.522918648639791,
+      "angle_error": 0.16358210439516085,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 27.264894430633337,
+      "sign_cue": 15.56268837973423,
+      "anisotropy": 2.5006144020218852,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 525809525,
+    "taxon": "Cirsium undulatum",
+    "group": "pigmented",
+    "reference_chroma": 50.24937810560445,
+    "reference_angle": 1.2845991597584585,
+    "crop_size": [
+      74,
+      75
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 40.360870361328125,
+      "angle": 6.266419901680804,
+      "chroma_error": 9.888507744276325,
+      "angle_error": 4.981820741922345,
+      "inside_envelope": 0.7110530896431679,
+      "conditional_envelope_retention": 0.9936305732484076,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 45.787200927734375,
+      "angle": null,
+      "chroma_error": 4.462177177870075,
+      "angle_error": null,
+      "inside_envelope": 0.8697104677060133,
+      "conditional_envelope_retention": 0.9949044585987261,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 46.50793955785369,
+      "angle": 3.9758654827680315,
+      "chroma_error": 3.741438547750761,
+      "angle_error": 2.691266323009573,
+      "inside_envelope": 0.8528645833333334,
+      "conditional_envelope_retention": 0.8343949044585988,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 6.266419901680804,
+      "angle_error": 4.981820741922345,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 17.122785871500522,
+      "sign_cue": 19.789561300393697,
+      "anisotropy": 2.8891186844626326,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 407890146,
+    "taxon": "Cirsium oleraceum",
+    "group": "pale",
+    "reference_chroma": 31.144823004794873,
+    "reference_angle": 23.351070658878477,
+    "crop_size": [
+      97,
+      137
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 36.13862228393555,
+      "angle": 20.202836063228276,
+      "chroma_error": 4.993799279140674,
+      "angle_error": 3.1482345956502016,
+      "inside_envelope": 0.5967865340474369,
+      "conditional_envelope_retention": 0.8014156508061345,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 33.060550689697266,
+      "angle": null,
+      "chroma_error": 1.915727684902393,
+      "angle_error": null,
+      "inside_envelope": 0.956122022565817,
+      "conditional_envelope_retention": 0.8997247345654739,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 31.25699921617557,
+      "angle": 20.205188725313764,
+      "chroma_error": 0.11217621138069589,
+      "angle_error": 3.145881933564713,
+      "inside_envelope": 0.980625275209159,
+      "conditional_envelope_retention": 0.875737318128195,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 20.202836063228276,
+      "angle_error": 3.1482345956502016,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 42.97332452162027,
+      "sign_cue": -51.607524408844284,
+      "anisotropy": 2.157661941961943,
+      "cut": 0.7916666666666666,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 309033390,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 54.817880294662984,
+    "reference_angle": 148.84472760580334,
+    "crop_size": [
+      233,
+      242
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 37.64305877685547,
+      "angle": 165.58151749980294,
+      "chroma_error": 17.174821517807516,
+      "angle_error": 16.7367898939996,
+      "inside_envelope": 0.5730813527379331,
+      "conditional_envelope_retention": 0.9335360944628321,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 51.6623649597168,
+      "angle": null,
+      "chroma_error": 3.1555153349461875,
+      "angle_error": null,
+      "inside_envelope": 0.9116108786610879,
+      "conditional_envelope_retention": 0.9355040701314965,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 52.630789467763066,
+      "angle": 37.83037344111166,
+      "chroma_error": 2.1870908268999187,
+      "angle_error": 111.01435416469168,
+      "inside_envelope": 0.9064810369659145,
+      "conditional_envelope_retention": 0.8445299221755076,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 165.58151749980294,
+      "angle_error": 16.7367898939996,
+      "route": "legacy"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 25.8206210118482,
+      "sign_cue": 26.25977604200443,
+      "anisotropy": 1.4101228217461181,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  },
+  {
+    "photo_id": 154172081,
+    "taxon": "Cirsium vulgare",
+    "group": "pigmented",
+    "reference_chroma": 69.1158447825099,
+    "reference_angle": 6.3970440585800725,
+    "crop_size": [
+      186,
+      158
+    ],
+    "route": "rectangle",
+    "legacy": {
+      "chroma": 57.30619430541992,
+      "angle": null,
+      "chroma_error": 11.809650477089974,
+      "angle_error": null,
+      "inside_envelope": 0.7634397837621384,
+      "conditional_envelope_retention": 0.9153201312112744,
+      "confidence": null
+    },
+    "grabcut_old": {
+      "chroma": 62.265560150146484,
+      "angle": 79.4742448064289,
+      "chroma_error": 6.850284632363412,
+      "angle_error": 73.07720074784882,
+      "inside_envelope": 0.8719892952720785,
+      "conditional_envelope_retention": 0.950066820556433,
+      "confidence": null
+    },
+    "anatomy": {
+      "chroma": 65.0,
+      "angle": 26.463530029987925,
+      "chroma_error": 4.115844782509896,
+      "angle_error": 20.066485971407854,
+      "inside_envelope": 0.9100515788149453,
+      "conditional_envelope_retention": 0.8788725549750942,
+      "confidence": true
+    },
+    "hybrid_angle_candidate": {
+      "angle": 26.463530029987925,
+      "angle_error": 20.066485971407854,
+      "route": "anatomical_fallback_candidate"
+    },
+    "anatomy_diagnostics": {
+      "split_score": 43.45879793298949,
+      "sign_cue": 52.386737903906464,
+      "anisotropy": 1.9586301993743287,
+      "cut": 0.20833333333333331,
+      "confident": true
+    }
+  }
+]
