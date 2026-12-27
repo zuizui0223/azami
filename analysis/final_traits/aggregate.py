@@ -83,6 +83,8 @@ def main(root, manifests, shape, old, out):
       requested_heads_accounted=True)
     (out/'aggregate_receipt.json').write_text(json.dumps(receipt,indent=2))
     print(json.dumps(receipt))
+    from export_three_traits import main as export_three
+    export_three(out/'observations-final.aesgcm',out)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ['root','manifests','shape','old','out']:p.add_argument('--'+k,type=Path,required=True)
