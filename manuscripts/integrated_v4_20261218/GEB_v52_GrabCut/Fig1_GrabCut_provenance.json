@@ -10,8 +10,10 @@
     "taxon": "Cirsium pannonicum",
     "attribution": "(c) Bobo-X, some rights reserved (CC BY)",
     "license": "cc-by",
-    "route": "see source record",
-    "ratio": 1.61,
+    "route": "rectangle",
+    "ratio": 1.6102968493051,
+    "angle": 0.7320090994773131,
+    "chroma": 33.2866325378418,
     "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532420148/medium.jpg"
   },
   "examples": [
@@ -86,9 +88,9 @@
       ],
       "legacy_angle": 3.800973369124237,
       "legacy_chroma": 15.29705810546875,
-      "grabcut_ratio": 0.943848111984817,
+      "grabcut_ratio": 0.9438481119848173,
       "route": "rectangle",
-      "candidate_angle": 3.794111533038231,
+      "candidate_angle": 3.7941115330384236,
       "candidate_chroma": 15.524174690246582
     }
   ]
