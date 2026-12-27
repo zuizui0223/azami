@@ -1,0 +1,67 @@
+name: Final three-trait export from completed full measurement
+on:
+  push:
+    branches: [analysis/final-trait-pipeline-20261227]
+    paths: ['analysis/final_traits/export_ready.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: final-three-trait-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 cryptography
+      - name: Verify completed source workflow and restore its protected output
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          p=json.load(open('analysis/final_traits/export_ready.json'))
+          assert p['source_run_id']==52045133238
+          PY
+          gh run view 52045133238 --repo zuizui0223/azami --json status,conclusion > source-status.json
+          python - <<'PY'
+          import json
+          s=json.load(open('source-status.json'))
+          assert (s['status'],s['conclusion'])==('completed','success')
+          PY
+          mkdir -p work/source
+          gh run download 52045133238 --repo zuizui0223/azami --name final-traits-observations-encrypted --dir work/source
+          python - <<'PY'
+          import json
+          r=json.load(open('work/source/aggregate_receipt.json'))
+          assert r['heads']==1255791 and r['photos']==637745 and r['observations']==406582
+          assert r['requested_heads_accounted'] is True
+          print('PASS all archived head IDs and canonical observation coverage verified')
+          PY
+      - name: Export exactly outline, orientation and chroma
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python analysis/final_traits/export_three_traits.py work/source/observations-final.aesgcm work/final
+          python - <<'PY'
+          import json
+          p=json.load(open('work/final/three_traits_receipt.json'))
+          assert p['observations']==406582
+          assert p['traits']==['outline_final_median','orientation_final_median','chroma_final_median']
+          print('PASS exact three-trait analytical schema')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-three-trait-observations-encrypted
+          path: work/final/
+          retention-days: 90
+          if-no-files-found: error
