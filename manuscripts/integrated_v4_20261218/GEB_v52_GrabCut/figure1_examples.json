@@ -1,0 +1,186 @@
+[
+  {
+    "name": "japonicum",
+    "taxon": "Cirsium japonicum",
+    "obs_id": 390731502,
+    "photo_id": 715873792,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715873792/large.jpg",
+    "license": "cc-by",
+    "attribution": "(c) florawhite, some rights reserved (CC BY)",
+    "sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+    "measurement": {
+      "id": 715873792,
+      "bbox": [
+        215,
+        263,
+        590,
+        755
+      ],
+      "tight_bbox": [
+        170,
+        203,
+        635,
+        814
+      ],
+      "context_bbox": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "angle": 12.902546087815718,
+      "chroma": 43.046485900878906,
+      "ratio": 1.2405541561712847,
+      "orientation_status": "usable",
+      "orientation_confidence": 0.9929045121207295,
+      "colour_status": "usable",
+      "colour_confidence": 0.80610495723753,
+      "shape_status": "usable",
+      "shape_confidence": 0.8978646821343259,
+      "original_angle": 12.876513911633143,
+      "flip_angle": 12.928578263998295,
+      "shape_original": 1.2418136020151134,
+      "chroma_original": 43.046485900878906
+    },
+    "photo_page": "https://www.inaturalist.org/photos/715873792",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "name": "japonicum",
+    "taxon": "Cirsium japonicum japonicum",
+    "obs_id": 363020335,
+    "photo_id": 662625154,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662625154/large.jpg",
+    "license": "cc-by",
+    "attribution": "(c) りなべる, some rights reserved (CC BY)",
+    "sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+    "measurement": {
+      "id": 662625154,
+      "bbox": [
+        355,
+        183,
+        725,
+        535
+      ],
+      "tight_bbox": [
+        310,
+        140,
+        769,
+        577
+      ],
+      "context_bbox": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "angle": 74.63801657722362,
+      "chroma": 60.216278076171875,
+      "ratio": 1.0901639344262295,
+      "orientation_status": "usable",
+      "orientation_confidence": 0.8431598418499752,
+      "colour_status": "usable",
+      "colour_confidence": 0.9846314129882506,
+      "shape_status": "usable",
+      "shape_confidence": 0.7983811209642102,
+      "original_angle": 70.74961616744457,
+      "flip_angle": 78.52641698700266,
+      "shape_original": 1.0901639344262295,
+      "chroma_original": 60.216278076171875
+    },
+    "photo_page": "https://www.inaturalist.org/photos/662625154",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "name": "schantarense",
+    "taxon": "Cirsium schantarense",
+    "obs_id": 27602163,
+    "photo_id": 42964239,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42964239/square.jpeg",
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "sha256": "767267ab5274d4dffc7f26e0dd0f19e531f62d1f57abb5ee0b089102a3519879",
+    "measurement": {
+      "id": 42964239,
+      "bbox": [
+        540,
+        165,
+        730,
+        446
+      ],
+      "tight_bbox": [
+        517,
+        131,
+        752,
+        479
+      ],
+      "context_bbox": [
+        255,
+        0,
+        1015,
+        768
+      ],
+      "angle": 166.0600746950614,
+      "chroma": 21.3775577545166,
+      "ratio": 1.421276595744681,
+      "orientation_status": "usable",
+      "orientation_confidence": 0.8045453838893866,
+      "colour_status": "usable",
+      "colour_confidence": 0.7084193052484964,
+      "shape_status": "usable",
+      "shape_confidence": 0.648990807445908,
+      "original_angle": 166.14190951768288,
+      "flip_angle": 165.9782398724399,
+      "shape_original": 1.421276595744681,
+      "chroma_original": 21.3775577545166
+    },
+    "photo_page": "https://www.inaturalist.org/photos/42964239",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "name": "mohavense",
+    "taxon": "Cirsium mohavense",
+    "obs_id": 381900137,
+    "photo_id": 698838342,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698838342/large.jpg",
+    "license": "cc-by",
+    "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+    "sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+    "measurement": {
+      "id": 698838342,
+      "bbox": [
+        121,
+        110,
+        760,
+        705
+      ],
+      "tight_bbox": [
+        44,
+        38,
+        836,
+        776
+      ],
+      "context_bbox": [
+        0,
+        0,
+        851,
+        1024
+      ],
+      "angle": 3.800973369124237,
+      "chroma": 15.29705810546875,
+      "ratio": 1.0057471264367817,
+      "orientation_status": "usable",
+      "orientation_confidence": 0.7854144144194298,
+      "colour_status": "usable",
+      "colour_confidence": 0.7437815384585607,
+      "shape_status": "usable",
+      "shape_confidence": 0.6841389659559888,
+      "original_angle": 3.6144320450859775,
+      "flip_angle": 3.9875146931624967,
+      "shape_original": 1.0057471264367817,
+      "chroma_original": 15.29705810546875
+    },
+    "photo_page": "https://www.inaturalist.org/photos/698838342",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

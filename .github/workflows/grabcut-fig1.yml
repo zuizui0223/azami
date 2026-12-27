@@ -1,0 +1,64 @@
+name: GrabCut Figure 1 and candidate angle chroma pilot
+on:
+  push:
+    branches: [analysis/outline-segmentation-benchmark-20261225]
+    paths: ['.github/workflows/grabcut-fig1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography matplotlib
+      - run: python manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/build_fig1_grabcut.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrabCut-Fig1
+          path: |
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.png
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.pdf
+            manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut_provenance.json
+      - name: Commit verified figure outputs only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.png manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut.pdf manuscripts/integrated_v4_20261218/GEB_v52_GrabCut/Fig1_GrabCut_provenance.json
+          git commit -m "Render Fig 1 with actual GrabCut outlines"
+          git push origin HEAD:${{ github.ref_name }}
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography
+      - run: |
+          mkdir -p work/sealed
+          gh api repos/zuizui0223/azami/actions/artifacts/17834070847/zip > work/sealed.zip
+          echo 'cfbe9e9696849e0c951bbca713a632fba384342e3ec5e36c7f79603716008c72  work/sealed.zip' | sha256sum -c -
+          unzip -q work/sealed.zip -d work/sealed
+      - name: Compare original and GrabCut foreground on fixed protected heads
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python analysis/outline_ecology/angle_chroma_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grabcut-angle-chroma-pilot
+          path: work/pilot-public
