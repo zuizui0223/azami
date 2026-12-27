@@ -1,0 +1,30 @@
+name: Experimental three-class thistle organ segmentation
+on:
+  push:
+    branches: [analysis/organ-segmentation-rd-20261227]
+    paths: ['.github/workflows/organ-segmentation-rd.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  segmentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 requests cryptography matplotlib scikit-learn==1.8.0 scipy==1.17.0 joblib
+      - name: Train and validate three-class models on public CC BY photos
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python analysis/outline_ecology/organ_segmentation/evaluate.py analysis/outline_ecology/organ_segmentation/manifest.json --cache work/organ-cache --out work/organ-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organ-segmentation-rd
+          path: work/organ-output
+          if-no-files-found: error
