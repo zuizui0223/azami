@@ -1,0 +1,32 @@
+name: GrabCut R3 verified aggregate inspection
+on:
+  push:
+    branches: [analysis/outline-segmentation-benchmark-20261225]
+    paths: ['.github/workflows/outline-r3-results.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  whole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          mkdir -p result
+          gh api repos/zuizui0223/azami/actions/artifacts/17945931090/zip > result.zip
+          echo 'ce01fb098f32dd333b09bd102e38953346ea08ae9c4237b9216147aa9a848815  result.zip' | sha256sum -c -
+          unzip -q result.zip -d result
+          cat result/coverage.csv result/r3_paired_overlap.csv
+  exterior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh run watch 52034639182 --repo zuizui0223/azami --exit-status --interval 15
+          gh run download 52034639182 --repo zuizui0223/azami --name grabcut-r3-exterior-aggregates --dir result
+          cat result/coverage.csv result/r3_paired_exterior.csv
