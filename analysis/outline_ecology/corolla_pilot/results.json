@@ -1,0 +1,323 @@
+[
+  {
+    "photo_id": 715873792,
+    "taxon": "Cirsium japonicum",
+    "sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "(c) florawhite, some rights reserved (CC BY)",
+    "manual_reference": {
+      "poly": [
+        [
+          0.25,
+          0.21
+        ],
+        [
+          0.34,
+          0.13
+        ],
+        [
+          0.53,
+          0.1
+        ],
+        [
+          0.71,
+          0.13
+        ],
+        [
+          0.82,
+          0.21
+        ],
+        [
+          0.81,
+          0.32
+        ],
+        [
+          0.75,
+          0.4
+        ],
+        [
+          0.6,
+          0.36
+        ],
+        [
+          0.48,
+          0.39
+        ],
+        [
+          0.36,
+          0.35
+        ],
+        [
+          0.3,
+          0.29
+        ]
+      ],
+      "base": [
+        0.45,
+        0.86
+      ],
+      "tip": [
+        0.56,
+        0.19
+      ]
+    },
+    "reference_chroma_conditional": 46.09772228646444,
+    "reference_angle": 7.122087918239949,
+    "archived_angle": 12.902546087815718,
+    "archived_chroma": 43.046485900878906,
+    "grabcut_route": "rectangle",
+    "legacy": {
+      "n": 70959,
+      "inside_reference_pct": 45.870150368522665,
+      "crown_envelope_foreground_retained_pct": 95.92635417593169,
+      "chroma": 42.15447781671598,
+      "chroma_abs_diff": 3.943244469748457,
+      "angle": 13.055203750004596,
+      "angle_abs_diff": 5.933115831764647
+    },
+    "grabcut_same_rule": {
+      "n": 69988,
+      "inside_reference_pct": 46.32508430016574,
+      "crown_envelope_foreground_retained_pct": 96.12499629399034,
+      "chroma": 42.43819034784589,
+      "chroma_abs_diff": 3.6595319386185494,
+      "angle": 13.467518964736064,
+      "angle_abs_diff": 6.345431046496115
+    },
+    "anatomy": {
+      "n": 34008,
+      "inside_reference_pct": 93.58092213596801,
+      "crown_envelope_foreground_retained_pct": 94.35500607785585,
+      "chroma": 44.41846462902562,
+      "chroma_abs_diff": 1.6792576574388178,
+      "angle": 13.228281706101722,
+      "angle_abs_diff": 6.106193787861773
+    }
+  },
+  {
+    "photo_id": 662625154,
+    "taxon": "Cirsium japonicum japonicum",
+    "sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "(c) \u308a\u306a\u3079\u308b, some rights reserved (CC BY)",
+    "manual_reference": {
+      "poly": [
+        [
+          0.4,
+          0.35
+        ],
+        [
+          0.44,
+          0.14
+        ],
+        [
+          0.54,
+          0.17
+        ],
+        [
+          0.64,
+          0.12
+        ],
+        [
+          0.77,
+          0.16
+        ],
+        [
+          0.85,
+          0.28
+        ],
+        [
+          0.89,
+          0.45
+        ],
+        [
+          0.87,
+          0.56
+        ],
+        [
+          0.88,
+          0.69
+        ],
+        [
+          0.77,
+          0.78
+        ],
+        [
+          0.68,
+          0.86
+        ],
+        [
+          0.56,
+          0.87
+        ],
+        [
+          0.43,
+          0.72
+        ],
+        [
+          0.34,
+          0.6
+        ],
+        [
+          0.34,
+          0.46
+        ]
+      ],
+      "base": [
+        0.2,
+        0.5
+      ],
+      "tip": [
+        0.71,
+        0.47
+      ]
+    },
+    "reference_chroma_conditional": 52.49761899362675,
+    "reference_angle": 86.7945498343646,
+    "archived_angle": 74.63801657722362,
+    "archived_chroma": 60.216278076171875,
+    "grabcut_route": "rectangle",
+    "legacy": {
+      "n": 44010,
+      "inside_reference_pct": 97.20518064076346,
+      "crown_envelope_foreground_retained_pct": 83.96827895627534,
+      "chroma": 60.108235708594876,
+      "chroma_abs_diff": 7.610616714968124,
+      "angle": null,
+      "angle_abs_diff": null
+    },
+    "grabcut_same_rule": {
+      "n": 43868,
+      "inside_reference_pct": 97.29187562688064,
+      "crown_envelope_foreground_retained_pct": 83.98598921641938,
+      "chroma": 60.14149981501958,
+      "chroma_abs_diff": 7.643880821392827,
+      "angle": null,
+      "angle_abs_diff": null
+    },
+    "anatomy": {
+      "n": 45846,
+      "inside_reference_pct": 98.78070060637788,
+      "crown_envelope_foreground_retained_pct": 89.11606123814397,
+      "chroma": 51.40038910358559,
+      "chroma_abs_diff": 1.097229890041163,
+      "angle": 72.44949785306399,
+      "angle_abs_diff": 14.345051981300614
+    }
+  },
+  {
+    "photo_id": 698838342,
+    "taxon": "Cirsium mohavense",
+    "sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+    "manual_reference": {
+      "poly": [
+        [
+          0.11,
+          0.24
+        ],
+        [
+          0.15,
+          0.17
+        ],
+        [
+          0.26,
+          0.13
+        ],
+        [
+          0.4,
+          0.17
+        ],
+        [
+          0.51,
+          0.12
+        ],
+        [
+          0.65,
+          0.12
+        ],
+        [
+          0.76,
+          0.14
+        ],
+        [
+          0.86,
+          0.19
+        ],
+        [
+          0.91,
+          0.2
+        ],
+        [
+          0.78,
+          0.38
+        ],
+        [
+          0.68,
+          0.45
+        ],
+        [
+          0.57,
+          0.5
+        ],
+        [
+          0.44,
+          0.52
+        ],
+        [
+          0.33,
+          0.48
+        ],
+        [
+          0.23,
+          0.41
+        ],
+        [
+          0.15,
+          0.32
+        ]
+      ],
+      "base": [
+        0.48,
+        0.86
+      ],
+      "tip": [
+        0.45,
+        0.26
+      ]
+    },
+    "reference_chroma_conditional": 10.816653826391969,
+    "reference_angle": 3.0714621170703835,
+    "archived_angle": 3.800973369124237,
+    "archived_chroma": 15.29705810546875,
+    "grabcut_route": "rectangle",
+    "legacy": {
+      "n": 199092,
+      "inside_reference_pct": 50.61981395535732,
+      "crown_envelope_foreground_retained_pct": 81.90322489843024,
+      "chroma": 15.297058540778355,
+      "chroma_abs_diff": 4.4804047143863865,
+      "angle": 4.469027923369519,
+      "angle_abs_diff": 1.3975658062991356
+    },
+    "grabcut_same_rule": {
+      "n": 129979,
+      "inside_reference_pct": 63.494102893544344,
+      "crown_envelope_foreground_retained_pct": 77.43603216453832,
+      "chroma": 15.524174696260024,
+      "chroma_abs_diff": 4.7075208698680555,
+      "angle": 3.7941115330384236,
+      "angle_abs_diff": 0.7226494159680401
+    },
+    "anatomy": {
+      "n": 92245,
+      "inside_reference_pct": 98.72296601441812,
+      "crown_envelope_foreground_retained_pct": 85.44714150332624,
+      "chroma": 9.848857801796104,
+      "chroma_abs_diff": 0.9677960245958648,
+      "angle": 3.298278818549273,
+      "angle_abs_diff": 0.22681670147888955
+    }
+  }
+]
