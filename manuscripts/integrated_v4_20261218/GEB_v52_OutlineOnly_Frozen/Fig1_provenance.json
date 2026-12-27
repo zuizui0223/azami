@@ -1,0 +1,204 @@
+{
+  "version": "outline-only-frozen",
+  "methods": {
+    "orientation": "archived v2 definition, original and horizontal reflection with context and QC",
+    "chroma": "archived v2 exclusive floral-pixel selection, original and horizontal reflection with QC",
+    "outline": "canonical GrabCut projected PCA extent ratio, seeded rescue only when needed"
+  },
+  "production": {
+    "photo_id": 4051162,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4051162/medium.jpg",
+    "bbox": [
+      177.53538513183594,
+      85.44254302978516,
+      291.3375549316406,
+      177.423095703125
+    ],
+    "taxon": "Cirsium mohavense",
+    "attribution": "no rights reserved",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "eadd1f0294ebb435388e5ba0c70d27b3200fd5faf4d0a0c06cc7718397d7ff14",
+    "source_sha256": "eadd1f0294ebb435388e5ba0c70d27b3200fd5faf4d0a0c06cc7718397d7ff14"
+  },
+  "examples": [
+    {
+      "trait": "orientation",
+      "photo_id": 715873792,
+      "taxon": "Cirsium japonicum",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715873792/large.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) florawhite, some rights reserved (CC BY)",
+      "sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+      "manual_bbox": [
+        215,
+        263,
+        590,
+        755
+      ],
+      "angle": 12.902546087815718,
+      "original_angle": 12.876513911633143,
+      "reflected_angle": 12.928578263998295,
+      "status": "usable",
+      "confidence": 0.9929045121207295
+    },
+    {
+      "trait": "orientation",
+      "photo_id": 662625154,
+      "taxon": "Cirsium japonicum japonicum",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662625154/large.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) りなべる, some rights reserved (CC BY)",
+      "sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+      "manual_bbox": [
+        355,
+        183,
+        725,
+        535
+      ],
+      "angle": 74.63801657722362,
+      "original_angle": 70.74961616744457,
+      "reflected_angle": 78.52641698700266,
+      "status": "usable",
+      "confidence": 0.8431597703244015
+    },
+    {
+      "trait": "orientation",
+      "photo_id": 314147098,
+      "taxon": "Cirsium vulgare",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314147098/medium.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+      "sha256": "22069d249675b94668db729ec0cd981b0f0b123bcc223f8a82ce3b997569213e",
+      "manual_bbox": [
+        67,
+        180,
+        225,
+        410
+      ],
+      "angle": 177.56065043140717,
+      "original_angle": 177.69931748091264,
+      "reflected_angle": 177.42198338190173,
+      "status": "usable",
+      "confidence": 0.8344861856428998
+    },
+    {
+      "trait": "chroma",
+      "photo_id": 295954464,
+      "taxon": "Cirsium japonicum fukienense",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/295954464/medium.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) 胡正恆(Jackson Hu), some rights reserved (CC BY)",
+      "sha256": "1a603252241fc44c96616dbd00dbc8afc07ebc9e289d8d6e44e8269fc6d6fc60",
+      "manual_bbox": [
+        172,
+        360,
+        276,
+        470
+      ],
+      "chroma": 10.0,
+      "original_chroma": 10.0,
+      "reflected_chroma": 10.0,
+      "status": "usable",
+      "confidence": 0.8941607816893401,
+      "original_selected_pixels": 3372,
+      "reflected_selected_pixels": 3372
+    },
+    {
+      "trait": "chroma",
+      "photo_id": 141264914,
+      "taxon": "Cirsium vulgare",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141264914/medium.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) Mark Partington, some rights reserved (CC BY)",
+      "sha256": "b15d97ab9d3e161c9841cb98d896c03fa9651533e77fa4640cad3338fd739bdb",
+      "manual_bbox": [
+        78,
+        90,
+        135,
+        210
+      ],
+      "chroma": 37.6961555480957,
+      "original_chroma": 37.6961555480957,
+      "reflected_chroma": 37.6961555480957,
+      "status": "usable",
+      "confidence": 0.7878908894332988,
+      "original_selected_pixels": 2177,
+      "reflected_selected_pixels": 2177
+    },
+    {
+      "trait": "chroma",
+      "photo_id": 662625154,
+      "taxon": "Cirsium japonicum japonicum",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/662625154/large.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) りなべる, some rights reserved (CC BY)",
+      "sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+      "manual_bbox": [
+        355,
+        183,
+        725,
+        535
+      ],
+      "chroma": 60.216278076171875,
+      "original_chroma": 60.216278076171875,
+      "reflected_chroma": 60.216278076171875,
+      "status": "usable",
+      "confidence": 0.9846314129882506,
+      "original_selected_pixels": 44402,
+      "reflected_selected_pixels": 44402
+    },
+    {
+      "trait": "outline",
+      "photo_id": 698838342,
+      "taxon": "Cirsium mohavense",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698838342/large.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+      "sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+      "manual_bbox": [
+        121,
+        110,
+        760,
+        705
+      ],
+      "projected_ratio": 0.9438481119848173,
+      "route": "rectangle"
+    },
+    {
+      "trait": "outline",
+      "photo_id": 715873792,
+      "taxon": "Cirsium japonicum",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715873792/large.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) florawhite, some rights reserved (CC BY)",
+      "sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+      "manual_bbox": [
+        215,
+        263,
+        590,
+        755
+      ],
+      "projected_ratio": 1.5916582260507857,
+      "route": "rectangle"
+    },
+    {
+      "trait": "outline",
+      "photo_id": 298009577,
+      "taxon": "Cirsium horridulum",
+      "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/298009577/medium.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "(c) Chase Mathey, some rights reserved (CC BY)",
+      "sha256": "09d0b80f227ee56978c142a1a2880b5ef17f91386136dbeb8c731b6c8d86e917",
+      "manual_bbox": [
+        78,
+        150,
+        225,
+        405
+      ],
+      "projected_ratio": 1.9344623145730016,
+      "route": "rectangle"
+    }
+  ],
+  "notice": "Manual localized illustrations use recomputed v2/GrabCut methods; not the archived analysis rows or validation sample. Displayed masks are original views. No ecological analysis data changed."
+}
