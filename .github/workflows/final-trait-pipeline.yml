@@ -1,0 +1,185 @@
+name: Final trait pipeline - all archived detector-positive heads
+on:
+  push:
+    branches: [analysis/final-trait-pipeline-20261227]
+    paths: ['.github/workflows/final-trait-pipeline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: final-traits-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+      - name: Offline smoke tests
+        run: python analysis/final_traits/test_final.py
+      - name: Verify canonical outline and historical orientation before scheduling full work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/canonical
+          gh api repos/zuizui0223/azami/actions/artifacts/17933292353/zip > work/outline.zip
+          echo 'a02bc0eaa6f02ebc69540b1a492caf190bee9a443c6cc5345494e04bcf59315c  work/outline.zip' | sha256sum -c -
+          unzip -q work/outline.zip -d work/canonical
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/canonical/original-measurements.aesgcm
+          python - <<'PYTHON'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'analysis/final_traits')
+          from aggregate import read_old,read_shape,EXPECTED_OBS
+          p=Path('work/canonical')
+          a=read_old(p/'original-measurements.aesgcm')
+          b=read_shape(p/'observation-outline.aesgcm')
+          assert len(a)==len(b)==EXPECTED_OBS and a.obs_id.is_unique and b.obs_id.is_unique
+          assert set(a.obs_id)==set(b.obs_id)
+          print('PASS authenticated canonical sources with identical observation keys')
+          PYTHON
+      - name: Authenticate the frozen 512-shard detector archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/sealed
+          gh api repos/zuizui0223/azami/actions/artifacts/17834070847/zip > work/sealed.zip
+          echo 'cfbe9e9696849e0c951bbca713a632fba384342e3ec5e36c7f79603716008c72  work/sealed.zip' | sha256sum -c -
+          unzip -q work/sealed.zip -d work/sealed
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('work/sealed');r=json.loads((p/'partition_receipt.json').read_text())
+          assert (r['heads'],r['photos'],r['nshards'])==(1255791,637745,512)
+          assert len(list(p.glob('head-*.aesgcm')))==512
+          PY
+      - name: Fixed 128-head operational canary
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python analysis/final_traits/measure.py work/sealed/head-0000.aesgcm work/canary --shard 0 --limit 128
+          python - <<'PY'
+          import json
+          r=json.load(open('work/canary/receipt.json'))
+          assert r['n_input']==128
+          assert r['statuses'].get('download_failed',0)<=12, 'Image retrieval below 90%'
+          assert r['measured']['chroma_primary']>=77, 'Primary colour yield below 60%'
+          assert r['seconds']/128*6000 < 5*3600, 'Estimated shard-pair runtime exceeds 5 hours'
+          print('PASS operational gate; no inference about accuracy.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-traits-canary
+          path: work/canary/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-traits-manifests
+          path: work/sealed/
+          retention-days: 30
+          if-no-files-found: error
+  plan:
+    needs: canary
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.groups }}
+    steps:
+      - id: matrix
+        run: python -c 'import json;print("groups="+json.dumps(list(range(256))))' >> "$GITHUB_OUTPUT"
+  full:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-traits-manifests
+          path: work/sealed
+      - run: pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+      - name: Measure both colour candidates and preserve exact head identities
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          first=$((2 * ${{ matrix.group }}))
+          for shard in "$first" "$((first + 1))"; do
+            input=$(printf 'work/sealed/head-%04d.aesgcm' "$shard")
+            python analysis/final_traits/measure.py "$input" "work/results/$shard" --shard "$shard"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-traits-group-${{ matrix.group }}
+          path: work/results/
+          retention-days: 90
+          if-no-files-found: error
+  aggregate:
+    needs: full
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-traits-manifests
+          path: work/sealed
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: final-traits-group-*
+          path: work/shards
+          merge-multiple: false
+      - name: Restore canonical GrabCut outline and frozen v2 orientation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/canonical
+          gh api repos/zuizui0223/azami/actions/artifacts/17933292353/zip > work/outline.zip
+          echo 'a02bc0eaa6f02ebc69540b1a492caf190bee9a443c6cc5345494e04bcf59315c  work/outline.zip' | sha256sum -c -
+          unzip -q work/outline.zip -d work/canonical
+          gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/659010325 > work/canonical/original-measurements.aesgcm
+          echo '111c8fb668265a623c948b635dea68b5182f0a2be04d91ec03bda056b608eb60  work/canonical/original-measurements.aesgcm' | sha256sum -c -
+      - name: Verify every detector row, aggregate and join observation traits
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+          AZAMI_MEASUREMENTS_KEY: ${{ secrets.AZAMI_MEASUREMENTS_KEY }}
+        run: |
+          python analysis/final_traits/aggregate.py --root work/shards --manifests work/sealed --shape work/canonical/observation-outline.aesgcm --old work/canonical/original-measurements.aesgcm --out work/final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-traits-observations-encrypted
+          path: work/final/
+          retention-days: 90
+          if-no-files-found: error
