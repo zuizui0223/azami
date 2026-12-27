@@ -1,0 +1,95 @@
+{
+  "production": {
+    "photo_id": "532420148",
+    "bbox": [
+      207.76939392089844,
+      241.67788696289065,
+      239.9967193603516,
+      287.1183776855469
+    ],
+    "taxon": "Cirsium pannonicum",
+    "attribution": "(c) Bobo-X, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "route": "see source record",
+    "ratio": 1.61,
+    "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532420148/medium.jpg"
+  },
+  "examples": [
+    {
+      "photo_id": 715873792,
+      "taxon": "Cirsium japonicum",
+      "source_sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+      "attribution": "(c) florawhite, some rights reserved (CC BY)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "manual_bbox": [
+        215,
+        263,
+        590,
+        755
+      ],
+      "legacy_angle": 12.902546087815718,
+      "legacy_chroma": 43.046485900878906,
+      "grabcut_ratio": 1.5916582260507857,
+      "route": "rectangle",
+      "candidate_angle": 13.467518964736064,
+      "candidate_chroma": 42.43819046020508
+    },
+    {
+      "photo_id": 662625154,
+      "taxon": "Cirsium japonicum japonicum",
+      "source_sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+      "attribution": "(c) りなべる, some rights reserved (CC BY)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "manual_bbox": [
+        355,
+        183,
+        725,
+        535
+      ],
+      "legacy_angle": 74.63801657722362,
+      "legacy_chroma": 60.216278076171875,
+      "grabcut_ratio": 0.9630897431893695,
+      "route": "rectangle",
+      "candidate_angle": null,
+      "candidate_chroma": 60.14149856567383
+    },
+    {
+      "photo_id": 42964239,
+      "taxon": "Cirsium schantarense",
+      "source_sha256": "767267ab5274d4dffc7f26e0dd0f19e531f62d1f57abb5ee0b089102a3519879",
+      "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "manual_bbox": [
+        540,
+        165,
+        730,
+        446
+      ],
+      "legacy_angle": 166.0600746950614,
+      "legacy_chroma": 21.3775577545166,
+      "grabcut_ratio": 1.2844245668161838,
+      "route": "rectangle",
+      "candidate_angle": 169.37219257095418,
+      "candidate_chroma": 23.853721618652344
+    },
+    {
+      "photo_id": 698838342,
+      "taxon": "Cirsium mohavense",
+      "source_sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+      "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "manual_bbox": [
+        121,
+        110,
+        760,
+        705
+      ],
+      "legacy_angle": 3.800973369124237,
+      "legacy_chroma": 15.29705810546875,
+      "grabcut_ratio": 0.943848111984817,
+      "route": "rectangle",
+      "candidate_angle": 3.794111533038231,
+      "candidate_chroma": 15.524174690246582
+    }
+  ]
+}
