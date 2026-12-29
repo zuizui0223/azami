@@ -1,0 +1,13 @@
+# R2 two-level spatial regression
+
+[Full run](https://github.com/zuizui0223/azami/actions/runs/52447914299) at 929d2580c5df436937842723ffa51d3be6cf9366. [Driver](../r2_two_level.py) and [workflow](../../../.github/workflows/r2-two-level.yml). This exploratory branch leaves the manuscript unchanged.
+
+![Slope and contrast intervals](coefficients.svg)
+
+All three models use the same 158,607 complete native observations from 242 taxa. Responses are the original image-referenced angle, GrabCut corolla chroma and GrabCut projected outline ratio. The full measurement replay retains legacy angle eligibility. All predictors and responses were standardized with equal total weight per taxon at scaling. The mixed likelihood uses individual records. Each of five simultaneous climate predictors enters as a taxon mean and a departure from that mean. There is no geographic grid, analogue gate, rarefaction or additional photo precision weighting. This estimand differs from the main regional pair analysis.
+
+Taxon and mapped section intercepts and within-taxon slopes are random. The fixed effects include mapping status. Only 99 taxa (152,244 observations) mapped to 10 sections. Unmapped taxa have independent blocks. Sections cannot replace a molecular phylogeny. The 36 singleton taxa have no direct within-taxon deviation. Each taxon has a Matérn spatial field using a six-neighbor Vecchia approximation with fixed ordering. No shared cross-taxon spatial residual is assumed.
+
+[Effects](effects.csv) includes two-sided block sandwich t tests (153 blocks, 152 df), pointwise intervals and model-based sensitivity p values. The among-minus-within tests use fitted covariance. Holm correction is applied across 30 slopes and separately across 15 contrasts. A single 45-test adjustment is also included. The temperature contrast for angle does not survive the combined 45-test adjustment. Individual climate slopes may be uncertain even where the contrast is significant. These cross-sectional patterns cannot distinguish adaptation, sorting or plasticity.
+
+[Diagnostics](diagnostics.csv) and [variance components](variances.csv) accompany the primary run. Two starting points differed by 56.09 objective units for outline. [Shorter starts](https://github.com/zuizui0223/azami/actions/runs/52448311152) at 1 and 10 km with tighter tolerance agreed within 0.000002 objective units. [Verification coefficients](outline_check.csv) differ by less than 0.000064 from primary across all 15 estimates. One covariance parameter reached a bound in this verification. Treat component estimates cautiously. Run plot.py beside effects.csv to regenerate the figure.
