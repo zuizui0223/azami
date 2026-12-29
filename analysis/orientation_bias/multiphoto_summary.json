@@ -1,0 +1,2521 @@
+{
+  "n_observations": 39,
+  "n_localized_obs": 26,
+  "n_reference_obs": 22,
+  "n_without_reference_obs": 17,
+  "n_ref_photos": 33,
+  "methods": {
+    "legacy": {
+      "first_photo_only": {
+        "n_any_output": 25,
+        "valid_observation_coverage": 20,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 2,
+        "false_no_ref_observation": 3,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 20,
+          "median": 9.404117341401985,
+          "mean": 20.987178171095586,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 24.848351080668056,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 22.395255420929587
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 5.217094690726317,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.4744870412205517
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 1.193992078110203,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 45.20318133527156
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 157.41599577296972,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.330620902269885
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 78.72353334616605,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.61460524436717
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 127.0534908532044,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 21.87837196573939
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 22.438501115616134,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.0654901143825874
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 149.08882534406757,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.0662449696548606
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 65.1837202292659,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.0675723541091884
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 149.36370490204868,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.72737016047958
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 3.6753973259589285,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 141.0260018768264
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 37.46842126037852,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 55.61740782111045
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 10.086644310455439,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 8.477613780534087
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 86.6319321989605,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.56593960970139
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 17.152348895024197,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.660157601618415
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 10.993612309476239,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 8.376566164623684
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 28.630026345784938,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.441701904548644
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 34.53205003726001,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.08055948823591308
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 15.372657350960093,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.820580668752553
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 10.585648824822984,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.8538349975358503
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 25,
+        "valid_observation_coverage": 21,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 1,
+        "false_no_ref_observation": 3,
+        "contaminated_valid_observations": 3,
+        "errors": {
+          "n": 21,
+          "median": 7.09093137127128,
+          "mean": 24.976648184070623,
+          "over90": 2
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 60.197294111020405,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 57.74419845128193
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 5.217094690726317,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 1.4744870412205517
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 1.193992078110203,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 45.20318133527156
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 157.41599577296972,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.330620902269885
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 78.72353334616605,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.61460524436717
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 141.88046292075842,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.051399898185366
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 22.438501115616134,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.0654901143825874
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 149.08882534406757,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.0662449696548606
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 65.1837202292659,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.0675723541091884
+          },
+          {
+            "obs_id": 392952701,
+            "estimate": 63.63774404101602,
+            "reference_all_median": 158.6112381398129,
+            "n_accepted": 3,
+            "n_reference_accepted": 1,
+            "abs_error": 94.97349409879689
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 134.36155855202858,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 10.274776189540518
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 3.6753973259589285,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 141.0260018768264
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 70.73445020035709,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 22.35137888113188
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 23.601447804181568,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 5.037189713192042
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 115.79557013424623,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 45.72957754498712
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 17.152348895024197,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 5.660157601618415
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 15.99797058704496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 3.3722078870549623
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 28.630026345784938,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.441701904548644
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 34.53205003726001,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.08055948823591308
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 11.64300805347882,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.09093137127128
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 10.585648824822984,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.8538349975358503
+          }
+        ]
+      }
+    },
+    "production_reconstructed": {
+      "first_photo_only": {
+        "n_any_output": 23,
+        "valid_observation_coverage": 19,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 1,
+        "false_no_ref_observation": 3,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 19,
+          "median": 10.820581158852939,
+          "mean": 21.75747502519281,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 24.035978907452243,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 21.582883247713774
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 5.2170944860656165,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.474486836559851
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 1.1939920453369235,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 45.20318136804484
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 158.0850754777167,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.999700607016877
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 78.72353368345962,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.6146049070736
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 127.05348593467515,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 21.878376884268633
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 23.226392026029792,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.8533810247962457
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 149.0888261739507,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.06624413977172594
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 65.18372298323192,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.067569600143173
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 149.36370462633235,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.727369884763249
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 3.675396801840999,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 141.02600240094432
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 37.46841887726692,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 55.61741020422205
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 86.63193265021798,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.565940060958866
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 17.152348700856333,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.660157795786279
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 11.211677870090593,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 8.15850060400933
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 28.630023333887895,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.4416988926516
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 36.231592761456426,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.7801022124323325
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 15.372657841060478,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.820581158852939
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 10.585650173705115,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.853833648653719
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 24,
+        "valid_observation_coverage": 21,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 3,
+        "contaminated_valid_observations": 3,
+        "errors": {
+          "n": 21,
+          "median": 10.999700607016877,
+          "mean": 26.292119793549958,
+          "over90": 2
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 59.79110781542153,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 57.33801215568306
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 5.2170944860656165,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 1.474486836559851
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 1.1939920453369235,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 45.20318136804484
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 158.0850754777167,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.999700607016877
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 78.72353368345962,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.6146049070736
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 142.07641997800317,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 6.855442840940611
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 23.226392026029792,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.8533810247962457
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 132.60456191257657,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 16.550508401145862
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 65.18372298323192,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.067569600143173
+          },
+          {
+            "obs_id": 392952701,
+            "estimate": 66.64624101615262,
+            "reference_all_median": 158.6112381398129,
+            "n_accepted": 3,
+            "n_reference_accepted": 1,
+            "abs_error": 91.9649971236603
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 134.3615590665654,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 10.274775675003696
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 3.675396801840999,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 141.02600240094432
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 70.73444897499273,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 22.351380106496237
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 37.11625105034868,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 18.551992959359154
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 113.50517139444737,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 43.43917880518826
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 16.77202594732815,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 6.040480549314463
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 16.10700320311606,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 3.2631752709838615
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 28.630023333887895,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.4416988926516
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 36.231592761456426,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.7801022124323325
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 11.742086960664558,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.190010278457018
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 10.585650173705115,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.853833648653719
+          }
+        ]
+      }
+    },
+    "pose": {
+      "first_photo_only": {
+        "n_any_output": 26,
+        "valid_observation_coverage": 20,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 2,
+        "false_no_ref_observation": 4,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 20,
+          "median": 12.991249187963923,
+          "mean": 19.39827895518389,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 21.036229112650645,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 18.583133452912172
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 1.1310884305874551,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6115192189183105
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 64.28541102219673,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 17.88823760881496
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 162.8192386261703,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.887375807226505
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.14255071812786,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.987480404405431
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 169.5281769394194,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 24.89184219785031
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 76.28356492463345,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.802264156855514
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 6.310199113190817,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.25405897779871
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 66.15295186864587,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.913040720613239
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 32.18430425388496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.814125779785037
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 173.52103822489607,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 139.06954767587197
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 51.10815055325063,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 46.55607387104309
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 18.222839917924155,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.7833560955653205
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 26,
+        "valid_observation_coverage": 22,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 4,
+        "contaminated_valid_observations": 5,
+        "errors": {
+          "n": 22,
+          "median": 13.315961828063017,
+          "mean": 19.535183201961228,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 19.68294632387866,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 17.229850664140187
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 12.997888777918032,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 9.255281128412266
+          },
+          {
+            "obs_id": 12372007,
+            "estimate": 46.42635043963174,
+            "reference_all_median": 3.4336315818029326,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 42.992718857828805
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 64.28541102219673,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 17.88823760881496
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 167.2351857100865,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 18.303322891142727
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.17672234902008,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 13.021652035297649
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 392952701,
+            "estimate": 150.9606059611385,
+            "reference_all_median": 158.6112381398129,
+            "n_accepted": 3,
+            "n_reference_accepted": 1,
+            "abs_error": 7.650632178674414
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 140.5600841742734,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 4.076250567295688
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 72.64504233397979,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 20.44078674750918
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 3.6799273884094132,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 14.884330702580112
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 51.83901661156132,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 18.22697597769779
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 27.32953553449942,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.959357060399498
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 173.52103822489607,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 139.06954767587197
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 29.815405479683477,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 25.263328797475936
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 26.02771823634742,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 13.588234413988587
+          }
+        ]
+      }
+    },
+    "old_coherent": {
+      "first_photo_only": {
+        "n_any_output": 18,
+        "valid_observation_coverage": 17,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 1,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 17,
+          "median": 12.814125779785037,
+          "mean": 10.850101173408694,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 21.036229112650645,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 18.583133452912172
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 1.1310884305874551,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6115192189183105
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 162.8192386261703,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.887375807226505
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.14255071812786,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.987480404405431
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 169.5281769394194,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 24.89184219785031
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 76.28356492463345,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.802264156855514
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 6.310199113190817,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.25405897779871
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 66.15295186864587,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.913040720613239
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 32.18430425388496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.814125779785037
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 18.222839917924155,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.7833560955653205
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 20,
+        "valid_observation_coverage": 19,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 1,
+        "contaminated_valid_observations": 3,
+        "errors": {
+          "n": 19,
+          "median": 12.814125779785037,
+          "mean": 10.874319380431233,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 19.68294632387866,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 17.229850664140187
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 12.997888777918032,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 9.255281128412266
+          },
+          {
+            "obs_id": 12372007,
+            "estimate": 6.941053767002524,
+            "reference_all_median": 3.4336315818029326,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5074221851995913
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 167.2351857100865,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 18.303322891142727
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.17672234902008,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 13.021652035297649
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 140.5600841742734,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 4.076250567295688
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 72.64504233397979,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 20.44078674750918
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 6.310199113190817,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.25405897779871
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 51.83901661156132,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 18.22697597769779
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 32.18430425388496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.814125779785037
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 8.522660406116325,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.970583723908785
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 26.02771823634742,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 13.588234413988587
+          }
+        ]
+      }
+    },
+    "new_coherent": {
+      "first_photo_only": {
+        "n_any_output": 18,
+        "valid_observation_coverage": 17,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 1,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 17,
+          "median": 12.814125779785037,
+          "mean": 10.850101173408694,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 21.036229112650645,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 18.583133452912172
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 1.1310884305874551,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6115192189183105
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 162.8192386261703,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.887375807226505
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.14255071812786,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.987480404405431
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 169.5281769394194,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 24.89184219785031
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 76.28356492463345,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.802264156855514
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 6.310199113190817,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.25405897779871
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 66.15295186864587,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.913040720613239
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 32.18430425388496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.814125779785037
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 18.222839917924155,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.7833560955653205
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 20,
+        "valid_observation_coverage": 19,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 1,
+        "contaminated_valid_observations": 1,
+        "errors": {
+          "n": 19,
+          "median": 9.255281128412266,
+          "mean": 9.71017129750977,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 19.68294632387866,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 17.229850664140187
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 12.997888777918032,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 9.255281128412266
+          },
+          {
+            "obs_id": 12372007,
+            "estimate": 6.941053767002524,
+            "reference_all_median": 3.4336315818029326,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5074221851995913
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 139.76145318406606,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.323921686633781
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 110.97312821922205,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.365010371311172
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 167.2351857100865,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 18.303322891142727
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 16.868653788788535,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.5043572124450115
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 162.17672234902008,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 13.021652035297649
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 55.256274611852675,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.995017971522415
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 140.5600841742734,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 4.076250567295688
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 124.45692708051753,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 20.244472122267794
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 72.64504233397979,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 20.44078674750918
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 6.310199113190817,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.25405897779871
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 66.15295186864587,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.913040720613239
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 23.259561026342237,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 0.4470545296996242
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 32.18430425388496,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 12.814125779785037
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 16.23201368337374,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 13.043689242137447
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 8.522660406116325,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.970583723908785
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 18.222839917924155,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.7833560955653205
+          }
+        ]
+      }
+    },
+    "tta_pose": {
+      "first_photo_only": {
+        "n_any_output": 26,
+        "valid_observation_coverage": 20,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 2,
+        "false_no_ref_observation": 4,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 20,
+          "median": 6.265683326762764,
+          "mean": 17.3958622580271,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 18.55376743652012,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.100671776781645
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 0.0005606212187189147,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.742047028287047
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 72.37498635520042,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.977812941818655
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 137.88215719206934,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 9.203217678630494
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 111.66534198053913,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.6727966099940943
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 157.65560432486808,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 8.723741505924295
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 15.848227874273732,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.524783126959814
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 154.40763562332788,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.252565309605444
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 66.07853608218011,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.172756501194982
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 179.44322034198282,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.80688560041372
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 108.62737820703548,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 36.07402099574985
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 90.4302997642915,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6555293171974625
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 15.212410501594206,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.3518475893953195
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 59.2018252679439,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.864167321315207
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 26.743712002566106,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.9312055059234936
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 12.09137713017984,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.278801343920083
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 3.1122767234146234,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.07604771782167052
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 169.35568025923806,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 134.90418971021396
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 39.93947800911915,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 35.38740132691161
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 11.222727569875685,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.2167562524831492
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 26,
+        "valid_observation_coverage": 22,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 4,
+        "contaminated_valid_observations": 5,
+        "errors": {
+          "n": 22,
+          "median": 9.49080751664058,
+          "mean": 19.21925448892296,
+          "over90": 1
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 25.639277483422063,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 23.18618182368359
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 10.125700718250968,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 6.383093068745202
+          },
+          {
+            "obs_id": 12372007,
+            "estimate": 58.56807452462761,
+            "reference_all_median": 3.4336315818029326,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 55.13444294282468
+          },
+          {
+            "obs_id": 152293599,
+            "estimate": 72.37498635520042,
+            "reference_all_median": 46.397173413381765,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 25.977812941818655
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 137.88215719206934,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 9.203217678630494
+          },
+          {
+            "obs_id": 97799495,
+            "estimate": 111.66534198053913,
+            "reference_all_median": 113.33813859053322,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.6727966099940943
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 156.1379544723458,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.206091653402012
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 15.848227874273732,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.524783126959814
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 156.1358555469761,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 6.98078523325367
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 66.07853608218011,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.172756501194982
+          },
+          {
+            "obs_id": 392952701,
+            "estimate": 137.15335212631777,
+            "reference_all_median": 158.6112381398129,
+            "n_accepted": 3,
+            "n_reference_accepted": 1,
+            "abs_error": 21.45788601349514
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 147.57808014537792,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 2.9417454038088238
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 108.62737820703548,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 36.07402099574985
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 77.32566689031499,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 15.760162191173976
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 7.714488284433581,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 10.849769806555944
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 60.287595234608446,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 9.778397354650664
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 24.02548860487875,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 1.2129821082361367
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 12.679919709142059,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 6.690258764957864
+          },
+          {
+            "obs_id": 396932477,
+            "estimate": 3.1122767234146234,
+            "reference_all_median": 3.188324441236294,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.07604771782167052
+          },
+          {
+            "obs_id": 396409146,
+            "estimate": 169.35568025923806,
+            "reference_all_median": 34.45149054902409,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 134.90418971021396
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 24.651146946704188,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 20.099070264496646
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 32.976590666996216,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 2,
+            "n_reference_accepted": 1,
+            "abs_error": 20.537106844637382
+          }
+        ]
+      }
+    },
+    "tta_gate": {
+      "first_photo_only": {
+        "n_any_output": 15,
+        "valid_observation_coverage": 15,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 0,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 15,
+          "median": 5.252565309605444,
+          "mean": 9.993266456918802,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 18.55376743652012,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 16.100671776781645
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 0.0005606212187189147,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.742047028287047
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 137.88215719206934,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 9.203217678630494
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 157.65560432486808,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 8.723741505924295
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 15.848227874273732,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.524783126959814
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 154.40763562332788,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 5.252565309605444
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 66.07853608218011,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.172756501194982
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 179.44322034198282,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 34.80688560041372
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 108.62737820703548,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 36.07402099574985
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 90.4302997642915,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6555293171974625
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 15.212410501594206,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.3518475893953195
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 59.2018252679439,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.864167321315207
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 26.743712002566106,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.9312055059234936
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 12.09137713017984,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 7.278801343920083
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 11.222727569875685,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.2167562524831492
+          }
+        ]
+      },
+      "all_photos": {
+        "n_any_output": 17,
+        "valid_observation_coverage": 17,
+        "valid_denominator": 22,
+        "false_only_ref_observation": 0,
+        "false_no_ref_observation": 0,
+        "contaminated_valid_observations": 0,
+        "errors": {
+          "n": 17,
+          "median": 4.810739202081683,
+          "mean": 7.673859898110682,
+          "over90": 0
+        },
+        "details": [
+          {
+            "obs_id": 63333942,
+            "estimate": 25.639277483422063,
+            "reference_all_median": 2.453095659738471,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 23.18618182368359
+          },
+          {
+            "obs_id": 120562593,
+            "estimate": 10.125700718250968,
+            "reference_all_median": 3.7426076495057656,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 6.383093068745202
+          },
+          {
+            "obs_id": 12372007,
+            "estimate": 2.4529693550166,
+            "reference_all_median": 3.4336315818029326,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 0.9806622267863325
+          },
+          {
+            "obs_id": 31594009,
+            "estimate": 137.88215719206934,
+            "reference_all_median": 147.08537487069984,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 9.203217678630494
+          },
+          {
+            "obs_id": 380996820,
+            "estimate": 156.1379544723458,
+            "reference_all_median": 148.93186281894378,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 7.206091653402012
+          },
+          {
+            "obs_id": 401290956,
+            "estimate": 15.848227874273732,
+            "reference_all_median": 20.373011001233547,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.524783126959814
+          },
+          {
+            "obs_id": 102788152,
+            "estimate": 156.1358555469761,
+            "reference_all_median": 149.15507031372243,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 6.98078523325367
+          },
+          {
+            "obs_id": 296955634,
+            "estimate": 66.07853608218011,
+            "reference_all_median": 68.25129258337509,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.172756501194982
+          },
+          {
+            "obs_id": 294814786,
+            "estimate": 147.57808014537792,
+            "reference_all_median": 144.6363347415691,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 2.9417454038088238
+          },
+          {
+            "obs_id": 176490962,
+            "estimate": 108.62737820703548,
+            "reference_all_median": 144.70139920278532,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 36.07402099574985
+          },
+          {
+            "obs_id": 309711355,
+            "estimate": 90.4302997642915,
+            "reference_all_median": 93.08582908148897,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 2.6555293171974625
+          },
+          {
+            "obs_id": 398587339,
+            "estimate": 15.212410501594206,
+            "reference_all_median": 18.564258090989526,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 3.3518475893953195
+          },
+          {
+            "obs_id": 398428044,
+            "estimate": 59.2018252679439,
+            "reference_all_median": 70.06599258925911,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 10.864167321315207
+          },
+          {
+            "obs_id": 397785065,
+            "estimate": 24.02548860487875,
+            "reference_all_median": 22.812506496642612,
+            "n_accepted": 3,
+            "n_reference_accepted": 3,
+            "abs_error": 1.2129821082361367
+          },
+          {
+            "obs_id": 397136432,
+            "estimate": 12.679919709142059,
+            "reference_all_median": 19.370178474099923,
+            "n_accepted": 2,
+            "n_reference_accepted": 2,
+            "abs_error": 6.690258764957864
+          },
+          {
+            "obs_id": 396347174,
+            "estimate": 9.362815884289223,
+            "reference_all_median": 4.55207668220754,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 4.810739202081683
+          },
+          {
+            "obs_id": 395847573,
+            "estimate": 11.222727569875685,
+            "reference_all_median": 12.439483822358834,
+            "n_accepted": 1,
+            "n_reference_accepted": 1,
+            "abs_error": 1.2167562524831492
+          }
+        ]
+      }
+    }
+  },
+  "photo_paired": [
+    {
+      "a": "pose",
+      "b": "tta_pose",
+      "common_n": 33,
+      "n_obs": 22,
+      "a_err": {
+        "n": 33,
+        "median": 8.768679963644928,
+        "mean": 14.661835857783924,
+        "over90": 1
+      },
+      "b_err": {
+        "n": 33,
+        "median": 5.071905439242974,
+        "mean": 13.069855041979936,
+        "over90": 1
+      },
+      "delta_obs_weighted": -1.435932025829905,
+      "ci95": [
+        -4.335736358021819,
+        1.5677616464524597
+      ]
+    },
+    {
+      "a": "new_coherent",
+      "b": "tta_gate",
+      "common_n": 25,
+      "n_obs": 17,
+      "a_err": {
+        "n": 25,
+        "median": 7.704179811362778,
+        "mean": 9.62109407376967,
+        "over90": 0
+      },
+      "b_err": {
+        "n": 25,
+        "median": 4.524783126959814,
+        "mean": 7.770634929458813,
+        "over90": 0
+      },
+      "delta_obs_weighted": -2.1049725869966376,
+      "ci95": [
+        -5.522285480370155,
+        1.4541937827081057
+      ]
+    },
+    {
+      "a": "production_reconstructed",
+      "b": "tta_gate",
+      "common_n": 24,
+      "n_obs": 15,
+      "a_err": {
+        "n": 24,
+        "median": 5.730387214273058,
+        "mean": 19.780192564461554,
+        "over90": 2
+      },
+      "b_err": {
+        "n": 24,
+        "median": 4.659844951241341,
+        "mean": 8.182738128861663,
+        "over90": 0
+      },
+      "delta_obs_weighted": -14.659706189506988,
+      "ci95": [
+        -30.663817524382754,
+        -2.6969950302185026
+      ]
+    }
+  ],
+  "photo_results": {
+    "legacy": {
+      "n": 31,
+      "median": 10.610872862535702,
+      "mean": 19.63247686737399,
+      "over90": 2,
+      "nonreference_admitted": 10
+    },
+    "production_reconstructed": {
+      "n": 31,
+      "median": 11.558584555651002,
+      "mean": 20.41026917124655,
+      "over90": 2,
+      "nonreference_admitted": 9
+    },
+    "pose": {
+      "n": 33,
+      "median": 8.768679963644928,
+      "mean": 14.661835857783924,
+      "over90": 1,
+      "nonreference_admitted": 13
+    },
+    "old_coherent": {
+      "n": 27,
+      "median": 7.704179811362778,
+      "mean": 9.479113016951496,
+      "over90": 0,
+      "nonreference_admitted": 4
+    },
+    "new_coherent": {
+      "n": 27,
+      "median": 7.704179811362778,
+      "mean": 9.479113016951496,
+      "over90": 0,
+      "nonreference_admitted": 2
+    },
+    "tta_pose": {
+      "n": 33,
+      "median": 5.071905439242974,
+      "mean": 13.069855041979936,
+      "over90": 1,
+      "nonreference_admitted": 13
+    },
+    "tta_gate": {
+      "n": 26,
+      "median": 4.659844951241341,
+      "mean": 7.801980153494738,
+      "over90": 0,
+      "nonreference_admitted": 0
+    }
+  }
+}
