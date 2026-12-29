@@ -1,4 +1,4 @@
-name: R2 1-degree angle support decomposition
+name: R2 1-degree angle support and draw decomposition
 on:
   push:
     branches: [analysis/r2-angle-support-decomposition-20261229]
