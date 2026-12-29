@@ -1,0 +1,35 @@
+name: GEB v51 measured F1
+on:
+  push:
+    branches: ['manuscript/geb-v51-five-figure-revision-20261229']
+    paths: ['.github/workflows/geb-v51-fig1.yml','manuscripts/integrated_v4_20261218/GEB_v51/build_f1.py']
+permissions:
+  contents: read
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned trait routines and original archived YOLO photo
+        run: |
+          set -euo pipefail
+          ref=f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5
+          git fetch --depth=1 origin "$ref"
+          mkdir -p work/v51-f1/code work/v51-f1/output
+          base=manuscripts/integrated_v4_20261218
+          git show "$ref:$base/GEB_v49/532420148.jpg" > work/v51-f1/532420148.jpg
+          git show "$ref:$base/GEB_v48/figure1_examples.json" > work/v51-f1/figure1_examples.json
+          for f in 52_measure_primary_traits_continuous.py 55_run_primary_traits_continuous.py 56_run_primary_traits_continuous_v2.py; do git show "$ref:$base/GEB_v48/code/$f" > "work/v51-f1/code/$f"; done
+          pip install numpy pandas pillow matplotlib opencv-python-headless
+      - name: Calculate and draw exact trait intermediates
+        run: python 'manuscripts/integrated_v4_20261218/GEB_v51/build_f1.py' work/v51-f1 work/v51-f1/output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v51-fig1
+          path: work/v51-f1/output/
+          if-no-files-found: error

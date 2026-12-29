@@ -1,0 +1,111 @@
+name: GEB v51 render and verify five-figure package
+on:
+  push:
+    branches: ['manuscript/geb-v51-five-figure-revision-20261229']
+    paths: ['.github/workflows/geb-v51-assemble.yml','manuscripts/integrated_v4_20261218/GEB_v51/revise_v51.py','manuscripts/integrated_v4_20261218/GEB_v51/build_f2.py','manuscripts/integrated_v4_20261218/GEB_v51/build_f5.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V51: manuscripts/integrated_v4_20261218/GEB_v51
+      V50: manuscripts/integrated_v4_20261218/GEB_v50
+      V42: manuscripts/integrated_v4_20261218/GEB_v42
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify locked inputs; restore verified figure artifacts only
+        run: |
+          set -euo pipefail
+          (cd "$V50" && sha256sum -c SHA256SUMS)
+          mkdir -p work/v51/{output,r1,r3}
+          git fetch --depth=1 origin f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5
+          git show f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5:manuscripts/integrated_v4_20261218/GEB_v49/Cirsium_GEB_v49_Main.docx > work/v51/v49.docx
+          echo '9ecd3d5c4845a5ef53ef2766c753d3251cf9fb34aaffeeb18c494a441bce0b23  work/v51/v49.docx' | sha256sum -c -
+          cd work/v51
+          gh api repos/zuizui0223/azami/actions/artifacts/18115885475/zip > f1.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/18114153488/zip > f3.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/18109582980/zip > r1.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/18110156726/zip > r3.zip
+          echo '6779c8fb817026ab540746ef42ad5e887c69977a8c35ce278c3ec1810aa17002  f1.zip' | sha256sum -c -
+          echo '8edff9211e44f0981d6c819694853a9c8b217b40840c4101a0d63ca5d996deb3  f3.zip' | sha256sum -c -
+          echo 'c58cad0ea8f721fd0f66be3925715a616686680b2ad9f53a0405cd9ef6207f7c  r1.zip' | sha256sum -c -
+          echo '948b3be9ddb72427a58a69757c216625fcbcdcd659d100480e02d22c995c1dc1  r3.zip' | sha256sum -c -
+          unzip -oq f1.zip -d output; unzip -oq f3.zip -d output
+          unzip -oq r1.zip -d r1; unzip -oq r3.zip -d r3
+      - name: Install render dependencies
+        run: |
+          pip install python-docx pymupdf pillow numpy pandas matplotlib
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libreoffice-writer fonts-liberation fonts-dejavu-core > /tmp/lo-v51.log
+      - name: Build final five figures, main manuscript and SI
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$V51" python - <<'PY'
+          from pathlib import Path
+          from build_f2 import sampling
+          sampling(Path('work/v51/r1'),Path('work/v51/r3'),Path('legacy/v3/reproducibility/figures/source/natural_earth_110m_land_outline.json'),Path('work/v51/output'))
+          PY
+          cp "$V50"/Fig4.{pdf,png} work/v51/output/
+          python "$V51/build_f5.py" work/v51/r3 work/v51/output
+          python "$V51/revise_v51.py" --current "$V50" --historical work/v51/v49.docx --out work/v51/output
+          libreoffice -env:UserInstallation=file:///tmp/geb-v51-lo --headless --convert-to pdf --outdir work/v51/output work/v51/output/Cirsium_GEB_v51_Main.docx work/v51/output/Cirsium_GEB_v51_Supporting.docx
+      - name: Check figure order, package completeness and numerical lock
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re,json,hashlib
+          from pathlib import Path
+          import fitz
+          from docx import Document
+          import numpy as np
+          out=Path('work/v51/output');v50=Path(os.environ['V50'])
+          first=json.loads((out/'F1_receipt.json').read_text())
+          assert first['production_example']['medium_dimensions']==[375,500] and len(first['illustrations'])==4
+          assert first['production_example']['recomputed_original_view']['ratio']>0
+          r1=json.loads((out/'F3_receipt.json').read_text())
+          assert r1['all_bins_match'] and (r1['pairs'],r1['observations'])==(28920,157493)
+          np.testing.assert_allclose(r1['adjusted_effect_locked'],[4.7618079446532,2.772904659750452,6.750711229555948],atol=1e-10)
+          r3=json.loads((out/'F5_receipt.json').read_text())
+          np.testing.assert_allclose([r['full_overlap'] for r in r3],[.956195705871272,.08478301672049741,.938343510933641,.110411568],atol=1e-8)
+          for ext in ('pdf','png'):assert (out/f'Fig4.{ext}').read_bytes()==(v50/f'Fig4.{ext}').read_bytes()
+          d=Document(out/'Cirsium_GEB_v51_Main.docx')
+          assert len(d.inline_shapes)==5
+          assert [p.text for p in d.paragraphs if re.fullmatch(r'Figure [1-5]',p.text)]==['Figure '+str(i) for i in range(1,6)]
+          with fitz.open(out/'Cirsium_GEB_v51_Main.pdf') as doc:
+              labels=[]
+              for i,p in enumerate(doc):
+                  tt=p.get_text()
+                  for n in re.findall(r'^Figure ([1-5])\s*$',tt,flags=re.M):
+                      labels.append((int(n),i+1))
+                      assert f'Figure {n}.' in tt, 'caption not on figure page'
+                      assert p.get_images(), 'figure image missing'
+              assert [n for n,i in labels]==list(range(1,6)),labels
+              print('PASS: main pages',len(doc),'figure pages',labels)
+          with fitz.open(out/'Cirsium_GEB_v51_Supporting.pdf') as doc:
+              text=' '.join(p.get_text() for p in doc)
+              assert all(k in text for k in ['0.04233','0.01860','0.000745','0.5503','0.2603','0.01118','13,534'])
+              print('PASS: SI pages',len(doc))
+          PY
+          (cd work/v51/output && sha256sum Cirsium_GEB_v51_Main.{docx,pdf} Cirsium_GEB_v51_Supporting.{docx,pdf} Fig{1,2,3,4,5}.{pdf,png} F{1,3,5}_receipt.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v51-verified-package
+          path: work/v51/output/
+          if-no-files-found: error
+      - name: Register verified package on candidate branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'manuscript/geb-v51-five-figure-revision-20261229'
+          cp work/v51/output/* "$V51/"
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$V51"
+          git add -f "$V51/Cirsium_GEB_v51_Main.docx" "$V51/Cirsium_GEB_v51_Supporting.docx"
+          git commit -m 'Register verified v51 five figures, manuscript and SI'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

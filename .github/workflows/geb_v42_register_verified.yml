@@ -1,0 +1,44 @@
+name: Register verified GEB v42 Word package
+on:
+  push:
+    branches: ['manuscript/geb-v42-axis-only-20261229']
+    paths: ['.github/workflows/geb_v42_register_verified.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V42: manuscripts/integrated_v4_20261218/GEB_v42
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore exact verified assembly and check PDF/figure identity
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = manuscript/geb-v42-axis-only-20261229
+          mkdir -p work/verified
+          gh api repos/zuizui0223/azami/actions/artifacts/18110905722/zip > work/verified.zip
+          echo 'f400969b8ecab63d7e51a046b75307bfff8de3b5e3a621d4d1f78d5f1b91a937  work/verified.zip' | sha256sum -c -
+          unzip -q work/verified.zip -d work/verified
+          for f in work/verified/*.pdf work/verified/*.png work/verified/fig1_method_receipt.json; do
+            cmp "$f" "$V42/$(basename "$f")"
+          done
+          for f in work/verified/Cirsium_GEB_v42_*.docx; do
+            unzip -tq "$f"
+            cp "$f" "$V42/"
+          done
+          cd "$V42"
+          sha256sum Cirsium_GEB_v42_Main.{docx,pdf} Cirsium_GEB_v42_Supporting.{docx,pdf} Fig{1,2,3,4}.{pdf,png} > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Commit only verified author manuscript formats and checksum manifest
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$V42/Cirsium_GEB_v42_Main.docx" "$V42/Cirsium_GEB_v42_Supporting.docx"
+          git add "$V42/SHA256SUMS"
+          git diff --cached --stat
+          git commit -m 'Register exact verified v42 Word manuscripts and output checksums'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

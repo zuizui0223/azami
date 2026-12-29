@@ -1,0 +1,26 @@
+[
+  {
+    "species": "Cirsium arvense",
+    "kind": "floral",
+    "marginal_overlap": 0.9609514973488303,
+    "full_overlap": 0.956195705871272
+  },
+  {
+    "species": "Cirsium arvense",
+    "kind": "climate",
+    "marginal_overlap": 0.24544888796577471,
+    "full_overlap": 0.08478301672049741
+  },
+  {
+    "species": "Cirsium vulgare",
+    "kind": "floral",
+    "marginal_overlap": 0.9393793277834002,
+    "full_overlap": 0.938343510933641
+  },
+  {
+    "species": "Cirsium vulgare",
+    "kind": "climate",
+    "marginal_overlap": 0.3795477764555092,
+    "full_overlap": 0.1104115679692746
+  }
+]

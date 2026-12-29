@@ -1,0 +1,72 @@
+name: Assemble GEB v43 five main figures
+on:
+  push:
+    branches: ['manuscript/geb-v43-five-figures-20261229']
+    paths: ['.github/workflows/geb_v43_five_figures.yml','manuscripts/integrated_v4_20261218/GEB_v43/split_figures.py','manuscripts/integrated_v4_20261218/GEB_v43/revise_manuscript.py']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    env:
+      V42: manuscripts/integrated_v4_20261218/GEB_v42
+      V43: manuscripts/integrated_v4_20261218/GEB_v43
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify prior package and install rendering tools
+        run: |
+          set -euo pipefail
+          (cd "$V42" && sha256sum -c SHA256SUMS)
+          pip install numpy pandas matplotlib pymupdf python-docx pillow
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libreoffice-writer fonts-liberation fonts-dejavu-core > /tmp/lo-v43.log
+      - name: Build layout-only revision from locked v42 results
+        run: |
+          set -euo pipefail
+          mkdir -p work/v43/output
+          python "$V43/split_figures.py" --prior "$V42" --out work/v43/output --r1 "$V42/aggregate" --r3 "$V42/aggregate" --land legacy/v3/reproducibility/figures/source/natural_earth_110m_land_outline.json
+          python "$V43/revise_manuscript.py" --prior "$V42" --out work/v43/output
+          libreoffice -env:UserInstallation=file:///tmp/geb-v43-lo --headless --convert-to pdf --outdir work/v43/output work/v43/output/Cirsium_GEB_v43_Main.docx
+      - name: Verify five figure pages, unchanged result graphics and SI
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          import fitz
+          old=Path(os.environ['V42']); out=Path('work/v43/output')
+          for a,b in ((2,3),(3,4),(4,5)):
+              for ext in ('pdf','png'):
+                  assert (old/f'Fig{a}.{ext}').read_bytes()==(out/f'Fig{b}.{ext}').read_bytes()
+          for ext in ('pdf','docx'):
+              assert (old/f'Cirsium_GEB_v42_Supporting.{ext}').read_bytes()==(out/f'Cirsium_GEB_v43_Supporting.{ext}').read_bytes()
+          d=fitz.open(out/'Cirsium_GEB_v43_Main.pdf')
+          labels=[]
+          for p in d:
+              labels.extend(re.findall(r'^Figure ([1-5])\s*$',p.get_text(),flags=re.M))
+          assert labels==list('12345'), labels
+          for n in range(1,6):
+              assert len(fitz.open(out/f'Fig{n}.pdf'))==1
+          print('PASS: five ordered main figures; old R1–R3 graphics and SI exact byte equality; main pages',len(d))
+          PY
+          (cd work/v43/output && sha256sum Cirsium_GEB_v43_Main.{docx,pdf} Cirsium_GEB_v43_Supporting.{docx,pdf} Fig{1,2,3,4,5}.{pdf,png} > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v43-five-figures-and-manuscript
+          path: work/v43/output/
+          if-no-files-found: error
+      - name: Register verified package on candidate branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = manuscript/geb-v43-five-figures-20261229
+          cp work/v43/output/* "$V43/"
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$V43"
+          git add -f "$V43/Cirsium_GEB_v43_Main.docx" "$V43/Cirsium_GEB_v43_Supporting.docx"
+          git diff --cached --stat
+          git commit -m 'Register five-figure GEB v43 manuscript and verified graphics'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
