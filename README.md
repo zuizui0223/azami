@@ -1,6 +1,6 @@
 # Azami | Global photographic phenotyping of thistles
 
-> **Latest working manuscript: GEB v51 (2026-12-29)** — *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. December 25 v49 prose streamlined; F1, F3 and F5 revised, five-figure layout and v42 analysis retained; not submitted or published.
+> **Latest working manuscript: GEB v51 (2026-12-29)** — *Climate and floral diversity in thistles: evidence for convergence across species and conservatism after introduction*. The paper links among-taxon resemblance, regional gradients and persistence of floral distributions in two introduced species. Not submitted or published.
 >
 > [v51 package](manuscripts/integrated_v4_20261218/GEB_v51/README.md) · [Main PDF](manuscripts/integrated_v4_20261218/GEB_v51/Cirsium_GEB_v51_Main.pdf) · [Main Word](manuscripts/integrated_v4_20261218/GEB_v51/Cirsium_GEB_v51_Main.docx) · [SI PDF](manuscripts/integrated_v4_20261218/GEB_v51/Cirsium_GEB_v51_Supporting.pdf) · [SI Word](manuscripts/integrated_v4_20261218/GEB_v51/Cirsium_GEB_v51_Supporting.docx) · [v41 historical archive](manuscripts/integrated_v4_20261218/GEB_v41/README.md)
 
