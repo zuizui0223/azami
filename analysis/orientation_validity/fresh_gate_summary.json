@@ -1,0 +1,96 @@
+{
+  "n": 360,
+  "n_reference": 52,
+  "labels_sha256": "7d7554000c1abfbd69884dd6ece3c941dc702aa437802df8bb2ad3bf1c8bb02f",
+  "model_sha256": "df031a080c14a82c35a905ab3d2fef0e801fbfbb79f5b7404250defdd6df7cb8",
+  "score_sha256": "e53d8ce271a947a9136a177f312909478ceaeaf63e28b51e4967160e258e44e9",
+  "reference": {
+    "n": 52,
+    "validity_only": 52,
+    "flowering_only": 47
+  },
+  "definite_no_head": {
+    "n": 53,
+    "validity_only": 9,
+    "flowering_only": 0
+  },
+  "open_flower": {
+    "n": 79,
+    "validity_only": 79,
+    "flowering_only": 74
+  },
+  "by_category": {
+    "blurred": {
+      "n": 54,
+      "validity_only": 49,
+      "flowering_only": 21
+    },
+    "bud": {
+      "n": 54,
+      "validity_only": 50,
+      "flowering_only": 15
+    },
+    "frontal": {
+      "n": 27,
+      "validity_only": 27,
+      "flowering_only": 27
+    },
+    "multiple": {
+      "n": 43,
+      "validity_only": 34,
+      "flowering_only": 18
+    },
+    "not_head": {
+      "n": 4,
+      "validity_only": 3,
+      "flowering_only": 0
+    },
+    "oblique": {
+      "n": 4,
+      "validity_only": 4,
+      "flowering_only": 4
+    },
+    "senescent": {
+      "n": 51,
+      "validity_only": 49,
+      "flowering_only": 9
+    },
+    "side": {
+      "n": 48,
+      "validity_only": 48,
+      "flowering_only": 43
+    },
+    "truncated": {
+      "n": 24,
+      "validity_only": 24,
+      "flowering_only": 20
+    },
+    "uncertain": {
+      "n": 2,
+      "validity_only": 1,
+      "flowering_only": 0
+    },
+    "vegetative": {
+      "n": 49,
+      "validity_only": 6,
+      "flowering_only": 0
+    }
+  },
+  "by_ref_direction": {
+    "up": {
+      "n": 32,
+      "validity_only": 32,
+      "flowering_only": 28
+    },
+    "lateral": {
+      "n": 8,
+      "validity_only": 8,
+      "flowering_only": 7
+    },
+    "down": {
+      "n": 12,
+      "validity_only": 12,
+      "flowering_only": 12
+    }
+  }
+}
