@@ -36,12 +36,12 @@ def top(f, y0,h):
     panel(0,im.crop((270,625,595,895)))
     raw=np.asarray(im.crop((129,1260,612,1950))).copy()
     # The archived montage includes a small panel letter in a corner; exclude it.
-    raw=raw[45:,:,:]
+    raw=raw[45:,22:,:]
     a=panel(1,raw)
     a.annotate('',xy=(.11,.9),xytext=(.11,.12),xycoords='axes fraction',arrowprops={'arrowstyle':'-|>','color':'white','lw':1.6})
-    a.plot([.47,.49],[.16,.9],transform=a.transAxes,color='#54D3F1',lw=1.7,ls='--')
+    cy=raw.shape[0]*.52; cx=raw.shape[1]*.50; dy=raw.shape[0]*.37; dx=dy*np.tan(np.deg2rad(.7)); a.plot([cx-dx,cx+dx],[cy+dy,cy-dy],color='#54D3F1',lw=1.7,ls='--')
     a.text(.17,.88,'vertical',transform=a.transAxes,color='white',fontsize=7,weight='bold',rotation=90,va='top')
-    panel(2,np.asarray(im.crop((1693,1305,2176,1950))))
+    panel(2,np.asarray(im.crop((1715,1305,2176,1950))))
     old=load_legacy(legacy)
     # This is the archived display raster, not the original detector crop bytes;
     # illustrate the actual algorithm on this raster without inventing a production output.

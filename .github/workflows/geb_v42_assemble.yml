@@ -1,0 +1,73 @@
+name: Assemble GEB v42 figures and manuscript
+on:
+  push:
+    branches: ['manuscript/geb-v42-axis-only-20261229']
+    paths: ['manuscripts/integrated_v4_20261218/GEB_v42/build_manuscript.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V42: manuscripts/integrated_v4_20261218/GEB_v42
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore only aggregate replay artifacts with fixed digests
+        run: |
+          set -euo pipefail
+          mkdir -p work/v42
+          cd work/v42
+          gh api repos/zuizui0223/azami/actions/artifacts/18109582980/zip > r1.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/18109657804/zip > r2.zip
+          gh api repos/zuizui0223/azami/actions/artifacts/18110156726/zip > r3.zip
+          echo 'c58cad0ea8f721fd0f66be3925715a616686680b2ad9f53a0405cd9ef6207f7c  r1.zip' | sha256sum -c -
+          echo '69927e9cc0c06346e65d28e0c0d43a28dc8171850669268fd8d591efde76641c  r2.zip' | sha256sum -c -
+          echo '948b3be9ddb72427a58a69757c216625fcbcdcd659d100480e02d22c995c1dc1  r3.zip' | sha256sum -c -
+          for n in 1 2 3; do unzip -q r$n.zip -d r$n; done
+      - run: pip install numpy pandas matplotlib pillow opencv-python-headless python-docx pymupdf
+      - name: Generate all four figures and Word files
+        run: |
+          set -euo pipefail
+          mkdir -p work/v42/output
+          cp work/v42/r1/Fig2.{pdf,png} work/v42/output/
+          python "$V42/build_fig1.py" --out work/v42/output --r1 work/v42/r1 --r3 work/v42/r3
+          python "$V42/build_fig3.py" work/v42/r2 work/v42/output
+          python "$V42/build_fig4.py" work/v42/r3 work/v42/output
+          python "$V42/build_manuscript.py" manuscripts/integrated_v4_20261218/GEB_v41 work/v42/output work/v42/r1 work/v42/r2 work/v42/r3
+      - name: Convert the manuscripts to PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libreoffice-writer fonts-liberation fonts-dejavu-core > /tmp/lo-install.log
+          libreoffice -env:UserInstallation=file:///tmp/geb-v42-lo --headless --convert-to pdf --outdir work/v42/output work/v42/output/*.docx
+          python - <<'PY'
+          from pathlib import Path
+          import fitz
+          for f in Path('work/v42/output').glob('*.pdf'):
+              with fitz.open(f) as d:
+                  assert len(d)>0
+                  print(f.name,len(d),'pages')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v42-manuscript-and-figures
+          path: work/v42/output/
+          if-no-files-found: error
+      - name: Commit generated aggregate figures and draft manuscripts on the v42 branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = manuscript/geb-v42-axis-only-20261229
+          cp work/v42/output/* "$V42/"
+          mkdir -p "$V42/aggregate"
+          cp work/v42/r1/{coverage.json,cross_continent.json,native_map.csv,r1_axis_overlap.csv,r1_bins.csv,variance.csv} "$V42/aggregate/"
+          cp work/v42/r2/{r2_axis_only_pointwise_1deg.csv,r2_partial_bins.csv,r2_scales.json,r2_taxon_signs.csv} "$V42/aggregate/"
+          cp work/v42/r3/{r3_summary.csv,r3_holdouts.csv,focal_range_totals.csv,focal_range_cells_5deg.csv,marginal_grids_0.npz,marginal_grids_1.npz} "$V42/aggregate/"
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$V42"
+          git commit -m 'Build v42 aggregate figures and draft manuscripts'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
