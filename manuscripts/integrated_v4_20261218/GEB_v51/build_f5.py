@@ -1,7 +1,7 @@
 """Display the exact locked R3 full-dimensional overlaps and corresponding 2-D density marginals."""
 from pathlib import Path
 import sys,json
-import numpy as np,pandas as pd
+import numpy as np,csv
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 inp,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 ds=[dict(np.load(inp/f'marginal_grids_{i}.npz')) for i in range(2)]
-summary=pd.read_csv(inp/'r3_summary.csv')
+summary=list(csv.DictReader(open(inp/'r3_summary.csv')))
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':42})
 native='#237A76';introduced='#B66A3C'
 def cut(z,q):
@@ -21,31 +21,54 @@ def bounds(typ):
         i,j=np.nonzero((a>=cut(a,.95))|(b>=cut(b,.95)));bb.append([x[i.min()],x[i.max()],y[j.min()],y[j.max()]])
     q=np.array(bb);lo=q[:,[0,2]].min(0);hi=q[:,[1,3]].max(0);pad=.14*(hi-lo)
     return [np.floor((lo[0]-pad[0])*2)/2,np.ceil((hi[0]+pad[0])*2)/2,np.floor((lo[1]-pad[1])*2)/2,np.ceil((hi[1]+pad[1])*2)/2]
-f=plt.figure(figsize=(168/25.4,6.30))
-gs=f.add_gridspec(3,2,left=.182,right=.965,bottom=.132,top=.84,hspace=.81,wspace=.27,height_ratios=[.65,1,1])
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Rectangle
+ink='#172f39';native='#007b7d';introduced='#d46822';shared_col='#57438c'
+plt.rcParams.update({'text.color':ink,'axes.labelcolor':ink,'axes.edgecolor':'#87969a','axes.linewidth':.55,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2,'ytick.major.size':2,'xtick.labelsize':7.3,'ytick.labelsize':7.3})
+f=plt.figure(figsize=(180/25.4,167/25.4))
+def label(x,y,t,sz=8.6,**kw):f.text(x,y,t,fontsize=sz,**kw)
 rec=[]
-for j,sp in enumerate(['C. arvense','C. vulgare']):
-    a=f.add_subplot(gs[0,j]);r=summary.iloc[j]; vals=[r.floral_overlap,r.annual3_overlap,r.annual5_overlap]
-    a.barh([2,1,0],np.array(vals)*100,color=['#285764','#b3bfc4','#788b94'],height=.53)
-    for y,v in zip([2,1,0],vals):a.text(v*100+1.6,y,f'{v:.1%}',va='center',fontsize=8.5,weight='bold')
-    a.set_xlim(0,112);a.set_ylim(-.6,2.6);a.set_yticks([2,1,0],['Floral (3D)','Climate (3 PCs)','Climate (5D)'] if j==0 else ['','',''])
-    a.set_xticks([0,25,50,75,100],['0','25','50','75','100%']);a.tick_params(length=0,axis='y');a.tick_params(axis='x',labelsize=7.5,length=2)
-    a.spines[['top','right','left']].set_visible(False);a.set_title(sp,style='italic',weight='bold',fontsize=10.5)
-    for i,kind in enumerate(['floral','climate']):
-        ax=f.add_subplot(gs[i+1,j]);d=ds[j];x,y=d[kind+'_x'],d[kind+'_y']
-        an,ai=[d[kind+'_'+s].astype(float) for s in ('native','introduced')];an/=an.sum();ai/=ai.sum()
-        shared=np.minimum(an,ai);over=float(shared.sum());mx=shared.max()
-        ax.contourf(x,y,shared.T,levels=np.r_[mx*np.array([.012,.04,.12,.30,.60]),mx*1.00001],cmap='Greys',alpha=.70)
-        for z,col in [(an,native),(ai,introduced)]:
-            ax.contour(x,y,z.T,levels=[cut(z,.95),cut(z,.5)],colors=[col],linewidths=[1.,1.55])
-        br=bounds(kind);ax.set(xlim=br[:2],ylim=br[2:]);ax.spines[['top','right']].set_visible(False)
-        ax.set_xlabel('Head angle (SD)' if i==0 else 'Climate PC1')
-        if j==0:ax.set_ylabel('Chroma (SD)' if i==0 else 'Climate PC2')
-        ax.set_title(f'{chr(97+i*2+j)}  Displayed 2D overlap: {over:.1%}',loc='left',pad=5,fontsize=8.6,weight='bold')
-        rec.append(dict(species=r.species,kind=kind,marginal_overlap=over,full_overlap=float(r.floral_overlap if i==0 else r.annual5_overlap)))
-f.text(.182,.97,'Full-dimensional density overlap',weight='bold',fontsize=10.5)
-f.text(.182,.929,'Native versus introduced range',fontsize=8.6,color='#395663')
-f.legend(handles=[Line2D([0],[0],color=native,lw=1.6,label='Native'),Line2D([0],[0],color=introduced,lw=1.6,label='Introduced'),Patch(facecolor='#a3a3a3',label='Shared density')],loc='upper center',bbox_to_anchor=(.56,.035),ncol=3,frameon=False,fontsize=8.3)
-f.savefig(out/'Fig5.pdf');f.savefig(out/'Fig5.png',dpi=360);plt.close(f)
-(out/'F5_receipt.json').write_text(json.dumps(rec,indent=2)+'\n')
-print(rec)
+for k,(name,sub) in enumerate([('Climate','5 annual climate variables'),('Flower heads','Angle, chroma and outline')]):
+    left=.102+.48*k
+    label(left+.175,.955,name,12,ha='center',weight='bold')
+    label(left+.175,.925,sub,8,ha='center')
+handles=[Patch(facecolor=col,label=t) for col,t in zip([native,introduced,shared_col],['Higher in native range','Higher in introduced range','Shared density'])]
+f.legend(handles=handles,loc='upper center',bbox_to_anchor=(.518,.913),ncol=3,frameon=False,fontsize=8,handlelength=1.45)
+for j,r in enumerate(summary):
+    assert (r["species"],int(r["native"]),int(r["introduced"]))==[("Cirsium arvense",45800,40479),("Cirsium vulgare",30494,43989)][j]
+    y0=.815-.423*j
+    label(.022,y0,r['species'].replace('Cirsium ','C. '),10.5,style='italic',weight='bold')
+    label(.33,y0,f"Native range  n = {int(r['native']):,}       Introduced range  n = {int(r['introduced']):,}",7.9)
+    for k,kind in enumerate(['climate','floral']):
+        left=.102+.48*k
+        d=ds[j]
+        x,y=d[kind+'_x'],d[kind+'_y']
+        n,i=[d[kind+'_'+key].astype(float) for key in ('native','introduced')]
+        n/=n.sum();i/=i.sum()
+        shared=np.minimum(n,i)
+        full=float(r['annual5_overlap' if k==0 else 'floral_overlap'])
+        rec.append(dict(species=r['species'],kind=kind,marginal_overlap=float(shared.sum()),full_overlap=full))
+        ax=f.add_axes([left,y0-.251,.35,.218])
+        total=np.maximum(n,i)
+        np.testing.assert_allclose(total,n+i-shared,atol=1e-12)
+        rgb=sum(m[:,:,None]*np.array(to_rgb(c)) for m,c in zip([n-shared,i-shared,shared],[native,introduced,shared_col]))/np.maximum(total[:,:,None],1e-20)
+        alpha=(np.clip(total/.010,0,1)**.50)[:,:,None]
+        rgb=1-alpha*(1-rgb)
+        ax.imshow(rgb.transpose(1,0,2),origin='lower',interpolation='bicubic',extent=[x[0]-.125,x[-1]+.125,y[0]-.125,y[-1]+.125],aspect='auto')
+        for z,c,ls in [(n,native,'-'),(i,introduced,(0,(4,2)))]:
+            ax.contour(x,y,z.T,levels=[cut(z,.95)],colors=[c],linewidths=1,linestyles=[ls])
+        ax.spines[['top','right']].set_visible(False)
+        ax.set_xlabel('Climate PC1' if k==0 else 'Head angle (SD)',labelpad=1,fontsize=8)
+        ax.set_ylabel('Climate PC2' if k==0 else 'Chroma (SD)',labelpad=2,fontsize=8)
+        if k==0:ax.set(xlim=(-5.5,6),ylim=((-3.5,6.5) if j==0 else (-10,4)),xticks=[-4,-2,0,2,4])
+        else:ax.set(xlim=(-3.4,3.6),ylim=(-3.1,3.4),xticks=[-2,0,2],yticks=[-2,0,2])
+        label(left-.078,y0-.047,chr(97+2*j+k),9.5,weight='bold')
+        base=y0-.368
+        label(left,base+.031,'5-variable overlap' if k==0 else '3-trait overlap',8)
+        label(left+.35,base+.03,f'{full:.1%}',11,ha='right',color=shared_col,weight='bold')
+        for width,color in [(1,'#e5e9ed'),(full,shared_col)]:
+            f.add_artist(Rectangle((left,base),.35*width,.018,transform=f.transFigure,facecolor=color,edgecolor='none'))
+f.savefig(out/'Fig5.pdf',dpi=450)
+f.savefig(out/'Fig5.png',dpi=450)
+f.savefig(out/'Fig5.jpg',dpi=175,pil_kwargs={'quality':95})
+(out/'F5_receipt.json').write_text(json.dumps(sorted(rec,key=lambda v:(v['species'],v['kind']!='floral')),indent=2)+'\n')
