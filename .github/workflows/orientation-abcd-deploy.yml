@@ -1,0 +1,158 @@
+name: Deploy actual-photo precision winner across full archive
+on:
+  push:
+    branches: ['analysis/orientation-abcd-20261229']
+    paths: ['.github/workflows/orientation-abcd-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      winner: ${{ steps.winner.outputs.winner }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Wait for the frozen independent comparison (no ecological tuning)
+        run: |
+          set -euo pipefail
+          gh run watch 52478743526 --repo zuizui0223/azami --exit-status --interval 30
+          mkdir -p work/precision
+          gh run download 52478743526 --repo zuizui0223/azami --name orientation-four-way-precision-summary --dir work/precision
+      - name: Resolve frozen winner; reuse ongoing full C if selected
+        id: winner
+        run: |
+          python - <<'PY2'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path('work/precision/comparison.json').read_text())
+          assert d['panels']['F']['n']==360 and d['panels']['F']['reference_n']==52
+          assert d['panels']['B']['n']==447 and d['panels']['B']['reference_n']==105
+          win=min(['A','B','C','D'],key=lambda m:d['panels']['F']['loss'][m])
+          assert d['winner']==win
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f'winner={win}\n')
+          print('SELECTED',win,d['panels']['F']['loss'])
+          if win=='C':print('C already measuring: reuse 52475072332 and 52475998665; no duplicate downloads.')
+          PY2
+  measure_r2:
+    needs: choose
+    if: ${{ needs.choose.outputs.winner != 'C' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        sub: [0,1,2,3,4,5,6,7]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - name: Restore authenticated fixed archive shard
+        run: |
+          mkdir -p work/input
+          gh run download 52474660782 --repo zuizui0223/azami --name r2-orientation-input-${{ matrix.group }} --dir work/input
+      - name: Apply selected measurement with identical frozen implementation
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          shard=$((${{ matrix.group }} * 8 + ${{ matrix.sub }}))
+          python -u analysis/orientation_abcd/full_measure.py --input work/input --out work/result --weights analysis/orientation_production/weights --validity-model analysis/orientation_validity/validity_model.json --namespace orientation-r2 --shard "$shard" --arm "${{ needs.choose.outputs.winner }}"
+      - if: always()
+        run: rm -rf work/input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winner-r2-${{ matrix.group }}-${{ matrix.sub }}
+          path: work/result
+          if-no-files-found: error
+          retention-days: 90
+  measure_complement:
+    needs: choose
+    if: ${{ needs.choose.outputs.winner != 'C' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+        sub: [0,1,2,3,4,5,6,7]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - name: Restore authenticated fixed archive shard
+        run: |
+          mkdir -p work/input
+          gh run download 52475998665 --repo zuizui0223/azami --name orientation-all-input-${{ matrix.group }} --dir work/input
+      - name: Apply selected measurement with identical frozen implementation
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          shard=$((${{ matrix.group }} * 8 + ${{ matrix.sub }}))
+          python -u analysis/orientation_abcd/full_measure.py --input work/input --out work/result --weights analysis/orientation_production/weights --validity-model analysis/orientation_validity/validity_model.json --namespace orientation-all --shard "$shard" --arm "${{ needs.choose.outputs.winner }}"
+      - if: always()
+        run: rm -rf work/input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winner-complement-${{ matrix.group }}-${{ matrix.sub }}
+          path: work/result
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: [choose, measure_r2, measure_complement]
+    if: ${{ needs.choose.outputs.winner != 'C' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: winner-*
+          path: work/results
+          merge-multiple: true
+      - name: Restore original complete measurement rosters
+        run: |
+          mkdir -p work/r2 work/all
+          gh run download 52474660782 --repo zuizui0223/azami --name r2-orientation-cohort-sealed --dir work/r2
+          gh run download 52475998665 --repo zuizui0223/azami --name orientation-all-complement-roster --dir work/all
+      - name: Verify full archive and aggregate to observation grain
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u analysis/orientation_abcd/full_aggregate.py --results work/results --r2-roster work/r2 --all-roster work/all --out work/out --arm "${{ needs.choose.outputs.winner }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-winning-full-archive
+          path: work/out
+          if-no-files-found: error
+          retention-days: 90
