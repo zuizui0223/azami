@@ -1,0 +1,140 @@
+{
+  "cues": [
+    {
+      "photo_id": 303104158,
+      "roi": [
+        5,
+        94,
+        370,
+        132
+      ],
+      "line": [
+        [
+          20,
+          109
+        ],
+        [
+          355,
+          124
+        ]
+      ]
+    },
+    {
+      "photo_id": 303104190,
+      "roi": [
+        5,
+        29,
+        370,
+        53
+      ],
+      "line": [
+        [
+          20,
+          42
+        ],
+        [
+          355,
+          40
+        ]
+      ]
+    }
+  ],
+  "n_source_photos": 2,
+  "n_source_observations": 1,
+  "n_open_flower_eligible": 0,
+  "rows": [
+    {
+      "photo_id": 303104158,
+      "added_roll": 0,
+      "visual_horizon_deg": 2.5637702114650045,
+      "estimated": 2.3487098178435986,
+      "abs_error": 0.21506039362140594,
+      "n": 3,
+      "concentration": 0.9998868606935181
+    },
+    {
+      "photo_id": 303104158,
+      "added_roll": -30,
+      "visual_horizon_deg": -27.436229788534995,
+      "estimated": null,
+      "abs_error": null,
+      "n": 35,
+      "concentration": 0.8809225319769606
+    },
+    {
+      "photo_id": 303104158,
+      "added_roll": -15,
+      "visual_horizon_deg": -12.436229788534995,
+      "estimated": -10.496922887145086,
+      "abs_error": 1.9393069013899087,
+      "n": 20,
+      "concentration": 0.9944222151988954
+    },
+    {
+      "photo_id": 303104158,
+      "added_roll": 15,
+      "visual_horizon_deg": 17.563770211465005,
+      "estimated": 19.76144439932085,
+      "abs_error": 2.1976741878558457,
+      "n": 16,
+      "concentration": 0.9958338171648327
+    },
+    {
+      "photo_id": 303104158,
+      "added_roll": 30,
+      "visual_horizon_deg": 32.563770211465005,
+      "estimated": null,
+      "abs_error": null,
+      "n": 38,
+      "concentration": 0.8140317424695155
+    },
+    {
+      "photo_id": 303104190,
+      "added_roll": 0,
+      "visual_horizon_deg": -0.3420602913585343,
+      "estimated": -0.36571007389150284,
+      "abs_error": 0.023649782532968566,
+      "n": 5,
+      "concentration": 0.9999022671470283
+    },
+    {
+      "photo_id": 303104190,
+      "added_roll": -30,
+      "visual_horizon_deg": -30.342060291358536,
+      "estimated": -20.825357263105357,
+      "abs_error": 9.516703028253179,
+      "n": 38,
+      "concentration": 0.9292804748377307
+    },
+    {
+      "photo_id": 303104190,
+      "added_roll": -15,
+      "visual_horizon_deg": -15.342060291358534,
+      "estimated": -11.535296751782905,
+      "abs_error": 3.8067635395756287,
+      "n": 19,
+      "concentration": 0.992424654691569
+    },
+    {
+      "photo_id": 303104190,
+      "added_roll": 15,
+      "visual_horizon_deg": 14.657939708641466,
+      "estimated": 12.691275817751656,
+      "abs_error": 1.9666638908898104,
+      "n": 39,
+      "concentration": 0.9583755121588249
+    },
+    {
+      "photo_id": 303104190,
+      "added_roll": 30,
+      "visual_horizon_deg": 29.657939708641464,
+      "estimated": null,
+      "abs_error": null,
+      "n": 67,
+      "concentration": 0.8879130804069896
+    }
+  ],
+  "median_abs_error": 1.9666638908898104,
+  "n_outputs": 7,
+  "warning": "Manually nominated horizon bands; known synthetic rotation only for stress test. No absolute camera calibration or 3D orientation. Horizon controls are not open-flower targets. Exploratory algorithm prototyped on these two photographs."
+}
