@@ -1,3 +1,10 @@
+# Analysis | GEB v42 reproducibility entry point
+
+The current working paper is [GEB v42](../manuscripts/integrated_v4_20261218/GEB_v42/README.md). The outline geometry alone has been corrected; original angle/chroma and historical complete-case targets remain, as do the original R1/R2 estimators. [Verified aggregate tables](../manuscripts/integrated_v4_20261218/GEB_v42/aggregate/) and [replay code](axis_reanalysis/) are the current numerical source. R1/R2 runs and R3 run are linked in the v42 package. The primary 1° R2 intervals are conditional pointwise intervals (only chroma passes Holm15); the original exterior-volume receipt was not reproduced and that historical sensitivity is not a v42 result. No raw private observations or keys are redistributed.
+
+<details>
+<summary>Historical V14.3 analysis and reproduction notes</summary>
+
 # Analysis | V14.3 reproducibility entry point
 
 The current GEB working article is V14.3 (2026-12-02), with two parts and four results. R1 and R2 were adopted on 9 December 2026; R3/R4 retain the V13.2/V14.3 numerical archive. See the [main result crosswalk](../manuscripts/v5_two_part_20261126/V14_3_RESULT_CROSSWALK_20261202.md) for controlling estimates, inference and cohort definitions.
@@ -29,3 +36,6 @@ Result 2 is a main-text result, not a supplement; the 1° primary and 5° coarse
 ## Historical and shared work
 
 The [V4 analysis README](v4/README.md), [24 October scientific freeze](v4/FINAL_V4_BIO18_HOLM_LEGO_FREEZE_20261024_JA.md), and [V4 source-verified results](v4/results/) preserve the original S1/S2 families and H3c extension. They are not the current paper structure. [Earlier Chapter 1](ch1/) and [legacy V2/V3](../legacy/README.md) remain for provenance. The [historical runbook](../docs/REPRODUCIBILITY_AND_SUBMISSION_RUNBOOK.md) and [repository map](../docs/REPOSITORY_MAP.md) describe earlier stages; the V14.3 crosswalk governs current work.
+
+
+</details>

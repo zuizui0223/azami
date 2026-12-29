@@ -1,3 +1,12 @@
+# Manuscripts | GEB v42 working paper
+
+**Current author-approved revision (2026-12-29):** [GEB v42](integrated_v4_20261218/GEB_v42/README.md), *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Main [PDF](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Main.pdf) and [Word](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Main.docx), [SI PDF](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Supporting.pdf) and [Word](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Supporting.docx), Figures 1–4 and verified aggregates. Not submitted or published.
+
+The v42 package governs current inference; older manuscripts and analysis outputs are historical.
+
+<details>
+<summary>Historical V14.3 manuscript index (superseded)</summary>
+
 # Manuscripts | V14.3 working paper
 
 **Current author manuscript (2026-12-02):** *Global photographic phenotyping reveals climate-associated structure and redistribution of floral variation in thistles* (V14.3; GEB Research Article candidate). The current Word manuscript and formatted integrated SI are author working documents outside public Git. This directory preserves numerical evidence and version provenance, not a submitted article.
@@ -31,3 +40,6 @@ The four processed-input replays succeeded. The author-only encrypted archive an
 ## Historical versions
 
 The [October V4 article](v4_s1_s2_frozen_20261025/GEB_RESEARCH_ARTICLE.md), [V4 claim ledger](v4_s1_s2_frozen_20261025/CLAIM_LEDGER_AND_SUBMISSION_GATES.md), [V4 submission checklist](v4_s1_s2_frozen_20261025/GEB_SUBMISSION_CHECKLIST.md), [V4 figures](v4_s1_s2_frozen_20261025/figures/) and [V4 reproducibility candidate](v4_s1_s2_frozen_20261025/reproducibility_v4/) remain available as historical evidence. They are not the current three- or four-result manuscript index. Preserve previous sample counts, correction families and provenance.
+
+
+</details>
