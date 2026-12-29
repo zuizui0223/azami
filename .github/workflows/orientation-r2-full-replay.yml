@@ -1,0 +1,128 @@
+name: Full locked R2 remeasurement and paired covariance replay
+on:
+  push:
+    branches: ['analysis/orientation-r2-full-20261229']
+    paths: ['.github/workflows/orientation-r2-full-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        sub: [0,1,2,3,4,5,6,7]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - name: Download only this authenticated input group
+        run: |
+          set -euo pipefail
+          mkdir -p work/input
+          gh run download 52474660782 --repo zuizui0223/azami --name r2-orientation-input-${{ matrix.group }} --dir work/input
+      - name: Fixed frozen organ axes and validity scores on every archived candidate
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          shard=$((${{ matrix.group }} * 8 + ${{ matrix.sub }}))
+          python -u analysis/orientation_r2_full/measure.py --input work/input --out work/result --weights analysis/orientation_production/weights --validity-model analysis/orientation_validity/validity_model.json --shard "$shard"
+      - if: always()
+        run: rm -rf work/input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-orientation-result-${{ matrix.group }}-${{ matrix.sub }}
+          path: work/result/
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r2-orientation-result-*
+          path: work/results
+          merge-multiple: true
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography
+      - name: Restore exact cohort
+        run: |
+          mkdir -p work/cohort
+          gh run download 52474660782 --repo zuizui0223/azami --name r2-orientation-cohort-sealed --dir work/cohort
+      - name: Verify all archived heads and aggregate to observation medians
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u analysis/orientation_r2_full/aggregate.py --cohort work/cohort --results work/results --out work/aggregate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-orientation-comparison-sealed
+          path: work/aggregate/
+          if-no-files-found: error
+          retention-days: 90
+  replay:
+    needs: aggregate
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [validity_only, tta_pose, flowering_only]
+    defaults:
+      run:
+        working-directory: upstream
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: current
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d485c24ce0ed63835d46ffd0b7ea735dfc88a6d0
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.1,<3' 'scipy>=1.11,<2' 'statsmodels>=0.14,<1' 'cryptography>=46,<49' pytest biopython
+      - uses: actions/download-artifact@v4
+        with:
+          name: r2-orientation-comparison-sealed
+          path: upstream/work/input
+      - name: Exact adopted R2 projection and re-estimated covariance in matched old and new cohorts
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u ../current/analysis/orientation_r2_full/replay.py --input work/input --out work/replay --method ${{ matrix.method }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-orientation-paired-${{ matrix.method }}
+          path: upstream/work/replay/
+          if-no-files-found: error
+          retention-days: 90
