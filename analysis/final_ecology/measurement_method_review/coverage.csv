@@ -1,0 +1,4 @@
+method,native_outline_finite,complete_records,complete_taxa,shared_with_legacy,legacy_only,new_only,common_all_methods,qualified_cells,qualified_taxa,qualified_records,equal_taxon_sd
+legacy,176048,157822,242,157822,0,0,149705,7117,63,153843,0.09474584903806538
+axis_only,216141,163872,242,157493,329,6379,149705,7226,66,159744,0.10391770601711589
+grabcut,198646,154821,241,149705,8117,5116,149705,7102,62,150804,0.1651235439882989
