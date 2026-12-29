@@ -1,0 +1,26 @@
+name: Inspect current Methods paragraphs
+on:
+  push:
+    branches: ['manuscript/v51-r2-ecology-20261229']
+    paths: ['.github/workflows/v51-text-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import xml.etree.ElementTree as ET
+          for f in Path('manuscripts/integrated_v4_20261218/GEB_v51/').glob('*.docx'):
+              tree=ET.fromstring(ZipFile(f).read('word/document.xml'))
+              for i,p in enumerate(tree.findall('./{*}body/{*}p')):
+                  s=''.join(t.text or '' for t in p.findall('.//{*}t'))
+                  if (i in [9,36,37,47,48,49,50,51,52,53,54] or 55<=i<=68) and 'Main' in f.name or 'Supporting' in f.name and i>=40:
+                      print('PARA',f.stem[-4:],i,s)
+          PY
