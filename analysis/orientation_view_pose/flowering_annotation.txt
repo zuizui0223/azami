@@ -1,0 +1,19 @@
+# ordinal view identity condition bbox base crown junction (sheet coordinates)
+71 side - natural 103 103 183 209 117 203 143 134 134 159
+72 side - natural 369 82 399 112 378 109 383 92 382 97
+73 frontal_or_uncertain - natural 143 374 193 416 -1 -1 168 393 -1 -1
+76 side J natural 142 674 180 707 145 694 167 686 162 690
+78 frontal_or_uncertain J natural 613 674 708 769 -1 -1 661 719 -1 -1
+79 side K natural 211 886 240 924 220 921 232 901 228 907
+80 side K natural 408 889 510 1009 446 1005 470 917 463 943
+81 side K natural 690 878 724 926 700 924 713 893 709 900
+85 side L natural 52 329 157 479 127 476 94 367 107 398
+87 side L natural 552 387 590 435 583 432 569 397 575 407
+88 side - natural 76 587 107 618 91 616 90 598 91 606
+92 frontal_or_uncertain M natural 72 123 166 218 -1 -1 119 170 -1 -1
+93 frontal_or_uncertain M natural 418 114 493 199 -1 -1 451 151 -1 -1
+94 oblique - natural 41 350 156 469 131 457 92 400 116 435
+97 side - natural 114 628 138 656 125 653 126 638 126 643
+98 side - natural 329 624 390 715 363 711 358 657 360 670
+100 side N natural 117 898 178 984 134 980 145 930 139 954
+101 oblique N natural 365 966 400 1004 -1 -1 381 984 -1 -1
