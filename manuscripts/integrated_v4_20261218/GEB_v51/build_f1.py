@@ -70,6 +70,7 @@ def orient(ax,r):
     c,v,angle=r['axis'];L=min(a.shape[:2])*.36
     ax.annotate('',xy=c+v*L,xytext=c-v*L*.55,arrowprops={'arrowstyle':'-|>','color':'#72F0FF','lw':1.8})
     hh,ww=a.shape[:2]; x=.1*ww; y=.72*hh
+    ax.annotate('',xy=(x,y-.39*hh),xytext=(x,y),arrowprops={'arrowstyle':'-|>','color':'#243745','lw':3.3})
     ax.annotate('',xy=(x,y-.39*hh),xytext=(x,y),arrowprops={'arrowstyle':'-|>','color':'white','lw':1.45})
 def colour(ax,r):
     a=np.asarray(r['tight']).copy();m=r['selected']
@@ -81,7 +82,7 @@ def outline(ax,r):
     z=np.zeros((*m.shape,4));z[m]=[.16,.72,.68,.32];ax.imshow(z)
     ax.contour(m,levels=[.5],colors=['#D7FFFF'],linewidths=.65)
     c,b,lo,hi,ex=r['geom'];q=np.array([[lo[0],lo[1]],[hi[0],lo[1]],[hi[0],hi[1]],[lo[0],hi[1]],[lo[0],lo[1]]])
-    xy=q@b.T+c;ax.plot(*xy.T,color='white',ls='--',lw=.8)
+    xy=q@b.T+c;ax.plot(*xy.T,color='#284654',ls='--',lw=.85,clip_on=False)
     for k,ch,cl in ((0,'L','#73E6FF'),(1,'W','#FFDD77')):
         q=np.zeros((2,2));q[:,k]=[lo[k],hi[k]];q[:,1-k]=(lo[1-k]+hi[1-k])/2
         p=q@b.T+c
@@ -133,8 +134,8 @@ label(.16,.68,'Field photograph')
 label(.43,.68,'12% padding')
 f.text(.59,.88,'C. heterophyllum',style='italic',fontsize=10)
 f.text(.59,.835,'Manually located head',fontsize=9)
-f.text(.59,.79,'One crop yields three traits',fontsize=9)
-f.text(.59,.745,'Angle • chroma • outline',fontsize=9,color='#365869')
+f.text(.59,.79,f'{z["tight"].width} × {z["tight"].height} pixels',fontsize=9)
+
 title(.618,'b   Measuring the same head')
 for xx,fn,name,val in zip([.177,.5,.823],[orient,colour,outline],['Orientation','Chroma','Outline ratio'],[f'{z["angle"]:.1f}°',f'C* = {z["chroma"]:.1f}',f'L/W = {z["ratio"]:.2f}']):
     label(xx,.574,name,weight='bold')
