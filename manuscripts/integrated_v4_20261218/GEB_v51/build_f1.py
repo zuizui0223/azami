@@ -89,7 +89,7 @@ def outline(ax,r):
         mid=p[0]*.27+p[1]*.73
         ax.text(*mid,ch,color=cl,ha='center',va='center',fontsize=7,weight='bold',bbox={'facecolor':'#19323B','alpha':.8,'pad':.3,'edgecolor':'none'})
 def receipt(r):
-    return {k:r[k] for k in ('bb','angle','chroma','angle_status','chroma_status','ratio')}|{'foreground_pixels':int(r['mask'].sum()),'axis_original_angle':r['axis'][2],'span_L_W_px':r['geom'][-1].tolist()}
+    return {k:r[k] for k in ('bb','angle','chroma','angle_status','chroma_status','ratio')}|{'chroma_pixels_original':int(r['selected'].sum()),'foreground_pixels':int(r['mask'].sum()),'axis_original_angle':r['axis'][2],'span_L_W_px':r['geom'][-1].tolist()}
 meta=list(csv.DictReader((REPO/'legacy/v3/reproducibility/figures/source/Figure_1_real_photo_measurement_provenance.csv').open()))[0]
 assert meta['photo_id']=='532420148'
 p=work/'532420148.jpg';assert hashlib.sha256(p.read_bytes()).hexdigest()=='db9683a4cabe88161470ae60860745e1c6cd18bade0e10a344e7bdb7974cdeb2'
@@ -103,15 +103,15 @@ box=[float(meta['bbox_'+s]) for s in ('x1','y1','x2','y2')]
 r=prep(im,box,True)
 # Baseline head angle/chroma from archived eligibility and aggregation, not altered.
 ar=float(meta['orientation_angle_degrees']);ch=float(meta['corolla_lab_chroma'])
-examples=json.loads((work/'figure1_examples.json').read_text())
+examples=json.loads((Path(__file__).with_name('F1_sources.json')).read_text())
 result=[]
 for ex in examples:
     path=source(ex)
     orig=Image.open(path);ori=ImageOps.exif_transpose(orig).convert('RGB')
     z=prep(ori,ex['measurement']['bbox'])
     assert z['angle_status']==z['chroma_status']=='usable'
-    # Replay existing high-resolution examples using frozen v2.
-    print('Historical vs current illustration',ex['photo_id'],[ex['measurement']['angle'],ex['measurement']['chroma']],[z['angle'],z['chroma']],flush=True)
+    assert z['selected'].dtype==bool
+    assert np.isfinite([z['chroma'],z['angle'],z['ratio']]).all()
     result.append((ex,z))
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':42,'savefig.facecolor':'white'})
 f=plt.figure(figsize=(168/25.4,7.35))
@@ -126,19 +126,23 @@ for i,txt in enumerate(['YOLO box','12% crop','Head angle','Floral chroma','Outl
 for i,txt in enumerate(['confidence '+f"{float(meta['yolo_conf']):.2f}",f"{r['tight'].width} × {r['tight'].height} px",f'{r["angle"]:.1f}°',f'C* = {r["chroma"]:.1f}',f'L/W = {r["ratio"]:.2f}']):
     f.text(xs[i]+width/2,.719,txt,ha='center',color='#284957',weight='bold',fontsize=7.8)
 f.text(.035,.690,'C. pannonicum',style='italic',fontsize=8)
-f.text(.235,.690,'Angle/chroma: paired views; outline: original-view crop',fontsize=7.4,color='#385563')
-f.text(.035,.648,'b  Continuous measurements across contrasting capitula',weight='bold',fontsize=10)
-f.text(.035,.623,'High-resolution examples (manually localized; same trait algorithms)',fontsize=8,color='#385563')
-xs=np.linspace(.035,.775,4);width=.185
+f.text(.235,.690,'Angle and chroma from paired views • outline from original crop',fontsize=7.4,color='#385563')
+f.text(.035,.648,'b  How the three traits vary among flower heads',weight='bold',fontsize=10)
+f.text(.035,.623,'Manually located heads • original colour marks pixels used for C*',fontsize=8,color='#385563')
+width=.241
+xs=np.linspace(.202,.965-width,len(result))
+for y,label,sub in [(.501,'Orientation','Head axis'),(.308,'Chroma','Selected pixels'),(.115,'Outline','Length / width')]:
+    f.text(.035,y+.008,label,weight='bold',fontsize=8.6)
+    f.text(.035,y-.014,sub,fontsize=7.4,color='#385563')
 for i,(ex,z) in enumerate(result):
     x=xs[i]
     tax=ex['taxon'].replace('Cirsium ','C. ')
     f.text(x+width/2,.591,tax,ha='center',style='italic',fontsize=8.3)
-    for y,func in [( .432,orient),(.239,colour),(.046,outline)]:
-        ax=f.add_axes([x,y,width,.137]);func(ax,z)
-    for y,txt in [(.410,f'Angle {z["angle"]:.1f}°'),(.217,f'C* = {z["chroma"]:.1f}'),(.024,f'L/W = {z["ratio"]:.2f}')]:
+    for y,func in [(.426,orient),(.233,colour),(.040,outline)]:
+        ax=f.add_axes([x,y,width,.151]);func(ax,z)
+    for y,txt in [(.405,f'{z["angle"]:.1f}°'),(.212,f'C* = {z["chroma"]:.1f}'),(.019,f'L/W = {z["ratio"]:.2f}')]:
         f.text(x+width/2,y,txt,ha='center',weight='bold',color='#284957',fontsize=8)
-# Pale-mask selection shown as measured, without erasing non-floret selections.
+# Display every selected pixel, with no manual mask edits.
 f.savefig(out/'Fig1.pdf');f.savefig(out/'Fig1.png',dpi=360);plt.close(f)
 rec={'production_example':{'photo_id':int(meta['photo_id']),'taxon':meta['taxon_name'],'bbox':box,'archive_angle':ar,'archive_chroma':ch,'large_archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'medium_sha256':hashlib.sha256(medium).hexdigest(),'medium_dimensions':im.size,'recomputed_original_view':receipt(r)},'illustrations':[{'photo_id':e['photo_id'],'taxon':e['taxon'],'source_sha256':e['sha256'],'attribution':e['attribution'],'photo_page':e['photo_page'],'measurement':receipt(z)} for e,z in result]}
 (out/'F1_receipt.json').write_text(json.dumps(rec,indent=2,ensure_ascii=False)+'\n')

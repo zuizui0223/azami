@@ -8,7 +8,7 @@ Working manuscript, not submitted. Textual baseline: [25 December v49](https://g
 
 [Table S1.1 — botanical reference data](Table_S1_1_botanical_reference.csv) accompanies Fig. S1.1. The table is identical to the v41 source. The starred entry for *C. boninense* (two observations) is excluded under the five-observation minimum.
 
-1. [F1 — photographic phenotyping](Fig1.pdf): archived YOLO detection, original measurement crop, signed orientation, chroma selection, direct projection outline; four high-resolution examples with true intermediate masks and values. 
+1. [F1 — photographic phenotyping](Fig1.pdf): archived YOLO detection, original measurement crop, signed orientation, chroma selection, direct projection outline; three manually localized heads ordered by angle. [Source photos and boxes](F1_sources.json) were chosen for visible florets, minimal background in the chroma selection and legible axis and outline overlays. The examples illustrate the procedure and do not estimate accuracy. Pale heads can include bracts and background in the colour mask. The full analysis sample is unchanged. 
 2. [F2 — analysis coverage](Fig2.pdf): unchanged maps; clarified plotted and analysed sample counts.
 3. [F3 — R1](Fig3.pdf): example taxon pair linked to all 28,920 pairs, computed from the same locked standardized distributions; no model refit.
 4. [F4 — R2](Fig4.pdf): unchanged 15 coefficients and three focal relationships.

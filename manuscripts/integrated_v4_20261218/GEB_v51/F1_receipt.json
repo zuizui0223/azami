@@ -28,6 +28,7 @@
       "angle_status": "usable",
       "chroma_status": "usable",
       "ratio": 1.8382779273841063,
+      "chroma_pixels_original": 163,
       "foreground_pixels": 876,
       "axis_original_angle": 1.2075013273744244,
       "span_L_W_px": [
@@ -38,28 +39,56 @@
   },
   "illustrations": [
     {
-      "photo_id": 715873792,
-      "taxon": "Cirsium japonicum",
-      "source_sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
-      "attribution": "(c) florawhite, some rights reserved (CC BY)",
-      "photo_page": "https://www.inaturalist.org/photos/715873792",
+      "photo_id": 398741040,
+      "taxon": "Cirsium heterophyllum",
+      "source_sha256": "1980596db84bba136c16069b3a2f77ee94454b1011cc97f7ff00eef753747ff3",
+      "attribution": "(c) Lars Willighagen, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/398741040",
       "measurement": {
         "bb": [
-          170,
-          203,
-          635,
-          814
+          227,
+          347,
+          489,
+          635
         ],
-        "angle": 12.902546087815718,
-        "chroma": 43.046485900878906,
+        "angle": 17.221494367336234,
+        "chroma": 53.66563034057617,
         "angle_status": "usable",
         "chroma_status": "usable",
-        "ratio": 1.587948279127325,
-        "foreground_pixels": 123007,
-        "axis_original_angle": 12.876513911633143,
+        "ratio": 1.1757134437122763,
+        "chroma_pixels_original": 21424,
+        "foreground_pixels": 27954,
+        "axis_original_angle": 17.17689820320865,
         "span_L_W_px": [
-          483.09914435220855,
-          304.2285134234354
+          234.08209095971566,
+          199.09791132489667
+        ]
+      }
+    },
+    {
+      "photo_id": 605886061,
+      "taxon": "Cirsium dissectum",
+      "source_sha256": "5d01e607df054e3083378781fc667317f640079eb8842ef9167aed97a5d40a97",
+      "attribution": "(c) Jamie O'Neill, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/605886061",
+      "measurement": {
+        "bb": [
+          342,
+          173,
+          674,
+          502
+        ],
+        "angle": 23.719254686122646,
+        "chroma": 53.33854293823242,
+        "angle_status": "usable",
+        "chroma_status": "usable",
+        "ratio": 1.1136955709097316,
+        "chroma_pixels_original": 30427,
+        "foreground_pixels": 44967,
+        "axis_original_angle": 24.235990889652953,
+        "span_L_W_px": [
+          288.5421747888847,
+          259.085321272479
         ]
       }
     },
@@ -81,63 +110,12 @@
         "angle_status": "usable",
         "chroma_status": "usable",
         "ratio": 0.9872191430823891,
+        "chroma_pixels_original": 44402,
         "foreground_pixels": 80015,
         "axis_original_angle": 70.74961616744456,
         "span_L_W_px": [
           354.1088645585652,
           358.6932719445988
-        ]
-      }
-    },
-    {
-      "photo_id": 42964239,
-      "taxon": "Cirsium schantarense",
-      "source_sha256": "767267ab5274d4dffc7f26e0dd0f19e531f62d1f57abb5ee0b089102a3519879",
-      "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
-      "photo_page": "https://www.inaturalist.org/photos/42964239",
-      "measurement": {
-        "bb": [
-          517,
-          131,
-          752,
-          479
-        ],
-        "angle": 166.0600746950614,
-        "chroma": 21.3775577545166,
-        "angle_status": "usable",
-        "chroma_status": "usable",
-        "ratio": 1.304346732200765,
-        "foreground_pixels": 36292,
-        "axis_original_angle": 166.14190951768288,
-        "span_L_W_px": [
-          337.1479869132704,
-          258.480340073698
-        ]
-      }
-    },
-    {
-      "photo_id": 698838342,
-      "taxon": "Cirsium mohavense",
-      "source_sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
-      "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
-      "photo_page": "https://www.inaturalist.org/photos/698838342",
-      "measurement": {
-        "bb": [
-          44,
-          38,
-          836,
-          776
-        ],
-        "angle": 3.800973369124237,
-        "chroma": 15.29705810546875,
-        "angle_status": "usable",
-        "chroma_status": "usable",
-        "ratio": 1.0124876094326627,
-        "foreground_pixels": 244299,
-        "axis_original_angle": 3.6144320450859775,
-        "span_L_W_px": [
-          631.2409257655055,
-          623.4554575134159
         ]
       }
     }
