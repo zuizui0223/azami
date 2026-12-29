@@ -1,0 +1,30 @@
+{
+  "status": "planned_not_run",
+  "source": "GEB v51/v42 original locked analysis cohorts, archived original-view YOLO boxes and metadata, confidential archive inside authorized GitHub Actions",
+  "primary_goal": "estimate method-dependent coverage and measurement shifts over the manuscript's actual taxon and geographic support, not maximize ecological significance",
+  "sampling": {
+    "unit": "observation; retain all original archived candidate image IDs per selected observation",
+    "native_taxa": 241,
+    "target_within_taxon": 20,
+    "small_taxa": "include all if fewer than 20",
+    "stratification": "taxon x occupied 1-degree region; balanced across observed cells where possible; fixed hash seed 20261229",
+    "focal_species": ["Cirsium arvense", "Cirsium vulgare"],
+    "focal_additional_sampling": "native/introduced separately; 100 observation target per species/range, balanced by occupied region; deduplicate against primary",
+    "manual_reference": "independent human labels blinded to predicted angle, climate and gate decision; deliberately include both validated and unreferenceable photographs; do not select only those passing candidate gate"
+  },
+  "comparison": [
+    "original archived angle and original eligibility on exact production observations",
+    "frozen pose ungated and prior visibility/coherence gate",
+    "four-rotation circular-vector result plus fixed coherence and resultant threshold; retain continuous scores"
+  ],
+  "required_outputs": [
+    "per photo status: original metadata, predicted base/crown/junction, image-plane inclination, visibility, directional coherence, two resultants and gate state",
+    "per taxon and 1-degree cell denominators; retention by direction, view and resolution; missing reason",
+    "paired error and reference-selection shift; hierarchical or cluster uncertainty by observation and taxon",
+    "per observation median of accepted original photo axes; number of photos before/after gate",
+    "comparison of sample-frame covariates incl. climate, native/introduced and taxonomy without choosing thresholds by the ecological outcome",
+    "retain full frozen matched cohort and distinct eligibility-shifted cohort for subsequent R1-R3 replay"
+  ],
+  "adoption_condition": "verify projection error and cross-taxon coverage first, especially declining referenceable coverage of C. kamtschaticum, C. quercetorum, C. arvense and rosette forms; actual gravity correction only with independent physical reference",
+  "no_changes_to_main": true
+}
