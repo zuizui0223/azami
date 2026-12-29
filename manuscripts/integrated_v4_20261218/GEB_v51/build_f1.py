@@ -115,34 +115,36 @@ for ex in examples:
     result.append((ex,z))
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':42,'savefig.facecolor':'white'})
 f=plt.figure(figsize=(168/25.4,7.35))
-f.text(.035,.98,'a  From field photograph to continuous traits',weight='bold',fontsize=10)
-f.text(.035,.948,'Archived YOLO detection • reconstructed measurement crop',fontsize=8,color='#385563')
-xs=np.linspace(.035,.805,5);width=.16
-def topax(i):return f.add_axes([xs[i],.735,width,.16])
-a=topax(0);show(a,im);x,y,X,Y=box;a.add_patch(Rectangle((x,y),X-x,Y-y,fill=False,ec='#FFDD77',lw=1.5))
-a=topax(1);show(a,r['tight']);orient(topax(2),r);colour(topax(3),r);outline(topax(4),r)
-for i,txt in enumerate(['YOLO box','12% crop','Head angle','Floral chroma','Outline ratio']):
-    f.text(xs[i]+width/2,.917,txt,ha='center',weight='bold',fontsize=8)
-for i,txt in enumerate(['confidence '+f"{float(meta['yolo_conf']):.2f}",f"{r['tight'].width} × {r['tight'].height} px",f'{r["angle"]:.1f}°',f'C* = {r["chroma"]:.1f}',f'L/W = {r["ratio"]:.2f}']):
-    f.text(xs[i]+width/2,.719,txt,ha='center',color='#284957',weight='bold',fontsize=7.8)
-f.text(.035,.690,'C. pannonicum',style='italic',fontsize=8)
-f.text(.235,.690,'Angle and chroma from paired views • outline from original crop',fontsize=7.4,color='#385563')
-f.text(.035,.648,'b  How the three traits vary among flower heads',weight='bold',fontsize=10)
-f.text(.035,.623,'Manually located heads • original colour marks pixels used for C*',fontsize=8,color='#385563')
-width=.241
-xs=np.linspace(.202,.965-width,len(result))
-for y,label,sub in [(.501,'Orientation','Head axis'),(.308,'Chroma','Selected pixels'),(.115,'Outline','Length / width')]:
-    f.text(.035,y+.008,label,weight='bold',fontsize=8.6)
-    f.text(.035,y-.014,sub,fontsize=7.4,color='#385563')
-for i,(ex,z) in enumerate(result):
-    x=xs[i]
-    tax=ex['taxon'].replace('Cirsium ','C. ')
-    f.text(x+width/2,.591,tax,ha='center',style='italic',fontsize=8.3)
-    for y,func in [(.426,orient),(.233,colour),(.040,outline)]:
-        ax=f.add_axes([x,y,width,.151]);func(ax,z)
-    for y,txt in [(.405,f'{z["angle"]:.1f}°'),(.212,f'C* = {z["chroma"]:.1f}'),(.019,f'L/W = {z["ratio"]:.2f}')]:
-        f.text(x+width/2,y,txt,ha='center',weight='bold',color='#284957',fontsize=8)
-# Display every selected pixel, with no manual mask edits.
+def panel(x,y,w,h):
+    return f.add_axes([x,y,w,h])
+def title(y,s):
+    f.text(.035,y,s,weight='bold',fontsize=11,color='#173444')
+def label(x,y,s,**kw):
+    f.text(x,y,s,ha='center',fontsize=9,**kw)
+title(.968,'a   Locating a flower head')
+e,z=result[0]
+im0=ImageOps.exif_transpose(Image.open(source(e))).convert('RGB')
+ax=panel(.045,.703,.235,.24)
+show(ax,im0)
+x,y,X,Y=e['measurement']['bbox']
+ax.add_patch(Rectangle((x,y),X-x,Y-y,fill=False,ec='#FFDE75',lw=1.35))
+show(panel(.307,.703,.25,.24),z['tight'])
+label(.16,.68,'Field photograph')
+label(.43,.68,'12% padding')
+f.text(.59,.88,'C. heterophyllum',style='italic',fontsize=10)
+f.text(.59,.835,'Manually located head',fontsize=9)
+f.text(.59,.79,'One crop yields three traits',fontsize=9)
+f.text(.59,.745,'Angle • chroma • outline',fontsize=9,color='#365869')
+title(.618,'b   Measuring the same head')
+for xx,fn,name,val in zip([.177,.5,.823],[orient,colour,outline],['Orientation','Chroma','Outline ratio'],[f'{z["angle"]:.1f}°',f'C* = {z["chroma"]:.1f}',f'L/W = {z["ratio"]:.2f}']):
+    label(xx,.574,name,weight='bold')
+    fn(panel(xx-.144,.32,.288,.24),z)
+    label(xx,.294,val,weight='bold',color='#204553')
+title(.236,'c   From upright to nodding')
+for xx,t,sp in zip([.177,.5,.823],[r,result[1][1],result[2][1]],['C. pannonicum','C. japonicum japonicum','C. schantarense']):
+    label(xx,.2,sp,style='italic')
+    orient(panel(xx-.122,.049,.244,.138),t)
+    label(xx,.019,f'{t["angle"]:.1f}°',weight='bold',color='#204553')
 f.savefig(out/'Fig1.pdf');f.savefig(out/'Fig1.png',dpi=360);plt.close(f)
 rec={'production_example':{'photo_id':int(meta['photo_id']),'taxon':meta['taxon_name'],'bbox':box,'archive_angle':ar,'archive_chroma':ch,'large_archive_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'medium_sha256':hashlib.sha256(medium).hexdigest(),'medium_dimensions':im.size,'recomputed_original_view':receipt(r)},'illustrations':[{'photo_id':e['photo_id'],'taxon':e['taxon'],'source_sha256':e['sha256'],'attribution':e['attribution'],'photo_page':e['photo_page'],'measurement':receipt(z)} for e,z in result]}
 (out/'F1_receipt.json').write_text(json.dumps(rec,indent=2,ensure_ascii=False)+'\n')
