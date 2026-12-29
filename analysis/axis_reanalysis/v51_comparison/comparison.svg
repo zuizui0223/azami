@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="405" viewBox="0 0 1160 405"><rect width="1160" height="405" fill="white"/>
+<text x="22" y="36" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#18374a">Within-taxon climate slopes on the v51 observation panel</text>
+<text x="22" y="66" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#18374a">63 taxa   /   153,527 observations   /   standardized estimates with pointwise 95% intervals</text>
+<text x="22" y="151" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#18374a">v51, 24 draws</text>
+<text x="22" y="199" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#18374a">3,000 draws</text>
+<text x="22" y="247" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#18374a">All 1° cells</text>
+<text x="22" y="295" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#18374a">All coordinates</text>
+<text x="335" y="108" font-family="Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#18374a">Annual rain and angle</text>
+<path d="M195.0 121 L195.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="195.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">-0.4</text>
+<path d="M335.0 121 L335.0 322" fill="none" stroke="#849baa" stroke-width="1"/>
+<text x="335.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0</text>
+<path d="M475.0 121 L475.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="475.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0.4</text>
+<path d="M336.40907310408534 145 L414.96739443851624 145" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="375.6882337713008" cy="145" r="5" fill="white" stroke="#456390" stroke-width="2.5"/>
+<path d="M330.0494754569737 193 L406.12237483343 193" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="368.0859251452018" cy="193" r="5" fill="white" stroke="#456390" stroke-width="2.5"/>
+<path d="M327.25526233877804 241 L360.94952621270824 241" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="344.10239427574317" cy="241" r="5" fill="white" stroke="#006858" stroke-width="2.5"/>
+<path d="M327.70404980429873 289 L354.2400663301623 289" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="340.9720580672305" cy="289" r="5" fill="white" stroke="#006858" stroke-width="2.5"/>
+<text x="660" y="108" font-family="Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#18374a">Radiation and angle</text>
+<path d="M520.0 121 L520.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="520.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">-0.4</text>
+<path d="M660.0 121 L660.0 322" fill="none" stroke="#849baa" stroke-width="1"/>
+<text x="660.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0</text>
+<path d="M800.0 121 L800.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="800.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0.4</text>
+<path d="M542.018888472229 145 L649.2349273541123 145" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="595.6269079131707" cy="145" r="5" fill="white" stroke="#456390" stroke-width="2.5"/>
+<path d="M556.0510394977587 193 L659.4962803754363 193" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="607.7736599365975" cy="193" r="5" fill="white" stroke="#456390" stroke-width="2.5"/>
+<path d="M634.025983942225 241 L670.7068992071333 241" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="652.3664415746791" cy="241" r="5" fill="white" stroke="#006858" stroke-width="2.5"/>
+<path d="M636.1796562641019 289 L664.2760667082023 289" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="650.227861486152" cy="289" r="5" fill="white" stroke="#006858" stroke-width="2.5"/>
+<text x="985" y="108" font-family="Arial,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#18374a">Rain seasonality and chroma</text>
+<path d="M845.0 121 L845.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="845.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">-0.4</text>
+<path d="M985.0 121 L985.0 322" fill="none" stroke="#849baa" stroke-width="1"/>
+<text x="985.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0</text>
+<path d="M1125.0 121 L1125.0 322" fill="none" stroke="#e4eaee" stroke-width="1"/>
+<text x="1125.0" y="343" font-family="Arial,sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#18374a">0.4</text>
+<path d="M1014.5063958180674 145 L1096.3928326342125 145" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="1055.4496142261398" cy="145" r="5" fill="#456390" stroke="#456390" stroke-width="2.5"/>
+<path d="M1011.5553093242431 193 L1089.3909442046381 193" fill="none" stroke="#456390" stroke-width="2.7"/>
+<circle cx="1050.4731267644406" cy="193" r="5" fill="#456390" stroke="#456390" stroke-width="2.5"/>
+<path d="M1015.9082432114384 241 L1050.2269876139248 241" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="1033.0676154126816" cy="241" r="5" fill="#006858" stroke="#006858" stroke-width="2.5"/>
+<path d="M990.6096077174748 289 L1029.7819500159271 289" fill="none" stroke="#006858" stroke-width="2.7"/>
+<circle cx="1010.195778866701" cy="289" r="5" fill="white" stroke="#006858" stroke-width="2.5"/>
+<text x="22" y="382" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#18374a">Filled points pass Holm correction within method. The two draw-based fits retain climate matching. The other fits use all taxa.</text>
+</svg>
