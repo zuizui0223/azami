@@ -1,0 +1,7169 @@
+[
+  {
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "photo_index": 1,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 1.9525090493996338,
+    "roll": 0,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 60.53033664376669,
+    "anatomical_landmark": 64.75947073521321,
+    "organ_consensus": 54.87973536760661,
+    "organ_view_gate": 54.87973536760661,
+    "organ_known_roll": 54.87973536760661,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.46457756341806206,
+      "n": 107,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 19.759470735213192,
+    "separation": 0.7886229713269909,
+    "crown_roundness": 0.6755376738849708,
+    "base_fraction": 0.20607455131155086,
+    "route": "rectangle",
+    "box": [
+      127,
+      140,
+      284,
+      300
+    ],
+    "axis_landmark": [
+      -0.8179462957791336,
+      -0.5752945829930908
+    ],
+    "landmark_base": [
+      165.0,
+      115.0
+    ],
+    "landmark_crown": [
+      95.0,
+      82.0
+    ]
+  },
+  {
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "photo_index": 1,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 1.9525090493996338,
+    "roll": -30,
+    "legacy_benchmark": 39.80195141368043,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 9.801951413680419,
+    "anatomy_v2": 75.42142669375106,
+    "anatomical_landmark": 85.86532862626359,
+    "organ_consensus": 74.84501932225183,
+    "organ_view_gate": 74.84501932225183,
+    "organ_known_roll": 44.84501932225183,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5733696036864758,
+      "n": 119,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 22.04061860802353,
+    "separation": 0.7669391100183847,
+    "crown_roundness": 0.6361199491251658,
+    "base_fraction": 0.3081242707117853,
+    "route": "rectangle",
+    "box": [
+      180,
+      167,
+      397,
+      385
+    ],
+    "axis_landmark": [
+      -0.9652222078793662,
+      -0.2614308501621062
+    ],
+    "landmark_base": [
+      206.0,
+      127.0
+    ],
+    "landmark_crown": [
+      123.0,
+      121.0
+    ]
+  },
+  {
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "photo_index": 1,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 1.9525090493996338,
+    "roll": -15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 56.11172166150033,
+    "anatomical_landmark": 63.75414206399655,
+    "organ_consensus": 52.618797283830546,
+    "organ_view_gate": 52.618797283830546,
+    "organ_known_roll": 37.618797283830546,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.41783457337640606,
+      "n": 109,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 22.270689560331988,
+    "separation": 0.7393077576119129,
+    "crown_roundness": 0.6598240831394943,
+    "base_fraction": 0.27790585260652934,
+    "route": "rectangle",
+    "box": [
+      159,
+      159,
+      353,
+      355
+    ],
+    "axis_landmark": [
+      -0.7946138423001246,
+      -0.6071151798670766
+    ],
+    "landmark_base": [
+      184.0,
+      139.5
+    ],
+    "landmark_crown": [
+      112.0,
+      104.0
+    ]
+  },
+  {
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "photo_index": 1,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 1.9525090493996338,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 25.43864744293234,
+    "anatomical_landmark": 39.23736711340154,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5181569290179133,
+      "n": 112,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 37.35948966611618,
+    "separation": 0.7236921444248812,
+    "crown_roundness": 0.6564738821346854,
+    "base_fraction": 0.28149796069707084,
+    "route": "rectangle",
+    "box": [
+      175,
+      169,
+      369,
+      365
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      172.0,
+      167.0
+    ],
+    "landmark_crown": [
+      123.0,
+      107.0
+    ]
+  },
+  {
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "photo_index": 1,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 1.9525090493996338,
+    "roll": 30,
+    "legacy_benchmark": 37.790924401391635,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 7.790924401391625,
+    "anatomy_v2": 11.757660556648469,
+    "anatomical_landmark": 19.653824058053313,
+    "organ_consensus": 4.596957482562042,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6535420494556642,
+      "n": 85,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 30.11373315098243,
+    "separation": 0.6884735202492213,
+    "crown_roundness": 0.6554423613349104,
+    "base_fraction": 0.2782888340438262,
+    "route": "rectangle",
+    "box": [
+      210,
+      185,
+      427,
+      403
+    ],
+    "axis_landmark": [
+      -0.0801459933167948,
+      -0.9967831357698946
+    ],
+    "landmark_base": [
+      167.0,
+      190.0
+    ],
+    "landmark_crown": [
+      142.0,
+      120.0
+    ]
+  },
+  {
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "photo_index": 2,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 0,
+    "legacy_benchmark": 137.35292981590104,
+    "legacy_production_gate": 137.35293428507043,
+    "production_status": "usable",
+    "legacy_known_roll": 137.35292981590104,
+    "anatomy_v2": 46.61668676818863,
+    "anatomical_landmark": 49.60009566626328,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3372584910899087,
+      "n": 256,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 119.61560646617413,
+    "separation": 0.730456127566137,
+    "crown_roundness": 0.8084269997017113,
+    "base_fraction": 0.15101844040014464,
+    "route": "rectangle",
+    "box": [
+      144,
+      211,
+      270,
+      335
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      117.0,
+      107.0
+    ],
+    "landmark_crown": [
+      70.0,
+      67.0
+    ]
+  },
+  {
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "photo_index": 2,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 174.13311538345627,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 48.131919068975236,
+    "anatomical_landmark": 63.8860873697093,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.572854761163601,
+      "n": 261,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 146.5794575497506,
+    "separation": 0.6658273307052487,
+    "crown_roundness": 0.7097380167471798,
+    "base_fraction": 0.20212094432521147,
+    "route": "rectangle",
+    "box": [
+      230,
+      235,
+      402,
+      407
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      144.0,
+      122.0
+    ],
+    "landmark_crown": [
+      93.0,
+      97.0
+    ]
+  },
+  {
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "photo_index": 2,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -15,
+    "legacy_benchmark": 149.56965616349163,
+    "legacy_production_gate": 143.92225254285853,
+    "production_status": "usable",
+    "legacy_known_roll": 134.56965616349163,
+    "anatomy_v2": 49.08421839021119,
+    "anatomical_landmark": 45.32740089084439,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.517262909413122,
+      "n": 262,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 136.10469529332028,
+    "separation": 0.7304008547497759,
+    "crown_roundness": 0.8115963837319674,
+    "base_fraction": 0.1563533880651881,
+    "route": "rectangle",
+    "box": [
+      194,
+      231,
+      349,
+      385
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      130.0,
+      130.5
+    ],
+    "landmark_crown": [
+      86.0,
+      87.0
+    ]
+  },
+  {
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "photo_index": 2,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 15,
+    "legacy_benchmark": 131.13205591201546,
+    "legacy_production_gate": 134.01872139128744,
+    "production_status": "usable",
+    "legacy_known_roll": 146.13205591201546,
+    "anatomy_v2": 25.43942204485515,
+    "anatomical_landmark": 23.78203042322137,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.46872458069462297,
+      "n": 280,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 129.03685849130142,
+    "separation": 0.770071505316587,
+    "crown_roundness": 0.8466263045959598,
+    "base_fraction": 0.13902585688514732,
+    "route": "rectangle",
+    "box": [
+      182,
+      242,
+      337,
+      395
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      118.0,
+      145.0
+    ],
+    "landmark_crown": [
+      92.0,
+      86.0
+    ]
+  },
+  {
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "photo_index": 2,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 30,
+    "legacy_benchmark": 127.8061031511232,
+    "legacy_production_gate": 118.63364047925116,
+    "production_status": "usable",
+    "legacy_known_roll": 157.80610315112318,
+    "anatomy_v2": 19.463678362472084,
+    "anatomical_landmark": 24.075498255078834,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6336041433212499,
+      "n": 257,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 169.20016991047666,
+    "separation": 0.61019134679592,
+    "crown_roundness": 0.717249849366445,
+    "base_fraction": 0.21074168797953965,
+    "route": "rectangle",
+    "box": [
+      207,
+      255,
+      379,
+      426
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      90.0,
+      139.0
+    ],
+    "landmark_crown": [
+      111.0,
+      92.0
+    ]
+  },
+  {
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "photo_index": 3,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.35163438884711806,
+    "roll": 0,
+    "legacy_benchmark": 15.019805381451492,
+    "legacy_production_gate": 15.749941866820187,
+    "production_status": "usable",
+    "legacy_known_roll": 15.019805381451492,
+    "anatomy_v2": 4.477880871326948,
+    "anatomical_landmark": 0.5305013166734736,
+    "organ_consensus": 0.6487334638151133,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 2.358469560978708,
+    "separation": 1.0001629069458378,
+    "crown_roundness": 0.8387255348014275,
+    "base_fraction": 0.1353310465342049,
+    "route": "rectangle",
+    "box": [
+      71,
+      31,
+      244,
+      300
+    ],
+    "axis_landmark": [
+      -0.011322292988554538,
+      -0.9999359007863862
+    ],
+    "landmark_base": [
+      106.0,
+      219.0
+    ],
+    "landmark_crown": [
+      107.0,
+      111.0
+    ]
+  },
+  {
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "photo_index": 3,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.35163438884711806,
+    "roll": -30,
+    "legacy_benchmark": 49.881801189754356,
+    "legacy_production_gate": 50.120761176858366,
+    "production_status": "usable",
+    "legacy_known_roll": 19.881801189754338,
+    "anatomy_v2": 15.424359192503353,
+    "anatomical_landmark": 7.9207399016410465,
+    "organ_consensus": 21.889549839058077,
+    "organ_view_gate": 21.889549839058077,
+    "organ_known_roll": 8.110450160941857,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 27.937619874834013,
+    "separation": 1.0482485128883015,
+    "crown_roundness": 0.5121505151209385,
+    "base_fraction": 0.40704682429299954,
+    "route": "rectangle",
+    "box": [
+      77,
+      61,
+      363,
+      382
+    ],
+    "axis_landmark": [
+      -0.37281854858218255,
+      -0.9279042676014992
+    ],
+    "landmark_base": [
+      185.0,
+      261.0
+    ],
+    "landmark_crown": [
+      169.0,
+      146.0
+    ]
+  },
+  {
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "photo_index": 3,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.35163438884711806,
+    "roll": -15,
+    "legacy_benchmark": 33.762975674256374,
+    "legacy_production_gate": 33.933335505699716,
+    "production_status": "usable",
+    "legacy_known_roll": 18.76297567425638,
+    "anatomy_v2": 25.072640833772425,
+    "anatomical_landmark": 24.20927472558528,
+    "organ_consensus": 22.355350267075753,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 3.7078489170189877,
+    "separation": 1.2166012400149604,
+    "crown_roundness": 0.8083792134635872,
+    "base_fraction": 0.12320278840102629,
+    "route": "rectangle",
+    "box": [
+      77,
+      47,
+      314,
+      353
+    ],
+    "axis_landmark": [
+      -0.3803497759972538,
+      -0.924842715221804
+    ],
+    "landmark_base": [
+      190.0,
+      277.0
+    ],
+    "landmark_crown": [
+      132.0,
+      148.0
+    ]
+  },
+  {
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "photo_index": 3,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.35163438884711806,
+    "roll": 15,
+    "legacy_benchmark": 8.590116543726664,
+    "legacy_production_gate": 8.628009503663531,
+    "production_status": "usable",
+    "legacy_known_roll": 23.590116543726683,
+    "anatomy_v2": 34.30256715484349,
+    "anatomical_landmark": 18.833752912658834,
+    "organ_consensus": 13.889567373098883,
+    "organ_view_gate": 13.889567373098883,
+    "organ_known_roll": 1.11043262690085,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 9.888371079119857,
+    "separation": 1.2465442735593315,
+    "crown_roundness": 0.5114929094489707,
+    "base_fraction": 0.5635547221948091,
+    "route": "rectangle",
+    "box": [
+      120,
+      48,
+      358,
+      353
+    ],
+    "axis_landmark": [
+      0.2400512868579302,
+      -0.970760207094343
+    ],
+    "landmark_base": [
+      135.0,
+      251.0
+    ],
+    "landmark_crown": [
+      179.0,
+      122.0
+    ]
+  },
+  {
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "photo_index": 3,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.35163438884711806,
+    "roll": 30,
+    "legacy_benchmark": 0.8738213204390328,
+    "legacy_production_gate": 4.055817179188731,
+    "production_status": "usable",
+    "legacy_known_roll": 30.8738213204392,
+    "anatomy_v2": 22.74003254464564,
+    "anatomical_landmark": 28.052918705905764,
+    "organ_consensus": 27.634515131606626,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 0.8368071485977631,
+    "separation": 1.4558365968807356,
+    "crown_roundness": 0.7503904180636659,
+    "base_fraction": 0.1679484963705496,
+    "route": "rectangle",
+    "box": [
+      162,
+      62,
+      447,
+      383
+    ],
+    "axis_landmark": [
+      0.46382980244356425,
+      -0.8859243276743021
+    ],
+    "landmark_base": [
+      106.0,
+      315.0
+    ],
+    "landmark_crown": [
+      187.0,
+      163.0
+    ]
+  },
+  {
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "photo_index": 4,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 11.821488340607226,
+    "roll": 0,
+    "legacy_benchmark": 123.62440450439628,
+    "legacy_production_gate": 121.94212295225708,
+    "production_status": "usable",
+    "legacy_known_roll": 123.62440450439628,
+    "anatomy_v2": null,
+    "anatomical_landmark": 54.28004568770969,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2758072828752549,
+      "n": 8,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 149.46944880515707,
+    "separation": 1.219789477958119,
+    "crown_roundness": 0.36966356837728465,
+    "base_fraction": 0.8286823408774628,
+    "route": "rectangle",
+    "box": [
+      47,
+      100,
+      230,
+      270
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      162.0,
+      143.0
+    ],
+    "landmark_crown": [
+      73.0,
+      79.0
+    ]
+  },
+  {
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "photo_index": 4,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 11.821488340607226,
+    "roll": -30,
+    "legacy_benchmark": 156.8414152837986,
+    "legacy_production_gate": 156.06236622344267,
+    "production_status": "usable",
+    "legacy_known_roll": 126.84141528379857,
+    "anatomy_v2": 22.71770459127132,
+    "anatomical_landmark": 27.582029207797156,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": 21.558010482607443,
+      "concentration": 0.8787500629355436,
+      "n": 4,
+      "status": "uncertified_background_hypothesis"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 155.32883459507187,
+    "separation": 0.6391284408800599,
+    "crown_roundness": 0.6760685513514729,
+    "base_fraction": 0.19876490018670112,
+    "route": "rectangle",
+    "box": [
+      90,
+      159,
+      335,
+      399
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      189.0,
+      209.0
+    ],
+    "landmark_crown": [
+      154.0,
+      142.0
+    ]
+  },
+  {
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "photo_index": 4,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 11.821488340607226,
+    "roll": -15,
+    "legacy_benchmark": 148.15667624065068,
+    "legacy_production_gate": 149.55615971204185,
+    "production_status": "usable",
+    "legacy_known_roll": 133.15667624065065,
+    "anatomy_v2": 13.9124276804502,
+    "anatomical_landmark": 15.732004785107286,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4158729969306297,
+      "n": 6,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 164.76824825303382,
+    "separation": 0.616809504375822,
+    "crown_roundness": 0.680232019262627,
+    "base_fraction": 0.1961339658712738,
+    "route": "rectangle",
+    "box": [
+      71,
+      135,
+      293,
+      347
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      162.0,
+      197.0
+    ],
+    "landmark_crown": [
+      142.0,
+      126.0
+    ]
+  },
+  {
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "photo_index": 4,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 11.821488340607226,
+    "roll": 15,
+    "legacy_benchmark": 132.20265606483272,
+    "legacy_production_gate": 132.8148037165061,
+    "production_status": "usable",
+    "legacy_known_roll": 147.20265606483272,
+    "anatomy_v2": 18.258846192700975,
+    "anatomical_landmark": 18.189045699651302,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.37584253801335976,
+      "n": 7,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 145.9397756888917,
+    "separation": 0.6253887800944593,
+    "crown_roundness": 0.6720918814964332,
+    "base_fraction": 0.20511326389394713,
+    "route": "rectangle",
+    "box": [
+      105,
+      109,
+      327,
+      322
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      123.0,
+      198.0
+    ],
+    "landmark_crown": [
+      146.0,
+      128.0
+    ]
+  },
+  {
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "photo_index": 4,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 11.821488340607226,
+    "roll": 30,
+    "legacy_benchmark": 126.00151152769274,
+    "legacy_production_gate": 125.46636406554236,
+    "production_status": "usable",
+    "legacy_known_roll": 156.00151152769277,
+    "anatomy_v2": 32.01832651718126,
+    "anatomical_landmark": 31.08750532347998,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.301103590404727,
+      "n": 4,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 118.02101982235409,
+    "separation": 0.6641386211618474,
+    "crown_roundness": 0.6853766027224346,
+    "base_fraction": 0.19289267945984365,
+    "route": "rectangle",
+    "box": [
+      155,
+      110,
+      400,
+      350
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      121.0,
+      214.0
+    ],
+    "landmark_crown": [
+      162.0,
+      146.0
+    ]
+  },
+  {
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "photo_index": 5,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.149853751638062,
+    "roll": 0,
+    "legacy_benchmark": 0.3471679168579016,
+    "legacy_production_gate": 0.34716791368951766,
+    "production_status": "usable",
+    "legacy_known_roll": 0.3471679168579016,
+    "anatomy_v2": 142.6061862995977,
+    "anatomical_landmark": 135.0,
+    "organ_consensus": 126.53624346792648,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.36885287294638963,
+      "n": 141,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 16.927513064147007,
+    "separation": 0.5853658536585367,
+    "crown_roundness": 0.48323222278478617,
+    "base_fraction": 0.13352685050798258,
+    "route": "rectangle",
+    "box": [
+      115,
+      131,
+      160,
+      212
+    ],
+    "axis_landmark": [
+      -0.8034804340438839,
+      0.5953311617147653
+    ],
+    "landmark_base": [
+      41.0,
+      19.0
+    ],
+    "landmark_crown": [
+      29.0,
+      31.0
+    ]
+  },
+  {
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "photo_index": 5,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.149853751638062,
+    "roll": -30,
+    "legacy_benchmark": 23.46711278115835,
+    "legacy_production_gate": 23.4671135548043,
+    "production_status": "usable",
+    "legacy_known_roll": 6.532887218841621,
+    "anatomy_v2": 173.5648389758481,
+    "anatomical_landmark": 159.44395478041653,
+    "organ_consensus": 151.28702856728626,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5105099898071596,
+      "n": 152,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 16.313852426260542,
+    "separation": 0.6241983753740915,
+    "crown_roundness": 0.48652224638852404,
+    "base_fraction": 0.14794520547945206,
+    "route": "rectangle",
+    "box": [
+      165,
+      174,
+      246,
+      267
+    ],
+    "axis_landmark": [
+      -0.4804220659471208,
+      0.8770374214086308
+    ],
+    "landmark_base": [
+      47.0,
+      24.0
+    ],
+    "landmark_crown": [
+      41.0,
+      40.0
+    ]
+  },
+  {
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "photo_index": 5,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.149853751638062,
+    "roll": -15,
+    "legacy_benchmark": 15.171318705267211,
+    "legacy_production_gate": 15.171318551029202,
+    "production_status": "usable",
+    "legacy_known_roll": 0.17131870526603554,
+    "anatomy_v2": 160.49626090527934,
+    "anatomical_landmark": 145.00797980144134,
+    "organ_consensus": 142.20334257821844,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4165073403699619,
+      "n": 131,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 5.609274446445832,
+    "separation": 0.6816102470265328,
+    "crown_roundness": 0.4960190409530729,
+    "base_fraction": 0.1349095966620306,
+    "route": "rectangle",
+    "box": [
+      145,
+      158,
+      210,
+      248
+    ],
+    "axis_landmark": [
+      -0.6128609557603611,
+      0.7901907674128422
+    ],
+    "landmark_base": [
+      45.5,
+      21.0
+    ],
+    "landmark_crown": [
+      35.0,
+      36.0
+    ]
+  },
+  {
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "photo_index": 5,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.149853751638062,
+    "roll": 15,
+    "legacy_benchmark": 7.1446310703441105,
+    "legacy_production_gate": 7.1446311239280424,
+    "production_status": "usable",
+    "legacy_known_roll": 7.855368929655838,
+    "anatomy_v2": 134.7860325118774,
+    "anatomical_landmark": 123.23171106797936,
+    "organ_consensus": 122.98346867004346,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.28949171991398,
+      "n": 148,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 0.4964847958720593,
+    "separation": 0.6043845534995977,
+    "crown_roundness": 0.5098288107905627,
+    "base_fraction": 0.16073968705547653,
+    "route": "rectangle",
+    "box": [
+      185,
+      156,
+      251,
+      247
+    ],
+    "axis_landmark": [
+      -0.8388276756317914,
+      0.544397033968928
+    ],
+    "landmark_base": [
+      61.5,
+      28.5
+    ],
+    "landmark_crown": [
+      47.0,
+      38.0
+    ]
+  },
+  {
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "photo_index": 5,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.149853751638062,
+    "roll": 30,
+    "legacy_benchmark": 25.05111378060217,
+    "legacy_production_gate": 25.0511114905835,
+    "production_status": "usable",
+    "legacy_known_roll": 4.9488862193978145,
+    "anatomy_v2": 114.68702958126165,
+    "anatomical_landmark": 106.38954033403479,
+    "organ_consensus": 103.50459780509496,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5756614379268661,
+      "n": 143,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 5.769885057879567,
+    "separation": 0.6351775058157175,
+    "crown_roundness": 0.5086294387811612,
+    "base_fraction": 0.14165497896213183,
+    "route": "rectangle",
+    "box": [
+      244,
+      171,
+      324,
+      264
+    ],
+    "axis_landmark": [
+      -0.9723511840147566,
+      0.2335233927149499
+    ],
+    "landmark_base": [
+      78.0,
+      37.0
+    ],
+    "landmark_crown": [
+      61.0,
+      42.0
+    ]
+  },
+  {
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "photo_index": 6,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 2.0967726467745433,
+    "roll": 0,
+    "legacy_benchmark": 106.73586898576002,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 106.73586898576002,
+    "anatomy_v2": 151.36469328459023,
+    "anatomical_landmark": 139.18491612511843,
+    "organ_consensus": 126.12253176673431,
+    "organ_view_gate": 126.12253176673431,
+    "organ_known_roll": 126.12253176673431,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 26.124768716768205,
+    "separation": 0.739375,
+    "crown_roundness": 0.7238548681506207,
+    "base_fraction": 0.22480747510011295,
+    "route": "rectangle",
+    "box": [
+      18,
+      4,
+      477,
+      378
+    ],
+    "axis_landmark": [
+      0.8077581178878327,
+      0.5895140566486149
+    ],
+    "landmark_base": [
+      146.0,
+      72.0
+    ],
+    "landmark_crown": [
+      279.0,
+      226.0
+    ]
+  },
+  {
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "photo_index": 6,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 2.0967726467745433,
+    "roll": -30,
+    "legacy_benchmark": 103.37020403986958,
+    "legacy_production_gate": 103.51968829742763,
+    "production_status": "usable",
+    "legacy_known_roll": 73.37020403986958,
+    "anatomy_v2": 112.12446658491568,
+    "anatomical_landmark": 107.16191880286532,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 70.30131945897472,
+    "separation": 0.7455601268850601,
+    "crown_roundness": 0.8270939702825186,
+    "base_fraction": 0.1908575369760135,
+    "route": "rectangle",
+    "box": [
+      17,
+      15,
+      603,
+      570
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      150.0,
+      257.0
+    ],
+    "landmark_crown": [
+      354.0,
+      320.0
+    ]
+  },
+  {
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "photo_index": 6,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 2.0967726467745433,
+    "roll": -15,
+    "legacy_benchmark": 59.207418998871034,
+    "legacy_production_gate": 59.10749895366126,
+    "production_status": "usable",
+    "legacy_known_roll": 74.20741899887105,
+    "anatomy_v2": 127.28913079440863,
+    "anatomical_landmark": 122.92985451061207,
+    "organ_consensus": 138.66383347958515,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 31.46795793794614,
+    "separation": 0.8055996136095964,
+    "crown_roundness": 0.8362590659522245,
+    "base_fraction": 0.17304137636854827,
+    "route": "rectangle",
+    "box": [
+      18,
+      10,
+      560,
+      491
+    ],
+    "axis_landmark": [
+      0.6604757530399912,
+      0.7508473744019198
+    ],
+    "landmark_base": [
+      130.0,
+      156.0
+    ],
+    "landmark_crown": [
+      323.0,
+      281.0
+    ]
+  },
+  {
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "photo_index": 6,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 2.0967726467745433,
+    "roll": 15,
+    "legacy_benchmark": 46.13753189590741,
+    "legacy_production_gate": 45.640092270151236,
+    "production_status": "usable",
+    "legacy_known_roll": 31.1375318959074,
+    "anatomy_v2": 154.36392234966468,
+    "anatomical_landmark": 142.3343788014167,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 50.926480402768135,
+    "separation": 0.7929205524701349,
+    "crown_roundness": 0.8358772203299942,
+    "base_fraction": 0.19313094982113885,
+    "route": "rectangle",
+    "box": [
+      28,
+      8,
+      569,
+      489
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      190.0,
+      114.0
+    ],
+    "landmark_crown": [
+      322.0,
+      285.0
+    ]
+  },
+  {
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "photo_index": 6,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 2.0967726467745433,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": null,
+    "anatomy_v2": 177.52811413661328,
+    "anatomical_landmark": 169.7651972365768,
+    "organ_consensus": 179.979722299282,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 20.51016092830135,
+    "separation": 0.7522836932590057,
+    "crown_roundness": 0.8023771233087776,
+    "base_fraction": 0.21981833653988456,
+    "route": "rectangle",
+    "box": [
+      35,
+      13,
+      620,
+      567
+    ],
+    "axis_landmark": [
+      -0.00035391263504005316,
+      0.9999999373729214
+    ],
+    "landmark_base": [
+      288.0,
+      123.0
+    ],
+    "landmark_crown": [
+      327.0,
+      339.0
+    ]
+  },
+  {
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "photo_index": 7,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.1392173523494584,
+    "roll": 0,
+    "legacy_benchmark": 0.5617415530219267,
+    "legacy_production_gate": 0.5617415680752574,
+    "production_status": "usable",
+    "legacy_known_roll": 0.5617415530219267,
+    "anatomy_v2": 26.402505840401574,
+    "anatomical_landmark": 21.161259816828277,
+    "organ_consensus": 16.057661230113304,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.8385719438594268,
+      "n": 137,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 10.207197173429957,
+    "separation": 0.7026133401157245,
+    "crown_roundness": 0.7910311020838768,
+    "base_fraction": 0.16256350136772177,
+    "route": "rectangle",
+    "box": [
+      82,
+      27,
+      141,
+      142
+    ],
+    "axis_landmark": [
+      -0.27660460899834066,
+      -0.9609838137455151
+    ],
+    "landmark_base": [
+      45.0,
+      77.0
+    ],
+    "landmark_crown": [
+      33.0,
+      46.0
+    ]
+  },
+  {
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "photo_index": 7,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.1392173523494584,
+    "roll": -30,
+    "legacy_benchmark": 10.663267074369365,
+    "legacy_production_gate": 10.663265295456936,
+    "production_status": "usable",
+    "legacy_known_roll": 19.336732925630614,
+    "anatomy_v2": 48.91486363216039,
+    "anatomical_landmark": 42.61405596961119,
+    "organ_consensus": 37.309719588847344,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.8028533904800272,
+      "n": 100,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 10.608672761527659,
+    "separation": 0.6363912096396175,
+    "crown_roundness": 0.6949529513109336,
+    "base_fraction": 0.15207373271889402,
+    "route": "rectangle",
+    "box": [
+      85,
+      40,
+      194,
+      170
+    ],
+    "axis_landmark": [
+      -0.6061233347341605,
+      -0.7953706702479924
+    ],
+    "landmark_base": [
+      76.0,
+      84.0
+    ],
+    "landmark_crown": [
+      53.0,
+      59.0
+    ]
+  },
+  {
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "photo_index": 7,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.1392173523494584,
+    "roll": -15,
+    "legacy_benchmark": 17.678510082221244,
+    "legacy_production_gate": 17.678508797070474,
+    "production_status": "usable",
+    "legacy_known_roll": 32.678510082221244,
+    "anatomy_v2": 36.351966943569366,
+    "anatomical_landmark": 32.73522627210759,
+    "organ_consensus": 26.435764850177858,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7531180825832122,
+      "n": 61,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 12.59892284385942,
+    "separation": 0.6394275161588182,
+    "crown_roundness": 0.7134817682747918,
+    "base_fraction": 0.158299743495786,
+    "route": "rectangle",
+    "box": [
+      86,
+      34,
+      174,
+      161
+    ],
+    "axis_landmark": [
+      -0.4451942086958957,
+      -0.8954340380751868
+    ],
+    "landmark_base": [
+      62.0,
+      84.0
+    ],
+    "landmark_crown": [
+      44.0,
+      56.0
+    ]
+  },
+  {
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "photo_index": 7,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.1392173523494584,
+    "roll": 15,
+    "legacy_benchmark": 4.834497811294042,
+    "legacy_production_gate": 4.834497525512813,
+    "production_status": "usable",
+    "legacy_known_roll": 10.165502188705872,
+    "anatomy_v2": 2.0524211461425774,
+    "anatomical_landmark": 1.8476102659945155,
+    "organ_consensus": 6.578771370007396,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6704013762556583,
+      "n": 63,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 9.462322208025574,
+    "separation": 0.5826418751135609,
+    "crown_roundness": 0.6846974729167439,
+    "base_fraction": 0.16041443372633082,
+    "route": "rectangle",
+    "box": [
+      172,
+      47,
+      259,
+      174
+    ],
+    "axis_landmark": [
+      0.11456908857633069,
+      -0.9934152827205694
+    ],
+    "landmark_base": [
+      58.0,
+      85.0
+    ],
+    "landmark_crown": [
+      59.0,
+      54.0
+    ]
+  },
+  {
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "photo_index": 7,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 1.1392173523494584,
+    "roll": 30,
+    "legacy_benchmark": 9.13794285153099,
+    "legacy_production_gate": 9.137943183304978,
+    "production_status": "usable",
+    "legacy_known_roll": 20.862057148469006,
+    "anatomy_v2": 3.1539961012825386,
+    "anatomical_landmark": 13.134022306396327,
+    "organ_consensus": 17.80672835174972,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7244312153216793,
+      "n": 106,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 9.345412090706773,
+    "separation": 0.5896424244307061,
+    "crown_roundness": 0.7196230061158231,
+    "base_fraction": 0.1545253863134658,
+    "route": "rectangle",
+    "box": [
+      250,
+      65,
+      360,
+      195
+    ],
+    "axis_landmark": [
+      0.30580711321036014,
+      -0.9520934877993579
+    ],
+    "landmark_base": [
+      71.0,
+      88.0
+    ],
+    "landmark_crown": [
+      78.0,
+      58.0
+    ]
+  },
+  {
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 8,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 0,
+    "legacy_benchmark": 40.97880475455312,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 40.97880475455312,
+    "anatomy_v2": 70.89498375607616,
+    "anatomical_landmark": 67.52056560289688,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.34954922090464186,
+      "n": 224,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 44.28084388345492,
+    "separation": 0.7384915279652122,
+    "crown_roundness": 0.5334118905274673,
+    "base_fraction": 0.4840646651270208,
+    "route": "rectangle",
+    "box": [
+      129,
+      64,
+      197,
+      155
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      60.0,
+      61.0
+    ],
+    "landmark_crown": [
+      31.0,
+      49.0
+    ]
+  },
+  {
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 8,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 125.4990274971084,
+    "anatomical_landmark": 133.7811247648687,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5035801589757538,
+      "n": 223,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 40.10337166884589,
+    "separation": 0.7428571428571428,
+    "crown_roundness": 0.5492228988824953,
+    "base_fraction": 0.41831238779174146,
+    "route": "rectangle",
+    "box": [
+      144,
+      111,
+      249,
+      225
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      77.0,
+      51.0
+    ],
+    "landmark_crown": [
+      53.0,
+      74.0
+    ]
+  },
+  {
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 8,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -15,
+    "legacy_benchmark": 108.53769520649705,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 123.53769520649705,
+    "anatomy_v2": 90.97460393036965,
+    "anatomical_landmark": 99.16234704572172,
+    "organ_consensus": 113.98686554124006,
+    "organ_view_gate": 113.98686554124006,
+    "organ_known_roll": 98.98686554124006,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.34046230277750833,
+      "n": 262,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 29.649036991036684,
+    "separation": 0.7506090133982949,
+    "crown_roundness": 0.5442647221754523,
+    "base_fraction": 0.46326335877862596,
+    "route": "rectangle",
+    "box": [
+      141,
+      91,
+      231,
+      197
+    ],
+    "axis_landmark": [
+      -0.9136386737633891,
+      0.40652721164010086
+    ],
+    "landmark_base": [
+      74.0,
+      58.0
+    ],
+    "landmark_crown": [
+      43.0,
+      63.0
+    ]
+  },
+  {
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 8,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 15,
+    "legacy_benchmark": 146.6945658187394,
+    "legacy_production_gate": 146.69456396870896,
+    "production_status": "usable",
+    "legacy_known_roll": 131.6945658187394,
+    "anatomy_v2": 92.31761376453504,
+    "anatomical_landmark": 95.35582504285519,
+    "organ_consensus": 94.72072091141504,
+    "organ_view_gate": 94.72072091141504,
+    "organ_known_roll": 109.72072091141503,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2613906593416694,
+      "n": 225,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 1.27020826287984,
+    "separation": 0.7164655291996113,
+    "crown_roundness": 0.5296753197534735,
+    "base_fraction": 0.4093432007400555,
+    "route": "rectangle",
+    "box": [
+      214,
+      95,
+      304,
+      202
+    ],
+    "axis_landmark": [
+      -0.9966076887356219,
+      0.08229893530928457
+    ],
+    "landmark_base": [
+      79.0,
+      58.0
+    ],
+    "landmark_crown": [
+      47.0,
+      61.0
+    ]
+  },
+  {
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 8,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 30,
+    "legacy_benchmark": 175.55143843473408,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 154.44856156526595,
+    "anatomy_v2": 64.0260756233814,
+    "anatomical_landmark": 66.03751102542181,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.34267082231386153,
+      "n": 224,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 156.10008374846646,
+    "separation": 1.1389432485322895,
+    "crown_roundness": 0.26934185349209955,
+    "base_fraction": 0.6063892145369285,
+    "route": "rectangle",
+    "box": [
+      284,
+      120,
+      390,
+      233
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      85.0,
+      72.0
+    ],
+    "landmark_crown": [
+      31.0,
+      48.0
+    ]
+  },
+  {
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 9,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 7.771876697653577,
+    "roll": 0,
+    "legacy_benchmark": 124.82777111368726,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 124.82777111368726,
+    "anatomy_v2": 10.732254373774333,
+    "anatomical_landmark": 17.585485506927512,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.9965067822295706,
+      "n": 7,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 144.60537176175902,
+    "separation": 1.373098404205773,
+    "crown_roundness": 0.39259553038239875,
+    "base_fraction": 0.8210182400415431,
+    "route": "rectangle",
+    "box": [
+      96,
+      30,
+      416,
+      352
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      239.0,
+      262.0
+    ],
+    "landmark_crown": [
+      181.0,
+      79.0
+    ]
+  },
+  {
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 9,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 7.771876697653577,
+    "roll": -30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 154.85574210994125,
+    "anatomical_landmark": 145.92280471986928,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 124.4669564754488,
+    "separation": 0.8092635461592402,
+    "crown_roundness": 0.6891452026629857,
+    "base_fraction": 0.12194853230502872,
+    "route": "rectangle",
+    "box": [
+      98,
+      68,
+      538,
+      507
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      379.0,
+      94.0
+    ],
+    "landmark_crown": [
+      264.0,
+      264.0
+    ]
+  },
+  {
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 9,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 7.771876697653577,
+    "roll": -15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 119.92404888746391,
+    "anatomical_landmark": 129.84287302678214,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 129.46491481793382,
+    "separation": 0.8244673480916194,
+    "crown_roundness": 0.7815842944827817,
+    "base_fraction": 0.15444695187336951,
+    "route": "rectangle",
+    "box": [
+      101,
+      51,
+      494,
+      446
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      388.0,
+      102.0
+    ],
+    "landmark_crown": [
+      237.0,
+      228.0
+    ]
+  },
+  {
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 9,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 7.771876697653577,
+    "roll": 15,
+    "legacy_benchmark": 116.33470453336543,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 101.33470453336541,
+    "anatomy_v2": 163.3818348541815,
+    "anatomical_landmark": 157.606524836637,
+    "organ_consensus": 143.32983089133177,
+    "organ_view_gate": 143.32983089133177,
+    "organ_known_roll": 128.32983089133177,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 28.55338789061048,
+    "separation": 1.9772663460406312,
+    "crown_roundness": 0.4775239879710817,
+    "base_fraction": 0.8749389166635342,
+    "route": "rectangle",
+    "box": [
+      99,
+      54,
+      493,
+      449
+    ],
+    "axis_landmark": [
+      0.5972076236918203,
+      0.8020866874623771
+    ],
+    "landmark_base": [
+      200.0,
+      129.0
+    ],
+    "landmark_crown": [
+      289.0,
+      345.0
+    ]
+  },
+  {
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 9,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 7.771876697653577,
+    "roll": 30,
+    "legacy_benchmark": 138.24004164746495,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 108.24004164746493,
+    "anatomy_v2": 168.02000389769913,
+    "anatomical_landmark": 161.565051177078,
+    "organ_consensus": 154.7574528251784,
+    "organ_view_gate": 154.7574528251784,
+    "organ_known_roll": 124.7574528251784,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 13.615196703799155,
+    "separation": 1.964735516372796,
+    "crown_roundness": 0.6207445424796667,
+    "base_fraction": 0.8649808042392891,
+    "route": "rectangle",
+    "box": [
+      95,
+      74,
+      534,
+      513
+    ],
+    "axis_landmark": [
+      0.4264510880798993,
+      0.9045106243021527
+    ],
+    "landmark_base": [
+      240.0,
+      149.0
+    ],
+    "landmark_crown": [
+      318.0,
+      383.0
+    ]
+  },
+  {
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 10,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 20.845293647539854,
+    "roll": 0,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": null,
+    "anatomy_v2": 107.54680032842992,
+    "anatomical_landmark": 111.61477894278626,
+    "organ_consensus": 111.51387420882901,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4777050526904826,
+      "n": 112,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 0.20180946791295754,
+    "separation": 0.9689055838774111,
+    "crown_roundness": 0.8867949443852354,
+    "base_fraction": 0.1700967458223395,
+    "route": "rectangle",
+    "box": [
+      190,
+      133,
+      347,
+      316
+    ],
+    "axis_landmark": [
+      0.9303287922033004,
+      0.36672651717260396
+    ],
+    "landmark_base": [
+      63.0,
+      57.0
+    ],
+    "landmark_crown": [
+      116.0,
+      78.0
+    ]
+  },
+  {
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 10,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 20.845293647539854,
+    "roll": -30,
+    "legacy_benchmark": 42.46217204869043,
+    "legacy_production_gate": 44.16842116191962,
+    "production_status": "usable",
+    "legacy_known_roll": 12.462172048690412,
+    "anatomy_v2": 61.44866322075673,
+    "anatomical_landmark": 65.72555886556054,
+    "organ_consensus": 65.37215962967225,
+    "organ_view_gate": 65.37215962967225,
+    "organ_known_roll": 35.37215962967225,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7454233700256103,
+      "n": 118,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 0.7067984717762844,
+    "separation": 1.7012718773779758,
+    "crown_roundness": 0.7750464463763015,
+    "base_fraction": 0.5130426933838794,
+    "route": "rectangle",
+    "box": [
+      231,
+      129,
+      459,
+      367
+    ],
+    "axis_landmark": [
+      -0.9090337283299492,
+      -0.41672254649652946
+    ],
+    "landmark_base": [
+      238.0,
+      155.0
+    ],
+    "landmark_crown": [
+      136.0,
+      109.0
+    ]
+  },
+  {
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 10,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 20.845293647539854,
+    "roll": -15,
+    "legacy_benchmark": 26.0075503086842,
+    "legacy_production_gate": null,
+    "production_status": "unstable_under_horizontal_flip",
+    "legacy_known_roll": 11.007550308684175,
+    "anatomy_v2": 43.38407735904211,
+    "anatomical_landmark": 45.3845296595845,
+    "organ_consensus": 44.5156688529024,
+    "organ_view_gate": 44.5156688529024,
+    "organ_known_roll": 29.5156688529024,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5991833336033384,
+      "n": 123,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 1.737721613363943,
+    "separation": 1.5562658591636171,
+    "crown_roundness": 0.7514375904197352,
+    "base_fraction": 0.494503337259521,
+    "route": "rectangle",
+    "box": [
+      218,
+      136,
+      418,
+      355
+    ],
+    "axis_landmark": [
+      -0.7011042928800476,
+      -0.7130587426749415
+    ],
+    "landmark_base": [
+      203.0,
+      171.0
+    ],
+    "landmark_crown": [
+      128.0,
+      97.0
+    ]
+  },
+  {
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 10,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 20.845293647539854,
+    "roll": 15,
+    "legacy_benchmark": 15.944320051531953,
+    "legacy_production_gate": 34.07386116027722,
+    "production_status": "usable",
+    "legacy_known_roll": 30.944320051531964,
+    "anatomy_v2": 17.252192340060244,
+    "anatomical_landmark": 23.686064112866642,
+    "organ_consensus": 23.32939272184766,
+    "organ_view_gate": 23.32939272184766,
+    "organ_known_roll": 38.329392721847654,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5751139506261082,
+      "n": 130,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 0.7133427820376689,
+    "separation": 1.7988574420665395,
+    "crown_roundness": 0.7850977806300773,
+    "base_fraction": 0.5433274021352313,
+    "route": "rectangle",
+    "box": [
+      231,
+      178,
+      431,
+      397
+    ],
+    "axis_landmark": [
+      -0.39601661327924725,
+      -0.9182433457460147
+    ],
+    "landmark_base": [
+      193.5,
+      210.0
+    ],
+    "landmark_crown": [
+      147.0,
+      104.0
+    ]
+  },
+  {
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 10,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 20.845293647539854,
+    "roll": 30,
+    "legacy_benchmark": 19.649219553836463,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 49.64921955383645,
+    "anatomy_v2": 135.21824446896383,
+    "anatomical_landmark": 137.72631099390628,
+    "organ_consensus": 138.50773216136264,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6428006396477165,
+      "n": 125,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 1.562842334912589,
+    "separation": 1.0351288056206087,
+    "crown_roundness": 0.8438217786074023,
+    "base_fraction": 0.1786784140969163,
+    "route": "rectangle",
+    "box": [
+      256,
+      210,
+      485,
+      448
+    ],
+    "axis_landmark": [
+      0.6625189693539137,
+      0.7490451356535386
+    ],
+    "landmark_base": [
+      139.0,
+      83.0
+    ],
+    "landmark_crown": [
+      179.0,
+      127.0
+    ]
+  },
+  {
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "photo_index": 12,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 91.38591785081218,
+    "roll": 0,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 15.684423103917435,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 88.86491483804224,
+    "anatomical_landmark": 90.0,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.9996775383213962,
+      "n": 2,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 109.75947073521321,
+    "separation": 0.39195979899497485,
+    "crown_roundness": 0.5150308022437835,
+    "base_fraction": 0.19223205506391347,
+    "route": "rectangle",
+    "box": [
+      57,
+      61,
+      312,
+      347
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      220.0,
+      175.0
+    ],
+    "landmark_crown": [
+      142.0,
+      175.0
+    ]
+  },
+  {
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "photo_index": 12,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 91.38591785081218,
+    "roll": -30,
+    "legacy_benchmark": 48.99716967153677,
+    "legacy_production_gate": 47.00855256654278,
+    "production_status": "usable",
+    "legacy_known_roll": 18.997169671536778,
+    "anatomy_v2": 111.25535590623006,
+    "anatomical_landmark": 121.87313698127265,
+    "organ_consensus": 120.78614570441135,
+    "organ_view_gate": 120.78614570441135,
+    "organ_known_roll": 90.78614570441134,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 2.173982553722498,
+    "separation": 0.8527752787408899,
+    "crown_roundness": 0.632729074173462,
+    "base_fraction": 0.42607064138295353,
+    "route": "rectangle",
+    "box": [
+      80,
+      146,
+      445,
+      523
+    ],
+    "axis_landmark": [
+      -0.8590836853568361,
+      0.5118351507602001
+    ],
+    "landmark_base": [
+      377.0,
+      143.0
+    ],
+    "landmark_crown": [
+      221.0,
+      240.0
+    ]
+  },
+  {
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "photo_index": 12,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 91.38591785081218,
+    "roll": -15,
+    "legacy_benchmark": 35.172127740018574,
+    "legacy_production_gate": 35.469485471633035,
+    "production_status": "usable",
+    "legacy_known_roll": 20.17212774001856,
+    "anatomy_v2": 131.40438481090902,
+    "anatomical_landmark": 138.69138598645128,
+    "organ_consensus": 133.94929474570955,
+    "organ_view_gate": 133.94929474570955,
+    "organ_known_roll": 118.94929474570955,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 9.484182481483383,
+    "separation": 0.9081284554758263,
+    "crown_roundness": 0.689003465682604,
+    "base_fraction": 0.2139808829768649,
+    "route": "rectangle",
+    "box": [
+      71,
+      108,
+      393,
+      451
+    ],
+    "axis_landmark": [
+      -0.7199542729162386,
+      0.6940215017632021
+    ],
+    "landmark_base": [
+      316.0,
+      90.0
+    ],
+    "landmark_crown": [
+      200.0,
+      222.0
+    ]
+  },
+  {
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "photo_index": 12,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 91.38591785081218,
+    "roll": 15,
+    "legacy_benchmark": 15.265052343553737,
+    "legacy_production_gate": 15.48020500463712,
+    "production_status": "usable",
+    "legacy_known_roll": 30.265052343553737,
+    "anatomy_v2": 42.26045410782087,
+    "anatomical_landmark": 20.106234798359328,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 165.08819410937548,
+    "separation": 0.8090200762099755,
+    "crown_roundness": 0.49364868251160116,
+    "base_fraction": 0.27751196172248804,
+    "route": "rectangle",
+    "box": [
+      63,
+      74,
+      384,
+      417
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      221.0,
+      301.0
+    ],
+    "landmark_crown": [
+      180.0,
+      189.0
+    ]
+  },
+  {
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "photo_index": 12,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 91.38591785081218,
+    "roll": 30,
+    "legacy_benchmark": 13.185030308972204,
+    "legacy_production_gate": 14.40603969835217,
+    "production_status": "usable",
+    "legacy_known_roll": 43.1850303089722,
+    "anatomy_v2": 64.30528375282782,
+    "anatomical_landmark": 72.04383484737326,
+    "organ_consensus": 74.3673280759864,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 4.6469864572261805,
+    "separation": 0.5566544587637772,
+    "crown_roundness": 0.6339337269962397,
+    "base_fraction": 0.13477837167409856,
+    "route": "rectangle",
+    "box": [
+      64,
+      81,
+      428,
+      457
+    ],
+    "axis_landmark": [
+      -0.9630090633513242,
+      -0.2694690036037639
+    ],
+    "landmark_base": [
+      329.0,
+      264.0
+    ],
+    "landmark_crown": [
+      221.0,
+      229.0
+    ]
+  },
+  {
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 13,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 0,
+    "legacy_benchmark": 7.588231185660865,
+    "legacy_production_gate": 5.699407868842996,
+    "production_status": "usable",
+    "legacy_known_roll": 7.588231185660865,
+    "anatomy_v2": 32.84467997896666,
+    "anatomical_landmark": 49.9697407281103,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.995699296191601,
+      "n": 3,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 73.56456129799177,
+    "separation": 0.7734445855251226,
+    "crown_roundness": 0.7413050584741309,
+    "base_fraction": 0.16510763326737424,
+    "route": "rectangle",
+    "box": [
+      50,
+      9,
+      322,
+      414
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      260.0,
+      194.0
+    ],
+    "landmark_crown": [
+      160.0,
+      110.0
+    ]
+  },
+  {
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 13,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -30,
+    "legacy_benchmark": 3.0608991574003954,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 26.939100842599608,
+    "anatomy_v2": 62.00498265894489,
+    "anatomical_landmark": 79.77099171264048,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 71.89705358091484,
+    "separation": 0.7988960232342495,
+    "crown_roundness": 0.7431897495792411,
+    "base_fraction": 0.1615086463923673,
+    "route": "rectangle",
+    "box": [
+      47,
+      35,
+      486,
+      522
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      341.0,
+      214.0
+    ],
+    "landmark_crown": [
+      208.0,
+      190.0
+    ]
+  },
+  {
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 13,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -15,
+    "legacy_benchmark": 1.0078190536503016,
+    "legacy_production_gate": 0.7665698261228783,
+    "production_status": "usable",
+    "legacy_known_roll": 16.00781905365046,
+    "anatomy_v2": 49.35661330977498,
+    "anatomical_landmark": 64.7760766026392,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 73.54513885578682,
+    "separation": 0.7888528782767821,
+    "crown_roundness": 0.7406554166037294,
+    "base_fraction": 0.162932243339201,
+    "route": "rectangle",
+    "box": [
+      51,
+      23,
+      419,
+      485
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      314.0,
+      212.0
+    ],
+    "landmark_crown": [
+      193.0,
+      155.0
+    ]
+  },
+  {
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 13,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 15,
+    "legacy_benchmark": 15.13569978912823,
+    "legacy_production_gate": 6.919455245564258,
+    "production_status": "usable",
+    "legacy_known_roll": 0.1356997891255464,
+    "anatomy_v2": 1.2673973527252835,
+    "anatomical_landmark": 30.256437163529263,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 70.28669643541896,
+    "separation": 0.771657041314971,
+    "crown_roundness": 0.6987369979709787,
+    "base_fraction": 0.21375746235409426,
+    "route": "rectangle",
+    "box": [
+      71,
+      22,
+      439,
+      485
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      318.0,
+      258.0
+    ],
+    "landmark_crown": [
+      255.0,
+      150.0
+    ]
+  },
+  {
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 13,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 2.8698966210861254,
+    "anatomical_landmark": 21.317912275461538,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": null,
+      "n": 0,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 73.74932024663406,
+    "separation": 0.7819522566407411,
+    "crown_roundness": 0.7435371707197199,
+    "base_fraction": 0.15721526535480024,
+    "route": "rectangle",
+    "box": [
+      86,
+      33,
+      525,
+      521
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      367.0,
+      309.0
+    ],
+    "landmark_crown": [
+      319.0,
+      186.0
+    ]
+  },
+  {
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "photo_index": 14,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 0,
+    "legacy_benchmark": 93.11901382720731,
+    "legacy_production_gate": 92.12776084942209,
+    "production_status": "usable",
+    "legacy_known_roll": 93.11901382720731,
+    "anatomy_v2": 3.407357078184129,
+    "anatomical_landmark": 12.407418527400745,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3712104211750846,
+      "n": 66,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 110.44830342303227,
+    "separation": 0.4789576594850428,
+    "crown_roundness": 0.5764171704790481,
+    "base_fraction": 0.18683695540220413,
+    "route": "rectangle",
+    "box": [
+      100,
+      181,
+      250,
+      316
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      100.0,
+      119.0
+    ],
+    "landmark_crown": [
+      89.0,
+      69.0
+    ]
+  },
+  {
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "photo_index": 14,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -30,
+    "legacy_benchmark": 60.538693408943864,
+    "legacy_production_gate": 46.71849902952839,
+    "production_status": "usable",
+    "legacy_known_roll": 90.53869340894387,
+    "anatomy_v2": 172.61407702825295,
+    "anatomical_landmark": 173.99099404250552,
+    "organ_consensus": 164.3639477690032,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7004553717314017,
+      "n": 78,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 19.254092547004568,
+    "separation": 0.5941883495672465,
+    "crown_roundness": 0.5954984944215146,
+    "base_fraction": 0.180571080174779,
+    "route": "rectangle",
+    "box": [
+      177,
+      219,
+      375,
+      412
+    ],
+    "axis_landmark": [
+      -0.26952581824905664,
+      0.9629931636814336
+    ],
+    "landmark_base": [
+      123.0,
+      65.0
+    ],
+    "landmark_crown": [
+      117.0,
+      122.0
+    ]
+  },
+  {
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "photo_index": 14,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -15,
+    "legacy_benchmark": 67.0795458440228,
+    "legacy_production_gate": 64.67463590829921,
+    "production_status": "usable",
+    "legacy_known_roll": 82.0795458440228,
+    "anatomy_v2": 19.38754350309272,
+    "anatomical_landmark": 26.56505117707798,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.588466709651087,
+      "n": 79,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 117.49283695153969,
+    "separation": 0.502092050209205,
+    "crown_roundness": 0.5855288916139388,
+    "base_fraction": 0.18568369531966963,
+    "route": "rectangle",
+    "box": [
+      144,
+      208,
+      324,
+      378
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      128.0,
+      139.0
+    ],
+    "landmark_crown": [
+      104.0,
+      91.0
+    ]
+  },
+  {
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "photo_index": 14,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 15,
+    "legacy_benchmark": 94.75218727091283,
+    "legacy_production_gate": 96.04302068002437,
+    "production_status": "usable",
+    "legacy_known_roll": 79.75218727091283,
+    "anatomy_v2": 11.509724073744712,
+    "anatomical_landmark": 8.746162262555211,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6853311093548975,
+      "n": 87,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 152.4006789730257,
+    "separation": 0.48766737138830163,
+    "crown_roundness": 0.5825784160598371,
+    "base_fraction": 0.18782502294279596,
+    "route": "rectangle",
+    "box": [
+      144,
+      201,
+      325,
+      371
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      107.0,
+      142.0
+    ],
+    "landmark_crown": [
+      115.0,
+      90.0
+    ]
+  },
+  {
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "photo_index": 14,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 30,
+    "legacy_benchmark": 103.96789263359747,
+    "legacy_production_gate": 106.42662371421955,
+    "production_status": "usable",
+    "legacy_known_roll": 73.96789263359749,
+    "anatomy_v2": 26.738425247295773,
+    "anatomical_landmark": 27.47443162627712,
+    "organ_consensus": 24.83895507916726,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5410873729752181,
+      "n": 73,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 5.270953094219613,
+    "separation": 0.5180400600247929,
+    "crown_roundness": 0.5796638517114542,
+    "base_fraction": 0.18389520714865962,
+    "route": "rectangle",
+    "box": [
+      178,
+      207,
+      377,
+      400
+    ],
+    "axis_landmark": [
+      0.42006917826812573,
+      -0.9074920856234182
+    ],
+    "landmark_base": [
+      105.0,
+      154.0
+    ],
+    "landmark_crown": [
+      131.0,
+      104.0
+    ]
+  },
+  {
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 15,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 23.470993118160866,
+    "roll": 0,
+    "legacy_benchmark": 22.812028099657805,
+    "legacy_production_gate": 22.812026903265288,
+    "production_status": "usable",
+    "legacy_known_roll": 22.812028099657805,
+    "anatomy_v2": 116.4225850207835,
+    "anatomical_landmark": 108.8860873697093,
+    "organ_consensus": 112.04360550759219,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.34557955720535655,
+      "n": 417,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 6.315036275765738,
+    "separation": 0.9138292448019943,
+    "crown_roundness": 0.828728418517651,
+    "base_fraction": 0.19054652880354506,
+    "route": "rectangle",
+    "box": [
+      104,
+      170,
+      154,
+      235
+    ],
+    "axis_landmark": [
+      -0.9268984881024723,
+      0.37531212710669365
+    ],
+    "landmark_base": [
+      40.0,
+      18.5
+    ],
+    "landmark_crown": [
+      21.0,
+      25.0
+    ]
+  },
+  {
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 15,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 23.470993118160866,
+    "roll": -30,
+    "legacy_benchmark": 40.901013170682866,
+    "legacy_production_gate": 40.90100908630875,
+    "production_status": "usable",
+    "legacy_known_roll": 10.901013170682855,
+    "anatomy_v2": 141.41906406230845,
+    "anatomical_landmark": 136.97493401088198,
+    "organ_consensus": 138.18681968293876,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4595907982693311,
+      "n": 387,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 2.4237713441135944,
+    "separation": 0.9018851756640963,
+    "crown_roundness": 0.7214086015721868,
+    "base_fraction": 0.1683599419448476,
+    "route": "rectangle",
+    "box": [
+      175,
+      258,
+      251,
+      340
+    ],
+    "axis_landmark": [
+      -0.6667039418582036,
+      0.7453226508772781
+    ],
+    "landmark_base": [
+      45.0,
+      27.0
+    ],
+    "landmark_crown": [
+      31.0,
+      42.0
+    ]
+  },
+  {
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 15,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 23.470993118160866,
+    "roll": -15,
+    "legacy_benchmark": 26.117974719804483,
+    "legacy_production_gate": 26.11797608266156,
+    "production_status": "usable",
+    "legacy_known_roll": 11.117974719804458,
+    "anatomy_v2": 138.58850544480535,
+    "anatomical_landmark": 142.12501634890182,
+    "organ_consensus": 144.60988671295698,
+    "organ_view_gate": 144.60988671295698,
+    "organ_known_roll": 129.60988671295698,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.31169076727363015,
+      "n": 411,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 4.969740728110289,
+    "separation": 1.0666666666666667,
+    "crown_roundness": 0.8634401518338891,
+    "base_fraction": 0.2496798975672215,
+    "route": "rectangle",
+    "box": [
+      145,
+      222,
+      211,
+      299
+    ],
+    "axis_landmark": [
+      -0.5791405087772743,
+      0.8152277418569609
+    ],
+    "landmark_base": [
+      40.0,
+      17.0
+    ],
+    "landmark_crown": [
+      26.0,
+      35.0
+    ]
+  },
+  {
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 15,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 23.470993118160866,
+    "roll": 15,
+    "legacy_benchmark": 8.069776079582683,
+    "legacy_production_gate": 8.06977574379651,
+    "production_status": "usable",
+    "legacy_known_roll": 23.0697760795827,
+    "anatomy_v2": 94.73601806395958,
+    "anatomical_landmark": 92.86240522611176,
+    "organ_consensus": 97.69560646763163,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2982543941522849,
+      "n": 404,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 9.666402483039692,
+    "separation": 0.9058052857465553,
+    "crown_roundness": 0.7238528099493557,
+    "base_fraction": 0.16440422322775264,
+    "route": "rectangle",
+    "box": [
+      169,
+      192,
+      235,
+      268
+    ],
+    "axis_landmark": [
+      -0.9909934710771305,
+      0.13391019484154496
+    ],
+    "landmark_base": [
+      56.0,
+      29.0
+    ],
+    "landmark_crown": [
+      36.0,
+      30.0
+    ]
+  },
+  {
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 15,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 23.470993118160866,
+    "roll": 30,
+    "legacy_benchmark": 4.697163396903642,
+    "legacy_production_gate": 4.697163926118728,
+    "production_status": "usable",
+    "legacy_known_roll": 25.30283660309637,
+    "anatomy_v2": 90.90458740346789,
+    "anatomical_landmark": 97.76516601842535,
+    "organ_consensus": 101.22077957793768,
+    "organ_view_gate": 101.22077957793768,
+    "organ_known_roll": 131.2207795779377,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7236244415210947,
+      "n": 396,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 6.911227119024662,
+    "separation": 1.0883002207505519,
+    "crown_roundness": 0.8673784522444418,
+    "base_fraction": 0.24545454545454545,
+    "route": "rectangle",
+    "box": [
+      222,
+      199,
+      299,
+      282
+    ],
+    "axis_landmark": [
+      -0.9808846474669596,
+      0.19459010345754624
+    ],
+    "landmark_base": [
+      70.0,
+      29.0
+    ],
+    "landmark_crown": [
+      48.0,
+      32.0
+    ]
+  },
+  {
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "photo_index": 16,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 151.82140989004083,
+    "roll": 0,
+    "legacy_benchmark": 177.4062627171958,
+    "legacy_production_gate": 177.40626279843266,
+    "production_status": "usable",
+    "legacy_known_roll": 177.4062627171958,
+    "anatomy_v2": 145.48587126866462,
+    "anatomical_landmark": 155.66875808306494,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5547256194153193,
+      "n": 163,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 110.66875808306496,
+    "separation": 0.9187334179259431,
+    "crown_roundness": 0.9341497187265259,
+    "base_fraction": 0.19085939872456725,
+    "route": "rectangle",
+    "box": [
+      25,
+      312,
+      147,
+      479
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      95.0,
+      76.5
+    ],
+    "landmark_crown": [
+      69.0,
+      134.0
+    ]
+  },
+  {
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "photo_index": 16,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 151.82140989004083,
+    "roll": -30,
+    "legacy_benchmark": 166.11664478667402,
+    "legacy_production_gate": 154.21632306225277,
+    "production_status": "usable",
+    "legacy_known_roll": 136.11664478667402,
+    "anatomy_v2": 179.21002554864086,
+    "anatomical_landmark": 177.3162248405311,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2943929847095519,
+      "n": 154,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 107.93889386252677,
+    "separation": 0.9263229154913685,
+    "crown_roundness": 0.8995050393849368,
+    "base_fraction": 0.21792260692464357,
+    "route": "rectangle",
+    "box": [
+      177,
+      384,
+      367,
+      591
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      122.0,
+      94.0
+    ],
+    "landmark_crown": [
+      125.0,
+      158.0
+    ]
+  },
+  {
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "photo_index": 16,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 151.82140989004083,
+    "roll": -15,
+    "legacy_benchmark": 165.29525423820442,
+    "legacy_production_gate": 155.62343868640585,
+    "production_status": "usable",
+    "legacy_known_roll": 150.29525423820445,
+    "anatomy_v2": 161.3184995123792,
+    "anatomical_landmark": 163.34215444342135,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5555931834532941,
+      "n": 183,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 144.51744442518128,
+    "separation": 0.8587275215011733,
+    "crown_roundness": 0.7689826374061686,
+    "base_fraction": 0.23140161725067385,
+    "route": "rectangle",
+    "box": [
+      105,
+      361,
+      267,
+      555
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      116.0,
+      87.5
+    ],
+    "landmark_crown": [
+      97.0,
+      151.0
+    ]
+  },
+  {
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "photo_index": 16,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 151.82140989004083,
+    "roll": 15,
+    "legacy_benchmark": 165.9568084041067,
+    "legacy_production_gate": 173.9283194564623,
+    "production_status": "usable",
+    "legacy_known_roll": 179.04319159589355,
+    "anatomy_v2": 45.04552640894506,
+    "anatomical_landmark": 55.71312302279104,
+    "organ_consensus": 43.25728449946392,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3327879173713571,
+      "n": 168,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 24.911677046654194,
+    "separation": 1.036726537177394,
+    "crown_roundness": 0.809957799290483,
+    "base_fraction": 0.16963696369636963,
+    "route": "rectangle",
+    "box": [
+      30,
+      308,
+      192,
+      502
+    ],
+    "axis_landmark": [
+      0.6852755887809511,
+      -0.7282838508582493
+    ],
+    "landmark_base": [
+      27.0,
+      185.0
+    ],
+    "landmark_crown": [
+      93.0,
+      140.0
+    ]
+  },
+  {
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "photo_index": 16,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 151.82140989004083,
+    "roll": 30,
+    "legacy_benchmark": 151.8545545280189,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 178.14544547198125,
+    "anatomy_v2": 97.68437155607555,
+    "anatomical_landmark": 83.78436410029735,
+    "organ_consensus": 76.61415944035694,
+    "organ_view_gate": 76.61415944035694,
+    "organ_known_roll": 106.61415944035694,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3015365109095169,
+      "n": 176,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 14.340409319880798,
+    "separation": 1.1097015567214246,
+    "crown_roundness": 0.7623867496599984,
+    "base_fraction": 0.3070848029443337,
+    "route": "rectangle",
+    "box": [
+      32,
+      283,
+      222,
+      490
+    ],
+    "axis_landmark": [
+      -0.9728331200977194,
+      -0.23150749543143634
+    ],
+    "landmark_base": [
+      191.0,
+      171.0
+    ],
+    "landmark_crown": [
+      90.0,
+      160.0
+    ]
+  },
+  {
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 17,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 66.03751102542181,
+    "roll": 0,
+    "legacy_benchmark": 58.8420898727914,
+    "legacy_production_gate": 58.819486722681496,
+    "production_status": "usable",
+    "legacy_known_roll": 58.8420898727914,
+    "anatomy_v2": 90.85534931536043,
+    "anatomical_landmark": 84.8055710922652,
+    "organ_consensus": 82.78784242426873,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6490336778898468,
+      "n": 9,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 4.035457335992862,
+    "separation": 0.7625000000000001,
+    "crown_roundness": 0.8000329257167313,
+    "base_fraction": 0.13780592387360643,
+    "route": "rectangle",
+    "box": [
+      44,
+      98,
+      259,
+      287
+    ],
+    "axis_landmark": [
+      -0.9920880845555184,
+      -0.12554374728739964
+    ],
+    "landmark_base": [
+      187.0,
+      117.0
+    ],
+    "landmark_crown": [
+      99.0,
+      109.0
+    ]
+  },
+  {
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 17,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 66.03751102542181,
+    "roll": -30,
+    "legacy_benchmark": 138.6165583825327,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 108.61655838253267,
+    "anatomy_v2": 119.01995669837659,
+    "anatomical_landmark": 116.27421215472742,
+    "organ_consensus": 113.37324583723469,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.579329929953073,
+      "n": 7,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 5.801932634985457,
+    "separation": 0.7404015834406449,
+    "crown_roundness": 0.7678553970768721,
+    "base_fraction": 0.1297363818900188,
+    "route": "rectangle",
+    "box": [
+      87,
+      143,
+      368,
+      415
+    ],
+    "axis_landmark": [
+      -0.917939973127468,
+      0.3967193034561632
+    ],
+    "landmark_base": [
+      220.0,
+      141.0
+    ],
+    "landmark_crown": [
+      141.0,
+      180.0
+    ]
+  },
+  {
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 17,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 66.03751102542181,
+    "roll": -15,
+    "legacy_benchmark": 92.15521782220515,
+    "legacy_production_gate": 84.78679195295025,
+    "production_status": "usable",
+    "legacy_known_roll": 77.15521782220513,
+    "anatomy_v2": 101.35625111228241,
+    "anatomical_landmark": 94.12759170251174,
+    "organ_consensus": 92.06379585125586,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.704288209616866,
+      "n": 13,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 4.127591702511717,
+    "separation": 0.825175801357553,
+    "crown_roundness": 0.8309795890448359,
+    "base_fraction": 0.12275011130191439,
+    "route": "rectangle",
+    "box": [
+      68,
+      125,
+      326,
+      364
+    ],
+    "axis_landmark": [
+      -0.9993513487592537,
+      0.03601224421027644
+    ],
+    "landmark_base": [
+      223.0,
+      142.0
+    ],
+    "landmark_crown": [
+      126.0,
+      149.0
+    ]
+  },
+  {
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 17,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 66.03751102542181,
+    "roll": 15,
+    "legacy_benchmark": 56.82766949729137,
+    "legacy_production_gate": 55.5476124533485,
+    "production_status": "usable",
+    "legacy_known_roll": 71.82766949729137,
+    "anatomy_v2": 9.454795741871163,
+    "anatomical_landmark": 14.237280465761073,
+    "organ_consensus": 25.902936247294285,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5057910539554085,
+      "n": 6,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 23.331311563066386,
+    "separation": 0.5866355627858435,
+    "crown_roundness": 0.6904947266259587,
+    "base_fraction": 0.1879213096712065,
+    "route": "rectangle",
+    "box": [
+      98,
+      107,
+      355,
+      346
+    ],
+    "axis_landmark": [
+      -0.43684788759616305,
+      -0.8995353929127914
+    ],
+    "landmark_base": [
+      148.0,
+      188.0
+    ],
+    "landmark_crown": [
+      131.0,
+      121.0
+    ]
+  },
+  {
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 17,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 66.03751102542181,
+    "roll": 30,
+    "legacy_benchmark": 72.69551522330413,
+    "legacy_production_gate": 74.64845154749348,
+    "production_status": "usable",
+    "legacy_known_roll": 102.69551522330414,
+    "anatomy_v2": 49.24169718396168,
+    "anatomical_landmark": 52.85331330197821,
+    "organ_consensus": 50.546506799040166,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5642193665187475,
+      "n": 11,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 4.613613005875941,
+    "separation": 0.6826781375711954,
+    "crown_roundness": 0.7243332027620041,
+    "base_fraction": 0.13051576851435545,
+    "route": "rectangle",
+    "box": [
+      144,
+      107,
+      426,
+      379
+    ],
+    "axis_landmark": [
+      -0.7721406317734537,
+      -0.6354516856256592
+    ],
+    "landmark_base": [
+      216.0,
+      192.0
+    ],
+    "landmark_crown": [
+      150.0,
+      142.0
+    ]
+  },
+  {
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "photo_index": 18,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 0,
+    "legacy_benchmark": 26.98716920412016,
+    "legacy_production_gate": 26.987169822609296,
+    "production_status": "usable",
+    "legacy_known_roll": 26.98716920412016,
+    "anatomy_v2": 1.6125667582174774,
+    "anatomical_landmark": 0.0,
+    "organ_consensus": 1.5470290294584983,
+    "organ_view_gate": 1.5470290294584983,
+    "organ_known_roll": 1.5470290294584983,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.1707103762011037,
+      "n": 45,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.094058058917113,
+    "separation": 1.0263157894736843,
+    "crown_roundness": 0.5266356445388627,
+    "base_fraction": 0.4342751842751843,
+    "route": "rectangle",
+    "box": [
+      164,
+      175,
+      222,
+      251
+    ],
+    "axis_landmark": [
+      -0.02699746953412179,
+      -0.999635501889941
+    ],
+    "landmark_base": [
+      36.0,
+      78.0
+    ],
+    "landmark_crown": [
+      36.0,
+      39.0
+    ]
+  },
+  {
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "photo_index": 18,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -30,
+    "legacy_benchmark": 12.854496219188233,
+    "legacy_production_gate": 12.854495117687188,
+    "production_status": "usable",
+    "legacy_known_roll": 42.85449621918825,
+    "anatomy_v2": 30.796339731692026,
+    "anatomical_landmark": 31.701429669505718,
+    "organ_consensus": 31.20057611016007,
+    "organ_view_gate": 31.20057611016007,
+    "organ_known_roll": 1.2005761101600132,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.32367486845533877,
+      "n": 58,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 1.0017071186915127,
+    "separation": 1.0644892517913682,
+    "crown_roundness": 0.5264190180769108,
+    "base_fraction": 0.4433902593295383,
+    "route": "rectangle",
+    "box": [
+      229,
+      229,
+      318,
+      324
+    ],
+    "axis_landmark": [
+      -0.5180356100509568,
+      -0.8553590513457685
+    ],
+    "landmark_base": [
+      72.0,
+      85.0
+    ],
+    "landmark_crown": [
+      51.0,
+      51.0
+    ]
+  },
+  {
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "photo_index": 18,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -15,
+    "legacy_benchmark": 32.24549468677904,
+    "legacy_production_gate": 32.245494433019786,
+    "production_status": "usable",
+    "legacy_known_roll": 47.24549468677904,
+    "anatomy_v2": 21.03829722578176,
+    "anatomical_landmark": 19.35899417569471,
+    "organ_consensus": 17.652195038308776,
+    "organ_view_gate": 17.652195038308776,
+    "organ_known_roll": 2.6521950383087582,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.14060844331160147,
+      "n": 63,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.413598274771877,
+    "separation": 1.0284873612411398,
+    "crown_roundness": 0.5067392220695608,
+    "base_fraction": 0.4482980089916506,
+    "route": "rectangle",
+    "box": [
+      204,
+      209,
+      281,
+      299
+    ],
+    "axis_landmark": [
+      -0.30323809829317006,
+      -0.9529148208226913
+    ],
+    "landmark_base": [
+      58.0,
+      84.0
+    ],
+    "landmark_crown": [
+      45.0,
+      47.0
+    ]
+  },
+  {
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "photo_index": 18,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 15,
+    "legacy_benchmark": 58.768010825467044,
+    "legacy_production_gate": 58.7680115759887,
+    "production_status": "usable",
+    "legacy_known_roll": 43.76801082546704,
+    "anatomy_v2": 7.29191924348567,
+    "anatomical_landmark": 12.200468727380786,
+    "organ_consensus": 14.072932314151817,
+    "organ_view_gate": 14.072932314151817,
+    "organ_known_roll": 0.9270676858482481,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.44971878932964854,
+      "n": 49,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.744927173542107,
+    "separation": 1.0109347442680778,
+    "crown_roundness": 0.4696385472031802,
+    "base_fraction": 0.5072738772928527,
+    "route": "rectangle",
+    "box": [
+      223,
+      212,
+      300,
+      301
+    ],
+    "axis_landmark": [
+      0.2431567974487514,
+      -0.9699869957141006
+    ],
+    "landmark_base": [
+      42.0,
+      83.0
+    ],
+    "landmark_crown": [
+      50.0,
+      46.0
+    ]
+  },
+  {
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "photo_index": 18,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 30,
+    "legacy_benchmark": 73.50725466197764,
+    "legacy_production_gate": 73.5072567479293,
+    "production_status": "usable",
+    "legacy_known_roll": 43.50725466197763,
+    "anatomy_v2": 22.924675186732056,
+    "anatomical_landmark": 29.197486046064476,
+    "organ_consensus": 29.948604298439438,
+    "organ_view_gate": 29.948604298439438,
+    "organ_known_roll": 0.051395701553348494,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5867633687420872,
+      "n": 50,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 1.5022365047499293,
+    "separation": 1.0674078243737688,
+    "crown_roundness": 0.47592456822684576,
+    "base_fraction": 0.5032552083333334,
+    "route": "rectangle",
+    "box": [
+      266,
+      234,
+      355,
+      329
+    ],
+    "axis_landmark": [
+      0.49922295318429444,
+      -0.8664735674063877
+    ],
+    "landmark_base": [
+      42.0,
+      85.0
+    ],
+    "landmark_crown": [
+      61.0,
+      51.0
+    ]
+  },
+  {
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "photo_index": 19,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 0.0,
+    "roll": 0,
+    "legacy_benchmark": 35.81236465398592,
+    "legacy_production_gate": 35.812367204948835,
+    "production_status": "usable",
+    "legacy_known_roll": 35.81236465398592,
+    "anatomy_v2": 167.0099463095354,
+    "anatomical_landmark": 159.07549825507886,
+    "organ_consensus": 172.39304569628928,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.09386178426284573,
+      "n": 77,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 26.635094882420802,
+    "separation": 0.6970015781167807,
+    "crown_roundness": 0.7320952548427414,
+    "base_fraction": 0.15977265550994632,
+    "route": "rectangle",
+    "box": [
+      115,
+      281,
+      201,
+      379
+    ],
+    "axis_landmark": [
+      -0.1323766985613949,
+      0.9911994802651914
+    ],
+    "landmark_base": [
+      64.0,
+      17.0
+    ],
+    "landmark_crown": [
+      51.0,
+      51.0
+    ]
+  },
+  {
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "photo_index": 19,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 0.0,
+    "roll": -30,
+    "legacy_benchmark": 111.7487938845406,
+    "legacy_production_gate": 111.74879357758125,
+    "production_status": "usable",
+    "legacy_known_roll": 141.74879388454062,
+    "anatomy_v2": 177.45060831438968,
+    "anatomical_landmark": 175.10090754621223,
+    "organ_consensus": 172.62263419786726,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.36852997047002223,
+      "n": 128,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 24.55291651184108,
+    "separation": 0.6992095645522283,
+    "crown_roundness": 0.7907254777355276,
+    "base_fraction": 0.16859716859716858,
+    "route": "rectangle",
+    "box": [
+      240,
+      331,
+      364,
+      459
+    ],
+    "axis_landmark": [
+      0.12840383549629725,
+      0.9917219645797102
+    ],
+    "landmark_base": [
+      72.0,
+      36.0
+    ],
+    "landmark_crown": [
+      69.0,
+      71.0
+    ]
+  },
+  {
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "photo_index": 19,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 0.0,
+    "roll": -15,
+    "legacy_benchmark": 140.2209450867278,
+    "legacy_production_gate": 140.22094336118317,
+    "production_status": "usable",
+    "legacy_known_roll": 155.2209450867278,
+    "anatomy_v2": 172.25848634124551,
+    "anatomical_landmark": 175.23635830927387,
+    "organ_consensus": 179.52652427661351,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.25988729291983487,
+      "n": 110,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 10.474234828225807,
+    "separation": 0.6782039289055191,
+    "crown_roundness": 0.794666361509948,
+    "base_fraction": 0.17322599880739414,
+    "route": "rectangle",
+    "box": [
+      184,
+      317,
+      293,
+      435
+    ],
+    "axis_landmark": [
+      -0.008263616248389527,
+      0.9999658557403345
+    ],
+    "landmark_base": [
+      64.0,
+      30.0
+    ],
+    "landmark_crown": [
+      67.0,
+      66.0
+    ]
+  },
+  {
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "photo_index": 19,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 0.0,
+    "roll": 15,
+    "legacy_benchmark": 39.41183168234822,
+    "legacy_production_gate": 39.41183852547122,
+    "production_status": "usable",
+    "legacy_known_roll": 24.41183168234823,
+    "anatomy_v2": 154.44551167221317,
+    "anatomical_landmark": 147.99461679191654,
+    "organ_consensus": 161.57530820841794,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.31433365445294853,
+      "n": 120,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 27.161382833002794,
+    "separation": 0.7091633466135457,
+    "crown_roundness": 0.7313383271074058,
+    "base_fraction": 0.16869728209934395,
+    "route": "rectangle",
+    "box": [
+      143,
+      302,
+      252,
+      420
+    ],
+    "axis_landmark": [
+      -0.31605792864522525,
+      0.9487398936170491
+    ],
+    "landmark_base": [
+      88.0,
+      33.0
+    ],
+    "landmark_crown": [
+      68.0,
+      65.0
+    ]
+  },
+  {
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "photo_index": 19,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 0.0,
+    "roll": 30,
+    "legacy_benchmark": 103.55116951323694,
+    "legacy_production_gate": 103.55116831340634,
+    "production_status": "usable",
+    "legacy_known_roll": 73.55116951323693,
+    "anatomy_v2": 27.905442349796807,
+    "anatomical_landmark": 33.36636600105955,
+    "organ_consensus": 33.52821676351967,
+    "organ_view_gate": 33.52821676351967,
+    "organ_known_roll": 3.528216763519673,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3783299880066189,
+      "n": 128,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 0.32370152491859816,
+    "separation": 0.9135882029606326,
+    "crown_roundness": 0.8051783050823416,
+    "base_fraction": 0.2065439672801636,
+    "route": "rectangle",
+    "box": [
+      160,
+      301,
+      284,
+      430
+    ],
+    "axis_landmark": [
+      0.5523475866411107,
+      -0.8336139055532488
+    ],
+    "landmark_base": [
+      58.0,
+      108.0
+    ],
+    "landmark_crown": [
+      85.0,
+      67.0
+    ]
+  },
+  {
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 20,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.489552921999128,
+    "roll": 0,
+    "legacy_benchmark": 12.002214354263963,
+    "legacy_production_gate": 12.002214636205622,
+    "production_status": "usable",
+    "legacy_known_roll": 12.002214354263963,
+    "anatomy_v2": 15.135070457942103,
+    "anatomical_landmark": 25.974393962431318,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.22344483611044186,
+      "n": 382,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 44.860481332140616,
+    "separation": 0.8654863186939526,
+    "crown_roundness": 0.6695396988654587,
+    "base_fraction": 0.4332765474162408,
+    "route": "rectangle",
+    "box": [
+      272,
+      214,
+      355,
+      305
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      32.0,
+      83.0
+    ],
+    "landmark_crown": [
+      51.0,
+      44.0
+    ]
+  },
+  {
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 20,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.489552921999128,
+    "roll": -30,
+    "legacy_benchmark": 132.80626977095037,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 102.80626977095037,
+    "anatomy_v2": 49.424895966197695,
+    "anatomical_landmark": 49.39870535499553,
+    "organ_consensus": 47.684863643037346,
+    "organ_view_gate": 47.684863643037346,
+    "organ_known_roll": 17.684863643037346,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.43244000649764325,
+      "n": 413,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.427683423916182,
+    "separation": 0.9615384615384616,
+    "crown_roundness": 0.74167695289789,
+    "base_fraction": 0.37609948437973917,
+    "route": "rectangle",
+    "box": [
+      343,
+      258,
+      461,
+      379
+    ],
+    "axis_landmark": [
+      -0.7394532732193345,
+      -0.6732078852221001
+    ],
+    "landmark_base": [
+      95.0,
+      97.0
+    ],
+    "landmark_crown": [
+      60.0,
+      67.0
+    ]
+  },
+  {
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 20,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.489552921999128,
+    "roll": -15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 30.723398546346107,
+    "anatomical_landmark": 27.216111557307464,
+    "organ_consensus": 31.621742471205536,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.1605424138843228,
+      "n": 401,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 8.811261827796082,
+    "separation": 0.8890546978132359,
+    "crown_roundness": 0.8279460674273522,
+    "base_fraction": 0.13812154696132597,
+    "route": "rectangle",
+    "box": [
+      318,
+      245,
+      423,
+      355
+    ],
+    "axis_landmark": [
+      0.5243090796210264,
+      -0.8515280318503626
+    ],
+    "landmark_base": [
+      41.0,
+      92.0
+    ],
+    "landmark_crown": [
+      59.0,
+      57.0
+    ]
+  },
+  {
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 20,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.489552921999128,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 42.97282238318859,
+    "anatomical_landmark": 42.39743779750019,
+    "organ_consensus": 47.175197632837055,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2931681080392503,
+      "n": 395,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 9.55551967067373,
+    "separation": 0.7386817956821383,
+    "crown_roundness": 0.792427456425306,
+    "base_fraction": 0.16216216216216217,
+    "route": "rectangle",
+    "box": [
+      314,
+      277,
+      418,
+      388
+    ],
+    "axis_landmark": [
+      -0.7334356771968585,
+      -0.679758859754535
+    ],
+    "landmark_base": [
+      82.0,
+      79.0
+    ],
+    "landmark_crown": [
+      61.0,
+      56.0
+    ]
+  },
+  {
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 20,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.489552921999128,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": null,
+    "anatomy_v2": 32.09736090431469,
+    "anatomical_landmark": 41.34777721969367,
+    "organ_consensus": 40.38778970786493,
+    "organ_view_gate": 40.38778970786493,
+    "organ_known_roll": 10.38778970786493,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.48131733777812097,
+      "n": 409,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 1.9199750236572137,
+    "separation": 1.492246106233391,
+    "crown_roundness": 0.7481197035130008,
+    "base_fraction": 0.5742699957680915,
+    "route": "rectangle",
+    "box": [
+      333,
+      321,
+      451,
+      443
+    ],
+    "axis_landmark": [
+      0.6479575950702153,
+      -0.7616764109455031
+    ],
+    "landmark_base": [
+      31.0,
+      114.0
+    ],
+    "landmark_crown": [
+      75.0,
+      64.0
+    ]
+  },
+  {
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 21,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 13.362188791189997,
+    "roll": 0,
+    "legacy_benchmark": 56.12451954493997,
+    "legacy_production_gate": 43.022343837740095,
+    "production_status": "usable",
+    "legacy_known_roll": 56.12451954493997,
+    "anatomy_v2": 32.10314465081854,
+    "anatomical_landmark": 36.30449712257523,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.956565492202914,
+      "n": 13,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 45.05065938513044,
+    "separation": 1.358916395581776,
+    "crown_roundness": 0.6299416872191296,
+    "base_fraction": 0.6294151708164447,
+    "route": "rectangle",
+    "box": [
+      174,
+      128,
+      385,
+      358
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      190.0,
+      202.0
+    ],
+    "landmark_crown": [
+      118.0,
+      104.0
+    ]
+  },
+  {
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 21,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 13.362188791189997,
+    "roll": -30,
+    "legacy_benchmark": 48.27560443445641,
+    "legacy_production_gate": 51.70570159206858,
+    "production_status": "usable",
+    "legacy_known_roll": 18.27560443445642,
+    "anatomy_v2": 66.92051777243644,
+    "anatomical_landmark": 70.70995378081126,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.8245926260310625,
+      "n": 8,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 66.71904068238149,
+    "separation": 2.2569902607602894,
+    "crown_roundness": 0.5940590187678542,
+    "base_fraction": 0.8236620226340232,
+    "route": "rectangle",
+    "box": [
+      214,
+      168,
+      513,
+      474
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      286.0,
+      210.0
+    ],
+    "landmark_crown": [
+      126.0,
+      154.0
+    ]
+  },
+  {
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 21,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 13.362188791189997,
+    "roll": -15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 58.48431118860313,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 52.97816426119715,
+    "anatomical_landmark": 55.18862800845348,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.9770679049608123,
+      "n": 9,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 75.11420866663781,
+    "separation": 1.7479952533352516,
+    "crown_roundness": 0.8265836727848379,
+    "base_fraction": 0.6423952769187518,
+    "route": "rectangle",
+    "box": [
+      201,
+      154,
+      465,
+      431
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      261.0,
+      221.0
+    ],
+    "landmark_crown": [
+      133.0,
+      132.0
+    ]
+  },
+  {
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 21,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 13.362188791189997,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": null,
+    "anatomy_v2": 147.10467782902595,
+    "anatomical_landmark": 150.62210026271092,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.917645076433152,
+      "n": 8,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 157.36767991019374,
+    "separation": 1.6998116120624938,
+    "crown_roundness": 0.4514447250698186,
+    "base_fraction": 0.7617275137670814,
+    "route": "rectangle",
+    "box": [
+      204,
+      169,
+      468,
+      447
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      146.0,
+      119.0
+    ],
+    "landmark_crown": [
+      222.0,
+      254.0
+    ]
+  },
+  {
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "photo_index": 21,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 13.362188791189997,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": null,
+    "anatomy_v2": 157.6510761389475,
+    "anatomical_landmark": 163.96005669395035,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.9967318785726746,
+      "n": 4,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 105.96543990203384,
+    "separation": 1.6419236738901197,
+    "crown_roundness": 0.43017881666534047,
+    "base_fraction": 0.7457769560467267,
+    "route": "rectangle",
+    "box": [
+      220,
+      198,
+      519,
+      503
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      180.0,
+      119.0
+    ],
+    "landmark_crown": [
+      226.0,
+      279.0
+    ]
+  },
+  {
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 22,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 142.3737663613302,
+    "roll": 0,
+    "legacy_benchmark": 6.26353057792227,
+    "legacy_production_gate": 6.263530253772117,
+    "production_status": "usable",
+    "legacy_known_roll": 6.26353057792227,
+    "anatomy_v2": 137.87938502528954,
+    "anatomical_landmark": 150.2551187030578,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.21543166968963226,
+      "n": 273,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 86.05481377096244,
+    "separation": 0.8817829457364342,
+    "crown_roundness": 0.5409244774642168,
+    "base_fraction": 0.2800092872068725,
+    "route": "rectangle",
+    "box": [
+      140,
+      288,
+      241,
+      407
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      49.0,
+      34.0
+    ],
+    "landmark_crown": [
+      77.0,
+      83.0
+    ]
+  },
+  {
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 22,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 142.3737663613302,
+    "roll": -30,
+    "legacy_benchmark": 26.778678174665,
+    "legacy_production_gate": 28.3296210136568,
+    "production_status": "usable",
+    "legacy_known_roll": 56.778678174665004,
+    "anatomy_v2": 118.78617501953009,
+    "anatomical_landmark": 117.05059700708614,
+    "organ_consensus": 130.60647202640394,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5008110656124273,
+      "n": 246,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 27.111750038635567,
+    "separation": 0.8209043211696045,
+    "crown_roundness": 0.6966357042449027,
+    "base_fraction": 0.13856389080064235,
+    "route": "rectangle",
+    "box": [
+      265,
+      317,
+      413,
+      471
+    ],
+    "axis_landmark": [
+      0.7591977922263763,
+      0.6508599790113045
+    ],
+    "landmark_base": [
+      58.0,
+      72.0
+    ],
+    "landmark_crown": [
+      105.0,
+      96.0
+    ]
+  },
+  {
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 22,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 142.3737663613302,
+    "roll": -15,
+    "legacy_benchmark": 20.08559576682537,
+    "legacy_production_gate": 20.085594866371032,
+    "production_status": "usable",
+    "legacy_known_roll": 35.08559576682537,
+    "anatomy_v2": 141.58656020014797,
+    "anatomical_landmark": 144.92624550665172,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.22285878356669087,
+      "n": 256,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 59.436207508660466,
+    "separation": 0.9612357913144858,
+    "crown_roundness": 0.6331104967006277,
+    "base_fraction": 0.29343006852075776,
+    "route": "rectangle",
+    "box": [
+      210,
+      313,
+      339,
+      455
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      61.0,
+      48.0
+    ],
+    "landmark_crown": [
+      94.0,
+      95.0
+    ]
+  },
+  {
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 22,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 142.3737663613302,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 2.692114841220781,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 151.01211727992893,
+    "anatomical_landmark": 159.19320898728878,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.31298708740606695,
+      "n": 282,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 95.28268001595697,
+    "separation": 0.8147747337244405,
+    "crown_roundness": 0.5814892312039135,
+    "base_fraction": 0.2428246013667426,
+    "route": "rectangle",
+    "box": [
+      159,
+      315,
+      289,
+      457
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      72.0,
+      49.0
+    ],
+    "landmark_crown": [
+      91.0,
+      99.0
+    ]
+  },
+  {
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 22,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 142.3737663613302,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 113.89063971919205,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 174.75865368610414,
+    "anatomical_landmark": 178.93908830973584,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3559079273325711,
+      "n": 234,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 72.62596286734222,
+    "separation": 0.8012855730139545,
+    "crown_roundness": 0.5270061781091193,
+    "base_fraction": 0.28862444534086323,
+    "route": "rectangle",
+    "box": [
+      167,
+      320,
+      315,
+      474
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      101.0,
+      54.0
+    ],
+    "landmark_crown": [
+      102.0,
+      108.0
+    ]
+  },
+  {
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "photo_index": 27,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.9609361341637563,
+    "roll": 0,
+    "legacy_benchmark": 58.80117577058201,
+    "legacy_production_gate": 61.50402318463891,
+    "production_status": "usable",
+    "legacy_known_roll": 58.80117577058201,
+    "anatomy_v2": 148.151642646362,
+    "anatomical_landmark": 126.30449712257524,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3993029500101483,
+      "n": 19,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 82.21387757177439,
+    "separation": 0.6828088061465721,
+    "crown_roundness": 0.5112856995696949,
+    "base_fraction": 0.1714121699196326,
+    "route": "rectangle",
+    "box": [
+      105,
+      64,
+      256,
+      240
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      136.0,
+      51.0
+    ],
+    "landmark_crown": [
+      87.0,
+      87.0
+    ]
+  },
+  {
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "photo_index": 27,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.9609361341637563,
+    "roll": -30,
+    "legacy_benchmark": 135.02229972963323,
+    "legacy_production_gate": 123.67802803054927,
+    "production_status": "usable",
+    "legacy_known_roll": 105.02229972963325,
+    "anatomy_v2": 151.84330143612985,
+    "anatomical_landmark": 151.29404745659892,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6924599593653905,
+      "n": 19,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 153.5812808880033,
+    "separation": 0.4295374932094488,
+    "crown_roundness": 0.48144812117004765,
+    "base_fraction": 0.1516052318668252,
+    "route": "rectangle",
+    "box": [
+      123,
+      115,
+      342,
+      344
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      101.0,
+      80.0
+    ],
+    "landmark_crown": [
+      124.0,
+      122.0
+    ]
+  },
+  {
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "photo_index": 27,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.9609361341637563,
+    "roll": -15,
+    "legacy_benchmark": 104.51257628991658,
+    "legacy_production_gate": 111.44043467524956,
+    "production_status": "usable",
+    "legacy_known_roll": 89.51257628991658,
+    "anatomy_v2": 168.9177465698989,
+    "anatomical_landmark": 170.7273982227997,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": -3.7167612027844905,
+      "concentration": 0.8524259038638125,
+      "n": 28,
+      "status": "uncertified_background_hypothesis"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 124.73594683907193,
+    "separation": 0.45106453059095875,
+    "crown_roundness": 0.48319175177196344,
+    "base_fraction": 0.14487547892720307,
+    "route": "rectangle",
+    "box": [
+      118,
+      93,
+      311,
+      303
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      106.0,
+      61.0
+    ],
+    "landmark_crown": [
+      114.0,
+      110.0
+    ]
+  },
+  {
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "photo_index": 27,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.9609361341637563,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 39.70295874139437,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 131.030298545414,
+    "anatomical_landmark": 111.97450799147197,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.21858787859748777,
+      "n": 20,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 76.785764859468,
+    "separation": 0.6632258970577908,
+    "crown_roundness": 0.5001403913706897,
+    "base_fraction": 0.17174762702400892,
+    "route": "rectangle",
+    "box": [
+      169,
+      89,
+      361,
+      300
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      176.0,
+      86.0
+    ],
+    "landmark_crown": [
+      119.0,
+      109.0
+    ]
+  },
+  {
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "photo_index": 27,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 2.9609361341637563,
+    "roll": 30,
+    "legacy_benchmark": 53.82005691829749,
+    "legacy_production_gate": 47.003640523264146,
+    "production_status": "usable",
+    "legacy_known_roll": 23.82005691829747,
+    "anatomy_v2": 7.872732609675149,
+    "anatomical_landmark": 29.445428729925588,
+    "organ_consensus": 22.61309101972049,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.26321869647041574,
+      "n": 11,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 13.664675420410155,
+    "separation": 0.8753388937816229,
+    "crown_roundness": 0.5583380008795594,
+    "base_fraction": 0.18063849333945797,
+    "route": "rectangle",
+    "box": [
+      221,
+      108,
+      440,
+      337
+    ],
+    "axis_landmark": [
+      -0.38450624898687036,
+      -0.9231223886842128
+    ],
+    "landmark_base": [
+      185.0,
+      171.0
+    ],
+    "landmark_crown": [
+      150.0,
+      109.0
+    ]
+  },
+  {
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "photo_index": 28,
+    "group": null,
+    "visual_view": "uncertain",
+    "reference_angle": null,
+    "roll": 0,
+    "legacy_benchmark": null,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": null,
+    "anatomy_v2": 102.23695943475168,
+    "anatomical_landmark": 99.46232220802563,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.2607745766263814,
+      "n": 397,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 46.84761026599459,
+    "separation": 0.9378960709759185,
+    "crown_roundness": 0.7243362049702878,
+    "base_fraction": 0.26181818181818184,
+    "route": "seeded_rescue",
+    "box": [
+      105,
+      172,
+      140,
+      214
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      12.0,
+      22.0
+    ],
+    "landmark_crown": [
+      24.0,
+      24.0
+    ]
+  },
+  {
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "photo_index": 28,
+    "group": null,
+    "visual_view": "uncertain",
+    "reference_angle": null,
+    "roll": -30,
+    "legacy_benchmark": 26.871640095416605,
+    "legacy_production_gate": 26.871641224060323,
+    "production_status": "usable",
+    "legacy_known_roll": 56.8716400954166,
+    "anatomy_v2": 60.82958347413534,
+    "anatomical_landmark": 73.30075576600639,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": -41.65025218349922,
+      "concentration": 0.783885993944309,
+      "n": 400,
+      "status": "uncertified_background_hypothesis"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 156.8936731417284,
+    "separation": 0.6674831598285365,
+    "crown_roundness": 0.6598575193471644,
+    "base_fraction": 0.17301038062283736,
+    "route": "seeded_rescue",
+    "box": [
+      177,
+      267,
+      229,
+      322
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      39.0,
+      34.0
+    ],
+    "landmark_crown": [
+      29.0,
+      31.0
+    ]
+  },
+  {
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "photo_index": 28,
+    "group": null,
+    "visual_view": "uncertain",
+    "reference_angle": null,
+    "roll": -15,
+    "legacy_benchmark": 26.28881943114381,
+    "legacy_production_gate": 26.288822230555528,
+    "production_status": "usable",
+    "legacy_known_roll": 41.28881943114381,
+    "anatomy_v2": 91.08251202213074,
+    "anatomical_landmark": 84.8055710922652,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.20935239194981656,
+      "n": 414,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 43.8542371618249,
+    "separation": 0.8885651857246911,
+    "crown_roundness": 0.7097038379260797,
+    "base_fraction": 0.2556390977443609,
+    "route": "rectangle",
+    "box": [
+      146,
+      227,
+      192,
+      278
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      18.0,
+      30.0
+    ],
+    "landmark_crown": [
+      29.0,
+      29.0
+    ]
+  },
+  {
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "photo_index": 28,
+    "group": null,
+    "visual_view": "uncertain",
+    "reference_angle": null,
+    "roll": 15,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 33.58287167833333,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 112.00457936016927,
+    "anatomical_landmark": 105.25511870305779,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.30992884854522634,
+      "n": 414,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 37.87498365109819,
+    "separation": 0.9587020648967551,
+    "crown_roundness": 0.7061597210158848,
+    "base_fraction": 0.2151394422310757,
+    "route": "rectangle",
+    "box": [
+      176,
+      194,
+      221,
+      244
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      19.0,
+      25.0
+    ],
+    "landmark_crown": [
+      30.0,
+      28.0
+    ]
+  },
+  {
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "photo_index": 28,
+    "group": null,
+    "visual_view": "uncertain",
+    "reference_angle": null,
+    "roll": 30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 152.29162468763684,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 127.61596753681393,
+    "anatomical_landmark": 118.61045966596521,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.404684650826713,
+      "n": 399,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 44.035515697773455,
+    "separation": 1.1056338028169013,
+    "crown_roundness": 0.7668662338543952,
+    "base_fraction": 0.20553359683794467,
+    "route": "rectangle",
+    "box": [
+      234,
+      202,
+      286,
+      257
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      25.0,
+      26.0
+    ],
+    "landmark_crown": [
+      36.0,
+      32.0
+    ]
+  },
+  {
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "photo_index": 29,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 0,
+    "legacy_benchmark": 45.432800114939496,
+    "legacy_production_gate": 45.4327935080484,
+    "production_status": "usable",
+    "legacy_known_roll": 45.432800114939496,
+    "anatomy_v2": 9.247864093365596,
+    "anatomical_landmark": 11.996899307923568,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.11836701658328858,
+      "n": 276,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 141.43804951499845,
+    "separation": 0.6311330012077295,
+    "crown_roundness": 0.6970548366889835,
+    "base_fraction": 0.15397045244690674,
+    "route": "rectangle",
+    "box": [
+      111,
+      81,
+      202,
+      190
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      53.5,
+      97.0
+    ],
+    "landmark_crown": [
+      62.0,
+      57.0
+    ]
+  },
+  {
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "photo_index": 29,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -30,
+    "legacy_benchmark": 25.287276680461652,
+    "legacy_production_gate": 25.287275942728428,
+    "production_status": "usable",
+    "legacy_known_roll": 55.28727668046165,
+    "anatomy_v2": 19.398749266684465,
+    "anatomical_landmark": 21.801409486351798,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3181198273962358,
+      "n": 259,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 150.97506745679607,
+    "separation": 0.6724637681159419,
+    "crown_roundness": 0.6952851429226026,
+    "base_fraction": 0.1479944674965422,
+    "route": "rectangle",
+    "box": [
+      136,
+      157,
+      271,
+      298
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      99.0,
+      115.0
+    ],
+    "landmark_crown": [
+      83.0,
+      75.0
+    ]
+  },
+  {
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "photo_index": 29,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": -15,
+    "legacy_benchmark": 39.4255256059525,
+    "legacy_production_gate": 39.42552591763881,
+    "production_status": "usable",
+    "legacy_known_roll": 54.4255256059525,
+    "anatomy_v2": 9.835012270056454,
+    "anatomical_landmark": 7.3057595333108205,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.15714616916828372,
+      "n": 261,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 146.1291892896112,
+    "separation": 0.5987142746495238,
+    "crown_roundness": 0.6887555019028795,
+    "base_fraction": 0.15503523528074561,
+    "route": "rectangle",
+    "box": [
+      128,
+      124,
+      245,
+      253
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      80.0,
+      107.0
+    ],
+    "landmark_crown": [
+      75.0,
+      68.0
+    ]
+  },
+  {
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "photo_index": 29,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 15,
+    "legacy_benchmark": 65.21297959765262,
+    "legacy_production_gate": 65.21298265873959,
+    "production_status": "usable",
+    "legacy_known_roll": 50.21297959765261,
+    "anatomy_v2": 21.70891244930942,
+    "anatomical_landmark": 25.974393962431318,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.32248269238398997,
+      "n": 256,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 142.04947359336535,
+    "separation": 0.6570082038750218,
+    "crown_roundness": 0.699007541682986,
+    "base_fraction": 0.14356435643564355,
+    "route": "rectangle",
+    "box": [
+      188,
+      107,
+      305,
+      237
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      62.0,
+      110.0
+    ],
+    "landmark_crown": [
+      81.0,
+      71.0
+    ]
+  },
+  {
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "photo_index": 29,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 0.0,
+    "roll": 30,
+    "legacy_benchmark": 105.79786923017511,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 75.79786923017511,
+    "anatomy_v2": 32.8858211736993,
+    "anatomical_landmark": 28.300755766006375,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5342030215867529,
+      "n": 269,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 38.984831880826384,
+    "separation": 0.7799921285198038,
+    "crown_roundness": 0.5854825752943045,
+    "base_fraction": 0.3098933074684772,
+    "route": "rectangle",
+    "box": [
+      251,
+      126,
+      385,
+      267
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      47.0,
+      142.0
+    ],
+    "landmark_crown": [
+      82.0,
+      77.0
+    ]
+  },
+  {
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 30,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 7.009384256621238,
+    "roll": 0,
+    "legacy_benchmark": 160.0540552528573,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": 160.0540552528573,
+    "anatomy_v2": 64.22928711400236,
+    "anatomical_landmark": 56.611486423888486,
+    "organ_consensus": 56.611486423888486,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.28118778861019034,
+      "n": 14,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": null,
+    "separation": 0.577735244554476,
+    "crown_roundness": 0.635829942642069,
+    "base_fraction": 0.1689779147406266,
+    "route": "rectangle",
+    "box": [
+      176,
+      48,
+      293,
+      227
+    ],
+    "axis_landmark": [
+      -0.8349582046168347,
+      -0.5503133621338229
+    ],
+    "landmark_base": [
+      98.0,
+      75.5
+    ],
+    "landmark_crown": [
+      76.0,
+      61.0
+    ]
+  },
+  {
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 30,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 7.009384256621238,
+    "roll": -30,
+    "legacy_benchmark": null,
+    "legacy_production_gate": 152.86279018514347,
+    "production_status": "usable",
+    "legacy_known_roll": null,
+    "anatomy_v2": 107.77712007781255,
+    "anatomical_landmark": 111.99112991717713,
+    "organ_consensus": 111.99112991717713,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.7397393210469464,
+      "n": 12,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": null,
+    "separation": 0.5838779147482549,
+    "crown_roundness": 0.5896776542088721,
+    "base_fraction": 0.16951566951566951,
+    "route": "rectangle",
+    "box": [
+      176,
+      83,
+      368,
+      297
+    ],
+    "axis_landmark": [
+      -0.9272418371079396,
+      0.3744630496012833
+    ],
+    "landmark_base": [
+      122.0,
+      82.5
+    ],
+    "landmark_crown": [
+      96.0,
+      93.0
+    ]
+  },
+  {
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 30,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 7.009384256621238,
+    "roll": -15,
+    "legacy_benchmark": 3.0866741415502563,
+    "legacy_production_gate": null,
+    "production_status": "head_peduncle_axis_not_recovered",
+    "legacy_known_roll": 18.08667414155033,
+    "anatomy_v2": 97.04456123526212,
+    "anatomical_landmark": 96.84277341263095,
+    "organ_consensus": 96.84277341263095,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5841205327449228,
+      "n": 16,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": null,
+    "separation": 0.5345474474094684,
+    "crown_roundness": 0.6239887022181178,
+    "base_fraction": 0.19768003866602224,
+    "route": "rectangle",
+    "box": [
+      183,
+      68,
+      343,
+      272
+    ],
+    "axis_landmark": [
+      -0.992876838486922,
+      0.11914522061843064
+    ],
+    "landmark_base": [
+      114.0,
+      79.0
+    ],
+    "landmark_crown": [
+      89.0,
+      82.0
+    ]
+  },
+  {
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 30,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 7.009384256621238,
+    "roll": 15,
+    "legacy_benchmark": 31.95807192230126,
+    "legacy_production_gate": 36.03093049553713,
+    "production_status": "usable",
+    "legacy_known_roll": 16.958071922301265,
+    "anatomy_v2": 57.27361989320276,
+    "anatomical_landmark": 49.63546342690264,
+    "organ_consensus": 49.63546342690264,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4305693328947931,
+      "n": 9,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": null,
+    "separation": 0.5816800337695229,
+    "crown_roundness": 0.6453715533987457,
+    "base_fraction": 0.18277310924369747,
+    "route": "rectangle",
+    "box": [
+      241,
+      92,
+      401,
+      297
+    ],
+    "axis_landmark": [
+      -0.7619393177594593,
+      -0.6476484200955405
+    ],
+    "landmark_base": [
+      136.0,
+      96.0
+    ],
+    "landmark_crown": [
+      116.0,
+      79.0
+    ]
+  },
+  {
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 30,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 7.009384256621238,
+    "roll": 30,
+    "legacy_benchmark": 27.057498755599987,
+    "legacy_production_gate": 30.37468103884561,
+    "production_status": "usable",
+    "legacy_known_roll": 57.057498755599994,
+    "anatomy_v2": 102.08451287021595,
+    "anatomical_landmark": 99.7824070318073,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6396412010081104,
+      "n": 11,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": null,
+    "separation": 0.7988192971128126,
+    "crown_roundness": 0.6844525055711941,
+    "base_fraction": 0.1717620900500278,
+    "route": "rectangle",
+    "box": [
+      289,
+      130,
+      480,
+      344
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      121.0,
+      88.0
+    ],
+    "landmark_crown": [
+      150.0,
+      93.0
+    ]
+  },
+  {
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "photo_index": 31,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 0,
+    "legacy_benchmark": 124.20417454543531,
+    "legacy_production_gate": 124.20417736994781,
+    "production_status": "usable",
+    "legacy_known_roll": 124.20417454543531,
+    "anatomy_v2": 57.599676803604716,
+    "anatomical_landmark": 46.39718102729637,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.24417668703691728,
+      "n": 428,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 73.94606785694322,
+    "separation": 0.7227569611550361,
+    "crown_roundness": 0.8235768307524814,
+    "base_fraction": 0.17424242424242425,
+    "route": "rectangle",
+    "box": [
+      259,
+      111,
+      325,
+      166
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      63.0,
+      50.0
+    ],
+    "landmark_crown": [
+      42.0,
+      30.0
+    ]
+  },
+  {
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "photo_index": 31,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -30,
+    "legacy_benchmark": 103.96038369115956,
+    "legacy_production_gate": 103.96038273764006,
+    "production_status": "usable",
+    "legacy_known_roll": 133.96038369115956,
+    "anatomy_v2": 46.13438040644626,
+    "anatomical_landmark": 46.16913932790741,
+    "organ_consensus": 47.491607081098884,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6284405790425053,
+      "n": 385,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 2.6449355063826907,
+    "separation": 0.8029148281855863,
+    "crown_roundness": 0.8296853225309117,
+    "base_fraction": 0.13064876957494406,
+    "route": "rectangle",
+    "box": [
+      280,
+      183,
+      366,
+      265
+    ],
+    "axis_landmark": [
+      -0.7371783656980133,
+      -0.6756981997510473
+    ],
+    "landmark_base": [
+      82.0,
+      70.0
+    ],
+    "landmark_crown": [
+      57.0,
+      46.0
+    ]
+  },
+  {
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "photo_index": 31,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": -15,
+    "legacy_benchmark": 118.49393728788236,
+    "legacy_production_gate": 118.4939369285049,
+    "production_status": "usable",
+    "legacy_known_roll": 133.49393728788235,
+    "anatomy_v2": 71.97364279845935,
+    "anatomical_landmark": 64.35899417569472,
+    "organ_consensus": 49.74659361630517,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3478033403837272,
+      "n": 406,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 29.224801118779098,
+    "separation": 0.692543227665706,
+    "crown_roundness": 0.8449445773772807,
+    "base_fraction": 0.21588868940754039,
+    "route": "rectangle",
+    "box": [
+      279,
+      153,
+      358,
+      224
+    ],
+    "axis_landmark": [
+      -0.7631940546760269,
+      -0.6461693546642131
+    ],
+    "landmark_base": [
+      77.0,
+      53.0
+    ],
+    "landmark_crown": [
+      52.0,
+      41.0
+    ]
+  },
+  {
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "photo_index": 31,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 15,
+    "legacy_benchmark": 131.542177287262,
+    "legacy_production_gate": 131.5421757679557,
+    "production_status": "usable",
+    "legacy_known_roll": 116.542177287262,
+    "anatomy_v2": 112.76068432626215,
+    "anatomical_landmark": 116.56505117707799,
+    "organ_consensus": 108.43494882292201,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3657803298221796,
+      "n": 388,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 16.260204708311967,
+    "separation": 0.7058823529411764,
+    "crown_roundness": 0.778062367683411,
+    "base_fraction": 0.16132930513595167,
+    "route": "rectangle",
+    "box": [
+      305,
+      174,
+      384,
+      246
+    ],
+    "axis_landmark": [
+      0.9486832980505139,
+      0.31622776601683794
+    ],
+    "landmark_base": [
+      31.0,
+      33.0
+    ],
+    "landmark_crown": [
+      55.0,
+      45.0
+    ]
+  },
+  {
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "photo_index": 31,
+    "group": null,
+    "visual_view": "frontal",
+    "reference_angle": null,
+    "roll": 30,
+    "legacy_benchmark": 162.422847233828,
+    "legacy_production_gate": 162.42284960889484,
+    "production_status": "usable",
+    "legacy_known_roll": 132.42284723382798,
+    "anatomy_v2": 89.00433079574567,
+    "anatomical_landmark": 81.57303097851933,
+    "organ_consensus": 88.27138585331481,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5554552825501369,
+      "n": 384,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 13.396709749590947,
+    "separation": 0.6943150046598324,
+    "crown_roundness": 0.7848919092465142,
+    "base_fraction": 0.1649200220628792,
+    "route": "rectangle",
+    "box": [
+      329,
+      225,
+      415,
+      307
+    ],
+    "axis_landmark": [
+      -0.9995449198184111,
+      -0.030165431626385488
+    ],
+    "landmark_base": [
+      81.0,
+      54.0
+    ],
+    "landmark_crown": [
+      54.0,
+      50.0
+    ]
+  },
+  {
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 32,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 89.27170304692359,
+    "roll": 0,
+    "legacy_benchmark": 82.86931440563629,
+    "legacy_production_gate": 93.20355935179248,
+    "production_status": "usable",
+    "legacy_known_roll": 82.86931440563629,
+    "anatomy_v2": 33.50475046384797,
+    "anatomical_landmark": 25.836754224001567,
+    "organ_consensus": 24.899621599289866,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4840518707321415,
+      "n": 109,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 1.874265249423276,
+    "separation": 0.8676250700890908,
+    "crown_roundness": 0.6896206895040076,
+    "base_fraction": 0.14942307692307694,
+    "route": "rectangle",
+    "box": [
+      216,
+      97,
+      416,
+      218
+    ],
+    "axis_landmark": [
+      0.42102982293280033,
+      -0.9070467949346246
+    ],
+    "landmark_base": [
+      131.0,
+      113.5
+    ],
+    "landmark_crown": [
+      154.0,
+      66.0
+    ]
+  },
+  {
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 32,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 89.27170304692359,
+    "roll": -30,
+    "legacy_benchmark": 86.689612338802,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 116.68961233880198,
+    "anatomy_v2": 172.8271285032148,
+    "anatomical_landmark": 163.88658176691072,
+    "organ_consensus": 171.24470036980722,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5143781779325557,
+      "n": 93,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 14.716237205792895,
+    "separation": 0.7908016147635526,
+    "crown_roundness": 0.6363761117483532,
+    "base_fraction": 0.16057609630266553,
+    "route": "rectangle",
+    "box": [
+      236,
+      126,
+      471,
+      331
+    ],
+    "axis_landmark": [
+      0.15221480502136162,
+      0.9883474354356918
+    ],
+    "landmark_base": [
+      154.0,
+      68.0
+    ],
+    "landmark_crown": [
+      167.0,
+      113.0
+    ]
+  },
+  {
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 32,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 89.27170304692359,
+    "roll": -15,
+    "legacy_benchmark": 93.48318983757801,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 108.48318983757801,
+    "anatomy_v2": 149.0825888546468,
+    "anatomical_landmark": 166.90810693565317,
+    "organ_consensus": 169.4404347126106,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.6765738649073549,
+      "n": 121,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 5.064655553914861,
+    "separation": 0.6895697707330881,
+    "crown_roundness": 0.5987343054564009,
+    "base_fraction": 0.17866323907455012,
+    "route": "rectangle",
+    "box": [
+      234,
+      116,
+      460,
+      285
+    ],
+    "axis_landmark": [
+      -0.18325762884173122,
+      0.9830649223074264
+    ],
+    "landmark_base": [
+      173.0,
+      55.0
+    ],
+    "landmark_crown": [
+      163.0,
+      98.0
+    ]
+  },
+  {
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 32,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 89.27170304692359,
+    "roll": 15,
+    "legacy_benchmark": 93.2455139127781,
+    "legacy_production_gate": 96.38618872897116,
+    "production_status": "usable",
+    "legacy_known_roll": 78.24551391277808,
+    "anatomy_v2": 132.59093866849153,
+    "anatomical_landmark": 144.60520415501296,
+    "organ_consensus": 143.36511025195736,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.500772137988376,
+      "n": 111,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 2.4801878061109845,
+    "separation": 0.7823441522204824,
+    "crown_roundness": 0.656832631860995,
+    "base_fraction": 0.1623931623931624,
+    "route": "rectangle",
+    "box": [
+      250,
+      150,
+      475,
+      319
+    ],
+    "axis_landmark": [
+      -0.5967136328515251,
+      0.8024542606087497
+    ],
+    "landmark_base": [
+      191.0,
+      73.0
+    ],
+    "landmark_crown": [
+      164.0,
+      111.0
+    ]
+  },
+  {
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 32,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 89.27170304692359,
+    "roll": 30,
+    "legacy_benchmark": 84.80151253165194,
+    "legacy_production_gate": null,
+    "production_status": "low_axis_quality",
+    "legacy_known_roll": 54.80151253165193,
+    "anatomy_v2": 118.1601456048486,
+    "anatomical_landmark": 131.53177074108288,
+    "organ_consensus": 126.6166002052943,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.54975024405183,
+      "n": 105,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 9.830341071577092,
+    "separation": 0.7718108957384459,
+    "crown_roundness": 0.6575719567068781,
+    "base_fraction": 0.16458423093494184,
+    "route": "rectangle",
+    "box": [
+      266,
+      192,
+      501,
+      397
+    ],
+    "axis_landmark": [
+      -0.8026446983152901,
+      0.5964574488313118
+    ],
+    "landmark_base": [
+      204.0,
+      109.0
+    ],
+    "landmark_crown": [
+      169.0,
+      140.0
+    ]
+  },
+  {
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "photo_index": 33,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 103.53184466833585,
+    "roll": 0,
+    "legacy_benchmark": 110.30554363544509,
+    "legacy_production_gate": 109.93554631725273,
+    "production_status": "usable",
+    "legacy_known_roll": 110.30554363544509,
+    "anatomy_v2": 108.88108977328865,
+    "anatomical_landmark": 110.09523119190482,
+    "organ_consensus": 101.32950070168492,
+    "organ_view_gate": 101.32950070168492,
+    "organ_known_roll": 101.32950070168492,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.5250048921623798,
+      "n": 32,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 17.5314609804398,
+    "separation": 1.06844554066932,
+    "crown_roundness": 0.41629018419418623,
+    "base_fraction": 0.645316588173731,
+    "route": "rectangle",
+    "box": [
+      279,
+      102,
+      472,
+      231
+    ],
+    "axis_landmark": [
+      0.9805136389594798,
+      0.19645102141357954
+    ],
+    "landmark_base": [
+      75.0,
+      72.0
+    ],
+    "landmark_crown": [
+      157.0,
+      102.0
+    ]
+  },
+  {
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "photo_index": 33,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 103.53184466833585,
+    "roll": -30,
+    "legacy_benchmark": 45.15141226751864,
+    "legacy_production_gate": 44.84764200728296,
+    "production_status": "usable",
+    "legacy_known_roll": 75.15141226751864,
+    "anatomy_v2": 74.42349411029515,
+    "anatomical_landmark": 70.30137862541973,
+    "organ_consensus": 65.64383543225867,
+    "organ_view_gate": 65.64383543225867,
+    "organ_known_roll": 95.64383543225865,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.9125594948081501,
+      "n": 14,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 9.315086386322072,
+    "separation": 0.9079868990812189,
+    "crown_roundness": 0.4108098591103471,
+    "base_fraction": 0.5977358490566038,
+    "route": "rectangle",
+    "box": [
+      292,
+      102,
+      525,
+      311
+    ],
+    "axis_landmark": [
+      0.9109994491366026,
+      -0.4124075698539087
+    ],
+    "landmark_base": [
+      108.0,
+      158.0
+    ],
+    "landmark_crown": [
+      189.0,
+      129.0
+    ]
+  },
+  {
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "photo_index": 33,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 103.53184466833585,
+    "roll": -15,
+    "legacy_benchmark": 72.31021455805424,
+    "legacy_production_gate": 72.98230362315888,
+    "production_status": "usable",
+    "legacy_known_roll": 87.31021455805424,
+    "anatomy_v2": 85.89810102700442,
+    "anatomical_landmark": 86.49646835521554,
+    "organ_consensus": 80.27553622714635,
+    "organ_view_gate": 80.27553622714635,
+    "organ_known_roll": 95.27553622714635,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.20505715774524783,
+      "n": 15,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 12.441864256138421,
+    "separation": 1.0542432195975504,
+    "crown_roundness": 0.3246282060064432,
+    "base_fraction": 0.7974377351729081,
+    "route": "rectangle",
+    "box": [
+      296,
+      106,
+      517,
+      281
+    ],
+    "axis_landmark": [
+      0.9856314387605593,
+      -0.16891023333945698
+    ],
+    "landmark_base": [
+      100.0,
+      119.0
+    ],
+    "landmark_crown": [
+      198.0,
+      113.0
+    ]
+  },
+  {
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "photo_index": 33,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 103.53184466833585,
+    "roll": 15,
+    "legacy_benchmark": 86.18602839819216,
+    "legacy_production_gate": 86.62145708458635,
+    "production_status": "usable",
+    "legacy_known_roll": 71.18602839819216,
+    "anatomy_v2": 37.71602654918244,
+    "anatomical_landmark": 18.868999455061413,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3531670174834532,
+      "n": 11,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 74.17384592382746,
+    "separation": 0.5804850423079485,
+    "crown_roundness": 0.4298372425952824,
+    "base_fraction": 0.12330654420206659,
+    "route": "rectangle",
+    "box": [
+      303,
+      171,
+      524,
+      346
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      177.5,
+      180.5
+    ],
+    "landmark_crown": [
+      164.0,
+      141.0
+    ]
+  },
+  {
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "photo_index": 33,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 103.53184466833585,
+    "roll": 30,
+    "legacy_benchmark": 117.59783707340571,
+    "legacy_production_gate": 100.95398163700774,
+    "production_status": "usable",
+    "legacy_known_roll": 87.59783707340571,
+    "anatomy_v2": 134.0425506286814,
+    "anatomical_landmark": 133.26429541107163,
+    "organ_consensus": 127.78838701860083,
+    "organ_view_gate": 127.78838701860083,
+    "organ_known_roll": 97.78838701860083,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3752229307440591,
+      "n": 5,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 10.951816784941576,
+    "separation": 1.0833075665886298,
+    "crown_roundness": 0.29051438232925086,
+    "base_fraction": 0.7802025139664804,
+    "route": "rectangle",
+    "box": [
+      306,
+      228,
+      539,
+      437
+    ],
+    "axis_landmark": [
+      0.7902792230645395,
+      0.6127468886844779
+    ],
+    "landmark_base": [
+      107.5,
+      109.0
+    ],
+    "landmark_crown": [
+      184.0,
+      181.0
+    ]
+  },
+  {
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 34,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 5.839492311517428,
+    "roll": 0,
+    "legacy_benchmark": 3.7532860953288085,
+    "legacy_production_gate": 6.144177992751347,
+    "production_status": "usable",
+    "legacy_known_roll": 3.7532860953288085,
+    "anatomy_v2": 14.521749998563882,
+    "anatomical_landmark": 12.80426606528674,
+    "organ_consensus": 11.283020420164476,
+    "organ_view_gate": 11.283020420164476,
+    "organ_known_roll": 11.283020420164476,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.09346536565554574,
+      "n": 141,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.0424912902443455,
+    "separation": 1.7305861553107578,
+    "crown_roundness": 0.8610719558785414,
+    "base_fraction": 0.5262947009916858,
+    "route": "rectangle",
+    "box": [
+      187,
+      33,
+      304,
+      231
+    ],
+    "axis_landmark": [
+      0.19565553090641713,
+      -0.9806726840417899
+    ],
+    "landmark_base": [
+      56.0,
+      199.0
+    ],
+    "landmark_crown": [
+      81.0,
+      89.0
+    ]
+  },
+  {
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 34,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 5.839492311517428,
+    "roll": -30,
+    "legacy_benchmark": 34.8469282559353,
+    "legacy_production_gate": 43.50112772231361,
+    "production_status": "usable",
+    "legacy_known_roll": 4.846928255935287,
+    "anatomy_v2": 14.62811344075412,
+    "anatomical_landmark": 12.390856660680882,
+    "organ_consensus": 10.222635553531303,
+    "organ_view_gate": 10.222635553531303,
+    "organ_known_roll": 19.777364446468646,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.3614849659359171,
+      "n": 120,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 4.336442214299033,
+    "separation": 2.0212695321145593,
+    "crown_roundness": 0.862194119982548,
+    "base_fraction": 0.5996884735202492,
+    "route": "rectangle",
+    "box": [
+      178,
+      64,
+      379,
+      295
+    ],
+    "axis_landmark": [
+      -0.17747354766609227,
+      -0.9841255711944544
+    ],
+    "landmark_base": [
+      144.0,
+      245.0
+    ],
+    "landmark_crown": [
+      115.0,
+      113.0
+    ]
+  },
+  {
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 34,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 5.839492311517428,
+    "roll": -15,
+    "legacy_benchmark": 8.112204945577824,
+    "legacy_production_gate": 9.37763750976264,
+    "production_status": "usable",
+    "legacy_known_roll": 6.887795054422087,
+    "anatomy_v2": 5.728185388077241,
+    "anatomical_landmark": 7.696051722016556,
+    "organ_consensus": 5.07285717107177,
+    "organ_view_gate": 5.07285717107177,
+    "organ_known_roll": 9.927142828928153,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.23919003281458695,
+      "n": 129,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 5.246389101889443,
+    "separation": 1.6686617189370363,
+    "crown_roundness": 0.8325118014940595,
+    "base_fraction": 0.5393778302815515,
+    "route": "rectangle",
+    "box": [
+      189,
+      51,
+      355,
+      273
+    ],
+    "axis_landmark": [
+      -0.08842243064902544,
+      -0.9960830656918721
+    ],
+    "landmark_base": [
+      110.0,
+      214.0
+    ],
+    "landmark_crown": [
+      95.0,
+      103.0
+    ]
+  },
+  {
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 34,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 5.839492311517428,
+    "roll": 15,
+    "legacy_benchmark": 5.5120369660132695,
+    "legacy_production_gate": 7.485425895939848,
+    "production_status": "usable",
+    "legacy_known_roll": 20.512036966013273,
+    "anatomy_v2": 24.58902577294276,
+    "anatomical_landmark": 24.52772048025807,
+    "organ_consensus": 24.18323033171489,
+    "organ_view_gate": 24.18323033171489,
+    "organ_known_roll": 9.183230331714876,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.13397085697372016,
+      "n": 142,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 0.6889802970859706,
+    "separation": 1.6528264906127506,
+    "crown_roundness": 0.8132037348293186,
+    "base_fraction": 0.5345514627271843,
+    "route": "rectangle",
+    "box": [
+      250,
+      81,
+      416,
+      303
+    ],
+    "axis_landmark": [
+      0.40965605156648194,
+      -0.912240055804918
+    ],
+    "landmark_base": [
+      68.0,
+      209.0
+    ],
+    "landmark_crown": [
+      115.0,
+      106.0
+    ]
+  },
+  {
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "photo_index": 34,
+    "group": null,
+    "visual_view": "side",
+    "reference_angle": 5.839492311517428,
+    "roll": 30,
+    "legacy_benchmark": 8.809581629095932,
+    "legacy_production_gate": 11.689170704504539,
+    "production_status": "usable",
+    "legacy_known_roll": 21.19041837090402,
+    "anatomy_v2": 44.902319474632755,
+    "anatomical_landmark": 45.8998597149044,
+    "organ_consensus": 47.589661622574816,
+    "organ_view_gate": 47.589661622574816,
+    "organ_known_roll": 17.589661622574802,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.14501031201558257,
+      "n": 116,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 3.379603815340666,
+    "separation": 1.979043507500733,
+    "crown_roundness": 0.8523802410648073,
+    "base_fraction": 0.5821147831966866,
+    "route": "rectangle",
+    "box": [
+      296,
+      122,
+      497,
+      353
+    ],
+    "axis_landmark": [
+      0.7383336583418416,
+      -0.6744356225464018
+    ],
+    "landmark_base": [
+      50.0,
+      210.0
+    ],
+    "landmark_crown": [
+      147.0,
+      116.0
+    ]
+  },
+  {
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "photo_index": 35,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 44.346072791839006,
+    "roll": 0,
+    "legacy_benchmark": 143.18101607369056,
+    "legacy_production_gate": 143.18101663869984,
+    "production_status": "usable",
+    "legacy_known_roll": 143.18101607369056,
+    "anatomy_v2": 83.66703595844696,
+    "anatomical_landmark": 74.9315118405078,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.45531072278796286,
+      "n": 10,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 59.55526059168161,
+    "separation": 0.65037003812514,
+    "crown_roundness": 0.7481139686019537,
+    "base_fraction": 0.13892365456821026,
+    "route": "rectangle",
+    "box": [
+      79,
+      96,
+      174,
+      170
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      76.0,
+      54.0
+    ],
+    "landmark_crown": [
+      50.0,
+      47.0
+    ]
+  },
+  {
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "photo_index": 35,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 44.346072791839006,
+    "roll": -30,
+    "legacy_benchmark": 148.66779239809964,
+    "legacy_production_gate": 148.66778953385688,
+    "production_status": "usable",
+    "legacy_known_roll": 118.66779239809962,
+    "anatomy_v2": 89.23670171756295,
+    "anatomical_landmark": 96.58194465517802,
+    "organ_consensus": 80.00844673905002,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.38724544259079813,
+      "n": 5,
+      "status": "ambiguous_background"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 33.14699583225599,
+    "separation": 0.6526917579799907,
+    "crown_roundness": 0.6932129514147501,
+    "base_fraction": 0.22039265357821405,
+    "route": "rectangle",
+    "box": [
+      117,
+      246,
+      237,
+      358
+    ],
+    "axis_landmark": [
+      -0.9848333421164307,
+      -0.17350299206578967
+    ],
+    "landmark_base": [
+      91.0,
+      71.0
+    ],
+    "landmark_crown": [
+      65.0,
+      74.0
+    ]
+  },
+  {
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "photo_index": 35,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 44.346072791839006,
+    "roll": -15,
+    "legacy_benchmark": 121.19452411658862,
+    "legacy_production_gate": 121.19452510662677,
+    "production_status": "usable",
+    "legacy_known_roll": 106.19452411658861,
+    "anatomy_v2": 40.16739139611092,
+    "anatomical_landmark": 37.30394827798342,
+    "organ_consensus": 34.88757028441595,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": -44.56083014838679,
+      "concentration": 0.7976396437033914,
+      "n": 4,
+      "status": "uncertified_background_hypothesis"
+    },
+    "view": "oblique_or_frontal_risk",
+    "cue_disagreement": 4.832755987134812,
+    "separation": 0.6993778848083483,
+    "crown_roundness": 0.7929527277333852,
+    "base_fraction": 0.1577981651376147,
+    "route": "rectangle",
+    "box": [
+      101,
+      178,
+      213,
+      275
+    ],
+    "axis_landmark": [
+      -0.5719679366768051,
+      -0.8202759775914922
+    ],
+    "landmark_base": [
+      78.0,
+      82.0
+    ],
+    "landmark_crown": [
+      62.0,
+      61.0
+    ]
+  },
+  {
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "photo_index": 35,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 44.346072791839006,
+    "roll": 15,
+    "legacy_benchmark": 96.53650150473214,
+    "legacy_production_gate": 96.53650136127969,
+    "production_status": "usable",
+    "legacy_known_roll": 111.53650150473213,
+    "anatomy_v2": 46.9422340379537,
+    "anatomical_landmark": 46.39718102729637,
+    "organ_consensus": 42.13608233919728,
+    "organ_view_gate": 42.13608233919728,
+    "organ_known_roll": 57.13608233919727,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.4464955287960387,
+      "n": 5,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 8.522197376198127,
+    "separation": 0.7390158172231986,
+    "crown_roundness": 0.6977322589857607,
+    "base_fraction": 0.2056878306878307,
+    "route": "rectangle",
+    "box": [
+      118,
+      114,
+      230,
+      211
+    ],
+    "axis_landmark": [
+      -0.6708937494413162,
+      -0.7415534889410017
+    ],
+    "landmark_base": [
+      80.0,
+      75.0
+    ],
+    "landmark_crown": [
+      59.0,
+      55.0
+    ]
+  },
+  {
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "photo_index": 35,
+    "group": null,
+    "visual_view": "oblique",
+    "reference_angle": 44.346072791839006,
+    "roll": 30,
+    "legacy_benchmark": 94.65788103482198,
+    "legacy_production_gate": 94.65788160008991,
+    "production_status": "usable",
+    "legacy_known_roll": 124.65788103482198,
+    "anatomy_v2": 28.609954121171025,
+    "anatomical_landmark": 36.86989764584401,
+    "organ_consensus": null,
+    "organ_view_gate": null,
+    "organ_known_roll": null,
+    "organ_bg_roll": null,
+    "background": {
+      "roll": null,
+      "concentration": 0.28497398508397576,
+      "n": 7,
+      "status": "ambiguous_background"
+    },
+    "view": "side_supported",
+    "cue_disagreement": 35.47271661854763,
+    "separation": 0.7552870090634443,
+    "crown_roundness": 0.6724582092045247,
+    "base_fraction": 0.21419098143236073,
+    "route": "rectangle",
+    "box": [
+      149,
+      122,
+      269,
+      235
+    ],
+    "axis_landmark": null,
+    "landmark_base": [
+      84.0,
+      87.0
+    ],
+    "landmark_crown": [
+      66.0,
+      63.0
+    ]
+  }
+]
