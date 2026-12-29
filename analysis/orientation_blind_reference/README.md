@@ -1,0 +1,3 @@
+# Independent blinded reference panel
+
+447 fixed pre-prediction heads, 241 taxa, as sampled by the authenticated production roster artifact 18121574504. No predicted angle, gate, climate, species, source IDs, image URLs, or geographic metadata supplied to the evaluator. Only actual cropped head pixels and randomized review IDs, with no replacement of inaccessible photos. The public repo artifact contains only an authenticated encrypted crop packet for the private workspace recipient and aggregate status/metadata counts. No camera attitude inferred from EXIF orientation, GPS heading, or XMP field names alone. Labels must be completed before prediction matching. The original data secret stays in Actions. This branch does not modify main or the ongoing production replay.

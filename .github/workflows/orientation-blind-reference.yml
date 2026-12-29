@@ -1,0 +1,43 @@
+name: Blinded orientation reference crop preparation
+on:
+  push:
+    branches: ['analysis/orientation-blind-reference-20261229']
+    paths: ['.github/workflows/orientation-blind-reference.yml','analysis/orientation_blind_reference/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 pillow==13.0.0 cryptography requests
+      - name: Restore the pre-prediction frozen blind review roster
+        run: |
+          set -euo pipefail
+          mkdir -p work/input
+          gh api repos/zuizui0223/azami/actions/artifacts/18121574504/zip > work/input.zip
+          echo '76763de3397ca278e7e4df78ac2fbb730172e851b5e84640a629c5ecb0d04202  work/input.zip' | sha256sum -c -
+          unzip -q work/input.zip -d work/input
+      - name: Prepare metadata-stripped, prediction-blind crops and encrypt for workspace recipient
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python analysis/orientation_blind_reference/blind_reference.py --input work/input --recipient analysis/orientation_blind_reference/recipient_public.pem --output work/output
+      - if: always()
+        run: rm -rf work/input work/input.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-blind-reference-encrypted-crops
+          path: work/output/
+          if-no-files-found: error
+          retention-days: 14
