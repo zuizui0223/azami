@@ -1,0 +1,263 @@
+name: Full archive orientation remeasurement — non-R2 complement
+on:
+  push:
+    branches: ['analysis/orientation-all-rebuild-20261229']
+    paths: ['.github/workflows/orientation-all-rebuild.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography
+      - name: Restore authenticated detector manifest, frozen cache and disjoint running R2 roster
+        run: |
+          set -euo pipefail
+          mkdir -p work/{manifests,cache,r2}
+          gh api repos/zuizui0223/azami/actions/artifacts/17834070847/zip > work/manifests.zip
+          echo 'cfbe9e9696849e0c951bbca713a632fba384342e3ec5e36c7f79603716008c72  work/manifests.zip' | sha256sum -c -
+          unzip -q work/manifests.zip -d work/manifests
+          gh api repos/zuizui0223/azami/actions/artifacts/18123904136/zip > work/cache.zip
+          echo '229ca868b1e6e50c78271db76936cc65cee9a54a0822580cf4d1bc01cccb8ed4  work/cache.zip' | sha256sum -c -
+          unzip -q work/cache.zip -d work/cache
+          gh run download 52474660782 --repo zuizui0223/azami --name r2-orientation-cohort-sealed --dir work/r2
+      - name: Freeze all remaining archive detections without trait or climate filters
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u analysis/orientation_all/roster.py --manifests work/manifests --cache work/cache --r2 work/r2 --out work/roster
+      - if: always()
+        run: rm -rf work/manifests* work/cache* work/r2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-complement-roster
+          path: work/roster/receipt
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-0
+          path: work/roster/group-0
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-1
+          path: work/roster/group-1
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-2
+          path: work/roster/group-2
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-3
+          path: work/roster/group-3
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-4
+          path: work/roster/group-4
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-5
+          path: work/roster/group-5
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-6
+          path: work/roster/group-6
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-7
+          path: work/roster/group-7
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-8
+          path: work/roster/group-8
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-9
+          path: work/roster/group-9
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-10
+          path: work/roster/group-10
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-11
+          path: work/roster/group-11
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-12
+          path: work/roster/group-12
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-13
+          path: work/roster/group-13
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-14
+          path: work/roster/group-14
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-15
+          path: work/roster/group-15
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-16
+          path: work/roster/group-16
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-17
+          path: work/roster/group-17
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-18
+          path: work/roster/group-18
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-19
+          path: work/roster/group-19
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-20
+          path: work/roster/group-20
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-21
+          path: work/roster/group-21
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-22
+          path: work/roster/group-22
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-input-23
+          path: work/roster/group-23
+          if-no-files-found: error
+          retention-days: 90
+
+  measure:
+    needs: roster
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]
+        sub: [0,1,2,3,4,5,6,7]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          name: orientation-all-input-${{ matrix.group }}
+          path: work/input
+      - name: Fixed organ axes and validity scores for each remaining archived detection
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          set -euo pipefail
+          shard=$((${{ matrix.group }} * 8 + ${{ matrix.sub }}))
+          python -u analysis/orientation_all/measure.py --namespace orientation-all --input work/input --out work/result --weights analysis/orientation_production/weights --validity-model analysis/orientation_validity/validity_model.json --shard "$shard"
+      - if: always()
+        run: rm -rf work/input
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-result-${{ matrix.group }}-${{ matrix.sub }}
+          path: work/result
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: orientation-all-complement-roster
+          path: work/roster
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: orientation-all-result-*
+          path: work/results
+          merge-multiple: true
+      - name: Verify exact detection-key equality and aggregate all observations
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u analysis/orientation_all/aggregate.py --roster work/roster --results work/results --out work/aggregate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-all-complement-observations
+          path: work/aggregate
+          if-no-files-found: error
+          retention-days: 90
