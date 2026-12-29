@@ -70,8 +70,11 @@ jobs:
               if i==9:
                   assert 'F1_receipt.json' in b.get_text()
               else:
-                  assert a.get_text()==b.get_text(),i
-          print('PASS all other pages unchanged')
+                  def body(page):
+                      return [w[4] for w in page.get_text('words') if not (w[0]<60 and w[4].isdigit())]
+                  assert body(a)==body(b),i
+                  if a.get_text()!=b.get_text():print('Line numbering changed on',i+1)
+          print('PASS other page text excluding margin numbers unchanged')
           PY
           cp "$out"/{Cirsium*,F1_receipt.json,Fig1.*} "$V51/"
           (cd "$V51" && sha256sum Cirsium_GEB_v51_Main.{docx,pdf} Cirsium_GEB_v51_Supporting.{docx,pdf} Fig{1,2,3,4,5}.{pdf,png} F{1,3,5}_receipt.json Table_S1_1_botanical_reference.csv > SHA256SUMS && sha256sum -c SHA256SUMS)
