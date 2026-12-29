@@ -4,11 +4,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from analysis.v5 import part1_v143_v18_regional_covariance as M
+from r2_compact import projection
 from axis_join import pair, read_axis
 
 def main():
     ap=argparse.ArgumentParser()
     for k in ('source','receipt','out'):ap.add_argument('--'+k,type=Path,required=True)
+    ap.add_argument('--verify',action='store_true')
     a=ap.parse_args()
     d,_=M.load_source(a.source,a.receipt,M.EXTRA)
     assert (len(d),d.accepted_key.nunique())==(157822,242)
@@ -22,29 +24,27 @@ def main():
         assert t['taxon']==str(k)
         t['x']=np.column_stack([t['x'],g[['_z6','_z7']].to_numpy()])
     assert (len(taxa),len(z),int(c.n_photos.sum()))==(63,7112,153527)
-    beta,_,sup=M.projection(taxa)
+    draws=[]
+    beta,L,sup=projection(taxa,draws=draws)
+    if a.verify:
+        from verify_r2 import verify
+        verify(taxa,z,a.source,ref_path=a.out/"r2_axis_only_pointwise_1deg.csv",beta=beta,L=L,sup=sup)
     ref=pd.read_csv(a.out/"r2_axis_only_pointwise_1deg.csv").query("cohort == 'axis_only_matched'")
     for j,axis in enumerate(M.B.AXES):
         for k,trait in enumerate(M.TRAITS):
             q=ref[(ref.axis==axis)&(ref.trait==trait)]
             assert len(q)==1
             np.testing.assert_allclose(beta[j,k],float(q.beta.iloc[0]),atol=1e-10,rtol=1e-9)
-    rng=np.random.default_rng(20261109)
-    sector=np.array([t['sector'] for t in taxa])
     X=[];Y=[];W=[]; TX=np.zeros((len(taxa),5,5)); TY=np.zeros((len(taxa),5,3))
-    for _ in range(24):
-        ix=[rng.choice(len(t['x']),8,replace=False) for t in taxa]
+    for ix,weight in draws:
         x=np.stack([t['x'][p] for t,p in zip(taxa,ix,strict=True)])
         y=np.stack([t['y'][p] for t,p in zip(taxa,ix,strict=True)])
-        i,j,status=M.climate_pair_indices(x,sector)
-        if status!='qualified':continue
-        deg=np.bincount(np.r_[i,j],minlength=len(taxa))
-        w=np.repeat(deg/(8*len(i)),8)
+        w=np.repeat(weight,8)
         xc=x-x.mean(1,keepdims=True); yc=y-y.mean(1,keepdims=True)
-        TX+=np.einsum("nsi,nsj,n->nij",xc,xc,deg/(8*len(i)))
-        TY+=np.einsum("nsi,nsj,n->nij",xc,yc,deg/(8*len(i)))
+        TX+=np.einsum("nsi,nsj,n->nij",xc,xc,weight)
+        TY+=np.einsum("nsi,nsj,n->nij",xc,yc,weight)
         X.append(xc.reshape(-1,5))
-        Y.append((y-y.mean(1,keepdims=True)).reshape(-1,3))
+        Y.append(yc.reshape(-1,3))
         W.append(w)
     assert len(X)==sup['qualified_draws']
     x=np.concatenate(X);y=np.concatenate(Y);w=np.concatenate(W)
