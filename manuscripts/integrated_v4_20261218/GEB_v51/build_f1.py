@@ -129,15 +129,18 @@ f.text(.035,.690,'C. pannonicum',style='italic',fontsize=8)
 f.text(.235,.690,'Angle and chroma from paired views • outline from original crop',fontsize=7.4,color='#385563')
 f.text(.035,.648,'b  How the three traits vary among flower heads',weight='bold',fontsize=10)
 f.text(.035,.623,'Manually located heads • original colour marks pixels used for C*',fontsize=8,color='#385563')
-width=.212
-xs=np.linspace(.035,.965-width,len(result))
+width=.241
+xs=np.linspace(.202,.965-width,len(result))
+for y,label,sub in [(.501,'Orientation','Head axis'),(.308,'Chroma','Selected pixels'),(.115,'Outline','Length / width')]:
+    f.text(.035,y+.008,label,weight='bold',fontsize=8.6)
+    f.text(.035,y-.014,sub,fontsize=7.4,color='#385563')
 for i,(ex,z) in enumerate(result):
     x=xs[i]
     tax=ex['taxon'].replace('Cirsium ','C. ')
     f.text(x+width/2,.591,tax,ha='center',style='italic',fontsize=8.3)
     for y,func in [(.426,orient),(.233,colour),(.040,outline)]:
         ax=f.add_axes([x,y,width,.151]);func(ax,z)
-    for y,txt in [(.405,f'Angle {z["angle"]:.1f}°'),(.212,f'C* = {z["chroma"]:.1f}'),(.019,f'L/W = {z["ratio"]:.2f}')]:
+    for y,txt in [(.405,f'{z["angle"]:.1f}°'),(.212,f'C* = {z["chroma"]:.1f}'),(.019,f'L/W = {z["ratio"]:.2f}')]:
         f.text(x+width/2,y,txt,ha='center',weight='bold',color='#284957',fontsize=8)
 # Display every selected pixel, with no manual mask edits.
 f.savefig(out/'Fig1.pdf');f.savefig(out/'Fig1.png',dpi=360);plt.close(f)
