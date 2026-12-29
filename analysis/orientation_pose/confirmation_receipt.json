@@ -1,0 +1,7 @@
+{
+  "model_sha256": "b556076d787f06b2d9d82e0488f5583e64ced0b93a9f8fdcc868ee48062ebec0",
+  "n_localized": 20,
+  "n_reference": 15,
+  "coherence_limit_deg": 30,
+  "view_gate": "argmax not frontal_or_uncertain"
+}
