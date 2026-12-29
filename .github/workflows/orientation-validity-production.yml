@@ -1,0 +1,82 @@
+name: Apply frozen organ-validity classifiers to all production head crops
+on:
+  push:
+    branches: ['analysis/orientation-validity-fresh-20261229']
+    paths: ['.github/workflows/orientation-validity-production.yml','analysis/orientation_validity/production_validity.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - name: Restore exact pre-existing production roster
+        run: |
+          mkdir -p work/input
+          gh api repos/zuizui0223/azami/actions/artifacts/18121574504/zip > work/input.zip
+          echo '76763de3397ca278e7e4df78ac2fbb730172e851b5e84640a629c5ecb0d04202  work/input.zip' | sha256sum -c -
+          unzip -q work/input.zip -d work/input
+      - name: Score all original detection crops without angle or view cutoff
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python -u analysis/orientation_validity/production_validity.py measure --input work/input --output work/result --model analysis/orientation_validity/validity_model.json --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validity-production-shard-${{ matrix.shard }}
+          path: work/result/
+          if-no-files-found: error
+          retention-days: 30
+  summarize:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validity-production-shard-*
+          path: work/input
+          merge-multiple: true
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography statsmodels
+      - name: Restore original matched angle data
+        run: |
+          mkdir -p work/aggregate
+          gh api repos/zuizui0223/azami/actions/artifacts/18123571167/zip > work/aggregate.zip
+          echo '14cc886f065c9b9171e1d6f52f8d9c34ffcb7c65ce22631a599e6694bb33a00b  work/aggregate.zip' | sha256sum -c -
+          unzip -q work/aggregate.zip -d work/aggregate
+      - name: Report retention and fixed-support exploratory climate diagnostic
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python analysis/orientation_validity/production_validity.py summarize --input work/input --aggregate work/aggregate --output work/result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validity-production-aggregate
+          path: work/result/
+          if-no-files-found: error
+          retention-days: 90
