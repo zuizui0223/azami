@@ -11,7 +11,7 @@ from matplotlib.patches import Patch
 inp,out=map(Path,sys.argv[1:])
 src=Path(__file__).parent
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.65,'xtick.major.size':3,'ytick.major.size':3,'text.color':'#182e3b'})
-blue,orange,ink='#007e92','#d76820','#393750'
+blue,orange,ink='#007e92','#d76820','#522e6d'
 def save(f,i):
     f.savefig(out/f'Fig{i}.pdf')
     f.savefig(out/f'Fig{i}.png',dpi=350)
@@ -27,7 +27,7 @@ def density(ax,x,y,a,b):
     shade=w@np.array(list(map(to_rgb,[blue,orange,ink])))/np.maximum(total[...,None],1e-30)
     rgb=1-(1-shade)*(total[...,None]/total.max())**.55
     dx,dy=np.diff(x).mean()/2,np.diff(y).mean()/2
-    ax.imshow(rgb.transpose(1,0,2),origin='lower',extent=(x[0]-dx,x[-1]+dx,y[0]-dy,y[-1]+dy),aspect='auto',interpolation='nearest')
+    ax.imshow(rgb.transpose(1,0,2),origin='lower',extent=(x[0]-dx,x[-1]+dx,y[0]-dy,y[-1]+dy),aspect='auto',interpolation='bilinear')
     for z,c,ls in [(a,blue,'-'),(b,orange,'--')]:
         ax.contour(x,y,z.T,[cut(z,.95)],colors=[c],linestyles=[ls],linewidths=1.12)
     i,j=np.nonzero((a>=cut(a,.95))|(b>=cut(b,.95)))
@@ -95,7 +95,7 @@ for k,kind in enumerate(['climate','floral']):
 for j in range(2):
     a=f.add_axes([.125+j*.44,.068,.378,.078])
     vals=[rs[2*j+1]['full_overlap']*100,rs[2*j]['full_overlap']*100]
-    a.hlines(.5,0,100,color='#d2dadd',lw=2)
+    a.hlines(.5,0,100,color='#d2dadd',lw=2,zorder=0)
     for value,lab in zip(vals,['Climate','Floral']):
         a.scatter(value,.5,c=ink,s=35)
         a.text(value,.83,f'{value:.1f}%',ha='center',weight='bold')
