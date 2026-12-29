@@ -2,9 +2,9 @@
 import numpy as np
 from analysis.v5 import part1_v143_v18_regional_covariance as M
 
-def projection(taxa, *, draws=None):
+def projection(taxa, *, draws=None, draw_seed=20261109):
     h=M.h
-    rng=np.random.default_rng(20261109)
+    rng=np.random.default_rng(draw_seed)
     n=np.array([len(t['x']) for t in taxa])
     starts=n.cumsum()-n
     x=np.vstack([t['x'] for t in taxa])
