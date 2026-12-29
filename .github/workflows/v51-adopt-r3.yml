@@ -32,12 +32,14 @@ jobs:
           D=manuscripts/integrated_v4_20261218/GEB_v51
           A=analysis/axis_reanalysis
           mkdir -p /tmp/base /tmp/proof
+          git fetch --depth=1 origin 3d7f3ae27fd5a8e659f7d1d2f40a786816992444
+          git restore --source=FETCH_HEAD -- "$D"/*.docx
           cp "$D"/*.docx /tmp/base/
           cp reference/$A/{hv_r3,novelty_r3,f5_data}.py $A/
           H=$A/hv_results
           mkdir -p $H/{figure5,empirical}
           cp reference/$H/{volume_summary,benchmarks}.csv $H/
-          cp -r reference/$H/{rarity,density} $H/
+          cp -r reference/$H/density $H/
           cp -r reference/$H/figure5/{inputs,kde_style.py} $H/figure5/
           cp reference/$H/empirical/{*.npz,*.csv} $H/empirical/
           python "$D/adopt_r3.py" edit

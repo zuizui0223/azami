@@ -1,6 +1,6 @@
 # R3 | Paired climatic and floral rarity
 
-[Actions run](https://github.com/zuizui0223/azami/actions/runs/52548248902) · [analysis](../../novelty_r3.py) · [hypervolumes](../volumes/README.md)
+[Actions run](https://github.com/zuizui0223/azami/actions/runs/52548248902) · [analysis](../../novelty_r3.py) · [hypervolumes](../README.md)
 
 In introduced *C. vulgare*, cells with climate combinations rarer in the native range also tended to have rarer combinations of median flower-head traits (within-region rank correlation 0.188, Holm-adjusted P = 0.002, 1,176 cells in 25 regions). The estimate for *C. arvense* was 0.093 (adjusted P = 0.252, 893 cells in 15 regions). The between-species difference was not tested.
 
