@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trait: [0, 1]
-        adjust: [0, 1]
+        trait: [1]
+        adjust: [1]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -108,14 +108,24 @@ jobs:
           PY
           python replay-scripts/analysis/final_traits/export_three_traits.py work/final-source/observations-final.aesgcm work/final
           python replay-scripts/analysis/final_ecology/final_bridge.py
-      - uses: actions/download-artifact@v4
-        if: matrix.trait == 1 && matrix.adjust == 1
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52045133238
-          pattern: final-traits-group-*
-          path: work/shards
-          merge-multiple: false
+      - name: Verify all 256 groups using paginated artifact API
+        run: |
+          set -euo pipefail
+          gh api --paginate 'repos/zuizui0223/azami/actions/runs/52045133238/artifacts?per_page=100' --jq '.artifacts[] | select(.name | startswith("final-traits-group-")) | [.id,.name,.digest] | @tsv' > work/manifest.tsv
+          wc -l work/manifest.tsv
+          python - <<'PY'
+          import subprocess,hashlib,io,zipfile,concurrent.futures,pathlib
+          items=[line.strip().split() for line in open("work/manifest.tsv")]
+          assert len(items)==256 and {x[1] for x in items}=={'final-traits-group-'+str(i) for i in range(256)}
+          def fetch(item):
+              i,name,digest=item
+              for _ in range(3):
+                  b=subprocess.run(['gh','api','repos/zuizui0223/azami/actions/artifacts/'+i+'/zip'],stdout=subprocess.PIPE)
+                  if b.returncode==0 and 'sha256:'+hashlib.sha256(b.stdout).hexdigest()==digest:break
+              else:raise ValueError(name)
+              zipfile.ZipFile(io.BytesIO(b.stdout)).extractall(pathlib.Path('work/shards')/name)
+          with concurrent.futures.ThreadPoolExecutor(5) as ex:list(ex.map(fetch,items))
+          PY
       - name: Continuous spatial REML with five simultaneous predictors
         env:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
