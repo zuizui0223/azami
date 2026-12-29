@@ -116,23 +116,23 @@ for ex in examples:
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':42,'savefig.facecolor':'white'})
 f=plt.figure(figsize=(168/25.4,7.35))
 f.text(.035,.98,'a  From field photograph to continuous traits',weight='bold',fontsize=10)
-f.text(.035,.948,'Archived YOLO detection • original-view outline replay',fontsize=8,color='#385563')
+f.text(.035,.948,'Archived YOLO detection • reconstructed measurement crop',fontsize=8,color='#385563')
 xs=np.linspace(.035,.805,5);width=.16
 def topax(i):return f.add_axes([xs[i],.735,width,.16])
 a=topax(0);show(a,im);x,y,X,Y=box;a.add_patch(Rectangle((x,y),X-x,Y-y,fill=False,ec='#FFDD77',lw=1.5))
 a=topax(1);show(a,r['tight']);orient(topax(2),r);colour(topax(3),r);outline(topax(4),r)
 for i,txt in enumerate(['YOLO box','12% crop','Head angle','Floral chroma','Outline ratio']):
     f.text(xs[i]+width/2,.917,txt,ha='center',weight='bold',fontsize=8)
-for i,txt in enumerate(['confidence '+f"{float(meta['yolo_conf']):.2f}",f"{r['tight'].width} × {r['tight'].height} px",f'{ar:.1f}°',f'C* = {ch:.1f}',f'L/W = {r["ratio"]:.2f}']):
+for i,txt in enumerate(['confidence '+f"{float(meta['yolo_conf']):.2f}",f"{r['tight'].width} × {r['tight'].height} px",f'{r["angle"]:.1f}°',f'C* = {r["chroma"]:.1f}',f'L/W = {r["ratio"]:.2f}']):
     f.text(xs[i]+width/2,.719,txt,ha='center',color='#284957',weight='bold',fontsize=7.8)
 f.text(.035,.690,'C. pannonicum',style='italic',fontsize=8)
-f.text(.235,.690,'Angle and chroma: archived paired values; outline: recomputed crop',fontsize=7.4,color='#385563')
+f.text(.235,.690,'Angle/chroma: paired views; outline: original-view crop',fontsize=7.4,color='#385563')
 f.text(.035,.648,'b  Continuous measurements across contrasting capitula',weight='bold',fontsize=10)
 f.text(.035,.623,'High-resolution examples (manually localized; same trait algorithms)',fontsize=8,color='#385563')
 xs=np.linspace(.035,.775,4);width=.185
 for i,(ex,z) in enumerate(result):
     x=xs[i]
-    tax=ex['taxon'].replace('Cirsium ','C. ').replace(' japonicum japonicum',' japonicum')
+    tax=ex['taxon'].replace('Cirsium ','C. ')
     f.text(x+width/2,.591,tax,ha='center',style='italic',fontsize=8.3)
     for y,func in [( .432,orient),(.239,colour),(.046,outline)]:
         ax=f.add_axes([x,y,width,.137]);func(ax,z)
