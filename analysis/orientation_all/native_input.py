@@ -46,6 +46,7 @@ def main():
     arms,b=build(d,q,read_axis(a.axis),climate,PHENOTYPE)
     assert (len(arms['prior_v51']),arms['prior_v51'].accepted_key.nunique())==(157493,241)
     a.out.mkdir(parents=True,exist_ok=True)
+    seal(d[['accepted_key','taxon_name']].drop_duplicates(),a.out/'taxonomy.aesgcm','orientation-all-native-taxonomy-v1')
     for k,z in arms.items():
         seal(z,a.out/f'{k}.aesgcm',f'orientation-all-native-{k}-v1')
         b[k]={'observations':len(z),'taxa':z.accepted_key.nunique()}
