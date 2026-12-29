@@ -49,6 +49,7 @@ for q in [K[a],K[b]]:
     m.append(v)
 over2=float(np.minimum(*m).sum())
 X,Y=[np.arange(l,h)*.25 for l,h in zip(lo[:2],hi[:2])]
+np.savez_compressed(out/"display.npz",X=X,Y=Y,m=m,bc=bins.climate,bo=bins.overlap,hx=x,hy=y)
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":8.5,"pdf.fonttype":42})
 fig,(ax,bx)=plt.subplots(1,2,figsize=(168/25.4,3.38),gridspec_kw={"width_ratios":[1,1.25]})
 fig.subplots_adjust(left=.104,right=.879,bottom=.20,top=.76,wspace=.37)
