@@ -27,6 +27,17 @@ def omit_row(t,i):
 def pic(p,path,width=166):
     clear(p);p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     p.add_run().add_picture(str(path),width=Mm(width))
+def regional_methods(doc, supporting=False):
+    """Use the same text in the full build and in a methods-only refresh."""
+    if not supporting:
+        para, = [p for p in doc.paragraphs if p.text.startswith('We calculated taxon-by-cell medians at 1°')]
+        settext(para, 'We asked whether floral traits varied along climatic gradients within taxa that experienced similar climates in different regions. We calculated 1° cell medians for 63 taxa with at least 40 observations and eight occupied cells each (153,527 observations in 7,112 taxon–cells). To balance sampling effort, we drew eight cells per taxon 24 times. Within each draw, we centred traits and climate within taxa and weighted each taxon by the number of climatically similar taxa in other regions. We pooled draws with equal weight and fitted all five predictors jointly for each trait. Pointwise 95% intervals account for taxonomic section, taxon and spatial covariance (Appendix S3).')
+        return
+    para, = [p for p in doc.paragraphs if p.text.startswith('Taxon-specific directions and natural scales.')]
+    para.insert_paragraph_before('Regional regression. We assigned each taxon to the longitude sector containing the most occupied cells (boundaries at 30° W and 60° E). Drawing eight cells without replacement gave each taxon the same opportunity to match. Two taxa from different sectors qualified as a pair if at least three cell combinations spanning at least two cells per taxon had a Euclidean distance ≤0.9 × √(5/3) (approximately 1.162) across five standardized climate variables. This criterion selected taxa for comparison. All eight sampled cells of each qualifying taxon entered the regression.',style=para.style)
+    para.insert_paragraph_before('Within each draw, the weight of each taxon was its number of qualifying partners divided by the total number of qualifying pairs. This gives each pair equal weight in the sum of within-taxon cross-products. All 24 draws met the minimum of 40 pairs across two or more sector combinations. We pooled the cross-products before estimating slopes. We propagated the fitted section, taxon and within-taxon Matérn covariance through the regression weights, accounting for repeated use of cells. Intervals are conditional on the draws and fitted covariance.',style=para.style)
+    settext(para, 'Taxon-specific directions and natural scales. Of 63 eligible taxa, 56 contributed to the regression. The rainfall–angle, radiation–angle and rainfall-seasonality–chroma slopes had the highlighted signs in 28, 30 and 34 of these taxa, respectively. Equal-taxon cell standard deviations' + para.text.split('Equal-taxon cell standard deviations',1)[1])
+
 def main():
     ap=argparse.ArgumentParser()
     for k in ('current','historical','out'):ap.add_argument('--'+k,type=Path,required=True)
@@ -74,6 +85,7 @@ def main():
     # Keep the reference list readable without an orphan data-availability page.
     for rr in p[72:120]:
         if rr is not p[77]:rr.paragraph_format.space_after=Pt(6)
+    regional_methods(d)
     d.save(a.out/'Cirsium_GEB_v51_Main.docx')
     si=Document(a.current/'Cirsium_GEB_v50_Supporting.docx');q=list(si.paragraphs)
     assert q[29].text=='Appendix S2. Range comparisons' and q[40].text=='Appendix S3. Native-range coefficients'
@@ -92,6 +104,7 @@ def main():
     omit_row(si.tables[0],3)
     omit_row(si.tables[1],3)
     q[44].paragraph_format.page_break_before=False
+    regional_methods(si, supporting=True)
     si.save(a.out/'Cirsium_GEB_v51_Supporting.docx')
     print('PASS: v49 introduction unchanged; five figures, active SI and preserved current numerical interpretations')
 if __name__=='__main__':main()
