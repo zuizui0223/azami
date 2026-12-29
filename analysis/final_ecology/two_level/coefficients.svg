@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="910" viewBox="0 0 1230 910"><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="39" text-anchor="start" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#1c3746">Climate associations across and within thistle taxa</text>
+<text x="32" y="69" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="17" fill="#1c3746">Full GrabCut cohort   /   158,607 native observations   /   242 taxa   /   95% block-based intervals</text>
+<text x="397" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#006861">Among taxa</text>
+<path d="M259.0,130 L259.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="259.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">-0.4</text>
+<path d="M397.0,130 L397.0,815" stroke="#94a6ad" stroke-width="1.3" fill="none"/>
+<text x="397.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0</text>
+<path d="M535.0,130 L535.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="535.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0.4</text>
+<text x="720" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#365ca3">Within taxa</text>
+<path d="M582.0,130 L582.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="582.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">-0.4</text>
+<path d="M720.0,130 L720.0,815" stroke="#94a6ad" stroke-width="1.3" fill="none"/>
+<text x="720.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0</text>
+<path d="M858.0,130 L858.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="858.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0.4</text>
+<text x="1043" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#974819">Among minus within</text>
+<path d="M905.0,130 L905.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="905.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">-0.4</text>
+<path d="M1043.0,130 L1043.0,815" stroke="#94a6ad" stroke-width="1.3" fill="none"/>
+<text x="1043.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0</text>
+<path d="M1181.0,130 L1181.0,815" stroke="#e3eaed" stroke-width="1.3" fill="none"/>
+<text x="1181.0" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="14" fill="#1c3746">0.4</text>
+<path d="M32,137 L1197,137" stroke="#becdd2" stroke-width="1" fill="none"/>
+<text x="32" y="162" text-anchor="start" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#1c3746">Image angle</text>
+<text x="32" y="193" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Annual precipitation</text>
+<path d="M420.8680115672615,188 L454.93028597271586,188" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="437.89914876998864" cy="188" r="5" stroke="#006861" stroke-width="2" fill="#006861"/>
+<path d="M713.8461582185864,188 L732.0896802713313,188" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="722.9679192449589" cy="188" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1063.1835841658958,188 L1098.6788748841639,188" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1080.9312295250297" cy="188" r="5" stroke="#974819" stroke-width="2" fill="#974819"/>
+<text x="32" y="230" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Mean temperature</text>
+<path d="M372.9604947381352,225 L398.07837222419454,225" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="385.51943348116487" cy="225" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M719.3423750813234,225 L738.2968744909431,225" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="728.8196247861333" cy="225" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1009.7506512366097,225 L1035.6489661534536,225" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1022.6998086950316" cy="225" r="5" stroke="#974819" stroke-width="2" fill="#974819"/>
+<text x="32" y="267" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Solar radiation</text>
+<path d="M383.6438502516776,262 L416.5580089875063,262" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="400.10092961959197" cy="262" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M700.1963425012173,262 L717.9096075123953,262" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="709.0529750068063" cy="262" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1038.1280208578082,262 L1075.9678883677632,262" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1057.0479546127856" cy="262" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="304" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Temperature seasonality</text>
+<path d="M368.8320312227903,299 L416.68197357713143,299" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="392.75700239996087" cy="299" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M695.9250318239601,299 L735.0728750883242,299" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="715.4989534561422" cy="299" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1020.6282736725302,299 L1065.8878242151072,299" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1043.2580489438187" cy="299" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="341" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Precipitation seasonality</text>
+<path d="M391.0945144441539,336 L434.1978190334157,336" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="412.64616673878476" cy="336" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M694.3034443047619,336 L726.5949866536573,336" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="710.4492154792097" cy="336" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1045.2863859250922,336 L1091.107516594058,336" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1068.1969512595751" cy="336" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<path d="M32,366 L1197,366" stroke="#becdd2" stroke-width="1" fill="none"/>
+<text x="32" y="391" text-anchor="start" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#1c3746">Corolla chroma</text>
+<text x="32" y="422" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Annual precipitation</text>
+<path d="M322.8330327763865,417 L382.50713681981176,417" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="352.6700847980991" cy="417" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M723.1043595687458,417 L747.1616285227649,417" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="735.1329940457554" cy="417" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M953.7455064942538,417 L1013.3286750104336,417" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="983.5370907523437" cy="417" r="5" stroke="#974819" stroke-width="2" fill="#974819"/>
+<text x="32" y="459" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Mean temperature</text>
+<path d="M414.19008363870006,454 L478.73471389527424,454" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="446.4623987669871" cy="454" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M689.7185982105643,454 L713.2230563040374,454" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="701.4708272573008" cy="454" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1074.4627724350703,454 L1147.5203705843023,454" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1110.9915715096863" cy="454" r="5" stroke="#974819" stroke-width="2" fill="#974819"/>
+<text x="32" y="496" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Solar radiation</text>
+<path d="M271.68463637259566,491 L347.43694167988934,491" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="309.5607890262425" cy="491" r="5" stroke="#006861" stroke-width="2" fill="#006861"/>
+<path d="M703.0595019894413,491 L724.4516989339622,491" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="713.7556004617018" cy="491" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M923.4449933721149,491 L1000.1653837569667,491" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="961.8051885645408" cy="491" r="5" stroke="#974819" stroke-width="2" fill="#974819"/>
+<text x="32" y="533" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Temperature seasonality</text>
+<path d="M323.86621383801395,528 L425.92138276271885,528" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="374.8937983003664" cy="528" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M651.3058304936791,528 L713.1383367518765,528" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="682.2220836227779" cy="528" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1021.1543698614227,528 L1096.1890594937545,528" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1058.6717146775886" cy="528" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="570" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Precipitation seasonality</text>
+<path d="M389.40455280595836,565 L471.1148711465854,565" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="430.2597119762719" cy="565" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M720.2276281914452,565 L753.6128788960696,565" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="736.9202535437573" cy="565" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1018.0903774314836,565 L1100.5885394335455,565" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1059.3394584325144" cy="565" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<path d="M32,595 L1197,595" stroke="#becdd2" stroke-width="1" fill="none"/>
+<text x="32" y="620" text-anchor="start" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#1c3746">Outline ratio</text>
+<text x="32" y="651" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Annual precipitation</text>
+<path d="M368.1630019190641,646 L421.01913162466326,646" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="394.59106677186367" cy="646" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M722.5675701974294,646 L737.5627158967344,646" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="730.065143047082" cy="646" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1003.0689813456399,646 L1057.9828661039235,646" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1030.5259237247817" cy="646" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="688" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Mean temperature</text>
+<path d="M391.90667050260373,683 L415.6771939062992,683" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="403.7919322044514" cy="683" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M722.4805162771128,683 L735.3060121101595,683" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="728.8932641936361" cy="683" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1025.2102801001065,683 L1056.587055921524,683" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1040.8986680108153" cy="683" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="725" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Solar radiation</text>
+<path d="M398.1005346500303,720 L441.1707847825236,720" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="419.63565971627696" cy="720" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M706.8219374693299,720 L719.0680096375957,720" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="712.9449735534628" cy="720" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M1049.4570903870556,720 L1095.9242819385727,720" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1072.6906861628142" cy="720" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="762" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Temperature seasonality</text>
+<path d="M391.3909615471411,757 L419.3387704022876,757" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="405.36486597471435" cy="757" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M734.4271549031429,757 L747.1370872346052,757" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="740.7821210688741" cy="757" r="5" stroke="#365ca3" stroke-width="2" fill="#365ca3"/>
+<path d="M1013.1583710586082,757 L1048.0071187530723,757" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1030.5827449058402" cy="757" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="799" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Precipitation seasonality</text>
+<path d="M361.7220741889145,794 L393.06594400559976,794" stroke="#006861" stroke-width="2.5" fill="none"/>
+<circle cx="377.39400909725714" cy="794" r="5" stroke="#006861" stroke-width="2" fill="white"/>
+<path d="M718.5593507939622,794 L732.551414318817,794" stroke="#365ca3" stroke-width="2.5" fill="none"/>
+<circle cx="725.5553825563896" cy="794" r="5" stroke="#365ca3" stroke-width="2" fill="white"/>
+<path d="M997.3882751344272,794 L1038.2889779473078,794" stroke="#974819" stroke-width="2.5" fill="none"/>
+<circle cx="1017.8386265408675" cy="794" r="5" stroke="#974819" stroke-width="2" fill="white"/>
+<text x="32" y="877" text-anchor="start" font-family="Arial,sans-serif" font-weight="400" font-size="16" fill="#1c3746">Standardized slopes and direct contrasts. Filled points pass Holm correction for 30 slopes or 15 contrasts.</text>
+</svg>
