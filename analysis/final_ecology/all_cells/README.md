@@ -1,0 +1,13 @@
+# R2 using all 1 degree cells on the full GrabCut cohort
+
+[Run 52447368216](https://github.com/zuizui0223/azami/actions/runs/52447368216) ran [the workflow](../../../.github/workflows/r2-all-cells.yml) and [the estimator](../r2_all_cells.py). This exploratory analysis uses the v50 main historical engine d485c24ce0ed63835d46ffd0b7ea735dfc88a6d0, frozen original angles, GrabCut chroma and outline. The full eligibility loader gives 158607 observations, with 154462 observations in 7139 cells from 63 taxa after regional filters.
+
+The original cross-sector rule requires at least three analogous combinations within the historical five-dimensional standardized climatic distance threshold, involving at least two different cells on either side. Apply it once to all cells. The matched cells determine taxon-pair eligibility. As in the original projection, the regression then uses all Cartesian cell combinations within each accepted pair with pair centering. The same absolute threshold is easier to meet with many cells. This is a changed estimand compared with eight-cell rarefactions.
+
+- equal is primary. For each pair each endpoint contributes its within-species centered cross-products divided by its cell count and number of qualifying partners. After summation each connected taxon has equal mass. The graph affects eligibility only, so pair identity beyond membership has no remaining effect. All 7064 cells of the 60 connected taxa contribute. Three isolated taxa have zero slope weight.
+- pair_degree uses the same 463 pairs but gives each endpoint the same mass per pair. Partner counts range from 2 to 39. This retains the original degree weighting.
+- fraction additionally requires at least 3/64 of all cell combinations within the caliper, an exploratory threshold based on the original eight-by-eight design. It is not an exact probability of passing rarefaction. This leaves 130 pairs and 47 taxa, with equal mass per connected taxon.
+
+Historical scaling and Matérn spatial, section and taxon covariance fits use the complete eligible panel. Project covariance separately through each slope estimator. No random cell selection is used. The spatial approximation retains the fixed seeded ordering. Holm15 covers each method's 15 slopes separately. Species deletion ranges use fixed scaling and recalculate pair weights, without refitting covariance. They are not confidence limits.
+
+Only the primary chroma association with precipitation seasonality excludes zero (Holm15 0.0199). The three focal signs survive all single-taxon omissions but the two angle intervals overlap zero. The outline covariance fit has one boundary parameter. The results are sensitivities on reused data, not independent replication. No manuscript changes.
