@@ -1,0 +1,9 @@
+{
+  "pose_sha256": "b556076d787f06b2d9d82e0488f5583e64ced0b93a9f8fdcc868ee48062ebec0",
+  "view_sha256": "366d46db9b45a0b052738c01fee8c2524447f427ea9204063a1de9eda4bd6c2f",
+  "manifest_sha256": "14d4cf89e162933f1ff4a2b1b0b266292fd0df724a90466cae966d02892e4b83",
+  "n_roster": 117,
+  "n_localized": 79,
+  "n_reference": 52,
+  "angle_definition": "image-plane inclination, 0 up 180 down; no natural gravity correction"
+}
