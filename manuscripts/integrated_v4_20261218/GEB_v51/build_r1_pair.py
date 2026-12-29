@@ -68,7 +68,7 @@ bx.scatter([xp],[p*100],s=58,facecolor="#ffe497",edgecolor="#a24c28",marker="D",
 bx.set(xlim=(0,1),ylim=(0,100),xlabel="Climatic affinity",ylabel="Floral density overlap (%)")
 bx.legend(loc="upper right",frameon=False,fontsize=7)
 for t in [ax,bx]:t.spines[["top","right"]].set_visible(False)
-fig.text(.104,.96,"a  Example of floral phenotype overlap",weight="bold",fontsize=9.1)
+fig.text(.104,.96,"a  Example taxon pair",weight="bold",fontsize=9.1)
 fig.text(.104,.895,"C. undulatum",color=colors[0],style="italic",fontsize=8.6)
 fig.text(.285,.895,"C. drummondii",color=colors[1],style="italic",fontsize=8.6)
 fig.text(.521,.96,"b  All 28,920 taxon pairs",weight="bold",fontsize=9.1)
