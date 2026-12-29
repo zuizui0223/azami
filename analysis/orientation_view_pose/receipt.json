@@ -1,0 +1,11 @@
+{
+  "pose_sha256": "b556076d787f06b2d9d82e0488f5583e64ced0b93a9f8fdcc868ee48062ebec0",
+  "view_sha256": "366d46db9b45a0b052738c01fee8c2524447f427ea9204063a1de9eda4bd6c2f",
+  "observation_counts": {
+    "old_holdout": 13,
+    "old_confirmation": 20,
+    "fresh_multiview": 16,
+    "fresh_flowering": 10
+  },
+  "unknown_absolute_gravity": true
+}
