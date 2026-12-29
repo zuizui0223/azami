@@ -8,6 +8,10 @@ def stats(e):
     e=np.asarray(e,dtype=float)
     if not len(e):return dict(n=0,median=None,mean=None,within10=None,over90=None)
     return dict(n=len(e),median=float(np.median(e)),mean=float(e.mean()),within10=float((e<=10).mean()),over90=int((e>90).sum()))
+def kp_stats(e):
+    a=np.asarray(e,dtype=float)
+    if not len(a):return dict(n=0,median=None,mean=None,within_0p10=None)
+    return dict(n=len(a),median=float(np.median(a)),mean=float(a.mean()),within_0p10=float((a<=.10).mean()))
 def error(r,k):return None if r['reference_angle'] is None or r[k] is None else abs(r[k]-r['reference_angle'])
 def paired(rows,a,b):
     q=[(r,error(r,a),error(r,b)) for r in rows if error(r,a) is not None and error(r,b) is not None]
@@ -29,7 +33,7 @@ def summarize(rows):
     view_names=['side','oblique','frontal_or_uncertain']
     norm=lambda v: 'frontal_or_uncertain' if v in ('frontal','uncertain') else v
     out['view_confusion']={v:{p:sum(norm(r['visual_view'])==v and r['view_pred']==p for r in o) for p in view_names} for v in view_names}
-    out['keypoint_normalized_error']={k:stats([r['keypoint_error_normalized'][i] for r in o if r['keypoint_error_normalized'][i] is not None]) for i,k in enumerate(['base','crown','junction'])}
+    out['keypoint_normalized_error']={k:kp_stats([r['keypoint_error_normalized'][i] for r in o if r['keypoint_error_normalized'][i] is not None]) for i,k in enumerate(['base','crown','junction'])}
     out['axis_gate_nonreference_count']=sum(r['reference_angle'] is None and r['view_gate'] is not None for r in o)
     out['axis_gate_nonreference_total']=sum(r['reference_angle'] is None for r in o)
     out['direction_strata']={}
