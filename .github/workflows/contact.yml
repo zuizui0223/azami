@@ -1,0 +1,71 @@
+name: GEB v51 measured F1
+on:
+  push:
+    branches: ['manuscript/v51-review-heads']
+    paths: ['.github/workflows/contact.yml']
+permissions:
+  contents: write
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned trait routines and original archived YOLO photo
+        run: |
+          set -euo pipefail
+          ref=f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5
+          git fetch --depth=1 origin "$ref"
+          mkdir -p work/v51-f1/code work/v51-f1/output
+          base=manuscripts/integrated_v4_20261218
+          git show "$ref:$base/GEB_v49/532420148.jpg" > work/v51-f1/532420148.jpg
+          git show "$ref:$base/GEB_v48/figure1_examples.json" > work/v51-f1/figure1_examples.json
+          for f in 52_measure_primary_traits_continuous.py 55_run_primary_traits_continuous.py 56_run_primary_traits_continuous_v2.py; do git show "$ref:$base/GEB_v48/code/$f" > "work/v51-f1/code/$f"; done
+          pip install numpy pandas pillow matplotlib opencv-python-headless
+      - name: Inspect CC BY sources
+        run: |
+          python - <<'PY'
+          import requests,io,json,hashlib,time
+          from PIL import Image,ImageOps,ImageDraw
+          requests_session=requests.Session()
+          requests_session.headers.update({'User-Agent':'Cirsium figure review/1.0'})
+          a=[]
+          for name in ['Cirsium','Cirsium arvense','Cirsium oleraceum','Cirsium dissectum','Cirsium heterophyllum']:
+              try:
+                  r=requests_session.get('https://api.inaturalist.org/v1/observations',params=dict(taxon_name=name,photo_license='cc-by',quality_grade='research',term_id=12,term_value_id=13,per_page=25),timeout=15)
+                  print(name,r.status_code,flush=True)
+                  for obs in r.json()['results']:
+                      for p in obs['photos'][:1]:
+                          if p['license_code']!='cc-by' or not obs['taxon']['name'].startswith('Cirsium '):continue
+                          a.append(dict(photo_id=p['id'],taxon=obs['taxon']['name'],url=p['url'].replace('/square.','/large.'),attribution=p['attribution'],photo_page='https://www.inaturalist.org/photos/'+str(p['id'])))
+              except Exception as e:print(e)
+              time.sleep(1)
+          def get(e):
+              try:
+                  b=requests.get(e['url'],timeout=12).content
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(b))).convert('RGB')
+                  e.update(sha256=hashlib.sha256(b).hexdigest(),size=im.size)
+                  return ImageOps.contain(im,(150,150))
+              except Exception:return None
+          from concurrent.futures import ThreadPoolExecutor
+          with ThreadPoolExecutor(5) as pool:
+              ims=list(pool.map(get,a))
+          for k in range(0,len(a),36):
+              s=Image.new('RGB',(900,990),'white');d=ImageDraw.Draw(s)
+              for i,im in enumerate(ims[k:k+36]):
+                  x=i%6*150;y=i//6*165
+                  if im:s.paste(im,(x,y))
+                  d.text((x,y+150),str(i+k),fill='black')
+              s.save('review%d.jpg'%k,quality=89)
+          open('review.json','w').write(json.dumps(a))
+          PY
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f review.*
+          git add -f review*jpg
+          git commit -m 'Inspect credited CC BY source photographs for figure layout'
+          git push origin HEAD:$GITHUB_REF_NAME
