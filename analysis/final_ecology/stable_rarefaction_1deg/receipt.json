@@ -1,0 +1,26 @@
+{
+  "grain_degrees": 1,
+  "cohorts": [
+    "original_full",
+    "final_full"
+  ],
+  "fixed_schedules": [
+    20261109,
+    20261110,
+    20261111
+  ],
+  "prefixes": [
+    24,
+    100,
+    500,
+    1000
+  ],
+  "exact_legacy_projection_and_covariance_reproduced": true,
+  "climate_gate_batch_equivalence_tested": true,
+  "draws_order_independent": true,
+  "cell_key_priorities_shared": true,
+  "all_axes_reported": true,
+  "intervals": "conditional model-based, same historical covariance; schedule spread separately",
+  "pooled": "sum raw projection contributions over all three schedules before normalization",
+  "no_main_change": true
+}
