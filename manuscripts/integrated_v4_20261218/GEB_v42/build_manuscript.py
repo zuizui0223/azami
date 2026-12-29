@@ -57,7 +57,7 @@ changes={
 for i,t in changes.items():setp(d,i,t)
 for j,i in enumerate([119,122,125,128],1):
     q=d.paragraphs[i];q.clear();q.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    q.add_run().add_picture(str(a.output/f'Fig{j}.png'),width=Mm(166))
+    q.add_run().add_picture(str(a.output/f'Fig{j}.png'),width=Mm(150 if j==1 else 166))
 d.save(a.output/'Cirsium_GEB_v42_Main.docx')
 s=Document(a.prior/'Cirsium_GEB_v41_Supporting.docx')
 assert s.paragraphs[9].text.startswith('For outline')
@@ -83,4 +83,9 @@ changes={
 for i,t in changes.items():setp(s,i,t)
 table(s,0,[['R3   Observations and overlap','C. arvense','C. vulgare'],['Native observations','45,800','30,494'],['Introduced observations','40,479','43,989'],['Introduced outside core','10,164','13,524'],['Full-range floral overlap','0.9562','0.9383'],['Full-range five-axis climate overlap','0.0848','0.1104']])
 table(s,1,[['Distribution comparison','Standardized β','Deletion interval'],['Among 241 taxa, 28,920 pairs','0.03780','0.02201 to 0.05359'],['Cross-continent, 13,534 pairs','0.03478','0.01348 to 0.05608'],['Other sensitivity analyses','Historical v41','Not rerun']])
+s.paragraphs[44].paragraph_format.page_break_before=True
+from docx.oxml import OxmlElement
+for t in s.tables:
+    for row in t.rows:
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
 s.save(a.output/'Cirsium_GEB_v42_Supporting.docx')
