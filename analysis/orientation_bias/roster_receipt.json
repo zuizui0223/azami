@@ -1,0 +1,195 @@
+[
+  {
+    "taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+erisithales&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 27,
+        "returned": 27
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "n": 7,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+pendulum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 1,
+        "returned": 1
+      },
+      {
+        "frame": "research_grade_all",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+pendulum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id",
+        "total": 33,
+        "returned": 33
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+kamtschaticum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 2,
+        "returned": 2
+      },
+      {
+        "frame": "research_grade_all",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+kamtschaticum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id",
+        "total": 117,
+        "returned": 100
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium suzukii",
+    "literature_state": "nodding",
+    "n": 0,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+suzukii&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 6,
+        "returned": 6
+      },
+      {
+        "frame": "research_grade_all",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+suzukii&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id",
+        "total": 13,
+        "returned": 13
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+japonicum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 13,
+        "returned": 13
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+brevicaule&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 1,
+        "returned": 1
+      },
+      {
+        "frame": "research_grade_all",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+brevicaule&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id",
+        "total": 18,
+        "returned": 18
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+scariosum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 27,
+        "returned": 27
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+flodmanii&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 16,
+        "returned": 16
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+edule&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 46,
+        "returned": 46
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+arizonicum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 37,
+        "returned": 37
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+quercetorum&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 23,
+        "returned": 23
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+arvense&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 1273,
+        "returned": 100
+      }
+    ]
+  },
+  {
+    "taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "n": 10,
+    "queries": [
+      {
+        "frame": "flowering_annotated",
+        "request": "https://api.inaturalist.org/v1/observations?taxon_name=Cirsium+vulgare&quality_grade=research&photos=true&photo_license=cc-by&per_page=100&page=1&order=desc&order_by=id&term_id=12&term_value_id=13",
+        "total": 1413,
+        "returned": 100
+      }
+    ]
+  }
+]
