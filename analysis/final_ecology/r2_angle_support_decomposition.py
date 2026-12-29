@@ -32,6 +32,77 @@ def aggregate(d):
     c,_=M.geo_aggregate(d,1,M.EXTRA)
     return c
 
+def explicit_draws(taxa):
+    rng=np.random.default_rng(20261109)
+    return [[rng.choice(len(t["x"]),8,replace=False) for t in taxa] for _ in range(24)]
+
+def projection_with_draws(taxa,draws):
+    # Exact algebra and climate-pair graph from the historical M.projection.
+    # The sole diagnostic variation is to supply the precomputed draw list.
+    L=[np.zeros((5,len(t["x"]))) for t in taxa]
+    sector=np.array([t["sector"] for t in taxa])
+    success=0;pair_counts=[];represented=set()
+    for ix in draws:
+        x=np.stack([t["x"][p] for t,p in zip(taxa,ix,strict=True)])
+        i,j,status=M.climate_pair_indices(x,sector)
+        if status!="qualified":continue
+        count=len(i)
+        degree=np.bincount(np.r_[i,j],minlength=len(taxa))
+        success+=1;pair_counts.append(count)
+        represented.update(np.flatnonzero(degree).tolist())
+        for k,p in enumerate(ix):
+            L[k][:,p]+=(x[k]-x[k].mean(0)).T*(degree[k]/(8*count))
+    assert success>=M.h.MIN_SUCCESSFUL_DRAWS
+    A=sum(s@t["x"] for s,t in zip(L,taxa,strict=True))/success
+    A=(A+A.T)/2
+    assert np.linalg.cond(A)<1e8
+    L=[np.linalg.solve(A,s/success) for s in L]
+    np.testing.assert_allclose(sum(s@t["x"] for s,t in zip(L,taxa,strict=True)),np.eye(5),atol=1e-10)
+    for s in L:np.testing.assert_allclose(s.sum(1),0,atol=1e-10)
+    beta=sum(s@t["y"] for s,t in zip(L,taxa,strict=True))
+    return beta[:,0],dict(qualified_draws=success,mean_pairs_per_draw=float(np.mean(pair_counts)),represented_taxa=len(represented))
+
+def sampling_diagnosis(stored,out):
+    a=stored["final_all_cells_fixed_core_taxa"]
+    b=stored["final_full"]
+    ta,tb=a[3],b[3]
+    ida=[t["taxon"] for t in ta];idb=[t["taxon"] for t in tb]
+    assert len(ida)==62 and len(idb)==63 and set(ida).issubset(idb)
+    idxa={k:i for i,k in enumerate(ida)}
+    idxb={k:i for i,k in enumerate(idb)}
+    # Confirm that all existing taxon cell order/positions match.
+    for k in ida:
+        np.testing.assert_array_equal(ta[idxa[k]]["geo"],tb[idxb[k]]["geo"])
+        assert len(ta[idxa[k]]["x"])==len(tb[idxb[k]]["x"])
+    da,db=explicit_draws(ta),explicit_draws(tb)
+    aa,sa=projection_with_draws(ta,da);bb,sb=projection_with_draws(tb,db)
+    np.testing.assert_allclose(aa,a[0],atol=1e-12)
+    np.testing.assert_allclose(bb,b[0],atol=1e-12)
+    # Use all-63 scaling for the existing 62 taxa, with their old draw lists.
+    scaled=[tb[idxb[k]] for k in ida]
+    scales,ss=projection_with_draws(scaled,da)
+    # Preserve all existing taxa's EXACT 24 draw lists; added taxon uses the
+    # exact draw list it receives under the actual sorted 63-taxon model.
+    mixed=[[da[r][idxa[k]] if k in idxa else db[r][idxb[k]] for k in idb] for r in range(24)]
+    added,sd=projection_with_draws(tb,mixed)
+    changed=sum(not np.array_equal(np.sort(da[r][idxa[k]]),np.sort(db[r][idxb[k]])) for r in range(24) for k in ida)
+    stats=[("62_taxa_original_scaling_and_draws",aa,sa),
+           ("62_taxa_using_63_taxa_scaling_fixed_draws",scales,ss),
+           ("63_taxa_preserving_existing_draws",added,sd),
+           ("63_taxa_actual_sorted_original_workflow",bb,sb)]
+    rows=[]
+    for i,(stage,vec,meta) in enumerate(stats):
+        prev=stats[max(0,i-1)][1]
+        for axis,x,dx in zip(AXES,vec,vec-prev,strict=True):
+            rows.append(dict(stage=stage,axis=axis,beta=float(x),delta_beta=float(dx),**meta))
+    pd.DataFrame(rows).to_csv(out/"sampling_decomposition.csv",index=False)
+    (out/"sampling_receipt.json").write_text(json.dumps(dict(
+        existing_taxon_draws_compared=24*len(ida),
+        existing_taxon_draw_cell_sets_changed=changed,
+        new_taxon_position_in_sorted_order=int(next(i for i,k in enumerate(idb) if k not in idxa))+1,
+        original_estimator_reproduction_pass=True,
+        new_taxon_kept_actual_draws=True,diagnostic_only=True),indent=2))
+
 def main(source,receipt,new,out):
     out.mkdir(parents=True,exist_ok=False)
     old,_=M.load_source(source,receipt,M.EXTRA)
@@ -136,6 +207,7 @@ def main(source,receipt,new,out):
         for a,x,dx in zip(AXES,b,b-prev,strict=True):
             desc.append(dict(stage=stage,axis=a,beta=float(x),delta_beta=float(dx)))
     pd.DataFrame(desc).to_csv(out/"step_decomposition.csv",index=False)
+    sampling_diagnosis(stored,out)
     pd.DataFrame(rows).to_csv(out/"point_estimates.csv",index=False)
     (out/"receipt.json").write_text(json.dumps(dict(native_records=len(raw),grain_degrees=1,
         original_workflow_unchanged=True,historical_four_arms_reproduced=True,
