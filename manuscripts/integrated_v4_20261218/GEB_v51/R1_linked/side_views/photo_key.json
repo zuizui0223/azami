@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "obs": 173077693,
+      "photo": {
+        "pid": 300532659,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/300532659/original.jpeg",
+        "credit": "(c) Alessia Guggisberg, some rights reserved (CC BY-SA)",
+        "license": "cc-by-sa",
+        "sha256": "15b78a4b7c6035529145adcf901e61c97586e2f33147830d64206a73e057face"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium heterophyllum",
+      "values": [
+        27.98114229296928,
+        20.74738597869873,
+        1.3617112043234902
+      ],
+      "z": [
+        -1.0973049814244047,
+        -0.3025141776668063,
+        0.4369434177274593
+      ],
+      "crop": [
+        6,
+        117,
+        1123,
+        1147
+      ]
+    },
+    {
+      "obs": 230865494,
+      "photo": {
+        "pid": 409963953,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409963953/original.jpeg",
+        "credit": "(c) Liliana Ram\u00edrez-Freire, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "c0556d915a882d85c7b5bc8e36837bf98b059049d7703c9afbe0bc3c584f620a"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium nivale",
+      "values": [
+        35.69755253226116,
+        6.035533905029297,
+        1.2011841068050702
+      ],
+      "z": [
+        -0.9080496634022596,
+        -1.6189305814288284,
+        -0.5145054257126185
+      ],
+      "crop": [
+        480,
+        486,
+        386,
+        392
+      ]
+    },
+    {
+      "obs": 290089825,
+      "photo": {
+        "pid": 521822378,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/521822378/original.jpg",
+        "credit": "(c) Jono, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "bdaebf5d71bedc6fd5f268cedb92a0ba47c338c7bad63fcc342876fb3370427e"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium arvense",
+      "values": [
+        40.27665902148705,
+        20.724146842956543,
+        1.2565673905355097
+      ],
+      "z": [
+        -0.7957409307142419,
+        -0.3045936153437947,
+        -0.18624706892526155
+      ],
+      "crop": [
+        123,
+        246,
+        1123,
+        1147
+      ]
+    }
+  ]
+}
