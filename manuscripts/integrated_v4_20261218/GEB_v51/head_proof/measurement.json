@@ -1,0 +1,71 @@
+{
+  "photo": {
+    "public_obs": 301620151,
+    "photo_id": 543524829,
+    "taxon": "Cirsium heterophyllum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543524829/large.jpg",
+    "attribution": "(c) Andreas Eriksson, some rights reserved (CC BY)",
+    "photo_page": "https://www.inaturalist.org/photos/543524829",
+    "sha256": "796a3a4383be6b30337d31281b1a0ecef7e44c4e05a1ce53535b8f1f0b2a3272",
+    "size": [
+      1024,
+      735
+    ],
+    "measurement": {
+      "bbox": [
+        280,
+        123,
+        642,
+        573
+      ]
+    }
+  },
+  "measured": {
+    "bb": [
+      236,
+      69,
+      685,
+      627
+    ],
+    "angle": 3.281471697338726,
+    "chroma": 63.1347770690918,
+    "angle_status": "usable",
+    "chroma_status": "usable",
+    "ratio": 1.263675059324829,
+    "chroma_pixels_original": 57617,
+    "foreground_pixels": 109922,
+    "axis_original_angle": 3.347136583560376,
+    "span_L_W_px": [
+      471.82592716451194,
+      373.37599067327056
+    ]
+  },
+  "standardized": [
+    -1.7030975544806635,
+    3.490309231966085,
+    -0.14411970629493095
+  ],
+  "taxa": [
+    "Cirsium heterophyllum",
+    "Cirsium nivale",
+    "Cirsium arvense"
+  ],
+  "n": [
+    6364,
+    168,
+    45800
+  ],
+  "overlap": [
+    0.38652496445318085,
+    0.5319417925621771
+  ],
+  "climate_affinity": [
+    0.006994064118774681,
+    0.7111257635527835
+  ],
+  "adjusted": [
+    4.7618079446532,
+    2.772904659750452,
+    6.750711229555948
+  ]
+}
