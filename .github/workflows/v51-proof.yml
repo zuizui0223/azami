@@ -1,0 +1,54 @@
+name: Compare photographic and density figures
+on:
+  push:
+    branches: [manuscript/v51-kde-proof]
+    paths: ['.github/workflows/v51-proof.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    env:
+      V: manuscripts/integrated_v4_20261218/GEB_v51
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore reviewed inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/proof
+          gh api repos/zuizui0223/azami/actions/artifacts/18141880654/zip > work/52512656113.zip
+          echo 'ad6e61c157edc6d2ea637f6531a55a06ef08fda0b7bbf4e318185501781c883f  work/52512656113.zip' | sha256sum -c -
+          unzip -oq work/52512656113.zip -d work/proof
+          gh api repos/zuizui0223/azami/actions/artifacts/18140948193/zip > work/52512793105.zip
+          echo '23a4dd773208d1488d8f00a7717fc0925401af99d01a288f4c5ba033184390f0  work/52512793105.zip' | sha256sum -c -
+          unzip -oq work/52512793105.zip -d work/proof
+      - name: Render review pages
+        run: |
+          pip install numpy pandas matplotlib pymupdf
+          mkdir -p "$V/proof"
+          cp work/proof/Fig1.pdf "$V/proof/"
+          python "$V/density_proof.py" work/proof "$V/proof"
+          python - <<'PY'
+          import fitz,os
+          from pathlib import Path
+          v=Path(os.environ['V'])/'proof'
+          doc=fitz.open()
+          for i,cap in zip([1,3,5],["Figure 1. Photographic measurement of flower heads. (a) A manually located head of C. heterophyllum and its crop with 12% padding. (b) White and cyan arrows show image up and the estimated head axis. Only pixels used to measure chroma retain their colour. L and W span the foreground along its principal and perpendicular axes. (c) The archived detection of C. pannonicum and two manually located examples illustrate the range of angles. Angle and chroma average the original and reflected views. Examples were selected for clarity. Photos from iNaturalist (CC BY 4.0), cropped and annotated: 398741040 (Lars Willighagen), 532420148 (Bobo-X), 662625154 (Rinaberu), 42964239 (Repina Tatyana). https://www.inaturalist.org/photos/ID  https://creativecommons.org/licenses/by/4.0/","Figure 3. Species in more similar climates share more floral variation. (a) Hexagons count taxon pairs on a logarithmic scale. Points show unadjusted means within climatic affinity bins. (b) The highlighted pair shares 50.4% of its three-trait distribution. Integrating out outline gives the two-dimensional view shown here (51.4% overlap). Solid and dashed contours enclose 95% of each projected density. Purple shows the pointwise minimum and teal or orange shows excess density for each taxon. Darker shading indicates higher density within the panel. (c) Adjusted change in three-trait overlap at fixed covariates with its 95% deletion interval.","Figure 5. Native and introduced ranges share more floral variation than climate. The plots show two-dimensional marginal densities for climate (a, b) and flower heads (c, d). Each species uses its own native standardization and climate axes. Solid and dashed contours enclose 95% of each projected density. Purple shows shared density and teal or orange shows excess density in the native or introduced range. Colour intensity is scaled within each panel. Percentages below the plots use all five climate variables or all three traits. Overlap using three climate PCs was 24.8% in C. arvense and 38.0% in C. vulgare."]):
+              src=fitz.open(v/f'Fig{i}.pdf')
+              p=doc.new_page(width=545,height=750)
+              p.show_pdf_page(src[0].rect+(34,26,34,26),src,0)
+              assert p.insert_textbox((40,src[0].rect.height+44,505,730),cap,fontsize=10.5,fontname='tiro',lineheight=1.24)>0
+              p.get_pixmap(matrix=fitz.Matrix(1.55,1.55)).save(v/f'Fig{i}.jpg',jpg_quality=95)
+          doc.save(v/'Figure_proof.pdf',garbage=4,deflate=True)
+          PY
+          rm "$V/proof/"*.png
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$V/proof"
+          git commit -m 'Render three figure proofs with matching interpretation and credits'
+          git push origin HEAD:$GITHUB_REF_NAME
