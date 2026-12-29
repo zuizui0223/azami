@@ -1,0 +1,4655 @@
+[
+  {
+    "ordinal": 1,
+    "obs_id": 236877621,
+    "photo_id": 421490318,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Matteo Martini, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/421490318/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "2d383a65c017d70a5af656ef8d289baff8bb18aaf60d5d88216db5fbc8d74d28",
+    "size": [
+      500,
+      498
+    ],
+    "sheet": 1,
+    "sheet_x": 5,
+    "sheet_y": 25,
+    "sheet_w": 250,
+    "sheet_h": 249,
+    "view": "side",
+    "bbox_normalized": [
+      0.54,
+      0.04417670682730924,
+      0.916,
+      0.2971887550200803
+    ],
+    "keypoints": [
+      [
+        0.556,
+        0.20883534136546184
+      ],
+      [
+        0.816,
+        0.14859437751004015
+      ],
+      [
+        0.704,
+        0.17269076305220885
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 2,
+    "obs_id": 364109896,
+    "photo_id": 664658034,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Gabriele Vaudano, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/664658034/medium.jpg",
+    "split": "species_bias",
+    "sha256": "e2998cdbe04b3841fa41c2d741403106b1173c6fd9366eb3cd17975bb3a9d8e5",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.25133689839572193,
+      0.26,
+      0.7807486631016043,
+      0.74
+    ],
+    "keypoints": [
+      [
+        0.49732620320855614,
+        0.276
+      ],
+      [
+        0.5080213903743316,
+        0.596
+      ],
+      [
+        0.5080213903743316,
+        0.44
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 3,
+    "obs_id": 300607888,
+    "photo_id": 541641294,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Joss Carr, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/541641294/medium.jpg",
+    "split": "species_bias",
+    "sha256": "22f3f498e97cab67a7b99498a4cc0e922b4feb1fe8b186e74a69ca630f71a41e",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 1,
+    "sheet_x": 525,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.428,
+      0.5957446808510638,
+      0.616,
+      0.8723404255319149
+    ],
+    "keypoints": [
+      [
+        0.504,
+        0.6117021276595744
+      ],
+      [
+        0.528,
+        0.7819148936170213
+      ],
+      [
+        0.52,
+        0.7127659574468085
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 4,
+    "obs_id": 246664789,
+    "photo_id": 440393995,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Edmundas Greimas, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/440393995/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "68887f20944f80fe4917694a82488b4a520e88925b8a905343e0ef86d95d424c",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 1,
+    "sheet_x": 785,
+    "sheet_y": 66,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.368,
+      0.3772455089820359,
+      0.596,
+      0.7005988023952096
+    ],
+    "keypoints": [
+      [
+        0.584,
+        0.49101796407185627
+      ],
+      [
+        0.468,
+        0.5389221556886228
+      ],
+      [
+        0.524,
+        0.5089820359281437
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 5,
+    "obs_id": 330403026,
+    "photo_id": 599125269,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Flavien Saboureau, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/599125269/medium.jpg",
+    "split": "species_bias",
+    "sha256": "5ee2208f13fa91019808834240531d153cfff10060a6af0c49ea64d9a4fa631f",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 47,
+    "sheet_y": 305,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 6,
+    "obs_id": 221569273,
+    "photo_id": 392391745,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Vincent Vignon, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/392391745/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "3efe0d893303174a79b52e046766acafa1b0f1287fbd1dc300dd0afc8f9deda1",
+    "size": [
+      500,
+      440
+    ],
+    "sheet": 1,
+    "sheet_x": 265,
+    "sheet_y": 320,
+    "sheet_w": 250,
+    "sheet_h": 220,
+    "view": "side",
+    "bbox_normalized": [
+      0.396,
+      0.2681818181818182,
+      0.904,
+      0.8727272727272727
+    ],
+    "keypoints": [
+      [
+        0.516,
+        0.2863636363636364
+      ],
+      [
+        0.644,
+        0.6636363636363637
+      ],
+      [
+        0.58,
+        0.4681818181818182
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 7,
+    "obs_id": 83423688,
+    "photo_id": 137010094,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Jacek Pietruszewski, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/137010094/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "58ba065a139daf5ce89a73c60f2bf71c0889a6d74bc8a975d436250bc7b36e3a",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.42245989304812837,
+      0.38,
+      0.6951871657754011,
+      0.62
+    ],
+    "keypoints": [
+      [
+        0.5401069518716578,
+        0.388
+      ],
+      [
+        0.5454545454545454,
+        0.56
+      ],
+      [
+        0.5454545454545454,
+        0.496
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 8,
+    "obs_id": 131729296,
+    "photo_id": 224189947,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) David Sandler, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224189947/medium.jpg",
+    "split": "species_bias",
+    "sha256": "e1a7fe1d58be46cadb21877c2d3dfba4470f021178feab53082853912b1ce69f",
+    "size": [
+      500,
+      334
+    ],
+    "sheet": 1,
+    "sheet_x": 785,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.624,
+      0.4491017964071856,
+      0.828,
+      0.8862275449101796
+    ],
+    "keypoints": [
+      [
+        0.76,
+        0.46107784431137727
+      ],
+      [
+        0.74,
+        0.7425149700598802
+      ],
+      [
+        0.756,
+        0.6227544910179641
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 9,
+    "obs_id": 171739698,
+    "photo_id": 298049472,
+    "taxon": "Cirsium erisithales",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 336274,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Ella, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/298049472/medium.jpg",
+    "split": "species_bias",
+    "sha256": "8863dabf5de417f2192950b44a2c217183282fcf2e15eafd62c25196fdd9c89e",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.28342245989304815,
+      0.336,
+      0.5721925133689839,
+      0.572
+    ],
+    "keypoints": [
+      [
+        0.5026737967914439,
+        0.368
+      ],
+      [
+        0.40106951871657753,
+        0.488
+      ],
+      [
+        0.45454545454545453,
+        0.412
+      ]
+    ],
+    "identity": null,
+    "condition": "held"
+  },
+  {
+    "ordinal": 10,
+    "obs_id": 133655128,
+    "photo_id": 227691804,
+    "taxon": "Cirsium × flavescens",
+    "target_taxon": "Cirsium erisithales",
+    "literature_state": "nodding",
+    "taxon_id": 1569832,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Wolfgang Jauch, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/227691804/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "62f50b9b3f695e4b0aed4259d2290fa746c8c68020c8b5686b0fbfd3998c8850",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 1,
+    "sheet_x": 265,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 11,
+    "obs_id": 35380810,
+    "photo_id": 55784684,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Philipp Pavelka, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55784684/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "5df130c506ce57fa37e528fe038fa49f78f096b37f57cfd1634e709fde1db613",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 556,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 12,
+    "obs_id": 78354078,
+    "photo_id": 128220169,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Mikhail Nevsky, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/128220169/medium.jpg",
+    "split": "species_bias",
+    "sha256": "6b6df71ba83e54abfe72cd91ae6d60e9b3cc31dc9d08980a6e740faa0afb8957",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 1,
+    "sheet_x": 785,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 13,
+    "obs_id": 239117041,
+    "photo_id": 425811173,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Анна Васильченко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425811173/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "504c930ccc0b72339f7b2a7e4dfee6d30bdb9fedecc4289f9f5b59ffb58c8925",
+    "size": [
+      381,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 35,
+    "sheet_y": 25,
+    "sheet_w": 190,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.5210526315789473,
+      0.472,
+      0.7368421052631579,
+      0.644
+    ],
+    "keypoints": [
+      [
+        0.5578947368421052,
+        0.48
+      ],
+      [
+        0.6263157894736842,
+        0.6
+      ],
+      [
+        0.6,
+        0.54
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 14,
+    "obs_id": 38015925,
+    "photo_id": 60357318,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60357318/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "210ad2c1b96e136d3a1a312fbb050dd1f1cf524f62230f1fd1cbf993e88673af",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 2,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 15,
+    "obs_id": 93884073,
+    "photo_id": 155656959,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155656959/medium.jpg",
+    "split": "species_bias",
+    "sha256": "0f91a61b36a8a0b16312b1eabd5d34a2ba557a7d8081bf8885f0559dcf72be6a",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 567,
+    "sheet_y": 25,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 16,
+    "obs_id": 92227078,
+    "photo_id": 152671700,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152671700/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "75953012df5ecef6b0e7a74e1ba8fc61b8b14f7c38bb97b4b98c8e7ce586ebb8",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 827,
+    "sheet_y": 25,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 17,
+    "obs_id": 92786381,
+    "photo_id": 153678510,
+    "taxon": "Cirsium pendulum",
+    "target_taxon": "Cirsium pendulum",
+    "literature_state": "nodding",
+    "taxon_id": 559940,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153678510/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ef513b05532cd287820a1ab637edfa7e13225b48a2745c019fa77ad25824b1b3",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 47,
+    "sheet_y": 305,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 18,
+    "obs_id": 35796227,
+    "photo_id": 56489593,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Георгий Виноградов (Georgy Vinogradov), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56489593/medium.jpg",
+    "split": "species_bias",
+    "sha256": "3dcfa18f9696ea1e34504d9d2a58b6067104675dda8c59f52ece4665e1b713dd",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 2,
+    "sheet_x": 265,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.16,
+      0.0,
+      0.672,
+      0.4308510638297872
+    ],
+    "keypoints": [
+      [
+        0.636,
+        0.1595744680851064
+      ],
+      [
+        0.292,
+        0.26595744680851063
+      ],
+      [
+        0.4,
+        0.22340425531914893
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 19,
+    "obs_id": 35719241,
+    "photo_id": 56357744,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Георгий Виноградов (Georgy Vinogradov), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56357744/medium.jpg",
+    "split": "species_bias",
+    "sha256": "6547651310cd591182bf82e7a0849300b1c003c16d3515bbc59838de523d20ec",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 2,
+    "sheet_x": 525,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.112,
+      0.24468085106382978,
+      0.4,
+      0.675531914893617
+    ],
+    "keypoints": [
+      [
+        0.316,
+        0.28191489361702127
+      ],
+      [
+        0.216,
+        0.574468085106383
+      ],
+      [
+        0.268,
+        0.4787234042553192
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 20,
+    "obs_id": 174848233,
+    "photo_id": 303807518,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303807518/medium.jpg",
+    "split": "species_bias",
+    "sha256": "0fbb3643342ac30c1b9bc769f21fb3b6617e897c669ac834fe650117c1b8801f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 816,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.2620320855614973,
+      0.128,
+      0.40106951871657753,
+      0.256
+    ],
+    "keypoints": [
+      null,
+      [
+        0.33689839572192515,
+        0.18
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 21,
+    "obs_id": 174619217,
+    "photo_id": 303381566,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303381566/medium.jpg",
+    "split": "species_bias",
+    "sha256": "89d251e61f2b44163d155cbfd070e49f3d28191a3a7e4f998e59a7eb2a22b941",
+    "size": [
+      318,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 50,
+    "sheet_y": 585,
+    "sheet_w": 159,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 22,
+    "obs_id": 181812978,
+    "photo_id": 316880939,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/316880939/medium.jpg",
+    "split": "species_bias",
+    "sha256": "03d5ba9e05edf5b88753efae96d27bd64c0d86ed1add1a063521cacec9ccb4a9",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 296,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.6577540106951871,
+      0.5,
+      0.7967914438502673,
+      0.616
+    ],
+    "keypoints": [
+      [
+        0.6684491978609626,
+        0.504
+      ],
+      [
+        0.732620320855615,
+        0.564
+      ],
+      [
+        0.7058823529411765,
+        0.532
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 23,
+    "obs_id": 181433923,
+    "photo_id": 316161774,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/316161774/medium.jpg",
+    "split": "species_bias",
+    "sha256": "95e45e9724171bc9ab7f3ded186636df50c69bd9dfafd3aadc0e4f10386a07d1",
+    "size": [
+      500,
+      499
+    ],
+    "sheet": 2,
+    "sheet_x": 525,
+    "sheet_y": 585,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 24,
+    "obs_id": 175209238,
+    "photo_id": 304470391,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/304470391/medium.jpg",
+    "split": "species_bias",
+    "sha256": "828a011e806499749f59cefdee0dcd275e727182e0b89a9cb2808fe82de1064e",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 816,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.39572192513368987,
+      0.216,
+      0.5614973262032086,
+      0.352
+    ],
+    "keypoints": [
+      null,
+      [
+        0.48128342245989303,
+        0.26
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 25,
+    "obs_id": 174783698,
+    "photo_id": 303687076,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303687076/medium.jpg",
+    "split": "species_bias",
+    "sha256": "f6b5dddac3309c3c8ee03f28ec0b99ee783f9b04462468b1fdc6032deaabf821",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 26,
+    "obs_id": 181721859,
+    "photo_id": 316708409,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/316708409/medium.jpg",
+    "split": "species_bias",
+    "sha256": "c80efcedec60df25c0b7f4a1947c507443eb869d73b19fdf11c03e4786846300",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.42245989304812837,
+      0.632,
+      0.6417112299465241,
+      0.756
+    ],
+    "keypoints": [
+      [
+        0.5026737967914439,
+        0.64
+      ],
+      [
+        0.5454545454545454,
+        0.72
+      ],
+      [
+        0.5294117647058824,
+        0.688
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 27,
+    "obs_id": 327348996,
+    "photo_id": 593036005,
+    "taxon": "Cirsium kamtschaticum",
+    "target_taxon": "Cirsium kamtschaticum",
+    "literature_state": "nodding",
+    "taxon_id": 160611,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Oleg Kosterin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593036005/medium.jpg",
+    "split": "species_bias",
+    "sha256": "02ac343c6a43f04bfc6d23513780a4a6b2f5db52f4e7fbeea59dd0a9ae98467d",
+    "size": [
+      352,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 562,
+    "sheet_y": 25,
+    "sheet_w": 176,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.2784090909090909,
+      0.124,
+      0.6534090909090909,
+      0.36
+    ],
+    "keypoints": [
+      [
+        0.44886363636363635,
+        0.14
+      ],
+      [
+        0.4715909090909091,
+        0.276
+      ],
+      [
+        0.4659090909090909,
+        0.212
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 28,
+    "obs_id": 41439198,
+    "photo_id": 65734217,
+    "taxon": "Cirsium japonicum fukienense",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 1019610,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Cheng-Tao Lin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65734217/medium.jpg",
+    "split": "species_bias",
+    "sha256": "cef1f151071ac57791f6c5cec392500c2eb580c6c41d267e9ffa5ff0068f9102",
+    "size": [
+      500,
+      334
+    ],
+    "sheet": 3,
+    "sheet_x": 785,
+    "sheet_y": 66,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.42,
+      0.2934131736526946,
+      0.744,
+      0.6467065868263473
+    ],
+    "keypoints": [
+      [
+        0.568,
+        0.6227544910179641
+      ],
+      [
+        0.58,
+        0.4491017964071856
+      ],
+      [
+        0.572,
+        0.5389221556886228
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 29,
+    "obs_id": 83079852,
+    "photo_id": 136416561,
+    "taxon": "Cirsium japonicum takaoense",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 709064,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Dan Schofield, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/136416561/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "c9e1f2ecdf2973d9b7834f390d5a5d0f8e66458d1b909735fb5b0d5e39f11cb8",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 3,
+    "sheet_x": 5,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.468,
+      0.34574468085106386,
+      0.728,
+      0.723404255319149
+    ],
+    "keypoints": [
+      null,
+      [
+        0.604,
+        0.5372340425531915
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 30,
+    "obs_id": 39940402,
+    "photo_id": 63419320,
+    "taxon": "Cirsium japonicum australe",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 709065,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Tim, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63419320/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "f7833eec695618a4cb66e09a41ab3c6d3a920d0be7db4f8818a1f7df0c19de93",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.27807486631016043,
+      0.456,
+      0.6149732620320856,
+      0.704
+    ],
+    "keypoints": [
+      null,
+      [
+        0.44385026737967914,
+        0.58
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 31,
+    "obs_id": 145095426,
+    "photo_id": 253231382,
+    "taxon": "Cirsium japonicum",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 354344,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Yung-Lun Lin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253231382/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "d17032ab7dbf39d7fc09d1ca64c1e7f59cd5dfb498419e00469fef2825447d20",
+    "size": [
+      500,
+      334
+    ],
+    "sheet": 3,
+    "sheet_x": 525,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.228,
+      0.17964071856287425,
+      0.38,
+      0.4311377245508982
+    ],
+    "keypoints": [
+      [
+        0.312,
+        0.41317365269461076
+      ],
+      [
+        0.304,
+        0.2694610778443114
+      ],
+      [
+        0.308,
+        0.3413173652694611
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 32,
+    "obs_id": 8576361,
+    "photo_id": 11458613,
+    "taxon": "Cirsium japonicum",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 354344,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) mutolisp, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11458613/medium.jpg",
+    "split": "species_bias",
+    "sha256": "40d1cdf846a0e76ecc78045e8bf233a42f6cef5e6449922a1d024c221e9c9fe4",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 3,
+    "sheet_x": 785,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.724,
+      0.33532934131736525,
+      0.86,
+      0.6407185628742516
+    ],
+    "keypoints": [
+      [
+        0.796,
+        0.6287425149700598
+      ],
+      [
+        0.784,
+        0.4431137724550898
+      ],
+      [
+        0.784,
+        0.5329341317365269
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 33,
+    "obs_id": 381036568,
+    "photo_id": 697166993,
+    "taxon": "Cirsium japonicum",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 354344,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) poyin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697166993/medium.jpg",
+    "split": "species_bias",
+    "sha256": "bf5b18d9f94b509a4a4f55f5b5e8f951a936d8b93ee2a5c8b2126a9b6cd81028",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.6470588235294118,
+      0.352,
+      0.8663101604278075,
+      0.52
+    ],
+    "keypoints": [
+      [
+        0.732620320855615,
+        0.512
+      ],
+      [
+        0.7593582887700535,
+        0.424
+      ],
+      [
+        0.7486631016042781,
+        0.476
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 34,
+    "obs_id": 238948698,
+    "photo_id": 425484764,
+    "taxon": "Cirsium japonicum fukienense",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 1019610,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) 胡正恆(Jackson Hu), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425484764/medium.jpg",
+    "split": "species_bias",
+    "sha256": "2574522700ee06d01ab6317d7fc146e4f0d7f068782aa78431c22507f8c0ca40",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 3,
+    "sheet_x": 265,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.34,
+      0.2765957446808511,
+      0.468,
+      0.43617021276595747
+    ],
+    "keypoints": [
+      [
+        0.396,
+        0.425531914893617
+      ],
+      [
+        0.4,
+        0.3351063829787234
+      ],
+      [
+        0.4,
+        0.3882978723404255
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 35,
+    "obs_id": 341861782,
+    "photo_id": 622435183,
+    "taxon": "Cirsium japonicum australe",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 709065,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/622435183/medium.jpg",
+    "split": "species_bias",
+    "sha256": "e2b42cac2513be372578d663ab1706a1fd383e6e43b9d98193cd7680cd8734ae",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 556,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 36,
+    "obs_id": 293346336,
+    "photo_id": 527982718,
+    "taxon": "Cirsium japonicum",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 354344,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) ITÔ, Hiroki, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/527982718/medium.jpg",
+    "split": "species_bias",
+    "sha256": "6525ae5f86bd7555d44c927de6fd310349815a947e92787ebfcca0ab89683423",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 816,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.1711229946524064,
+      0.056,
+      0.8556149732620321,
+      0.584
+    ],
+    "keypoints": [
+      [
+        0.48128342245989303,
+        0.576
+      ],
+      [
+        0.5080213903743316,
+        0.276
+      ],
+      [
+        0.48663101604278075,
+        0.452
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 37,
+    "obs_id": 205829551,
+    "photo_id": 363989837,
+    "taxon": "Cirsium japonicum australe",
+    "target_taxon": "Cirsium japonicum",
+    "literature_state": "upright",
+    "taxon_id": 709065,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/363989837/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4d31d6f52a3ca8492ea3275fcc5a73ca6c6cdedc94b6f00aef187daf8f881112",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 38,
+    "obs_id": 14132748,
+    "photo_id": 20938938,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Cheng-Tao Lin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/20938938/medium.jpg",
+    "split": "species_bias",
+    "sha256": "5b423125b5fb5e5ceeed6f3065075302b265d98c0cac85a1ad3c0be4ed99a86d",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 4,
+    "sheet_x": 265,
+    "sheet_y": 66,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.388,
+      0.4311377245508982,
+      0.532,
+      0.6167664670658682
+    ],
+    "keypoints": [
+      null,
+      [
+        0.464,
+        0.5089820359281437
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 39,
+    "obs_id": 241238164,
+    "photo_id": 429913305,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Moogoo Lee, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429913305/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "1e7c3d0af2d38425d05f8d377f44a55cc08ff805cc0d54a4c4c117b9de1c3fa3",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 525,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 40,
+    "obs_id": 25217335,
+    "photo_id": 39035465,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Cheng-Tao Lin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/39035465/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4bf2346ba8ff445d32b4d8fee9ee3fe2c8324d9c4ba75a3c10c10a3969aeca0f",
+    "size": [
+      500,
+      334
+    ],
+    "sheet": 4,
+    "sheet_x": 785,
+    "sheet_y": 66,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.288,
+      0.32934131736526945,
+      0.596,
+      0.7305389221556886
+    ],
+    "keypoints": [
+      null,
+      [
+        0.444,
+        0.49700598802395207
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 41,
+    "obs_id": 271499181,
+    "photo_id": 488370105,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Eric Toro Delgado, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/488370105/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "0577068c0c87bdb0f020b04cc357fca66c982a86d1e9981e90b7a17985b8c4e6",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 42,
+    "obs_id": 421928257,
+    "photo_id": 778073521,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Hilda Chan, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/778073521/medium.jpg",
+    "split": "species_bias",
+    "sha256": "1358d27c07b46f85c3cfad5503b12b83ba5ebd259b9e3b71ab05e114cde814d8",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 43,
+    "obs_id": 239972360,
+    "photo_id": 427473856,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Nicole Kearney, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427473856/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "0274ed56b852afd2df58854557d8d58156602692b4103f62cf5cf615e9d34e94",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 44,
+    "obs_id": 258820122,
+    "photo_id": 464463654,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Gao Lezhe, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464463654/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4b69fc2d8b71760b4686151a06dfdb241031c0c0339f6d2d55f48a38fbd5507b",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 816,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 45,
+    "obs_id": 269560984,
+    "photo_id": 484685570,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Moogoo Lee, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484685570/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "744b74f024d65f0c1d82f519cc6292903c43e7ccaa52e217182a26fa142ff915",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 5,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.276,
+      0.17553191489361702,
+      0.692,
+      0.7021276595744681
+    ],
+    "keypoints": [
+      null,
+      [
+        0.488,
+        0.43617021276595747
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 46,
+    "obs_id": 269324272,
+    "photo_id": 484229377,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Moogoo Lee, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484229377/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "67787c3b45d33cdab7c7dc6fb3157929c83b06e5e97d450e2d22fe54a2ae3b1e",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 265,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.436,
+      0.35106382978723405,
+      0.58,
+      0.4946808510638298
+    ],
+    "keypoints": [
+      null,
+      [
+        0.508,
+        0.4308510638297872
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 47,
+    "obs_id": 239710863,
+    "photo_id": 426969172,
+    "taxon": "Cirsium brevicaule",
+    "target_taxon": "Cirsium brevicaule",
+    "literature_state": "upright",
+    "taxon_id": 705289,
+    "frame": "research_grade_all",
+    "license": "cc-by",
+    "attribution": "(c) Nicole Kearney, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/426969172/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "9b41abbd161881525b609b1832500d9fc4b99c92a835043148e4f019e29f1e0f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 556,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 48,
+    "obs_id": 55354218,
+    "photo_id": 88137738,
+    "taxon": "Cirsium scariosum americanum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 80599,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Joey Santore, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/88137738/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "3c790d90e0c8765f978bc66abf5ea669156eed135dde259ca9179cd7b130cf30",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 4,
+    "sheet_x": 785,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.028,
+      0.0718562874251497,
+      0.784,
+      1.0
+    ],
+    "keypoints": [
+      null,
+      [
+        0.42,
+        0.6047904191616766
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 49,
+    "obs_id": 86946115,
+    "photo_id": 143323174,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/143323174/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4060ecb4d1d715173f9a9306ce17b6b5217423587fe9b295b87d1a0af2a976db",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 5,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 50,
+    "obs_id": 300324098,
+    "photo_id": 541116758,
+    "taxon": "Cirsium scariosum congdonii",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 80601,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) mel letterman, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/541116758/medium.jpg",
+    "split": "species_bias",
+    "sha256": "b144a9b46c977e0310036cd2481293153f89c938b026ec128a7f207917b7bd0c",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.5080213903743316,
+      0.544,
+      0.679144385026738,
+      0.668
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5935828877005348,
+        0.596
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 51,
+    "obs_id": 291943836,
+    "photo_id": 525315717,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mark Pollock, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/525315717/medium.jpg",
+    "split": "species_bias",
+    "sha256": "aea878abaacc6d08d76a31ddceb004225162322b97be22a7176d4e6326a75ea3",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 52,
+    "obs_id": 105325801,
+    "photo_id": 176697360,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Wendy McCrady, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176697360/medium.jpg",
+    "split": "species_bias",
+    "sha256": "2fd29cf5bbfc377c04caef622a271a8a29bae47a0c6a37357bee6d860054164a",
+    "size": [
+      500,
+      387
+    ],
+    "sheet": 5,
+    "sheet_x": 785,
+    "sheet_y": 53,
+    "sheet_w": 250,
+    "sheet_h": 194,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.416,
+      0.29896907216494845,
+      0.56,
+      0.4690721649484536
+    ],
+    "keypoints": [
+      null,
+      [
+        0.484,
+        0.38144329896907214
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 53,
+    "obs_id": 179265541,
+    "photo_id": 312068468,
+    "taxon": "Cirsium coloradense",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 1592488,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Michelle W. （鍾偉瑋）, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/312068468/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "6c61b4884938bc43439cb93f95d65a70b3b2e9aa32a3e0a4cad09e0c9d1ec515",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 54,
+    "obs_id": 286969087,
+    "photo_id": 515957653,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mark Pollock, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/515957653/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4ea3b9a603a96f33a5d09573e828aeffeb7a43c8d14232b62b1e9d2e4c5e4a9f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.5561497326203209,
+      0.384,
+      0.7967914438502673,
+      0.548
+    ],
+    "keypoints": [
+      null,
+      [
+        0.6737967914438503,
+        0.472
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 55,
+    "obs_id": 43818179,
+    "photo_id": 69491122,
+    "taxon": "Cirsium scariosum americanum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 80599,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Millie Basden, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/69491122/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "1f82d0ae739fac8e7b0f95404d87dbd57e8fc513f893ffaf261726ee3213710e",
+    "size": [
+      500,
+      423
+    ],
+    "sheet": 5,
+    "sheet_x": 525,
+    "sheet_y": 324,
+    "sheet_w": 250,
+    "sheet_h": 212,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.388,
+      0.4056603773584906,
+      0.576,
+      0.6273584905660378
+    ],
+    "keypoints": [
+      null,
+      [
+        0.484,
+        0.5235849056603774
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 56,
+    "obs_id": 305136234,
+    "photo_id": 550141258,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mark Pollock, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/550141258/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ee1fba70becebba760fc954ddbdb4933e23a3d313e6a10282544d41a947bf661",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 816,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 57,
+    "obs_id": 310377270,
+    "photo_id": 560167987,
+    "taxon": "Cirsium scariosum",
+    "target_taxon": "Cirsium scariosum",
+    "literature_state": "upright",
+    "taxon_id": 76357,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mark Pollock, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/560167987/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ce54e58c2b70b21af88322f26e9d5d4f0bb13d6ad228db5e16197883ccaf8b40",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 58,
+    "obs_id": 187260131,
+    "photo_id": 327438213,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Ethan Rose, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/327438213/medium.jpg",
+    "split": "species_bias",
+    "sha256": "c8c623de1e3d629af601d91ebda828c5f39b51d254bf341f7ae775a516b0aa41",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 296,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.5187165775401069,
+      0.216,
+      0.6470588235294118,
+      0.356
+    ],
+    "keypoints": [
+      [
+        0.5721925133689839,
+        0.348
+      ],
+      [
+        0.5828877005347594,
+        0.272
+      ],
+      [
+        0.5775401069518716,
+        0.316
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 59,
+    "obs_id": 180021332,
+    "photo_id": 313506045,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/313506045/medium.jpg",
+    "split": "species_bias",
+    "sha256": "e8502f20d56cb6dcee190b7a89a5307c00ba37a618f70955732d8ec80c925a6a",
+    "size": [
+      280,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 580,
+    "sheet_y": 585,
+    "sheet_w": 140,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 60,
+    "obs_id": 57638994,
+    "photo_id": 91958874,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/91958874/medium.jpg",
+    "split": "species_bias",
+    "sha256": "75c8300af265144bc43bcd7e5e7933c584e79cbdc7bce0847c428bcee49852a6",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 816,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.5026737967914439,
+      0.188,
+      0.6951871657754011,
+      0.304
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5989304812834224,
+        0.232
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 61,
+    "obs_id": 14674503,
+    "photo_id": 21873799,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/21873799/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ad2eb2bb0513a2dc35c414827304f51a3e1ba7576be1a2aa5133329c1868df0f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.24598930481283424,
+      0.084,
+      0.8716577540106952,
+      0.596
+    ],
+    "keypoints": [
+      [
+        0.44385026737967914,
+        0.584
+      ],
+      [
+        0.5561497326203209,
+        0.236
+      ],
+      [
+        0.5133689839572193,
+        0.372
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 62,
+    "obs_id": 260635388,
+    "photo_id": 468094689,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Bob Miller, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468094689/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "a26a85bfac9b1ad4a57cbbc94a557aec6e482cf92af7992a38f07b06db299746",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.13368983957219252,
+      0.244,
+      0.6951871657754011,
+      0.632
+    ],
+    "keypoints": [
+      [
+        0.4117647058823529,
+        0.624
+      ],
+      [
+        0.41711229946524064,
+        0.364
+      ],
+      [
+        0.4117647058823529,
+        0.488
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 63,
+    "obs_id": 228539561,
+    "photo_id": 405561466,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Norma Malinowski, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/405561466/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "c2345f7f38a4bd63b9be86665c563bd51a5b7914768a52159bc6daa36fff79ca",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.39037433155080214,
+      0.18,
+      0.6203208556149733,
+      0.36
+    ],
+    "keypoints": [
+      [
+        0.5080213903743316,
+        0.352
+      ],
+      [
+        0.5026737967914439,
+        0.252
+      ],
+      [
+        0.5026737967914439,
+        0.308
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 64,
+    "obs_id": 15116060,
+    "photo_id": 22584771,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22584771/medium.jpg",
+    "split": "species_bias",
+    "sha256": "fe96302f545bbe66b14e1e3f29674cc31148b03b0cb69e35270ebcffade91c98",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 816,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.5240641711229946,
+      0.356,
+      0.7005347593582888,
+      0.512
+    ],
+    "keypoints": [
+      null,
+      [
+        0.6096256684491979,
+        0.436
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 65,
+    "obs_id": 17789559,
+    "photo_id": 27141645,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27141645/medium.jpg",
+    "split": "species_bias",
+    "sha256": "f24bfe08f300140fa4758f05dddff98a423303a32627881c3ce9b44092da6104",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 6,
+    "sheet_x": 5,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.26,
+      0.28191489361702127,
+      0.476,
+      0.5638297872340425
+    ],
+    "keypoints": [
+      null,
+      [
+        0.372,
+        0.425531914893617
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 66,
+    "obs_id": 15117559,
+    "photo_id": 22587823,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22587823/medium.jpg",
+    "split": "species_bias",
+    "sha256": "15168203394610dd4f850438421b029e921894b95ca868107c73be32a923dd14",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 67,
+    "obs_id": 304533352,
+    "photo_id": 549001814,
+    "taxon": "Cirsium flodmanii",
+    "target_taxon": "Cirsium flodmanii",
+    "literature_state": "upright",
+    "taxon_id": 160602,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Chris Friesen, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/549001814/medium.jpg",
+    "split": "species_bias",
+    "sha256": "25ba392d3c02601ba1e2f56e8b1c2173ef336e57cddb09e3ad127f8100ccd9ce",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.32085561497326204,
+      0.168,
+      0.7807486631016043,
+      0.532
+    ],
+    "keypoints": [
+      [
+        0.5614973262032086,
+        0.524
+      ],
+      [
+        0.5401069518716578,
+        0.284
+      ],
+      [
+        0.5508021390374331,
+        0.384
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 68,
+    "obs_id": 183081337,
+    "photo_id": 319345573,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) James H. Thomas, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/319345573/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "35f57bd54238b29130e853c590dbe85ecebafe07f03b3180f9a0e3e401e2b069",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 816,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.0,
+      0.288,
+      0.9251336898395722,
+      0.916
+    ],
+    "keypoints": [
+      [
+        0.8235294117647058,
+        0.432
+      ],
+      [
+        0.25668449197860965,
+        0.584
+      ],
+      [
+        0.5508021390374331,
+        0.552
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 69,
+    "obs_id": 391043269,
+    "photo_id": 716483439,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) armeria, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/716483439/medium.jpg",
+    "split": "species_bias",
+    "sha256": "adb2d5825e7519bc42f7f88a792b2209152dd56f3e092446dfd0fd7ca78949c8",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.29411764705882354,
+      0.216,
+      0.6524064171122995,
+      0.516
+    ],
+    "keypoints": [
+      [
+        0.3850267379679144,
+        0.496
+      ],
+      [
+        0.47593582887700536,
+        0.344
+      ],
+      [
+        0.43315508021390375,
+        0.424
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 70,
+    "obs_id": 134261795,
+    "photo_id": 228824746,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/228824746/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "95b7060078ee7ab94f955c9525ce114115d67108421e7a246024fafb1a8a81b4",
+    "size": [
+      500,
+      341
+    ],
+    "sheet": 6,
+    "sheet_x": 265,
+    "sheet_y": 624,
+    "sheet_w": 250,
+    "sheet_h": 171,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 71,
+    "obs_id": 136606760,
+    "photo_id": 233166466,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) giantcicada, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/233166466/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "8f8cd2d6070cb4d3f20400fcde590d934e6fc50911f20f5db92acc5509922bba",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 525,
+    "sheet_y": 585,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.48,
+      0.188,
+      0.78,
+      0.48
+    ],
+    "keypoints": [
+      [
+        0.572,
+        0.468
+      ],
+      [
+        0.636,
+        0.264
+      ],
+      [
+        0.612,
+        0.34
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 72,
+    "obs_id": 232267108,
+    "photo_id": 412627149,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/412627149/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "cd483cf1c90da1b292a86e465e4ad08f3135664265af1a79af2d69c028444880",
+    "size": [
+      376,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 816,
+    "sheet_y": 585,
+    "sheet_w": 188,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.23404255319148937,
+      0.424,
+      0.4734042553191489,
+      0.664
+    ],
+    "keypoints": [
+      [
+        0.4308510638297872,
+        0.44
+      ],
+      [
+        0.3351063829787234,
+        0.612
+      ],
+      [
+        0.3829787234042553,
+        0.524
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 73,
+    "obs_id": 28001052,
+    "photo_id": 43620211,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/43620211/medium.jpg",
+    "split": "species_bias",
+    "sha256": "d59807c4bcc99d01d5663f271eb32ce0438137e420013f6d862f4db5c3064b73",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 74,
+    "obs_id": 390358919,
+    "photo_id": 715116923,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Lee Cain, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/715116923/medium.jpg",
+    "split": "species_bias",
+    "sha256": "1326180edf05646aa24856df82ae9f86f08eb2a044b6ada643f0729e5f2fd3ec",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 7,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.416,
+      0.35106382978723405,
+      0.672,
+      0.6063829787234043
+    ],
+    "keypoints": [
+      [
+        0.436,
+        0.4734042553191489
+      ],
+      [
+        0.572,
+        0.46808510638297873
+      ],
+      [
+        0.52,
+        0.46808510638297873
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 75,
+    "obs_id": 181273361,
+    "photo_id": 315902196,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Alex Wilson, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/315902196/medium.jpg",
+    "split": "species_bias",
+    "sha256": "6f1320d179e25ad70d7c1f1443cd0239cd91bf2db9959c54712290268c787a66",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 76,
+    "obs_id": 302802683,
+    "photo_id": 545726663,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John A Haskins, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/545726663/medium.jpg",
+    "split": "species_bias",
+    "sha256": "54e4b25253501de71d6f8b40a450d8c5d49daa50ad1fb378f67a8bf49d260a53",
+    "size": [
+      299,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 835,
+    "sheet_y": 25,
+    "sheet_w": 149,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.1342281879194631,
+      0.124,
+      0.5100671140939598,
+      0.3
+    ],
+    "keypoints": [
+      [
+        0.4429530201342282,
+        0.2
+      ],
+      [
+        0.24161073825503357,
+        0.232
+      ],
+      [
+        0.3221476510067114,
+        0.216
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 77,
+    "obs_id": 118605340,
+    "photo_id": 200265213,
+    "taxon": "Cirsium edule",
+    "target_taxon": "Cirsium edule",
+    "literature_state": "upright",
+    "taxon_id": 143675,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) John Rosford, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/200265213/medium.jpg",
+    "split": "species_bias",
+    "sha256": "d648fb2b6714b54f92b68c058a7a1a2d7de377f3f881cd967bcd92fdfcee4619",
+    "size": [
+      500,
+      345
+    ],
+    "sheet": 7,
+    "sheet_x": 5,
+    "sheet_y": 343,
+    "sheet_w": 250,
+    "sheet_h": 173,
+    "view": "side",
+    "bbox_normalized": [
+      0.636,
+      0.3872832369942196,
+      0.944,
+      0.7283236994219653
+    ],
+    "keypoints": [
+      [
+        0.636,
+        0.5433526011560693
+      ],
+      [
+        0.868,
+        0.5838150289017341
+      ],
+      [
+        0.816,
+        0.5722543352601156
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 78,
+    "obs_id": 164892953,
+    "photo_id": 285256001,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Arvel Hernandez, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285256001/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "5f45b743b7037d89d1cb8816ab2b216740211e8618d30ea05464d6bb89bf6a1a",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 7,
+    "sheet_x": 265,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.196,
+      0.20958083832335328,
+      0.504,
+      0.718562874251497
+    ],
+    "keypoints": [
+      [
+        0.452,
+        0.6227544910179641
+      ],
+      [
+        0.316,
+        0.3532934131736527
+      ],
+      [
+        0.368,
+        0.49101796407185627
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 79,
+    "obs_id": 129058290,
+    "photo_id": 219275588,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Will Pearce, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219275588/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "ba36a6560b7b91f5828f1edcbcca58e43ee0ad3c74180bd44d6e4347fccc9af8",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.3315508021390374,
+      0.188,
+      0.5721925133689839,
+      0.66
+    ],
+    "keypoints": [
+      [
+        0.48128342245989303,
+        0.632
+      ],
+      [
+        0.46524064171123,
+        0.34
+      ],
+      [
+        0.47058823529411764,
+        0.496
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 80,
+    "obs_id": 330642913,
+    "photo_id": 599619720,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) nebrooks, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/599619720/medium.jpg",
+    "split": "species_bias",
+    "sha256": "a5349ddf43c7dd55eba45714f0e732ce62158c7e892ffbaa952b5c76ff183e41",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 7,
+    "sheet_x": 785,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.248,
+      0.3712574850299401,
+      0.768,
+      0.6347305389221557
+    ],
+    "keypoints": [
+      [
+        0.748,
+        0.49101796407185627
+      ],
+      [
+        0.388,
+        0.5269461077844312
+      ],
+      [
+        0.572,
+        0.5029940119760479
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 81,
+    "obs_id": 247630367,
+    "photo_id": 442206317,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Matt Berger, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/442206317/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "363a1463a12d9d165f1d47c9a087c731f039d861d85cb5f59db68fc35f3217d8",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.28342245989304815,
+      0.14,
+      0.6951871657754011,
+      0.848
+    ],
+    "keypoints": [
+      [
+        0.5401069518716578,
+        0.832
+      ],
+      [
+        0.42780748663101603,
+        0.412
+      ],
+      [
+        0.5187165775401069,
+        0.656
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 82,
+    "obs_id": 226368358,
+    "photo_id": 401445147,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Anders Hastings, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/401445147/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "8113f8389ade5d1699b0f85ce20bf29fc34c92c3a862453d1013bad1ffe4fde6",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 7,
+    "sheet_x": 265,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.1,
+      0.18085106382978725,
+      0.82,
+      0.8563829787234043
+    ],
+    "keypoints": [
+      [
+        0.792,
+        0.7127659574468085
+      ],
+      [
+        0.272,
+        0.3882978723404255
+      ],
+      [
+        0.532,
+        0.574468085106383
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 83,
+    "obs_id": 288866903,
+    "photo_id": 519519024,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) colorful-corvid, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/519519024/medium.jpg",
+    "split": "species_bias",
+    "sha256": "7ce69401777292f2366d8af811091e064ee82a0924a954b53a807cc044b8ada0",
+    "size": [
+      376,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 556,
+    "sheet_y": 585,
+    "sheet_w": 188,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.1276595744680851,
+      0.2,
+      0.6117021276595744,
+      0.652
+    ],
+    "keypoints": [
+      [
+        0.5,
+        0.628
+      ],
+      [
+        0.30851063829787234,
+        0.328
+      ],
+      [
+        0.425531914893617,
+        0.484
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 84,
+    "obs_id": 49915902,
+    "photo_id": 79254301,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Rusty, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/79254301/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "27f8abf6a33212318ac9e6bcca7757cd802075a28848a0b751c1878bdc0393b9",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 785,
+    "sheet_y": 585,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.304,
+      0.524,
+      0.476,
+      0.688
+    ],
+    "keypoints": [
+      null,
+      [
+        0.388,
+        0.616
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 85,
+    "obs_id": 32493749,
+    "photo_id": 50968720,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) CK2AZ, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50968720/medium.jpg",
+    "split": "species_bias",
+    "sha256": "14802cb54d10f432c2037a3acbd9664692545fdaff71ebccc357ca47384613e6",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 8,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.2994652406417112,
+      0.336,
+      0.5721925133689839,
+      0.636
+    ],
+    "keypoints": [
+      [
+        0.34759358288770054,
+        0.616
+      ],
+      [
+        0.47058823529411764,
+        0.42
+      ],
+      [
+        0.42780748663101603,
+        0.504
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 86,
+    "obs_id": 189528718,
+    "photo_id": 332041749,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Nolan Exe, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332041749/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "9dc6ff4d9db52cd20952b62f6c3d9754294afc63555ded9824ee3b1d9ed42b99",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 8,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.096,
+      0.11702127659574468,
+      0.884,
+      0.8776595744680851
+    ],
+    "keypoints": [
+      [
+        0.864,
+        0.6063829787234043
+      ],
+      [
+        0.332,
+        0.40425531914893614
+      ],
+      [
+        0.604,
+        0.5904255319148937
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 87,
+    "obs_id": 317454403,
+    "photo_id": 573568539,
+    "taxon": "Cirsium arizonicum",
+    "target_taxon": "Cirsium arizonicum",
+    "literature_state": "upright",
+    "taxon_id": 76343,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Wendy McCrady, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/573568539/medium.jpg",
+    "split": "species_bias",
+    "sha256": "23e47adc57f07d3547d7807abcb792fc296cbfd786bdacf3ae74c2db2670b3b7",
+    "size": [
+      406,
+      500
+    ],
+    "sheet": 8,
+    "sheet_x": 548,
+    "sheet_y": 25,
+    "sheet_w": 203,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 88,
+    "obs_id": 299884511,
+    "photo_id": 540288255,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Konshau Duman, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/540288255/medium.jpg",
+    "split": "species_bias",
+    "sha256": "61f72dce813744e301e805dbcfca447060dfa2bb2f8dd27f86d991d8c4260f61",
+    "size": [
+      500,
+      225
+    ],
+    "sheet": 8,
+    "sheet_x": 785,
+    "sheet_y": 93,
+    "sheet_w": 250,
+    "sheet_h": 113,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.54,
+      0.13274336283185842,
+      0.716,
+      0.5752212389380531
+    ],
+    "keypoints": [
+      null,
+      [
+        0.632,
+        0.3185840707964602
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 89,
+    "obs_id": 285968169,
+    "photo_id": 514045746,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Eric Knight, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/514045746/medium.jpg",
+    "split": "species_bias",
+    "sha256": "2026fa9a6da8cd0a7465cad4ee4f49bf88f2fd934349af752f9b33bf44e7b442",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 8,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.40641711229946526,
+      0.3,
+      0.7700534759358288,
+      0.588
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5828877005347594,
+        0.432
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 90,
+    "obs_id": 217353038,
+    "photo_id": 384501352,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Trevor Van Loon, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/384501352/medium.jpg",
+    "split": "species_bias",
+    "sha256": "7d2fdc18bd36a23e04475897c570dc422ff060d0d74733ba9a4f87860facfb25",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 8,
+    "sheet_x": 265,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.368,
+      0.31736526946107785,
+      0.576,
+      0.5808383233532934
+    ],
+    "keypoints": [
+      null,
+      [
+        0.472,
+        0.4431137724550898
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 91,
+    "obs_id": 82843699,
+    "photo_id": 136003698,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Karen (with occasional help from Mike), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/136003698/medium.jpg",
+    "split": "species_bias",
+    "sha256": "76ba065d67ca397880f2b60a1a719fe002f80b93ce0e8a6681a5060216101378",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 8,
+    "sheet_x": 525,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.172,
+      0.05851063829787234,
+      0.796,
+      0.8351063829787234
+    ],
+    "keypoints": [
+      null,
+      [
+        0.476,
+        0.40425531914893614
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 92,
+    "obs_id": 295905875,
+    "photo_id": 532749931,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Alex, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532749931/medium.jpg",
+    "split": "species_bias",
+    "sha256": "01ea960a79938e754484dcab90439912a5d6e043e49dc4377eb99318fbc2165f",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 8,
+    "sheet_x": 785,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.444,
+      0.4627659574468085,
+      0.644,
+      0.7287234042553191
+    ],
+    "keypoints": [
+      [
+        0.528,
+        0.7074468085106383
+      ],
+      [
+        0.532,
+        0.574468085106383
+      ],
+      [
+        0.536,
+        0.6382978723404256
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 93,
+    "obs_id": 164760675,
+    "photo_id": 285118517,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Quinn Shemet, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285118517/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "f327fd9875751c3057d107d409bb6f44d85bbdb1d64af083f64c182e2069dfcc",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 8,
+    "sheet_x": 5,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 94,
+    "obs_id": 301963819,
+    "photo_id": 544172030,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) joergmlpts, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544172030/medium.jpg",
+    "split": "species_bias",
+    "sha256": "d6d321b4abe97d47d5e7863584112d4268b34733cf6afd5390d37a1aec191448",
+    "size": [
+      376,
+      500
+    ],
+    "sheet": 8,
+    "sheet_x": 296,
+    "sheet_y": 585,
+    "sheet_w": 188,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.14893617021276595,
+      0.208,
+      0.8563829787234043,
+      0.708
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5,
+        0.464
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 95,
+    "obs_id": 281939637,
+    "photo_id": 506500340,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) velodrome, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/506500340/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4b6380b4858b093d1931269eb1bc122cf0acc8b85fa4a95a783b08fd1b692bfc",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 8,
+    "sheet_x": 525,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.296,
+      0.3776595744680851,
+      0.436,
+      0.5372340425531915
+    ],
+    "keypoints": [
+      null,
+      [
+        0.364,
+        0.4521276595744681
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 96,
+    "obs_id": 144484684,
+    "photo_id": 248000186,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Mike Heine, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/248000186/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ba1061cb7cbc31dbb434cc79f5ca652edffda0dcd9d5c95d028f1d5d48015cdd",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 8,
+    "sheet_x": 816,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.21390374331550802,
+      0.176,
+      0.8609625668449198,
+      0.668
+    ],
+    "keypoints": [
+      [
+        0.5080213903743316,
+        0.648
+      ],
+      [
+        0.5294117647058824,
+        0.34
+      ],
+      [
+        0.5187165775401069,
+        0.476
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 97,
+    "obs_id": 219037422,
+    "photo_id": 387659586,
+    "taxon": "Cirsium quercetorum",
+    "target_taxon": "Cirsium quercetorum",
+    "literature_state": "upright",
+    "taxon_id": 60954,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/387659586/medium.jpeg",
+    "split": "species_bias",
+    "sha256": "88a8ae7af75982345ccca464abe92541297662060047df9e37df679b4507c715",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 9,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.332,
+      0.18617021276595744,
+      0.668,
+      0.6595744680851063
+    ],
+    "keypoints": [
+      [
+        0.492,
+        0.6382978723404256
+      ],
+      [
+        0.504,
+        0.3351063829787234
+      ],
+      [
+        0.504,
+        0.4627659574468085
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 98,
+    "obs_id": 418104306,
+    "photo_id": 770269131,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Trevor Reeves, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/770269131/medium.jpg",
+    "split": "species_bias",
+    "sha256": "defd3866ea81cea23b61bacf1cea0a933c99d360c25e5ef1a1a07986358473a6",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 265,
+    "sheet_y": 25,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.516,
+      0.056,
+      0.692,
+      0.284
+    ],
+    "keypoints": [
+      [
+        0.6,
+        0.28
+      ],
+      [
+        0.612,
+        0.116
+      ],
+      [
+        0.608,
+        0.172
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 99,
+    "obs_id": 395894554,
+    "photo_id": 725959055,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) J Straka, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/725959055/medium.jpg",
+    "split": "species_bias",
+    "sha256": "09e8cffb092a5cefdea768706a4e29cac301fd1be51c6133c86af7a0f3fda20f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 100,
+    "obs_id": 404173222,
+    "photo_id": 742193923,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) hanami_yama, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742193923/medium.jpg",
+    "split": "species_bias",
+    "sha256": "0ee212f111cf2b58622c1c3e80632e479efe104ef5ec2d3edc414074a5c59b0f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 816,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 101,
+    "obs_id": 384113464,
+    "photo_id": 703095562,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Marilynn Miller, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703095562/medium.jpg",
+    "split": "species_bias",
+    "sha256": "3fbcc35221a007af44e36088dcecfb48131f52de6374b255eb8a8cbf0b2e75ae",
+    "size": [
+      500,
+      451
+    ],
+    "sheet": 9,
+    "sheet_x": 5,
+    "sheet_y": 317,
+    "sheet_w": 250,
+    "sheet_h": 226,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.432,
+      0.061946902654867256,
+      0.716,
+      0.37610619469026546
+    ],
+    "keypoints": [
+      null,
+      [
+        0.58,
+        0.21238938053097345
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 102,
+    "obs_id": 405811767,
+    "photo_id": 745472886,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) E. A., some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/745472886/medium.jpg",
+    "split": "species_bias",
+    "sha256": "69497d3358a58ad9ce825a1fb3afa537e1c4af1303350c230c7980a41c9a0469",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.5240641711229946,
+      0.268,
+      0.7112299465240641,
+      0.412
+    ],
+    "keypoints": [
+      [
+        0.6310160427807486,
+        0.404
+      ],
+      [
+        0.6149732620320856,
+        0.316
+      ],
+      [
+        0.6203208556149733,
+        0.36
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 103,
+    "obs_id": 413612996,
+    "photo_id": 761286620,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) yellowplant, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/761286620/medium.jpg",
+    "split": "species_bias",
+    "sha256": "ea7fd50cf6b12df26c42d58e50c4b1351a1db5a8d66817c9d538eb111fe2f943",
+    "size": [
+      286,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 578,
+    "sheet_y": 305,
+    "sheet_w": 143,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.42657342657342656,
+      0.536,
+      0.6223776223776224,
+      0.636
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5244755244755245,
+        0.58
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 104,
+    "obs_id": 406169418,
+    "photo_id": 746185979,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) J. Brucker, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746185979/medium.jpg",
+    "split": "species_bias",
+    "sha256": "9b52ce5572ad981c9f1112b07cc8043ff76dfc66b99355ec9323e2c93f1b4b78",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 9,
+    "sheet_x": 785,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.112,
+      0.2872340425531915,
+      0.388,
+      0.6223404255319149
+    ],
+    "keypoints": [
+      null,
+      [
+        0.252,
+        0.4521276595744681
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 105,
+    "obs_id": 387553949,
+    "photo_id": 709685414,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) hanami_yama, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/709685414/medium.jpg",
+    "split": "species_bias",
+    "sha256": "09c945ecedc481bddfaa629f3abf514b0e87c722cb6be9dc4ccbab4d5767bd20",
+    "size": [
+      282,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 59,
+    "sheet_y": 585,
+    "sheet_w": 141,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 106,
+    "obs_id": 403348425,
+    "photo_id": 740558837,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Patrice Dupont, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/740558837/medium.jpg",
+    "split": "species_bias",
+    "sha256": "83d54917c72d735bfe71e0613b640822d4587727628ee11293600035a8d97e80",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 296,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.1443850267379679,
+      0.432,
+      0.31016042780748665,
+      0.54
+    ],
+    "keypoints": [
+      null,
+      [
+        0.22459893048128343,
+        0.48
+      ],
+      null
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 107,
+    "obs_id": 394709341,
+    "photo_id": 723639173,
+    "taxon": "Cirsium arvense",
+    "target_taxon": "Cirsium arvense",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 60132,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Steven Lamonde, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/723639173/medium.jpg",
+    "split": "species_bias",
+    "sha256": "acd253d9762b39a9828057c716705261599a61e0914eb09fd3337ac3562882e2",
+    "size": [
+      384,
+      500
+    ],
+    "sheet": 9,
+    "sheet_x": 554,
+    "sheet_y": 585,
+    "sheet_w": 192,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.3125,
+      0.12,
+      0.484375,
+      0.304
+    ],
+    "keypoints": [
+      [
+        0.4270833333333333,
+        0.292
+      ],
+      [
+        0.390625,
+        0.184
+      ],
+      [
+        0.40625,
+        0.232
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 108,
+    "obs_id": 420844304,
+    "photo_id": 775847743,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Kyle Campbell, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/775847743/medium.jpg",
+    "split": "species_bias",
+    "sha256": "98838a1f1a145ea4500121e10f4b9a3d832705f0939e4103711e47ca97a37e3b",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 9,
+    "sheet_x": 785,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 109,
+    "obs_id": 393258706,
+    "photo_id": 720793361,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Lídia Carrera, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720793361/medium.jpg",
+    "split": "species_bias",
+    "sha256": "99205d1161b76445321a9b2e5357677fa2bc17234e4e94d99ca9addbe4725f4d",
+    "size": [
+      500,
+      383
+    ],
+    "sheet": 10,
+    "sheet_x": 5,
+    "sheet_y": 54,
+    "sheet_w": 250,
+    "sheet_h": 192,
+    "view": "side",
+    "bbox_normalized": [
+      0.108,
+      0.3854166666666667,
+      0.348,
+      0.7447916666666666
+    ],
+    "keypoints": [
+      [
+        0.316,
+        0.4947916666666667
+      ],
+      [
+        0.2,
+        0.5625
+      ],
+      [
+        0.272,
+        0.5520833333333334
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 110,
+    "obs_id": 389945418,
+    "photo_id": 714337746,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Sergey Basalaev, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/714337746/medium.jpg",
+    "split": "species_bias",
+    "sha256": "8df56a30aed11e7b076edc87f80c9c70208e009bbbbb7869fa30672cf16c7228",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 10,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 111,
+    "obs_id": 393565163,
+    "photo_id": 721391672,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) eml23, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/721391672/medium.jpg",
+    "split": "species_bias",
+    "sha256": "92acca2b499e2f1a23d916729f79612bab4abedfcdc557751a783e2f4d5e8c3a",
+    "size": [
+      467,
+      500
+    ],
+    "sheet": 10,
+    "sheet_x": 533,
+    "sheet_y": 25,
+    "sheet_w": 233,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.31759656652360513,
+      0.148,
+      0.6008583690987125,
+      0.452
+    ],
+    "keypoints": [
+      [
+        0.40772532188841204,
+        0.44
+      ],
+      [
+        0.4592274678111588,
+        0.252
+      ],
+      [
+        0.44635193133047213,
+        0.344
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 112,
+    "obs_id": 399015416,
+    "photo_id": 732024377,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Pantazi Katerina, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/732024377/medium.jpg",
+    "split": "species_bias",
+    "sha256": "1cb8ac4793426e4d2729c30833bd182ff022ccb74280624668403c690a0645c2",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 10,
+    "sheet_x": 785,
+    "sheet_y": 66,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 113,
+    "obs_id": 420867450,
+    "photo_id": 775895162,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Kyle Campbell, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/775895162/medium.jpg",
+    "split": "species_bias",
+    "sha256": "8f57e7552588e128a3a2f6b0764f24bbfe6ef4464021e82256850f6519ad6944",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 10,
+    "sheet_x": 5,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "side",
+    "bbox_normalized": [
+      0.392,
+      0.25748502994011974,
+      0.636,
+      0.6347305389221557
+    ],
+    "keypoints": [
+      [
+        0.508,
+        0.6227544910179641
+      ],
+      [
+        0.512,
+        0.3413173652694611
+      ],
+      [
+        0.508,
+        0.4311377245508982
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 114,
+    "obs_id": 395141532,
+    "photo_id": 724497044,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Георгий Виноградов (Georgy Vinogradov), some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/724497044/medium.jpg",
+    "split": "species_bias",
+    "sha256": "1710c0bc1ae8b9dac1ec530528ac6b76ad61e304506868959fd22542e509baf6",
+    "size": [
+      500,
+      331
+    ],
+    "sheet": 10,
+    "sheet_x": 265,
+    "sheet_y": 347,
+    "sheet_w": 250,
+    "sheet_h": 166,
+    "view": "side",
+    "bbox_normalized": [
+      0.196,
+      0.37349397590361444,
+      0.34,
+      0.6445783132530121
+    ],
+    "keypoints": [
+      [
+        0.284,
+        0.6385542168674698
+      ],
+      [
+        0.268,
+        0.46987951807228917
+      ],
+      [
+        0.276,
+        0.5481927710843374
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 115,
+    "obs_id": 386707386,
+    "photo_id": 708054947,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Connor Sites-Bowen, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/708054947/medium.jpg",
+    "split": "species_bias",
+    "sha256": "8c24232558896ea926d399d65457397e73b47f94283983a58544c8385351c55b",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 10,
+    "sheet_x": 525,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 116,
+    "obs_id": 407947675,
+    "photo_id": 749782192,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/749782192/medium.jpg",
+    "split": "species_bias",
+    "sha256": "a326b14d0bb0acd8a2620d1ed978bbf89cb0c31603e6547491d8cef1586b5308",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 10,
+    "sheet_x": 816,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.43315508021390375,
+      0.156,
+      0.8556149732620321,
+      0.572
+    ],
+    "keypoints": [
+      [
+        0.6203208556149733,
+        0.564
+      ],
+      [
+        0.6524064171122995,
+        0.304
+      ],
+      [
+        0.6310160427807486,
+        0.416
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 117,
+    "obs_id": 420442245,
+    "photo_id": 775003065,
+    "taxon": "Cirsium vulgare",
+    "target_taxon": "Cirsium vulgare",
+    "literature_state": "focal_unclassified",
+    "taxon_id": 52989,
+    "frame": "flowering_annotated",
+    "license": "cc-by",
+    "attribution": "(c) Will Pearce, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/775003065/medium.jpg",
+    "split": "species_bias",
+    "sha256": "4c71b119ec46e4f3a79cbb96c501a3f225998948545e85bfbd90398a94bd3d0a",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 10,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.3582887700534759,
+      0.416,
+      0.5454545454545454,
+      0.568
+    ],
+    "keypoints": [
+      [
+        0.45454545454545453,
+        0.56
+      ],
+      [
+        0.41711229946524064,
+        0.456
+      ],
+      [
+        0.44919786096256686,
+        0.504
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  }
+]
