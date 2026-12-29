@@ -21,27 +21,6 @@
     "license": "cc-by"
   },
   {
-    "photo_id": 605886061,
-    "taxon": "Cirsium dissectum",
-    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605886061/large.jpg",
-    "attribution": "(c) Jamie O'Neill, some rights reserved (CC BY)",
-    "photo_page": "https://www.inaturalist.org/photos/605886061",
-    "sha256": "5d01e607df054e3083378781fc667317f640079eb8842ef9167aed97a5d40a97",
-    "size": [
-      1024,
-      768
-    ],
-    "measurement": {
-      "bbox": [
-        375,
-        205,
-        642,
-        471
-      ]
-    },
-    "license": "cc-by"
-  },
-  {
     "name": "japonicum",
     "taxon": "Cirsium japonicum japonicum",
     "obs_id": 363020335,
@@ -59,6 +38,26 @@
       ]
     },
     "photo_page": "https://www.inaturalist.org/photos/662625154",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "name": "schantarense",
+    "taxon": "Cirsium schantarense",
+    "obs_id": 27602163,
+    "photo_id": 42964239,
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/42964239/square.jpeg",
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "sha256": "767267ab5274d4dffc7f26e0dd0f19e531f62d1f57abb5ee0b089102a3519879",
+    "measurement": {
+      "bbox": [
+        540,
+        165,
+        730,
+        446
+      ]
+    },
+    "photo_page": "https://www.inaturalist.org/photos/42964239",
     "license_url": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]
