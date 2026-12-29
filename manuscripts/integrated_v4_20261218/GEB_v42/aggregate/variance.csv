@@ -1,0 +1,11 @@
+comparison,cohort,mode,level,trait,estimate,lo,hi,p,valid
+historical_full,joint,equal_taxon,within_taxon,angle,0.7337503039575363,0.6851331153890714,0.7820403498601969,,9999
+historical_full,joint,equal_taxon,within_taxon,chroma,0.5761727936314742,0.5272319007907695,0.6270741963874187,,9999
+historical_full,joint,equal_taxon,within_taxon,outline,0.8042867459016072,0.7434489996208137,0.8608609438732383,,9999
+historical_full,joint,equal_taxon,within_taxon,joint3,0.7047366144968717,0.6664562508664298,0.7424184031458914,,9999
+historical_full,joint,equal_taxon,within_taxon,joint2_angle_chroma,0.6549615487945054,0.6153247291396958,0.6953509121760164,,9999
+axis_only_matched,joint,equal_taxon,within_taxon,angle,0.7360874838740812,0.6878785610097939,0.7830508166193252,,9999
+axis_only_matched,joint,equal_taxon,within_taxon,chroma,0.5790026452531789,0.530168250598066,0.6297396981069197,,9999
+axis_only_matched,joint,equal_taxon,within_taxon,outline,0.5739997482589504,0.36450058542137304,0.8160305949397262,,9999
+axis_only_matched,joint,equal_taxon,within_taxon,joint3,0.6296966257954016,0.5220445293337378,0.719647391182993,,9999
+axis_only_matched,joint,equal_taxon,within_taxon,joint2_angle_chroma,0.6575450645636305,0.6171547023946561,0.697250959211535,,9999
