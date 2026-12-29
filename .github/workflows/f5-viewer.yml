@@ -1,0 +1,26 @@
+name: Figure 5 | verify interactive viewer
+on:
+  push:
+    branches: [analysis/v51-r1-r3-hypervolume]
+    paths: ['analysis/axis_reanalysis/hv_results/empirical/**','.github/workflows/f5-viewer.yml']
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/axis_reanalysis/hv_results/empirical
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python test_viewer.py
+        working-directory: analysis/axis_reanalysis/hv_results/empirical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: viewer-preview
+          path: /tmp/web.png

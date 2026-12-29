@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figure 5 • Explore the 95% regions</title>
+<style>
+*{box-sizing:border-box}body{margin:20px auto;padding:0 16px;color:#142e3a;font:15px/1.4 system-ui;max-width:1100px}h1{font-size:23px;margin:0}p{margin:5px 0 14px}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0;border-block:1px solid #ccd8dd}label{font-weight:600}input{accent-color:currentColor}button,select{color:inherit;font:inherit;background:white;border:1px solid #b6c6cc;padding:4px 9px;border-radius:4px}main{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}article{text-align:center}h2{font-size:16px;margin:16px 0 0}canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}footer{font-size:13px;color:#455c66;margin-top:20px}strong{color:#64458b}@media(max-width:640px){main{grid-template-columns:1fr}header{gap:8px;font-size:13px}h1{font-size:18px}}
+</style>
+<h1>Native and introduced ranges of thistles</h1><p>Drag a plot to rotate all four 95% regions. Toggle the colours to see where they intersect.</p>
+<header><label style="color:#007a7a"><input type="checkbox" checked>Native only</label><label style="color:#c05313"><input type="checkbox" checked>Introduced only</label><label style="color:#64458b"><input type="checkbox" checked>Shared</label><select aria-label="View"><option>All layers</option><option>Central slice</option></select><button>Reset view</button></header>
+<main></main>
+<footer>Each dot is the centre of a 0.25 SD grid cell in a fitted region. The 3D climate space uses three standardized native climate PCs. The floral space uses head angle, chroma and outline ratio. Central slice shows only the layer at zero on the third axis. Percentages always refer to the complete 3D regions. Display scales vary by panel.</footer>
+<script>
+const data=DATA_HERE;
+const checks=[...document.querySelectorAll('input')],sel=document.querySelector('select');
+let az=33*Math.PI/180,el=65*Math.PI/180;
+const pct=x=>(100*x).toFixed(1)+'%';
+function make(d){
+ let box=document.createElement('article');document.querySelector('main').append(box);
+ box.innerHTML='<h2><i>'+d.species+'</i> · '+(d.space=='climate3'?'Climate':'Flower heads')+'</h2><canvas width="960" height="550"></canvas><strong>'+pct(d.frac)+' within native space</strong> · KDE overlap '+pct(d.kde);
+ let canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d'),last;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ canvas.onlostpointercapture=()=>last=null;
+ canvas.onpointermove=e=>{if(!last)return;az+=(e.clientX-last[0])*.011;el=Math.max(-1.5,Math.min(1.5,el+(e.clientY-last[1])*.011));last=[e.clientX,e.clientY];update()};
+ let lo=[0,1,2].map(i=>Math.min(...d.points.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...d.points.map(p=>p[i]))),mid=lo.map((l,i)=>(l+hi[i])/2);
+ let scale=247/Math.max(...d.points.map(p=>Math.hypot(p[0]-mid[0],p[1]-mid[1],p[2]-mid[2])));
+ return ()=>{
+ const A=Math.cos(az),B=Math.sin(az),C=Math.cos(el),D=Math.sin(el);
+ function rot(x,y,z){return [x*A+y*B,(-x*B+y*A)*D+z*C,(x*B-y*A)*C+z*D]}
+ let xyz=d.points.filter(p=>checks[p[3]-1].checked&&(!sel.selectedIndex||p[2]===0)).map(p=>[...rot(p[0]-mid[0],p[1]-mid[1],p[2]-mid[2]),p[3]]).sort((p,q)=>p[2]-q[2]);
+ ctx.clearRect(0,0,960,550);ctx.globalAlpha=.35;
+ for(const [x,y,z,h] of xyz){ctx.fillStyle=['','#00888a','#df6823','#64458b'][h];ctx.beginPath();ctx.arc(530+x*scale,275-y*scale,Math.max(2.3,scale*.078),0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;ctx.strokeStyle=ctx.fillStyle='#142e3a';ctx.font='22px system-ui';ctx.textAlign='center';ctx.lineWidth=2;
+ for(let i=0;i<3;i++){let [u,v]=rot(+(i===0),+(i===1),+(i===2));ctx.beginPath();ctx.moveTo(140,360);ctx.lineTo(140+86*u,360-86*v);ctx.stroke();ctx.fillText(d.labels[i],140+105*u,368-110*v)}
+ }}
+const views=[0,2,1,3].map(i=>make(data[i]));function update(){views.forEach(fn=>fn())}
+checks.forEach(c=>c.onchange=update);sel.onchange=update;document.querySelector('button').onclick=()=>{az=33*Math.PI/180;el=65*Math.PI/180;checks.forEach(c=>c.checked=true);sel.selectedIndex=0;update()};update()
+</script></html>
