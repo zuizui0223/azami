@@ -1,0 +1,5 @@
+cohort,eligible_source_records,source_taxa,shared_with_original,old_only,new_only,shared_with_all
+original_full,157822,242,157822,0,0,149022
+chroma_only,150731,241,149069,8753,1662,149022
+outline_only,154821,241,149705,8117,5116,149022
+final_full,158607,242,149022,8800,9585,149022
