@@ -1,0 +1,43 @@
+name: Rebuild and verify illustrated measurements
+on:
+  push:
+    branches: ['manuscript/v51-kde-proof']
+    paths: ['.github/workflows/v51-kde-proof.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned trait routines and original archived YOLO photo
+        run: |
+          set -euo pipefail
+          ref=f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5
+          git fetch --depth=1 origin "$ref"
+          mkdir -p work/v51-f1/code work/v51-f1/output
+          base=manuscripts/integrated_v4_20261218
+          git show "$ref:$base/GEB_v49/532420148.jpg" > work/v51-f1/532420148.jpg
+          for f in 52_measure_primary_traits_continuous.py 55_run_primary_traits_continuous.py 56_run_primary_traits_continuous_v2.py; do git show "$ref:$base/GEB_v48/code/$f" > "work/v51-f1/code/$f"; done
+          pip install python-docx pymupdf numpy pandas pillow matplotlib opencv-python-headless
+      - name: Render selected examples and update manuscript
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V51: manuscripts/integrated_v4_20261218/GEB_v51
+        run: |
+          set -euo pipefail
+          (cd "$V51" && sha256sum -c SHA256SUMS)
+          python "$V51/build_f1.py" work/v51-f1 work/v51-f1/output
+          gh api repos/zuizui0223/azami/actions/artifacts/18110156726/zip > r3.zip
+          echo '948b3be9ddb72427a58a69757c216625fcbcdcd659d100480e02d22c995c1dc1  r3.zip' | sha256sum -c -
+          unzip -oq r3.zip 'marginal_grids*' 'r3_summary.csv' -d work/v51-f1/output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-grids
+          path: work/v51-f1/output/
