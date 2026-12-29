@@ -24,7 +24,7 @@ jobs:
           pip install python-docx pymupdf pillow numpy pandas matplotlib
           sudo apt-get update -qq
           sudo apt-get install -qq -y libreoffice-writer fonts-liberation fonts-dejavu-core > /tmp/lo-v51.log
-      - name: Update only the regional discussion
+      - name: Verify integrated narrative and CIELAB chroma units
         run: |
           set -euo pipefail
           (cd "$V51" && sha256sum -c SHA256SUMS)
@@ -58,7 +58,9 @@ jobs:
                   assert all(x in ' '.join(new) for x in ['+0.116','−0.184','+0.201','0.004–0.228','−0.337 to −0.031','0.084–0.318'])
               print('Updated',part,[(i, len(a.split()),len(b.split())) for i,(a,b) in enumerate(zip(old,new)) if a!=b])
               if part=='Main':
-                  assert old[41:49]==new[40:48] and old[50:53]==new[48:51]
+                  assert old[41:48]==new[40:47] and old[50:53]==new[48:51]
+                  assert old[48].replace('1.98 C per SD','1.98 C* per SD')==new[47]
+                  assert '1.98 C* per SD' in new[47]
                   assert old[107:]==new[103:]
                   assert len(new)==len(old)-4
                   assert all(x in new for x in old[37:41])
@@ -113,6 +115,7 @@ jobs:
                       lines=page.get_text().splitlines()
                       print(f.stem,i+1,len(lines),lines[:1],lines[-2:])
                   t=' '.join(' '.join(p.get_text() for p in doc).split())
+                  if 'Main' in f.stem:assert '1.98 C* per SD' in t
                   assert ('bud development' if 'Main' in f.stem else 'cell sampling seed') in t
           PY
           (cd work/v51/output && sha256sum Cirsium_GEB_v51_Main.{docx,pdf} Cirsium_GEB_v51_Supporting.{docx,pdf} Fig{1,2,3,4,5}.{pdf,png} F{1,3,5}_receipt.json Table_S1_1_botanical_reference.csv > SHA256SUMS && sha256sum -c SHA256SUMS)
