@@ -52,8 +52,9 @@ def repeated(ids):
     q=pd.concat([read(p,'azami-final-traits-head-v1-'+str(int(p.stem.split('-')[1])),cols) for p in sorted(parts)])
     assert len(q)==1255791 and q.photo_id.nunique()==637745
     p=q.groupby(['obs_id','photo_id']).chroma_primary.median().dropna().reset_index()
-    p=p[p.obs_id.isin(ids)].copy()
+    p=p[p.obs_id.isin(ids.index)].copy()
     p['species']=p.obs_id.map(ids)
+    assert p.obs_id.nunique()==len(ids) and p.species.notna().all()
     a=p.groupby(['species','obs_id']).chroma_primary.agg(['mean','count',lambda x:x.var(ddof=0)])
     a.columns=['y','n','v']
     r=a[a.n>=2].copy()
