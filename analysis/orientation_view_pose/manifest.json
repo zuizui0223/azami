@@ -1,0 +1,2418 @@
+[
+  {
+    "ordinal": 1,
+    "obs_id": 63333942,
+    "photo_id": 101621904,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Christian Berg, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101621904/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101621904/original.jpeg",
+    "split": "multiview",
+    "sha256": "d880a8f9cd8e61e54aa6f4446aae5419bab4e1a93ee85a8b1b3ab6e73fdd4471",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 1,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.288,
+      0.26595744680851063,
+      0.584,
+      0.7446808510638298
+    ],
+    "keypoints": [
+      [
+        0.428,
+        0.7287234042553191
+      ],
+      [
+        0.44,
+        0.3776595744680851
+      ],
+      [
+        0.428,
+        0.4787234042553192
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 2,
+    "obs_id": 63333942,
+    "photo_id": 101623006,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Christian Berg, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101623006/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101623006/original.jpeg",
+    "split": "multiview",
+    "sha256": "d4a98a1058e1e8095008396617631f7a82832b908fc8f22ef1e85aaae1cab8ac",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 1,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 3,
+    "obs_id": 63333942,
+    "photo_id": 101623448,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Christian Berg, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101623448/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101623448/original.jpeg",
+    "split": "multiview",
+    "sha256": "13119ab1af6f6501b4fba4fcd32bc44e5f8b08edc5ae6f07358e9c367fcddf72",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 1,
+    "sheet_x": 525,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.38,
+      0.42021276595744683,
+      0.556,
+      0.6382978723404256
+    ],
+    "keypoints": [
+      [
+        0.464,
+        0.6170212765957447
+      ],
+      [
+        0.46,
+        0.48404255319148937
+      ],
+      [
+        0.464,
+        0.5372340425531915
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 4,
+    "obs_id": 378858460,
+    "photo_id": 692942798,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Lídia Carrera, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942798/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942798/original.jpg",
+    "split": "multiview",
+    "sha256": "fb3c8bae8e46ffccd11c50fa548d1fd06086039de4684b6a5f6c700d013f5c84",
+    "size": [
+      500,
+      463
+    ],
+    "sheet": 1,
+    "sheet_x": 5,
+    "sheet_y": 314,
+    "sheet_w": 250,
+    "sheet_h": 232,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 5,
+    "obs_id": 378858460,
+    "photo_id": 692942814,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Lídia Carrera, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942814/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942814/original.jpg",
+    "split": "multiview",
+    "sha256": "636d92ee9e78fe2efe243f550acea38208239b433feb5e4c38a04ceb00ea60ab",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 1,
+    "sheet_x": 265,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 6,
+    "obs_id": 378858460,
+    "photo_id": 692942801,
+    "taxon": "Lophiolepis eriophora",
+    "stratum": "general",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Lídia Carrera, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942801/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692942801/original.jpg",
+    "split": "multiview",
+    "sha256": "c050112e6bdb634f05042190bc0d756638132251a8d0f52c6823233f0f5a2864",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 1,
+    "sheet_x": 525,
+    "sheet_y": 346,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 7,
+    "obs_id": 120562593,
+    "photo_id": 203926776,
+    "taxon": "Klasea pinnatifida",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Shiqi Zhou, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926776/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926776/original.jpg",
+    "split": "multiview",
+    "sha256": "78dae05674c6d38bc6fe939e8df3c8b56128d872832a72d3a632475a574a95f2",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 47,
+    "sheet_y": 585,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.3313253012048193,
+      0.316,
+      0.5542168674698795,
+      0.56
+    ],
+    "keypoints": [
+      [
+        0.43373493975903615,
+        0.552
+      ],
+      [
+        0.4457831325301205,
+        0.388
+      ],
+      [
+        0.42771084337349397,
+        0.448
+      ]
+    ],
+    "identity": "A",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 8,
+    "obs_id": 120562593,
+    "photo_id": 203926841,
+    "taxon": "Klasea pinnatifida",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Shiqi Zhou, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926841/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926841/original.jpg",
+    "split": "multiview",
+    "sha256": "372b202d4ba4566783f509b8d9a69422b7bad9b1dba8762519e86b1ba5383121",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 307,
+    "sheet_y": 585,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.3373493975903614,
+      0.24,
+      0.6325301204819277,
+      0.544
+    ],
+    "keypoints": [
+      [
+        0.4036144578313253,
+        0.532
+      ],
+      [
+        0.4819277108433735,
+        0.34
+      ],
+      [
+        0.4578313253012048,
+        0.396
+      ]
+    ],
+    "identity": "A",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 9,
+    "obs_id": 120562593,
+    "photo_id": 203926878,
+    "taxon": "Klasea pinnatifida",
+    "stratum": "general",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Shiqi Zhou, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926878/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203926878/original.jpg",
+    "split": "multiview",
+    "sha256": "9c63af1aecd5009cc1e073a78c1eef843451b7d9a42127578f22fd806a3f01b7",
+    "size": [
+      333,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 567,
+    "sheet_y": 585,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.29518072289156627,
+      0.204,
+      0.6506024096385542,
+      0.496
+    ],
+    "keypoints": [
+      [
+        0.46987951807228917,
+        0.488
+      ],
+      [
+        0.4879518072289157,
+        0.304
+      ],
+      [
+        0.4759036144578313,
+        0.368
+      ]
+    ],
+    "identity": "A",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 10,
+    "obs_id": 12372007,
+    "photo_id": 17824620,
+    "taxon": "Cirsium occidentale californicum",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Amy Huie, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824620/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824620/original.jpg",
+    "split": "multiview",
+    "sha256": "10cfe2cd4fd5ae8f127127d065582a0119574a4d37c68aa885347d143feeb5ea",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 5,
+    "sheet_y": 865,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.004,
+      0.008,
+      0.964,
+      0.992
+    ],
+    "keypoints": [
+      null,
+      [
+        0.432,
+        0.472
+      ],
+      null
+    ],
+    "identity": "B",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 11,
+    "obs_id": 12372007,
+    "photo_id": 17824656,
+    "taxon": "Cirsium occidentale californicum",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Amy Huie, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824656/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824656/original.jpg",
+    "split": "multiview",
+    "sha256": "20481704d40194940bd2841b245aef7a679d4d9e66edb396c5bfeb78662a76f0",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 265,
+    "sheet_y": 865,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.008,
+      0.004,
+      0.996,
+      0.812
+    ],
+    "keypoints": [
+      [
+        0.552,
+        0.8
+      ],
+      [
+        0.516,
+        0.2
+      ],
+      [
+        0.54,
+        0.384
+      ]
+    ],
+    "identity": "B",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 12,
+    "obs_id": 12372007,
+    "photo_id": 17824626,
+    "taxon": "Cirsium occidentale californicum",
+    "stratum": "general",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Amy Huie, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824626/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/17824626/original.jpg",
+    "split": "multiview",
+    "sha256": "77e1c4a8c15162e089c65bc2c07ddc64c1acedc2c5581232537505f86a4b971f",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 1,
+    "sheet_x": 525,
+    "sheet_y": 865,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 13,
+    "obs_id": 152293599,
+    "photo_id": 262881083,
+    "taxon": "Cirsium oleraceum",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Nick Kleinschmidt, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262881083/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262881083/original.jpg",
+    "split": "multiview",
+    "sha256": "09122075eb92a2cf34d412a9510ad1f8c1e496c8c6c3acd47c4030ecb1b73dd3",
+    "size": [
+      500,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 5,
+    "sheet_y": 25,
+    "sheet_w": 250,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.444,
+      0.244,
+      0.676,
+      0.496
+    ],
+    "keypoints": [
+      [
+        0.508,
+        0.448
+      ],
+      [
+        0.592,
+        0.368
+      ],
+      [
+        0.548,
+        0.408
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 14,
+    "obs_id": 152293599,
+    "photo_id": 262881110,
+    "taxon": "Cirsium oleraceum",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Nick Kleinschmidt, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262881110/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262881110/original.jpg",
+    "split": "multiview",
+    "sha256": "d9fefc63ad205fa8bd156846077979af77566f1a89bf4e2f094a740c5e48e827",
+    "size": [
+      254,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 326,
+    "sheet_y": 25,
+    "sheet_w": 127,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 15,
+    "obs_id": 265409150,
+    "photo_id": 476724585,
+    "taxon": "Notobasis syriaca",
+    "stratum": "general",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Mitch Van Dyke, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724585/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724585/original.jpeg",
+    "split": "multiview",
+    "sha256": "f0f942c4946c9778c9b2a8bcb8694f13b9df787e5dde4681587c3ada44ceb836",
+    "size": [
+      237,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 71,
+    "sheet_y": 305,
+    "sheet_w": 118,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.2966101694915254,
+      0.452,
+      0.7288135593220338,
+      0.652
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5169491525423728,
+        0.552
+      ],
+      null
+    ],
+    "identity": "C",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 16,
+    "obs_id": 265409150,
+    "photo_id": 476724612,
+    "taxon": "Notobasis syriaca",
+    "stratum": "general",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Mitch Van Dyke, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724612/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724612/original.jpeg",
+    "split": "multiview",
+    "sha256": "628018a8b2d16670b83ac85a7bee8d15e3a2c6ba71dd6b474348df8f30339e4c",
+    "size": [
+      237,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 331,
+    "sheet_y": 305,
+    "sheet_w": 118,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.288135593220339,
+      0.428,
+      0.4915254237288136,
+      0.52
+    ],
+    "keypoints": [
+      null,
+      [
+        0.3898305084745763,
+        0.472
+      ],
+      null
+    ],
+    "identity": "C",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 17,
+    "obs_id": 265409150,
+    "photo_id": 476724634,
+    "taxon": "Notobasis syriaca",
+    "stratum": "general",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Mitch Van Dyke, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724634/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476724634/original.jpeg",
+    "split": "multiview",
+    "sha256": "7e6fb78a38e2fbd5bc9a673d139a61700aa96508967e9ca272d77560e61cc87a",
+    "size": [
+      237,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 591,
+    "sheet_y": 305,
+    "sheet_w": 118,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 18,
+    "obs_id": 90497639,
+    "photo_id": 149578734,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578734/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578734/original.jpeg",
+    "split": "multiview",
+    "sha256": "eb754922ba2b42237dd70b5d208d26099abfe4eab634a17eafab171ba965990f",
+    "size": [
+      337,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 46,
+    "sheet_y": 585,
+    "sheet_w": 168,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 19,
+    "obs_id": 90497639,
+    "photo_id": 149578745,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578745/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578745/original.jpeg",
+    "split": "multiview",
+    "sha256": "36768267ed5e38af40b4286af85d3c29c628337dbb9e21411696ee24c3c92efb",
+    "size": [
+      329,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 308,
+    "sheet_y": 585,
+    "sheet_w": 164,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 20,
+    "obs_id": 90497639,
+    "photo_id": 149578760,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578760/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/149578760/original.jpeg",
+    "split": "multiview",
+    "sha256": "c64cd904a6bfd5252c4e840c9f266bf37a828354df72b392b5b6de9e611345cb",
+    "size": [
+      313,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 572,
+    "sheet_y": 585,
+    "sheet_w": 156,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 21,
+    "obs_id": 307264751,
+    "photo_id": 554196898,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554196898/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554196898/original.jpg",
+    "split": "multiview",
+    "sha256": "5f6fad00b9a077216de8dd02dd9987460720b4b6f77248bd3d896924b343f31c",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 36,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 22,
+    "obs_id": 307264751,
+    "photo_id": 554196950,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554196950/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/554196950/original.jpg",
+    "split": "multiview",
+    "sha256": "6c67d6867bdf8539837f92a7e2239c5a69e180d46b60a2333a37e14509db2f49",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 2,
+    "sheet_x": 296,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 23,
+    "obs_id": 33690955,
+    "photo_id": 52942406,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942406/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942406/original.jpeg",
+    "split": "multiview",
+    "sha256": "c23e131c266a84322492f78dce36d428b8daaeb1f5c0b01e2fbd684f9623fa3a",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 3,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 24,
+    "obs_id": 33690955,
+    "photo_id": 52942432,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942432/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942432/original.jpeg",
+    "split": "multiview",
+    "sha256": "aacc17e229c777b35609701f283e86a48bed8a5710b2ef203a63675dfc403487",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 3,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 25,
+    "obs_id": 33690955,
+    "photo_id": 52942438,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942438/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942438/original.jpeg",
+    "split": "multiview",
+    "sha256": "20036382a4a769c4627dd7b2c0c27fbf142afd2ff3da5150b3889506826bdb5d",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 26,
+    "obs_id": 235083597,
+    "photo_id": 418026148,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026148/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026148/original.jpeg",
+    "split": "multiview",
+    "sha256": "27c1ce17a7ec86438137f1956f1bdfd102f1f6e8ced3b922eebb8da7c9b897b0",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 27,
+    "obs_id": 235083597,
+    "photo_id": 418026176,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026176/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026176/original.jpeg",
+    "split": "multiview",
+    "sha256": "927856680a3bb28f2b33d355770f901d0acb240faec3701d7ad9398bc78deb85",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 28,
+    "obs_id": 235083597,
+    "photo_id": 418026215,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026215/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418026215/original.jpeg",
+    "split": "multiview",
+    "sha256": "98173b180364b9f56253c5a6bdc5244936169f18122b81cd7ed2d8d987698f6f",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 29,
+    "obs_id": 131692254,
+    "photo_id": 224148214,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Dmitrii Mostovoi, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148214/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148214/original.jpeg",
+    "split": "multiview",
+    "sha256": "c9601258e18251ea68b85e0b87f1de0e8e93cd7d9c94a2882031bc9eac47e84e",
+    "size": [
+      374,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 36,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 30,
+    "obs_id": 131692254,
+    "photo_id": 224148228,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Dmitrii Mostovoi, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148228/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148228/original.jpeg",
+    "split": "multiview",
+    "sha256": "ed69c2b8a459141843c859f6e5ab4273a4f3b14554665b1c8a46fac1fadb55bc",
+    "size": [
+      374,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 296,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 31,
+    "obs_id": 131692254,
+    "photo_id": 224148248,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Dmitrii Mostovoi, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148248/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/224148248/original.jpeg",
+    "split": "multiview",
+    "sha256": "75be82db214313f8674c8a9cc8ebccb5e72696a40f23d3782d60c1cc951d96f4",
+    "size": [
+      374,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 556,
+    "sheet_y": 585,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 32,
+    "obs_id": 236406240,
+    "photo_id": 420576446,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576446/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576446/original.jpeg",
+    "split": "multiview",
+    "sha256": "dbd274bf7a76c5ecee972645f9365486d50009784ac1cb9696b304784dac62d9",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 36,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 33,
+    "obs_id": 236406240,
+    "photo_id": 420576481,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576481/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576481/original.jpeg",
+    "split": "multiview",
+    "sha256": "ffe9e01d5234d48ab05c7543d11baee0fc2a88e810ed570aad3d33f2ab7b418c",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 296,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 34,
+    "obs_id": 236406240,
+    "photo_id": 420576516,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576516/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420576516/original.jpeg",
+    "split": "multiview",
+    "sha256": "95b527f00861f5d1d5985a0e70a22af096cce450a5a7bc30ae05373a6851ed01",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 3,
+    "sheet_x": 556,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 35,
+    "obs_id": 92319165,
+    "photo_id": 152844487,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844487/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844487/original.jpeg",
+    "split": "multiview",
+    "sha256": "3795c2ae39b0cf1e4d5c76e6475611f41fe78a00cf56a0622ecce7350ced384d",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 36,
+    "obs_id": 92319165,
+    "photo_id": 152844504,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844504/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844504/original.jpeg",
+    "split": "multiview",
+    "sha256": "fa6ac5114e78a81d79858f6e376548dc299108f448192d8c2d617938e236b9a2",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 37,
+    "obs_id": 92319165,
+    "photo_id": 152844517,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844517/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152844517/original.jpeg",
+    "split": "multiview",
+    "sha256": "487d893512cc27eb373d8fabab252d2ffcf0cca96cfb8f304702e7c6058cd442",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 38,
+    "obs_id": 31594009,
+    "photo_id": 49462444,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462444/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462444/original.jpeg",
+    "split": "multiview",
+    "sha256": "e9095406249d9c11631bfb51e0b331621bc07c06d50c761b451ab52e9ce8a59a",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 5,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.504,
+      0.2712765957446808,
+      0.9,
+      0.8563829787234043
+    ],
+    "keypoints": [
+      [
+        0.572,
+        0.28191489361702127
+      ],
+      [
+        0.776,
+        0.7021276595744681
+      ],
+      [
+        0.688,
+        0.5638297872340425
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 39,
+    "obs_id": 31594009,
+    "photo_id": 49462512,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462512/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462512/original.jpeg",
+    "split": "multiview",
+    "sha256": "957dac33186cf2837e821137a6884c9838d3ee4e34e3147adbb031d9fc836193",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 4,
+    "sheet_x": 265,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 40,
+    "obs_id": 31594009,
+    "photo_id": 49462519,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462519/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49462519/original.jpeg",
+    "split": "multiview",
+    "sha256": "63cc49879b5471ecf19d8c724f72e6ab85207a61a472c6fd188716dc621a4edc",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 556,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 41,
+    "obs_id": 97799495,
+    "photo_id": 162706299,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Мария Ткаченко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162706299/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162706299/original.jpg",
+    "split": "multiview",
+    "sha256": "dc53ab67e972339ccdfbbf10aa15460336fe96420114040dc7dfe348e29a91c6",
+    "size": [
+      231,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 72,
+    "sheet_y": 585,
+    "sheet_w": 115,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.13043478260869565,
+      0.316,
+      0.8,
+      0.488
+    ],
+    "keypoints": [
+      [
+        0.4,
+        0.356
+      ],
+      [
+        0.6608695652173913,
+        0.408
+      ],
+      [
+        0.5478260869565217,
+        0.38
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 42,
+    "obs_id": 97799495,
+    "photo_id": 162706329,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Мария Ткаченко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162706329/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162706329/original.jpg",
+    "split": "multiview",
+    "sha256": "e4dfe793089cd20c3012d0752ecd721f33edef9d3de770349499df0d2d4ff157",
+    "size": [
+      231,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 332,
+    "sheet_y": 585,
+    "sheet_w": 115,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 43,
+    "obs_id": 239307360,
+    "photo_id": 426185209,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/426185209/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/426185209/original.jpeg",
+    "split": "multiview",
+    "sha256": "4a916c4bcb0406c1a0707b265185f8f36c0da72e3d926c71e044003f178aa130",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 36,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 44,
+    "obs_id": 239307360,
+    "photo_id": 426185248,
+    "taxon": "Cirsium pendulum",
+    "stratum": "pendulum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Юлия, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/426185248/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/426185248/original.jpeg",
+    "split": "multiview",
+    "sha256": "7112547c0624d778bff4d129f9b59f3422ac8c898a799c884367d8657a23983d",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 4,
+    "sheet_x": 296,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 45,
+    "obs_id": 380996820,
+    "photo_id": 697089787,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Elias, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697089787/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697089787/original.jpg",
+    "split": "multiview",
+    "sha256": "e55ae2cdd4e107d4d77dea3ce79af5cf59e989e4382397d73e4ca90c64c767cb",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 5,
+    "sheet_x": 5,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.576,
+      0.2925531914893617,
+      0.672,
+      0.4148936170212766
+    ],
+    "keypoints": [
+      [
+        0.608,
+        0.30851063829787234
+      ],
+      [
+        0.636,
+        0.35638297872340424
+      ],
+      [
+        0.62,
+        0.3351063829787234
+      ]
+    ],
+    "identity": "D",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 46,
+    "obs_id": 380996820,
+    "photo_id": 697089764,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Elias, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697089764/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697089764/original.jpg",
+    "split": "multiview",
+    "sha256": "315b3b80ca3ab9e837bee4e75da686f179d8557bec22fddcc70e615d8427a424",
+    "size": [
+      500,
+      376
+    ],
+    "sheet": 5,
+    "sheet_x": 265,
+    "sheet_y": 56,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.332,
+      0.19680851063829788,
+      0.708,
+      0.776595744680851
+    ],
+    "keypoints": [
+      [
+        0.392,
+        0.2074468085106383
+      ],
+      [
+        0.52,
+        0.5851063829787234
+      ],
+      [
+        0.456,
+        0.3776595744680851
+      ]
+    ],
+    "identity": "D",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 47,
+    "obs_id": 401290956,
+    "photo_id": 736514639,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Milan Chytrý, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736514639/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736514639/original.jpg",
+    "split": "multiview",
+    "sha256": "fb44e61a5b3383c90b1c657589955fb022e12310d9b6b0770b2b8e806dd62f10",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.19786096256684493,
+      0.096,
+      0.6898395721925134,
+      0.632
+    ],
+    "keypoints": [
+      [
+        0.5935828877005348,
+        0.6
+      ],
+      [
+        0.43315508021390375,
+        0.276
+      ],
+      [
+        0.5026737967914439,
+        0.448
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 48,
+    "obs_id": 401290956,
+    "photo_id": 736514665,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Milan Chytrý, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736514665/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736514665/original.jpg",
+    "split": "multiview",
+    "sha256": "3c0d56f714ab998fc06ae963d2f6582131e110faf5b89ee79f087344d2bdb5ef",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 49,
+    "obs_id": 102788152,
+    "photo_id": 171892443,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171892443/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171892443/original.jpeg",
+    "split": "multiview",
+    "sha256": "8e21d36a7fa72e5d4299a74bd4e0a859f57a4ec4bdc173bbbd01e80e85d61502",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 5,
+    "sheet_x": 5,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.4,
+      0.32978723404255317,
+      0.632,
+      0.6276595744680851
+    ],
+    "keypoints": [
+      [
+        0.452,
+        0.35106382978723405
+      ],
+      [
+        0.52,
+        0.5319148936170213
+      ],
+      [
+        0.5,
+        0.4521276595744681
+      ]
+    ],
+    "identity": "E",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 50,
+    "obs_id": 102788152,
+    "photo_id": 171899811,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171899811/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171899811/original.jpeg",
+    "split": "multiview",
+    "sha256": "a2d0abace7e1ac40ed6c3caa6c81432555fe116358c385a823863645dc8c66fb",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 5,
+    "sheet_x": 265,
+    "sheet_y": 616,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "side",
+    "bbox_normalized": [
+      0.38,
+      0.1702127659574468,
+      0.472,
+      0.2765957446808511
+    ],
+    "keypoints": [
+      [
+        0.408,
+        0.18085106382978725
+      ],
+      [
+        0.436,
+        0.23404255319148937
+      ],
+      [
+        0.424,
+        0.2127659574468085
+      ]
+    ],
+    "identity": "E",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 51,
+    "obs_id": 296955634,
+    "photo_id": 534761315,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Ole N., some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761315/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761315/original.jpg",
+    "split": "multiview",
+    "sha256": "729bf1d7bf335ca1c0b56457f4932e5c00a5fae9dd2692502ee2de953e769b5c",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 36,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.5828877005347594,
+      0.34,
+      0.9090909090909091,
+      0.528
+    ],
+    "keypoints": [
+      [
+        0.6149732620320856,
+        0.488
+      ],
+      [
+        0.7754010695187166,
+        0.44
+      ],
+      [
+        0.7005347593582888,
+        0.456
+      ]
+    ],
+    "identity": null,
+    "condition": "held"
+  },
+  {
+    "ordinal": 52,
+    "obs_id": 296955634,
+    "photo_id": 534761336,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Ole N., some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761336/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761336/original.jpg",
+    "split": "multiview",
+    "sha256": "a44ef13ba0f58eb2d52ef5ce7a4685a24bf532a0b48427eb718367f76929bc49",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 296,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 53,
+    "obs_id": 296955634,
+    "photo_id": 534761363,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Ole N., some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761363/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/534761363/original.jpg",
+    "split": "multiview",
+    "sha256": "40f57f202ebfd0dd52b5e3bbe6caa1431e22fdd7ba28a373cb583b38e7a9eaf4",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 5,
+    "sheet_x": 556,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 54,
+    "obs_id": 392952701,
+    "photo_id": 720194879,
+    "taxon": "Cirsium × ochroleucum",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Thomas Ebner, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194879/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194879/original.jpg",
+    "split": "multiview",
+    "sha256": "f1919f0d96763ee1241a9d6ccdeb291a46178173bb0ecf483c7b3322403f5e5e",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.5668449197860963,
+      0.384,
+      0.7433155080213903,
+      0.532
+    ],
+    "keypoints": [
+      null,
+      [
+        0.6631016042780749,
+        0.452
+      ],
+      null
+    ],
+    "identity": "F",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 55,
+    "obs_id": 392952701,
+    "photo_id": 720194907,
+    "taxon": "Cirsium × ochroleucum",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Thomas Ebner, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194907/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194907/original.jpg",
+    "split": "multiview",
+    "sha256": "7702442e59e71dfa42c60cceed19eaafbd0121278b34d1b807058c4d16b1911e",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.4117647058823529,
+      0.424,
+      0.8074866310160428,
+      0.78
+    ],
+    "keypoints": [
+      [
+        0.46524064171123,
+        0.428
+      ],
+      [
+        0.5989304812834224,
+        0.684
+      ],
+      [
+        0.5508021390374331,
+        0.584
+      ]
+    ],
+    "identity": "F",
+    "condition": "held"
+  },
+  {
+    "ordinal": 56,
+    "obs_id": 392952701,
+    "photo_id": 720194926,
+    "taxon": "Cirsium × ochroleucum",
+    "stratum": "erisithales",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Thomas Ebner, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194926/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/720194926/original.jpg",
+    "split": "multiview",
+    "sha256": "00e37934eb16930e71895713ee1e8f6079dfd18724da656f406aa6e329f93087",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 556,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.23529411764705882,
+      0.328,
+      0.8823529411764706,
+      0.728
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5668449197860963,
+        0.516
+      ],
+      null
+    ],
+    "identity": "F",
+    "condition": "held"
+  },
+  {
+    "ordinal": 57,
+    "obs_id": 294814786,
+    "photo_id": 530687472,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Ben Costamagna, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687472/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687472/original.jpg",
+    "split": "multiview",
+    "sha256": "6a81aa75f4c6fed81196e25b0ecefa09ed21e67734f386069f6c6217b94645bd",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 36,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.39037433155080214,
+      0.336,
+      0.6737967914438503,
+      0.568
+    ],
+    "keypoints": [
+      [
+        0.5454545454545454,
+        0.34
+      ],
+      [
+        0.5294117647058824,
+        0.5
+      ],
+      [
+        0.5240641711229946,
+        0.432
+      ]
+    ],
+    "identity": "G",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 58,
+    "obs_id": 294814786,
+    "photo_id": 530687495,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Ben Costamagna, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687495/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687495/original.jpg",
+    "split": "multiview",
+    "sha256": "35e970c54da747e5596da2ca62393846ae702ce404e0605e918f8ffc1247979e",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 296,
+    "sheet_y": 305,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.37433155080213903,
+      0.46,
+      0.7219251336898396,
+      0.724
+    ],
+    "keypoints": [
+      [
+        0.4117647058823529,
+        0.528
+      ],
+      [
+        0.5828877005347594,
+        0.584
+      ],
+      [
+        0.48663101604278075,
+        0.54
+      ]
+    ],
+    "identity": "G",
+    "condition": "held"
+  },
+  {
+    "ordinal": 59,
+    "obs_id": 294814786,
+    "photo_id": 530687532,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Ben Costamagna, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687532/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/530687532/original.jpg",
+    "split": "multiview",
+    "sha256": "9faaba44d183441fa90ae80ee47c6735d6c85e95860b16e7134d6e137739ed31",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 6,
+    "sheet_x": 525,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 60,
+    "obs_id": 176490962,
+    "photo_id": 306837724,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306837724/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306837724/original.jpg",
+    "split": "multiview",
+    "sha256": "3e2bf3ebc0408f32e1c426b071fb266419e88cdf3d05716652362198520e9505",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 6,
+    "sheet_x": 5,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.532,
+      0.46107784431137727,
+      0.644,
+      0.6946107784431138
+    ],
+    "keypoints": [
+      [
+        0.548,
+        0.5029940119760479
+      ],
+      [
+        0.596,
+        0.6047904191616766
+      ],
+      [
+        0.576,
+        0.5568862275449101
+      ]
+    ],
+    "identity": null,
+    "condition": "natural"
+  },
+  {
+    "ordinal": 61,
+    "obs_id": 176490962,
+    "photo_id": 306837874,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306837874/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306837874/original.jpg",
+    "split": "multiview",
+    "sha256": "ee497ba573fe68dea32aa5d5ee1c4bcdbb6bc1f3fd904557d675f1ef896aba45",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 6,
+    "sheet_x": 265,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 62,
+    "obs_id": 176490962,
+    "photo_id": 306838026,
+    "taxon": "Cirsium erisithales",
+    "stratum": "erisithales",
+    "photo_slot": 3,
+    "license": "cc-by",
+    "attribution": "(c) Eleftherios Katsillis, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306838026/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306838026/original.jpg",
+    "split": "multiview",
+    "sha256": "87e36f9e59f0ccf36aeab22fbc0c39a863319be3859241da2bceb3eb8c49908b",
+    "size": [
+      500,
+      333
+    ],
+    "sheet": 6,
+    "sheet_x": 525,
+    "sheet_y": 626,
+    "sheet_w": 250,
+    "sheet_h": 167,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 63,
+    "obs_id": 309711355,
+    "photo_id": 558880879,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Tatyana Petrenko, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/558880879/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/558880879/original.jpg",
+    "split": "multiview",
+    "sha256": "969f4bbbf947c6eb4fd27f61cbd98a8c4d08c526cda6a9459bd5bb0b26392e3a",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 36,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "side",
+    "bbox_normalized": [
+      0.36363636363636365,
+      0.212,
+      0.6737967914438503,
+      0.476
+    ],
+    "keypoints": [
+      [
+        0.3850267379679144,
+        0.332
+      ],
+      [
+        0.5828877005347594,
+        0.34
+      ],
+      [
+        0.4919786096256685,
+        0.332
+      ]
+    ],
+    "identity": "H",
+    "condition": "held"
+  },
+  {
+    "ordinal": 64,
+    "obs_id": 309711355,
+    "photo_id": 558880908,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Tatyana Petrenko, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/558880908/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/558880908/original.jpg",
+    "split": "multiview",
+    "sha256": "b8dbdd4809a80823a9cb0c766cb6bf70cacc2ce41bbf3234d43fd1fe7a4c8d41",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 6,
+    "sheet_x": 296,
+    "sheet_y": 865,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "oblique",
+    "bbox_normalized": [
+      0.42780748663101603,
+      0.156,
+      0.5989304812834224,
+      0.248
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5080213903743316,
+        0.204
+      ],
+      null
+    ],
+    "identity": "H",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 65,
+    "obs_id": 174468363,
+    "photo_id": 303104190,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303104190/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303104190/original.jpg",
+    "split": "multiview",
+    "sha256": "62c8be64f44fd4590bed9be913b19e42d88946ab9ce203330a564e2b45990528",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 36,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 66,
+    "obs_id": 174468363,
+    "photo_id": 303104158,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Илья Руденко, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303104158/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/303104158/original.jpg",
+    "split": "multiview",
+    "sha256": "e63ae4cc5d600b6d554b16f5b61482a91ea95934cb748a7c35f7c7dd73da30be",
+    "size": [
+      375,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 296,
+    "sheet_y": 25,
+    "sheet_w": 187,
+    "sheet_h": 250,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 67,
+    "obs_id": 73717809,
+    "photo_id": 120387569,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120387569/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120387569/original.jpeg",
+    "split": "multiview",
+    "sha256": "4b5c155a81aed6d855196a1b4160e864c51244f89cfd9ed62261ffa72bc39403",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 7,
+    "sheet_x": 5,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 68,
+    "obs_id": 73717809,
+    "photo_id": 120387582,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120387582/medium.jpeg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120387582/original.jpeg",
+    "split": "multiview",
+    "sha256": "e2e3e69ecde7be433935944620b1eba4a1afe187091120eb63205bdf0f910185",
+    "size": [
+      500,
+      375
+    ],
+    "sheet": 7,
+    "sheet_x": 265,
+    "sheet_y": 336,
+    "sheet_w": 250,
+    "sheet_h": 188,
+    "view": "excluded",
+    "bbox_normalized": null,
+    "keypoints": null,
+    "identity": null,
+    "condition": null
+  },
+  {
+    "ordinal": 69,
+    "obs_id": 327471051,
+    "photo_id": 593280567,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 1,
+    "license": "cc-by",
+    "attribution": "(c) Oleg Kosterin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593280567/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593280567/original.jpg",
+    "split": "multiview",
+    "sha256": "b3925e90dd086623bad8435de8e875b197dd5bd4cdb9597cf11f43d8618bd12b",
+    "size": [
+      332,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 47,
+    "sheet_y": 585,
+    "sheet_w": 166,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.42771084337349397,
+      0.196,
+      0.5843373493975904,
+      0.288
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5240963855421686,
+        0.244
+      ],
+      null
+    ],
+    "identity": "I",
+    "condition": "natural"
+  },
+  {
+    "ordinal": 70,
+    "obs_id": 327471051,
+    "photo_id": 593280624,
+    "taxon": "Cirsium kamtschaticum",
+    "stratum": "kamtschaticum",
+    "photo_slot": 2,
+    "license": "cc-by",
+    "attribution": "(c) Oleg Kosterin, some rights reserved (CC BY)",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593280624/medium.jpg",
+    "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593280624/original.jpg",
+    "split": "multiview",
+    "sha256": "f140a329c7792ae4180be3a0c10af4a8d0333f0415195fd6803addba75792bd9",
+    "size": [
+      307,
+      500
+    ],
+    "sheet": 7,
+    "sheet_x": 313,
+    "sheet_y": 585,
+    "sheet_w": 153,
+    "sheet_h": 250,
+    "view": "frontal_or_uncertain",
+    "bbox_normalized": [
+      0.49673202614379086,
+      0.256,
+      0.6666666666666666,
+      0.36
+    ],
+    "keypoints": [
+      null,
+      [
+        0.5816993464052288,
+        0.312
+      ],
+      null
+    ],
+    "identity": "I",
+    "condition": "natural"
+  }
+]
