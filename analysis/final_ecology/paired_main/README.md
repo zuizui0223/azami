@@ -1,0 +1,7 @@
+# Paired measurement sensitivity for R2
+
+[Run 52444825831](https://github.com/zuizui0223/azami/actions/runs/52444825831) reproduced the 15 estimates and pointwise intervals of main e5199c6b3eea59cd910fa4b5557da4e041762978 before comparing measurements. The historical engine d485c24ce0ed63835d46ffd0b7ea735dfc88a6d0 uses one-degree medians, 24 original draws, section/taxon covariance and Matérn spatial correction. The paired arms have identical observation indices, cell support, sections, geography, climate design, projection matrices and angle values. Ten unmapped taxa in the intersection remain separate. The aggregate coverage JSON is transcribed from the log with a corrected newline.
+
+Of 153527 main R2 observations, 145298 have complete paired measurements. Reapplying unchanged support rules removes another 65 observations from one taxon. Both arms use 145233 observations, 7028 cells and 62 taxa. The change from main_full to main_common includes sample eligibility, standardization and draw consequences. Only the comparison between main_common and grabcut_common isolates measurement substitution.
+
+Annual rain versus angle crosses zero in both paired arms (p=0.06165). Radiation versus angle stays nominally significant (p=0.02183). Seasonality versus chroma remains significant after Holm15 under both measurements (GrabCut p=0.001826, Holm=0.02739). These analyses are exploratory, conditional on the historical draws. No new observations entered either arm.
