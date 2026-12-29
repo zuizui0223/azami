@@ -1,0 +1,145 @@
+{
+  "production_example": {
+    "photo_id": 532420148,
+    "taxon": "Cirsium pannonicum",
+    "bbox": [
+      207.76939392089844,
+      241.67788696289065,
+      239.9967193603516,
+      287.1183776855469
+    ],
+    "archive_angle": 0.7320090994773131,
+    "archive_chroma": 33.2866325378418,
+    "large_archive_sha256": "db9683a4cabe88161470ae60860745e1c6cd18bade0e10a344e7bdb7974cdeb2",
+    "medium_sha256": "e96b89512bd7fc9616f24d27d2d1208004857cae00d5f0b362de2a70edc1106e",
+    "medium_dimensions": [
+      375,
+      500
+    ],
+    "recomputed_original_view": {
+      "bb": [
+        203,
+        236,
+        243,
+        292
+      ],
+      "angle": 1.2075013273744244,
+      "chroma": 29.73213768005371,
+      "angle_status": "usable",
+      "chroma_status": "usable",
+      "ratio": 1.8382779273841063,
+      "foreground_pixels": 876,
+      "axis_original_angle": 1.2075013273744244,
+      "span_L_W_px": [
+        48.09492941022606,
+        26.16303481305777
+      ]
+    }
+  },
+  "illustrations": [
+    {
+      "photo_id": 715873792,
+      "taxon": "Cirsium japonicum",
+      "source_sha256": "5ab70a22d1ef8e29ce6c6fdec1821632b7b3ac415a1a7c07277573423b68570c",
+      "attribution": "(c) florawhite, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/715873792",
+      "measurement": {
+        "bb": [
+          170,
+          203,
+          635,
+          814
+        ],
+        "angle": 12.902546087815718,
+        "chroma": 43.046485900878906,
+        "angle_status": "usable",
+        "chroma_status": "usable",
+        "ratio": 1.587948279127325,
+        "foreground_pixels": 123007,
+        "axis_original_angle": 12.876513911633143,
+        "span_L_W_px": [
+          483.09914435220855,
+          304.2285134234354
+        ]
+      }
+    },
+    {
+      "photo_id": 662625154,
+      "taxon": "Cirsium japonicum japonicum",
+      "source_sha256": "724b5e941aad634afdb079b30af0474489c2e6afbf412c2efac833a4e0329164",
+      "attribution": "(c) りなべる, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/662625154",
+      "measurement": {
+        "bb": [
+          310,
+          140,
+          769,
+          577
+        ],
+        "angle": 74.63801657722362,
+        "chroma": 60.216278076171875,
+        "angle_status": "usable",
+        "chroma_status": "usable",
+        "ratio": 0.9872191430823891,
+        "foreground_pixels": 80015,
+        "axis_original_angle": 70.74961616744456,
+        "span_L_W_px": [
+          354.1088645585652,
+          358.6932719445988
+        ]
+      }
+    },
+    {
+      "photo_id": 42964239,
+      "taxon": "Cirsium schantarense",
+      "source_sha256": "767267ab5274d4dffc7f26e0dd0f19e531f62d1f57abb5ee0b089102a3519879",
+      "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/42964239",
+      "measurement": {
+        "bb": [
+          517,
+          131,
+          752,
+          479
+        ],
+        "angle": 166.0600746950614,
+        "chroma": 21.3775577545166,
+        "angle_status": "usable",
+        "chroma_status": "usable",
+        "ratio": 1.304346732200765,
+        "foreground_pixels": 36292,
+        "axis_original_angle": 166.14190951768288,
+        "span_L_W_px": [
+          337.1479869132704,
+          258.480340073698
+        ]
+      }
+    },
+    {
+      "photo_id": 698838342,
+      "taxon": "Cirsium mohavense",
+      "source_sha256": "cf2a7101aee58c8ab61c03b40547f1125bc86d60ef77d491c393c49dbc9a9854",
+      "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+      "photo_page": "https://www.inaturalist.org/photos/698838342",
+      "measurement": {
+        "bb": [
+          44,
+          38,
+          836,
+          776
+        ],
+        "angle": 3.800973369124237,
+        "chroma": 15.29705810546875,
+        "angle_status": "usable",
+        "chroma_status": "usable",
+        "ratio": 1.0124876094326627,
+        "foreground_pixels": 244299,
+        "axis_original_angle": 3.6144320450859775,
+        "span_L_W_px": [
+          631.2409257655055,
+          623.4554575134159
+        ]
+      }
+    }
+  ]
+}
