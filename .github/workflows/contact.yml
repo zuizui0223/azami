@@ -22,20 +22,20 @@ jobs:
           import requests,io,json,hashlib,time
           from PIL import Image,ImageOps,ImageDraw
           requests_session=requests.Session()
-          requests_session.headers.update({'User-Agent':'Cirsium figure review/1.0'})
+          requests_session.headers.update({'User-Agent':'Cirsium figure summer/1.0'})
           a=[]
-          for name in ['Cirsium nivale','Cirsium heterophyllum','Cirsium arvense']:
+          for name in ['Cirsium nivale','Cirsium arvense']:
               try:
-                  r=requests_session.get('https://api.inaturalist.org/v1/observations',params=dict(taxon_name=name,photo_license='cc-by',quality_grade='research',created_d2='2026-05-01',per_page=200),timeout=15)
+                  r=requests_session.get('https://api.inaturalist.org/v1/observations',params=dict(taxon_name=name,photo_license='cc-by,cc0',quality_grade='research',created_d2='2026-05-01',month='6,7,8,9',per_page=200),timeout=15)
                   print(name,r.status_code,flush=True)
                   for obs in r.json()['results']:
-                      if len(obs['photos'])!=1 or obs['taxon']['name']!=name:continue
-                      for p in obs['photos'][:1]:
-                          if p['license_code']!='cc-by' or not obs['taxon']['name'].startswith('Cirsium '):continue
-                          a.append(dict(public_obs=obs['id'],photo_id=p['id'],taxon=obs['taxon']['name'],url=p['url'].replace('/square.','/large.'),attribution=p['attribution'],photo_page='https://www.inaturalist.org/photos/'+str(p['id'])))
+                      if obs['taxon']['name']!=name:continue
+                      for p in obs['photos'][:(4 if name=='Cirsium nivale' else 1)]:
+                          if p['license_code'] not in ['cc-by','cc0'] or not obs['taxon']['name'].startswith('Cirsium '):continue
+                          a.append(dict(license=p['license_code'],public_obs=obs['id'],photo_id=p['id'],taxon=obs['taxon']['name'],url=p['url'].replace('/square.','/large.'),attribution=p['attribution'],photo_page='https://www.inaturalist.org/photos/'+str(p['id'])))
               except Exception as e:print(e)
               time.sleep(1)
-          a=[e for name in ['Cirsium nivale','Cirsium heterophyllum','Cirsium arvense'] for e in [v for v in a if v['taxon']==name][:36]]
+          a=[e for name in ['Cirsium nivale','Cirsium arvense'] for e in [v for v in a if v['taxon']==name][:36]]
           print('CANDIDATES',len(a))
           def get(e):
               try:
@@ -53,12 +53,12 @@ jobs:
                   x=i%6*150;y=i//6*165
                   if im:s.paste(im,(x,y))
                   d.text((x,y+150),str(i+k),fill='black')
-              s.save('review%d.jpg'%k,quality=89)
-          open('review.json','w').write(json.dumps(a))
+              s.save('summer%d.jpg'%k,quality=89)
+          open('summer.json','w').write(json.dumps(a))
           PY
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f review.*
-          git add -f review*jpg
+          git add -f summer.*
+          git add -f summer*jpg
           git commit -m 'Inspect credited CC BY source photographs for figure layout'
           git push origin HEAD:$GITHUB_REF_NAME
