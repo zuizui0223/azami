@@ -1,0 +1,15 @@
+{
+  "native_records": 313350,
+  "grain_degrees": 1,
+  "original_workflow_unchanged": true,
+  "historical_four_arms_reproduced": true,
+  "angle_value_flags_unchanged": true,
+  "all_8_addition_subsets": true,
+  "old_common_qualified_taxa": 62,
+  "old_common_qualified_cells": 7028,
+  "final_fixed_core_taxa_cells": 7130,
+  "final_qualified_taxa": 63,
+  "final_qualified_cells": 7139,
+  "newly_qualified_taxa": 1,
+  "no_new_p_values": true
+}
