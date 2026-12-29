@@ -1,0 +1,44 @@
+name: Review licensed candidate photographs
+on:
+  push:
+    branches: [manuscript/v51-r1-linked]
+    paths: ['.github/workflows/v51-crops.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve public photographs for linked records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/azami/actions/artifacts/18143235773/zip > m.zip
+          unzip -qo m.zip
+          pip install pillow requests
+          mkdir photos
+          python - <<'PY'
+          from PIL import Image,ImageOps
+          from concurrent.futures import ThreadPoolExecutor
+          import requests,io,json,time
+          def get(p):
+              for i in range(2):
+                  try:
+                      a=requests.get(p['url'],timeout=14);a.raise_for_status()
+                      im=ImageOps.exif_transpose(Image.open(io.BytesIO(a.content))).convert('RGB')
+                      im.save('photos/'+str(p['pid'])+'.jpg',quality=96)
+                      return 1
+                  except Exception:time.sleep(1)
+              return 0
+          with ThreadPoolExecutor(5) as ex:
+              print('Retrieved',sum(ex.map(get,[p for o in json.load(open('choices.json'))['choices'] for p in o['photos'][:5]])))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photo-proof-input
+          path: photos/
+          retention-days: 2
