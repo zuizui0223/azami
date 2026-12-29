@@ -1,0 +1,118 @@
+{
+  "records": [
+    {
+      "obs": 48901976,
+      "photo": {
+        "pid": 77613780,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77613780/original.jpeg",
+        "credit": "(c) Kryštof Boura, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "e6e75fd5620af84cbf2ed6d56579cfd3ec2099242120f848dce3dce52e6283f7"
+      },
+      "photo_count_one": true,
+      "taxon": "Cirsium heterophyllum",
+      "values": [
+        36.023066998540685,
+        26.425869941711422,
+        1.129034211950487
+      ],
+      "z": [
+        -0.9000659842138662,
+        0.2055965211070296,
+        -0.9421399813417033
+      ],
+      "crop": [
+        394,
+        678,
+        760,
+        608
+      ]
+    },
+    {
+      "obs": 15038395,
+      "photo": {
+        "pid": 22446668,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22446668/original.jpeg",
+        "credit": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "a500e3dc937aa64c8498ef669840faceaa799b218ffc7ba7fbd5badd60a48e1e"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium nivale",
+      "values": [
+        30.50569648623016,
+        9.05538558959961,
+        1.2603506055699307
+      ],
+      "z": [
+        -1.0353869013984296,
+        -1.3487142772823448,
+        -0.16382384179021686
+      ],
+      "crop": [
+        0,
+        68,
+        1535,
+        1228
+      ]
+    },
+    {
+      "obs": 135357410,
+      "photo": {
+        "pid": 230853470,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/230853470/original.jpeg",
+        "credit": "no rights reserved",
+        "license": "cc0",
+        "sha256": "e1e9a6949fbe7a2a232f38217a08bf483d4b2e0daa9aa54138cd1d45fae9766d"
+      },
+      "photo_count_one": true,
+      "taxon": "Cirsium arvense",
+      "values": [
+        10.096147028272282,
+        19.70824432373047,
+        1.246032668918822
+      ],
+      "z": [
+        -1.5359584953873184,
+        -0.3954965644922499,
+        -0.24868667478065698
+      ],
+      "crop": [
+        152,
+        426,
+        780,
+        624
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      0.006994064118774681,
+      0.3865249644531808
+    ],
+    [
+      0.7111257635527835,
+      0.5319417925621772
+    ],
+    [
+      0.002593077360982061,
+      0.7325279829767141
+    ]
+  ],
+  "shared_mode": [
+    31.948508509381362,
+    21.334267767315605,
+    1.2458110865531358
+  ],
+  "shared_3d": 0.38506527575694777,
+  "means": [
+    72.72099680685137,
+    24.128188450700108,
+    1.2879907314770853
+  ],
+  "sd": [
+    40.77248829747001,
+    11.175682733538011,
+    0.1687185796957985
+  ]
+}
