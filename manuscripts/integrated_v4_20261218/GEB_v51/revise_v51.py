@@ -100,6 +100,24 @@ def exposure_revision(doc, supporting=False):
     q[37].style='Heading 1'
     q[37].paragraph_format.page_break_before=False
 
+def rainfall_synthesis(doc):
+    """Unify the three regional gradients without modifying the Results."""
+    ps=doc.paragraphs
+    i, = [i for i,p in enumerate(ps) if p.text.startswith('A thistle head presents pollen')]
+    assert ps[i-1].text.startswith('Functional gradients') and ps[i+5].text.startswith('Climatic novelty')
+    settext(ps[i-1], 'Rainfall, sunlight and the seasonal distribution of water')
+    text=[
+        'Two regions can receive the same annual rainfall yet differ sharply in how much falls during any one season. This distinction helps connect three patterns within thistle taxa (Fig. 4). Heads tended to face further downwards in wetter regions and further upwards in regions receiving more solar radiation. At comparable annual rainfall, florets showed greater chroma where rain was distributed more unevenly among months. Together, these gradients suggest that the exposure of open florets and the conditions under which they develop may link climate to different features of the same head.',
+        'Tilting a thistle head changes the exposure of many florets at once. A downward tilt could preserve viable pollen through a shower (Aizen 2003, Lawson & Rands 2019). In *Cremanthodium campanulatum*, nodding heads shielded pollen from rain and ultraviolet radiation, extending pollen presentation (Chen et al. 2013). An upward tilt could instead favour pollen export during sunny periods. In *Arabidopsis halleri*, upward orientation in sunshine increased pollen removal by visitors and improved fruit set, while downward orientation in rain reduced pollen damage (Shibata et al. 2025).',
+        'Sunlight could also affect when pollen becomes available. East-facing sunflower heads warmed and presented pollen earlier than west-facing heads (Creux et al. 2021). That experiment manipulated compass direction, whereas our photographs record tilt. A warming benefit should be greatest on cool, sunny mornings and may depend on evaporative cooling, as documented in summer-flowering Cardueae (Herrera 2025). The two orientation slopes were sensitive to cell sampling (Appendix S3). These geographic comparisons cannot establish whether individual heads move with the weather.',
+        'For colour, the timing of water supply may matter because florets develop over only part of the year. At a given annual total, a wet season can compensate for dry months in the annual sum even if little water is available during bud development. Monthly rainfall variability (BIO15) captures that unevenness but does not identify whether buds develop during the dry season. Water stress can alter petal anthocyanin accumulation in *Chaenomeles speciosa* and roses (Zhang et al. 2024, Ma et al. 2025). If this mechanism contributes to the chroma gradient, the association should be strongest where dry months coincide with bud development.',
+        'A shift in the frequency of colour morphs could produce a similar geographic pattern. Pigmented morphs of several species performed relatively better under drought and unpigmented morphs under ample water (Warren & Mackenzie 2001). Floral pigmentation can change over decades (Koski et al. 2020), and flower colour also covaries with insect diversity (Dalrymple et al. 2020). Tracking successive heads on marked plants and censusing colour morphs across years could distinguish developmental responses from shifts in morph frequencies. Coupled with measurements of pollen loss and removal from open heads, this would test how the distribution of rainfall across the year and exposure to rain and sunlight during flowering shape a single floral display.'
+    ]
+    for p,s in zip(ps[i:i+5],text):
+        clear(p)
+        for k,part in enumerate(s.split('*')):
+            p.add_run(part).italic=bool(k%2)
+
 def main():
     ap=argparse.ArgumentParser()
     for k in ('current','historical','out'):ap.add_argument('--'+k,type=Path,required=True)
@@ -149,6 +167,7 @@ def main():
         if rr is not p[77]:rr.paragraph_format.space_after=Pt(6)
     regional_methods(d)
     exposure_revision(d)
+    rainfall_synthesis(d)
     d.save(a.out/'Cirsium_GEB_v51_Main.docx')
     si=Document(a.current/'Cirsium_GEB_v50_Supporting.docx');q=list(si.paragraphs)
     assert q[29].text=='Appendix S2. Range comparisons' and q[40].text=='Appendix S3. Native-range coefficients'
