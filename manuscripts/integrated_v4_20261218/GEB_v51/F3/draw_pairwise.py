@@ -5,7 +5,8 @@ from PIL import Image,ImageOps
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap,LogNorm
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from kde_style import panel
 from matplotlib.lines import Line2D
 import numpy as np
 inp,photos,out=map(Path,sys.argv[1:])
@@ -67,9 +68,7 @@ bins=np.minimum((10*d['x']).astype(int),9)
 for a,key in [('bc','x'),('bo','y')]:
     np.testing.assert_allclose(d[a],[d[key][bins==i].mean() for i in range(10)])
 hd(.636,'b   Overlap of three-trait distributions across all observations')
-cm=LinearSegmentedColormap.from_list('density',['#ffffff','#e6e1ed','#b3a1cf','#76568f','#402256'])
 surfaces=[np.minimum(g[i],g[j]).sum(axis=2) for i,j in pairs]
-levels=np.linspace(0,np.max(surfaces)*1.001,65)
 for col,k in enumerate([0,1,2]):
     i,j=pairs[k]
     x=.089+col*.314
@@ -78,13 +77,10 @@ for col,k in enumerate([0,1,2]):
     txt(x,.568,f'Climatic affinity  {stats[k][0]:.3f}',8.2)
     a=f.add_axes([x,.385,.259,.166])
     np.testing.assert_allclose(surfaces[k].sum(),stats[k][1],atol=1e-7)
-    a.imshow(surfaces[k].T,extent=[u[0][0]-.125,u[0][-1]+.125,u[1][0]-.125,u[1][-1]+.125],origin='lower',aspect='auto',vmin=0,vmax=levels[-1],cmap=cm,interpolation='bilinear')
-    for h,ls in [(i,'-'),(j,'--')]:
-        m=g[h].sum(2)
-        v=np.sort(m.ravel())[::-1]
-        a.contour(*u[:2],m.T,levels=[v[np.searchsorted(v.cumsum(),.95*v.sum())]],colors=[cols[h]],linestyles=[ls],linewidths=1.05)
+    panel(a,*u[:2],g[i].sum(2),g[j].sum(2),surfaces[k],(cols[i],cols[j]),((-3.4,3.9),(-3.25,5.85)))
+    for h in (i,j):
         a.scatter(*records[h]['z'][:2],s=34,marker=marks[h],facecolor=cols[h],edgecolor='white',lw=.72,zorder=4)
-    a.set(xlim=(-3.4,3.5),ylim=(-3.25,5),xlabel='Angle (SD)',xticks=[-2,0,2],yticks=[-2,0,2,4])
+    a.set(xlabel='Head angle (SD)',xticks=[-2,0,2],yticks=[-2,0,2,4])
     if not col:a.set_ylabel('Chroma (SD)')
 hd(.292,'c   Climatic affinity')
 txt(.568,.292,'d   Standardized effects',10.3,weight='bold')
@@ -122,7 +118,7 @@ f.savefig(out/'Fig3.jpg',dpi=170,pil_kwargs={'quality':95})
 (out/'checks.json').write_text(json.dumps(dict(pairwise=stats,slopes=slopes.tolist(),mean=float(d['y'].mean()),pairs=len(d['y']),bins_verified=10),indent=2))
 import fitz
 counts=', '.join(f'{v:,}' for v in e['counts'][:2]) + f" and {e['counts'][2]:,}"
-caption=f"""Figure 3. Taxa in similar climates share more flower-head phenotypes on average. (a) Two taxa selected for high climatic affinity and floral overlap and a third for contrast. Values and symbols represent observation medians across eligible heads in multiple photographs. Images are not to scale. (b) The three taxa contribute {counts} observations, respectively. Overlap sums the smaller probability mass at each grid point in angle, chroma and outline. Purple shows shared mass summed over outline on a common scale. Contours enclose 95% of each taxon’s angle–chroma distribution. (c) Open points show mean partial residuals in 0.1-wide affinity bins (23,507 pairs in the first, 29 in the last). The line shows the standardized slope after adjustment for sampling, geography, section and shared taxa. Shading propagates the slope interval about mean affinity. (d) Adjusted standardized slopes with 95% block-deletion intervals. Across all pairs, an increase in climatic affinity from 0 to 0.9 corresponds to 4.8 percentage points more overlap (95% interval 2.8–6.8)."""
+caption=f"""Figure 3. Taxa in similar climates share more flower-head phenotypes on average. (a) Two taxa selected for high climatic affinity and floral overlap and a third for contrast. Values and symbols represent observation medians across eligible heads in multiple photographs. Images are not to scale. (b) The three taxa contribute {counts} observations, respectively. Overlap sums the smaller probability mass at each grid point in angle, chroma and outline. Purple shows shared mass summed over outline on a common scale. Thick and thin contours enclose 50% and 95% of each taxon’s angle–chroma distribution. (c) Open points show mean partial residuals in 0.1-wide affinity bins (23,507 pairs in the first, 29 in the last). The line shows the standardized slope after adjustment for sampling, geography, section and shared taxa. Shading propagates the slope interval about mean affinity. (d) Adjusted standardized slopes with 95% block-deletion intervals. Across all pairs, an increase in climatic affinity from 0 to 0.9 corresponds to 4.8 percentage points more overlap (95% interval 2.8–6.8)."""
 credit=[]
 for row in records:
     p=row['photo']
