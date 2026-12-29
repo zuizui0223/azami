@@ -1,0 +1,85 @@
+name: GEB v51 encrypted source custody backup
+on:
+  push:
+    branches: [submission/geb-v41-reproducibility-20261223]
+    paths: ['.github/workflows/geb-v51-encrypted-custody.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: geb-v51-encrypted-custody
+  cancel-in-progress: false
+jobs:
+  custody:
+    if: github.ref == 'refs/heads/submission/geb-v41-reproducibility-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: private-v51-source-custody-20261229
+      LOCK: 10232e998b77ea3972b320f5407104079ac6911d
+    steps:
+      - name: Download only the two existing encrypted source artifacts, verify exact SHA256
+        run: |
+          set -euo pipefail
+          mkdir -p custody
+          cd custody
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/12257794094/zip" > original-s1-encrypted-12257794094.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17863470412/zip" > corrected-outline-encrypted-17863470412.zip
+          echo 'ae9bbe2c77dcfab528bfdb9a7df46f3a195d8d55c2095dd436d90858d937e289  original-s1-encrypted-12257794094.zip' | sha256sum -c -
+          echo '59f358b0d201be0e04015b4907591637df09e105b76adeed18a3710b1c4d4faa  corrected-outline-encrypted-17863470412.zip' | sha256sum -c -
+          python - <<'PY'
+          import hashlib,json,zipfile,pathlib
+          specs=[
+              ('original-s1-encrypted-12257794094.zip','native-observation-measurements.csv.gz.aesgcm'),
+              ('corrected-outline-encrypted-17863470412.zip','observation-outline.aesgcm'),
+          ]
+          entries=[]
+          for name,enc in specs:
+              p=pathlib.Path(name)
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  leaves=[pathlib.PurePosixPath(i.filename).name for i in z.infolist() if not i.is_dir()]
+                  assert enc in leaves, (name,leaves)
+                  assert all(x.endswith(('.aesgcm','.json','.txt','.md')) for x in leaves), (name,leaves)
+              entries.append(dict(file=name,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size,contents=leaves))
+          pathlib.Path('CUSTODY_RECEIPT.json').write_text(json.dumps({'purpose':'unpublished author-only encrypted custody; not reviewer or public release','scientific_lock':'10232e998b77ea3972b320f5407104079ac6911d','no_decryption':True,'assets':entries},indent=2)+'\n')
+          print('Verified exact ZIP hashes and encrypted member allowlist. No source decryption performed.')
+          PY
+      - name: Retain exact encrypted archives in an unpublished draft release
+        run: |
+          set -euo pipefail
+          cd custody
+          # Never attach to a published release or overwrite an existing asset.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s 'add' > release_list.json
+          count=$(jq --arg t "$TAG" '[.[]|select(.tag_name==$t)]|length' release_list.json)
+          test "$count" -le 1
+          if test "$count" = 0; then
+            jq -n --arg t "$TAG" --arg c "$LOCK" '{tag_name:$t,target_commitish:$c,name:"GEB v51 encrypted source custody (unpublished)",body:"Author-controlled encrypted preservation only. Do not publish. Not a data deposit or reviewer-access package.",draft:true,prerelease:false}' | gh api --method POST "repos/$GITHUB_REPOSITORY/releases" --input - > release.json
+          else
+            jq --arg t "$TAG" '.[]|select(.tag_name==$t)' release_list.json > release.json
+          fi
+          jq -e --arg t "$TAG" --arg c "$LOCK" '.draft==true and .tag_name==$t and .target_commitish==$c' release.json >/dev/null
+          id=$(jq -r .id release.json)
+          for asset in original-s1-encrypted-12257794094.zip corrected-outline-encrypted-17863470412.zip CUSTODY_RECEIPT.json; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/$id" > now.json
+            jq -e '.draft==true' now.json >/dev/null
+            if ! jq -e --arg n "$asset" '.assets[]|select(.name==$n)' now.json >/dev/null; then
+              gh release upload "$TAG" "$asset" --repo "$GITHUB_REPOSITORY"
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/releases/$id" > now.json
+            jq -e '.draft==true' now.json >/dev/null
+            local_sha=$(sha256sum "$asset" | cut -d' ' -f1)
+            size=$(stat -c%s "$asset")
+            aid=$(jq -er --arg n "$asset" --arg sh "sha256:$local_sha" --argjson sz "$size" '.assets[]|select(.name==$n and .digest==$sh and .size==$sz)|.id' now.json)
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$aid" > verify.tmp
+            echo "$local_sha  verify.tmp" | sha256sum -c -
+            rm verify.tmp
+            echo "Draft custody asset verified: $asset ($aid)"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" | jq -e '.draft==true' >/dev/null
+          echo "PASS: encrypted source custody draft verified, not published."
+      - name: Cleanup local copies
+        if: always()
+        run: rm -rf custody
