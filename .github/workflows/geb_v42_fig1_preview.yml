@@ -1,0 +1,22 @@
+name: GEB v42 Figure 1 method preview
+on:
+  push:
+    branches: ['manuscript/geb-v42-axis-only-20261229']
+    paths: ['manuscripts/integrated_v4_20261218/GEB_v42/build_fig1.py']
+permissions:
+  contents: read
+jobs:
+  figure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib pillow opencv-python-headless
+      - run: python manuscripts/integrated_v4_20261218/GEB_v42/build_fig1.py --out work/fig1-method
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v42-fig1-method-preview
+          path: work/fig1-method
+          if-no-files-found: error

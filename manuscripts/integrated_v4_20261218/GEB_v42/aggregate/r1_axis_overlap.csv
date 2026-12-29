@@ -1,0 +1,2 @@
+comparison,taxa,records,pairs,pp_per_point9,gate,beta,mean_overlap,smaller_hdr_containment,deletion_fits,valid_deletion_fits,lo_pp,hi_pp,beta_lo,beta_hi
+axis_only_matched,241,157493,28920,4.7618079446532,True,0.03779810420022913,0.3897985171194586,0.3026650335149471,152,152,2.772904659750452,6.750711229555948,0.02201066075842792,0.05358554764203034
