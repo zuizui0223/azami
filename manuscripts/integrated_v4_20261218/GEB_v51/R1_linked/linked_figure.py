@@ -11,7 +11,8 @@ import numpy as np
 inp,src,photos,out=map(Path,sys.argv[1:])
 out.mkdir(parents=True,exist_ok=True)
 e=json.loads((inp/'example.json').read_text())
-pool=json.loads((src/'choices.json').read_text())
+stored=json.loads((src/'F3_linked.json').read_text())
+pool=dict(common=stored['shared_3d'],peak=(np.array(stored['shared_mode'])-e['centers'])/e['scales'])
 d=np.load(inp/'r1_display.npz')
 g=d['grid']
 common=g.min(0)
@@ -28,7 +29,7 @@ for i,j in pairs:
     k,=np.flatnonzero(abs(d['y']-ov)<1e-12)
     stats.append((float(d['x'][k]),float(ov)))
 np.testing.assert_allclose(np.array(stats[:2]).T,[e['affinity'],e['overlap']])
-selected=[[2,0,[394,678,760,608]],[18,2,[0,68,1535,1228]],[34,0,[152,426,780,624]]]
+selected=[(i,0,item['crop']) for i,item in enumerate(stored['records'])]
 ink='#152e39';teal='#006f74';rust='#b34617';indigo='#403f92'
 cols=[teal,rust,indigo];marks=['o','^','s']
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.1,'text.color':ink,'axes.labelcolor':ink,'axes.edgecolor':'#6a7b82','axes.linewidth':.55,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'xtick.major.size':2.3,'ytick.major.size':2.3,'xtick.labelsize':7.4,'ytick.labelsize':7.4,'xtick.color':ink,'ytick.color':ink})
@@ -40,11 +41,12 @@ def mark(x,y,i):
 hd(.97,'a   Flower heads from three native-range observations')
 records=[]
 for i,(num,ph,box) in enumerate(selected):
-    item=pool['choices'][num]
+    item=stored['records'][i]
     assert item['taxon']==e['names'][i]
-    pic=item['photos'][ph]
+    pic=item['photo']
     assert pic['license'] in ('cc-by','cc0')
     path=photos/(str(pic['pid'])+'.jpg')
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==pic['sha256']
     a=ImageOps.exif_transpose(Image.open(path)).convert('RGB')
     pic=dict(pic,url=pic['url'].replace('/large.','/original.'),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     x,y,w,h=box
@@ -60,7 +62,7 @@ for i,(num,ph,box) in enumerate(selected):
     for j,v in enumerate(item['values']):
         val=[f'{v:.1f}°',f'{v:.1f}',f'{v:.2f}'][j]
         txt(pos+.123,.733-.026*j,val,8.5,ha='center',weight='bold',color=cols[i])
-    records.append(dict(obs=item['obs'],photo=pic,photo_count_one=item['single'],taxon=item['taxon'],values=item['values'],z=item['z'],crop=box))
+    records.append(dict(obs=item['obs'],photo=pic,photo_count_one=item['photo_count_one'],taxon=item['taxon'],values=item['values'],z=item['z'],crop=box))
 for i,s in enumerate(['Angle','Chroma (C*)','Outline (L/W)']):txt(.024,.733-.026*i,s,8.2)
 hd(.633,'b   Shared combinations of angle, chroma and outline')
 mode=mu+peak*sd
