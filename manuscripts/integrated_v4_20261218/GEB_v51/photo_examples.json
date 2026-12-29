@@ -1,0 +1,65 @@
+[
+  {
+    "public_obs": 301620151,
+    "photo_id": 543524829,
+    "taxon": "Cirsium heterophyllum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/543524829/large.jpg",
+    "attribution": "(c) Andreas Eriksson, some rights reserved (CC BY)",
+    "photo_page": "https://www.inaturalist.org/photos/543524829",
+    "sha256": "796a3a4383be6b30337d31281b1a0ecef7e44c4e05a1ce53535b8f1f0b2a3272",
+    "size": [
+      1024,
+      735
+    ],
+    "measurement": {
+      "bbox": [
+        280,
+        123,
+        642,
+        573
+      ]
+    }
+  },
+  {
+    "license": "cc-by",
+    "public_obs": 15669651,
+    "photo_id": 23392094,
+    "taxon": "Cirsium nivale",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/23392094/large.jpeg",
+    "attribution": "(c) Alan Rockefeller, some rights reserved (CC BY)",
+    "photo_page": "https://www.inaturalist.org/photos/23392094",
+    "sha256": "dca59a83df79ac343092fe40f8485fded653c1b735dabc354fcd02420a6c30a8",
+    "size": [
+      576,
+      1024
+    ],
+    "measurement": {
+      "bbox": [
+        123,
+        218,
+        539,
+        717
+      ]
+    }
+  },
+  {
+    "photo_id": 745834340,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/745834340/large.jpg",
+    "attribution": "(c) Andrey Polstianoi, some rights reserved (CC BY)",
+    "photo_page": "https://www.inaturalist.org/photos/745834340",
+    "sha256": "abd5e12cd4faccddad8906c4ce2f697d59cd517b9ea22e103cb954cea085467b",
+    "size": [
+      768,
+      1024
+    ],
+    "measurement": {
+      "bbox": [
+        287,
+        273,
+        560,
+        573
+      ]
+    }
+  }
+]
