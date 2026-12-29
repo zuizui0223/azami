@@ -14,67 +14,66 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':
 native='#237A76';introduced='#B66A3C'
 def cut(z,q):
     v=np.sort(z.ravel())[::-1];return v[np.searchsorted(np.cumsum(v),q*v.sum())]
-from matplotlib.patches import Rectangle
-ink='#162f3c';native='#007870';introduced='#b94e11'
-aqua='#83cec5';orange='#ffc18a';purple='#a092ce';dark='#564489'
-plt.rcParams.update({'text.color':ink,'axes.labelcolor':ink,'axes.edgecolor':'#829398','axes.linewidth':.55,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2,'ytick.major.size':2,'xtick.labelsize':7.2,'ytick.labelsize':7.2})
-f=plt.figure(figsize=(180/25.4,139/25.4))
+from matplotlib.colors import LinearSegmentedColormap
+ink='#172e39';native='#006e79';introduced='#c54e14';gray='#ced6dc'
+plt.rcParams.update({'text.color':ink,'axes.labelcolor':ink,'axes.edgecolor':'#879398','axes.linewidth':.5,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2,'ytick.major.size':2,'xtick.labelsize':7.4,'ytick.labelsize':7.4})
+f=plt.figure(figsize=(180/25.4,185/25.4))
 def label(x,y,t,sz=8.6,**kw):f.text(x,y,t,fontsize=sz,**kw)
 rec=[]
-for x0,title in zip([.207,.525,.837],['Climate space','Flower-head traits','Density overlap']):
-    label(x0,.954,title,10.6,weight='bold',ha='center')
-handles=[Patch(facecolor=c,label=t) for c,t in zip([aqua,orange,purple],['Native only','Introduced only','Both ranges'])]
-handles.extend([Line2D([0],[0],color=native,lw=1.3,label='Native'),Line2D([0],[0],color=introduced,lw=1.3,ls='--',label='Introduced')])
-label(.02,.898,'95% regions',7.9,weight='bold')
-label(.607,.898,'50% cores',7.9,weight='bold')
-for x0,hs in [(.139,handles[:3]),(.718,handles[3:])]:
-    f.legend(handles=hs,loc='center left',bbox_to_anchor=(x0,.904),ncol=len(hs),frameon=False,fontsize=7.5,handlelength=1.45,handletextpad=.36,columnspacing=.95,borderaxespad=0)
+for x0,title in zip([.266,.751],['Climate','Flower heads']):
+    label(x0,.966,title,11.5,weight='bold',ha='center')
+styles=[(native,'-'),(introduced,(0,(3,1.7)))]
+handles=[Line2D([0],[0],color=c,lw=1.65,ls=ls,label=t) for (c,ls),t in zip(styles,['Native range','Introduced range'])]
+handles.append(Patch(facecolor=gray,label='Shared density'))
+f.legend(handles=handles,loc='upper center',bbox_to_anchor=(.51,.959),ncol=3,frameon=False,fontsize=8.3,columnspacing=2.2)
 for j,r in enumerate(summary):
-    assert (r["species"],int(r["native"]),int(r["introduced"]))==[("Cirsium arvense",45800,40479),("Cirsium vulgare",30494,43989)][j]
-    top=.812-.432*j
-    label(.019,top+.029,r['species'].replace('Cirsium ','C. '),10,style='italic',weight='bold')
-    label(.279,top+.029,f"Native  n = {int(r['native']):,}      Introduced  n = {int(r['introduced']):,}",7.8)
+    assert (int(r["native"]),int(r["introduced"]))==[(45800,40479),(30494,43989)][j]
+    top=.861-.445*j
+    label(.024,top+.035,r['species'].replace('Cirsium ','C. '),10.7,style='italic',weight='bold')
+    label(.299,top+.035,f"Native  n = {int(r['native']):,}       Introduced  n = {int(r['introduced']):,}",8)
     for k,kind in enumerate(['climate','floral']):
-        left=.086+.32*k
-        d=ds[j]
-        x,y=d[kind+'_x'],d[kind+'_y']
-        n,i=[d[kind+'_'+key].astype(float) for key in ('native','introduced')]
+        left=.088+.485*k
+        d=ds[j]; x,y=d[kind+'_y'],d[kind+'_x']
+        n,i=[d[kind+'_'+key].astype(float).T for key in ('native','introduced')]
         n/=n.sum();i/=i.sum()
         full=float(r['annual5_overlap' if k==0 else 'floral_overlap'])
-        for z in (n,i):
-            for prob in (.5,.95):
-                threshold=cut(z,prob)
-                assert z[z>threshold].sum()<=prob+1e-10 and z[z>=threshold].sum()>=prob-1e-10
-        rec.append(dict(species=r['species'],kind=kind,marginal_overlap=float(np.minimum(n,i).sum()),full_overlap=full))
-        ax=f.add_axes([left,top-.278,.242,.278])
-        # Interpolate the original KDE grid for drawing only.
+        shared=np.minimum(n,i)
+        rec.append(dict(species=r['species'],kind=kind,marginal_overlap=float(shared.sum()),full_overlap=full))
+        for coord in [x,y]:np.testing.assert_allclose(np.diff(coord),.25)
+        bottom=top-.34
+        width=.297;height=.217
+        ax=f.add_axes([left,bottom,width,height])
+        above=f.add_axes([left,bottom+height+.009,width,.083],sharex=ax)
+        side=f.add_axes([left+width+.008,bottom,.073,height],sharey=ax)
         xx=np.linspace(x[0],x[-1],8*(len(x)-1)+1)
         yy=np.linspace(y[0],y[-1],8*(len(y)-1)+1)
         def interp(z):
             tmp=np.array([np.interp(xx,x,v) for v in z.T])
             return np.array([np.interp(yy,y,v) for v in tmp.T]).T
         a,b=interp(n),interp(i)
-        dn,di=a/cut(n,.95),b/cut(i,.95)
-        for arr,c in [(dn,aqua),(di,orange),(np.minimum(dn,di),purple)]:
-            ax.contourf(xx,yy,arr,levels=[1,arr.max()+1],colors=[c])
-        for z,m,c,ls in [(n,a,native,'-'),(i,b,introduced,(0,(3,2)))]:
-            ax.contour(xx,yy,m,levels=[cut(z,.5)],colors=['white'],linewidths=2.6,linestyles=[ls])
-            ax.contour(xx,yy,m,levels=[cut(z,.5)],colors=[c],linewidths=1.25,linestyles=[ls])
+        assert max(shared.ravel())<.01
+        ax.imshow(interp(shared),extent=(xx[0],xx[-1],yy[0],yy[-1]),origin='lower',aspect='auto',cmap=LinearSegmentedColormap.from_list('mass',['white','#adbcc5','#62737f']),vmin=0,vmax=.01)
+        for z,m,(c,ls) in zip([n,i],[a,b],styles):
+            ax.contour(xx,yy,m,levels=[cut(z,.95),cut(z,.5)],colors=[c],linewidths=[.8,1.6],linestyles=[ls,ls])
+        for dim,axis,vals in [(1,above,x),(0,side,y)]:
+            z1,z2=n.sum(dim)/.25,i.sum(dim)/.25
+            np.testing.assert_allclose([z1.sum()*.25,z2.sum()*.25],1)
+            assert max(z1.max(),z2.max())<.51
+            if dim:axis.fill_between(vals,0,np.minimum(z1,z2),color=gray)
+            else:axis.fill_betweenx(vals,0,np.minimum(z1,z2),color=gray)
+            for z,(c,ls) in zip([z1,z2],styles):
+                axis.plot(*((vals,z) if dim else (z,vals)),color=c,ls=ls,lw=1.35)
+            axis.axis('off')
+            if dim:axis.set_ylim(0,.51)
+            else:axis.set_xlim(0,.51)
         ax.spines[['top','right']].set_visible(False)
-        ax.set_xlabel('Climate PC1' if k==0 else 'Head angle (SD)',labelpad=1,fontsize=8)
-        ax.set_ylabel('Climate PC2' if k==0 else 'Chroma (SD)',labelpad=1,fontsize=8)
-        if k==0:ax.set(xlim=(-5.5,6),ylim=((-3.5,6.5) if j==0 else (-10,4)),xticks=[-4,-2,0,2,4])
-        else:ax.set(xlim=(-3.4,3.6),ylim=(-3.1,3.4),xticks=[-2,0,2],yticks=[-2,0,2])
-        label(left-.069,top-.015,chr(97+3*j+k),9.2,weight='bold')
-    label(.67,top-.015,chr(99+3*j),9.2,weight='bold')
-    for l,(t,field) in enumerate([('Climate (5 variables)','annual5_overlap'),('Climate (3 PCs)','annual3_overlap'),('Head (3 traits)','floral_overlap')]):
-        v=float(r[field]);base=top-.068-l*.098
-        label(.701,base+.034,t,7.7)
-        label(.977,base+.034,f'{v:.1%}',9.3,ha='right',color=dark,weight='bold')
-        for width,c in [(1,'#e8ebee'),(v,dark if l!=1 else '#968ab7')]:
-            f.add_artist(Rectangle((.701,base),.276*width,.021,transform=f.transFigure,facecolor=c,edgecolor='none'))
-    for value in [0,50,100]:
-        label(.701+.276*value/100,top-.302,str(value)+'%',7,ha='center')
+        ax.set_xlabel('Climate PC2' if k==0 else 'Chroma (SD)',labelpad=1,fontsize=8)
+        ax.set_ylabel('Climate PC1' if k==0 else 'Head angle (SD)',labelpad=1,fontsize=8)
+        if k==0:ax.set(ylim=(-5.5,6),xlim=((-4,8) if j==0 else (-10,4)),yticks=[-4,-2,0,2,4],xticks=([-4,-2,0,2,4,6,8] if j==0 else [-10,-8,-6,-4,-2,0,2,4]))
+        else:ax.set(ylim=(-3.5,4.5),xlim=(-3.5,4.5),xticks=[-2,0,2,4],yticks=[-2,0,2,4])
+        label(left-.066,top-.003,chr(97+2*j+k),10,weight='bold')
+        label(left,top-.003,'5-variable overlap' if k==0 else '3-trait overlap',8.5)
+        label(left+width,top-.003,f'{full:.1%}',11,weight='bold',ha='right')
 f.savefig(out/'Fig5.pdf',dpi=450)
 f.savefig(out/'Fig5.png',dpi=450)
 f.savefig(out/'Fig5.jpg',dpi=175,pil_kwargs={'quality':95})
