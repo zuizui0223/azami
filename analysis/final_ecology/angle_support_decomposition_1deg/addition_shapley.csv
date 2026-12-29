@@ -1,0 +1,16 @@
+group,axis,delta_beta
+chroma_rescue,annual_rain,-0.024056216949254725
+chroma_rescue,mean_temperature,0.022616101891333718
+chroma_rescue,radiation,0.006910378832083901
+chroma_rescue,temperature_seasonality,0.04640575799383281
+chroma_rescue,precipitation_seasonality,-0.03147882001628954
+outline_rescue,annual_rain,-0.03552606510110715
+outline_rescue,mean_temperature,-0.04915202866869726
+outline_rescue,radiation,0.04260881052278429
+outline_rescue,temperature_seasonality,0.014587895570979552
+outline_rescue,precipitation_seasonality,-0.02409697784121741
+both_rescue,annual_rain,-0.007954189277242188
+both_rescue,mean_temperature,0.0019355244039648896
+both_rescue,radiation,0.03701516923204772
+both_rescue,temperature_seasonality,0.003470139586602484
+both_rescue,precipitation_seasonality,-0.006919178481926643
