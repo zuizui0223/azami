@@ -1,0 +1,134 @@
+[
+  {
+    "cohort": "original_full",
+    "NA_taxa": 101,
+    "OW_taxa": 135,
+    "pairs": 13635,
+    "beta": 0.03285133362419344,
+    "lo": 0.00939267505823449,
+    "hi": 0.0563099921901524,
+    "blocks_total": 150,
+    "blocks_success": 150,
+    "affinity_range": [
+      0.0,
+      0.811658249248532
+    ],
+    "mean_overlap": 0.3816138823863603,
+    "gate": true,
+    "fixed_columns": [
+      "intercept",
+      "log_min_n",
+      "log_max_n",
+      "log_min_n_sq",
+      "log_max_n_sq",
+      "log_n_product",
+      "geographic_rms",
+      "one_mapped",
+      "both_mapped",
+      "climate_affinity"
+    ],
+    "dropped": [
+      "same_known_section"
+    ],
+    "metric": "trait_density_overlap"
+  },
+  {
+    "cohort": "original_matched",
+    "NA_taxa": 101,
+    "OW_taxa": 134,
+    "pairs": 13534,
+    "beta": 0.03247668650288904,
+    "lo": 0.009121791220452927,
+    "hi": 0.05583158178532516,
+    "blocks_total": 150,
+    "blocks_success": 150,
+    "affinity_range": [
+      0.0,
+      0.8072009824805839
+    ],
+    "mean_overlap": 0.37827913851889705,
+    "gate": true,
+    "fixed_columns": [
+      "intercept",
+      "log_min_n",
+      "log_max_n",
+      "log_min_n_sq",
+      "log_max_n_sq",
+      "log_n_product",
+      "geographic_rms",
+      "one_mapped",
+      "both_mapped",
+      "climate_affinity"
+    ],
+    "dropped": [
+      "same_known_section"
+    ],
+    "metric": "trait_density_overlap"
+  },
+  {
+    "cohort": "outline_only_matched",
+    "NA_taxa": 101,
+    "OW_taxa": 134,
+    "pairs": 13534,
+    "beta": 0.034699293838627104,
+    "lo": 0.013110111167634126,
+    "hi": 0.056288476509620086,
+    "blocks_total": 150,
+    "blocks_success": 150,
+    "affinity_range": [
+      0.0,
+      0.8072009824805839
+    ],
+    "mean_overlap": 0.3906918653978998,
+    "gate": true,
+    "fixed_columns": [
+      "intercept",
+      "log_min_n",
+      "log_max_n",
+      "log_min_n_sq",
+      "log_max_n_sq",
+      "log_n_product",
+      "geographic_rms",
+      "one_mapped",
+      "both_mapped",
+      "climate_affinity"
+    ],
+    "dropped": [
+      "same_known_section"
+    ],
+    "metric": "trait_density_overlap"
+  },
+  {
+    "cohort": "final_matched",
+    "NA_taxa": 101,
+    "OW_taxa": 134,
+    "pairs": 13534,
+    "beta": 0.03604117953085811,
+    "lo": 0.007902356713892653,
+    "hi": 0.06418000234782356,
+    "blocks_total": 150,
+    "blocks_success": 150,
+    "affinity_range": [
+      0.0,
+      0.8072009824805839
+    ],
+    "mean_overlap": 0.3898760375308226,
+    "gate": true,
+    "fixed_columns": [
+      "intercept",
+      "log_min_n",
+      "log_max_n",
+      "log_min_n_sq",
+      "log_max_n_sq",
+      "log_n_product",
+      "geographic_rms",
+      "one_mapped",
+      "both_mapped",
+      "climate_affinity"
+    ],
+    "dropped": [
+      "same_known_section"
+    ],
+    "metric": "trait_density_overlap"
+  }
+]
