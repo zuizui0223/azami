@@ -1,0 +1,9 @@
+# Verified R2 response-specific availability sensitivity
+
+[Run 52427563437](https://github.com/zuizui0223/azami/actions/runs/52427563437) SUCCESS. Artifact 18105807060 SHA256 d72496dd6cb6e4a54f69ef8abdc0677b5b15a7d6f8529dc2a7f4cc3ac28fec70 matched and ZIP CRC passed. All 75 estimates and 15 covariance fits converged; original complete baseline reproduced. [Aggregate outputs](traitwise_results/).
+
+- Same native source roster, model, climate covariates, spatial aggregation and gates. Old and final angle valid IDs both 170,066, maximum angle difference exactly zero. After taxon/cell gates, 165,763 angle observations (67 taxa, 7,283 taxon-cells) versus original complete 153,843 (63 taxa, 7,117 taxon-cells).
+- Rainfall-angle coefficient original complete +.117065 [.004679,.229450], nominal p=.041195, Holm15 p=.535530. Every response-specific angle arm +.033569 [-.080921,.148060], nominal p=.565513, Holm15 p=1. No support for improvement by removing irrelevant complete-case filtering; change arises from analysis support, not measurement of angle.
+- Final independent chroma, 188,211 post-gate records / 66 taxa / 7,443 cells; precipitation-seasonality coefficient +.116601 [.001299,.231903], p=.047475, Holm15=.712125. Outline 193,681 / 67 / 7,489; no pointwise supported climate slopes. Final all-traitwise family has no Holm15-supported combinations. Preserve this result, even though weaker than previous restricted sample. No manuscript edit or automatic adoption.
+- Fixed historical geographic support diagnostics are separate (requested by author): first allow all valid angles only in the original 63 taxa × 7,117 qualifying taxon-cells, then permit all available cells within the exact original taxa. Compare both to original complete and expanded angle-all; report every climate coefficient, do not select a scope to obtain significance, and do not reinterpret as independently confirmed.
+
