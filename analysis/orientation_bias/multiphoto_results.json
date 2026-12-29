@@ -1,0 +1,2532 @@
+[
+  {
+    "photo_id": 101621904,
+    "obs_id": 63333942,
+    "ordinal": 1,
+    "taxon": "Lophiolepis eriophora",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 2.6094916864804016,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.8522515296936035,
+      0.11089885979890823,
+      0.03684961423277855
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9826092528456338,
+      0.009329346475843199,
+      0.008061400678522975
+    ],
+    "new_reference_p": 0.9785376863531235,
+    "legacy": 24.848351080668056,
+    "pose": 21.036229112650645,
+    "junction": 8.15121311907016,
+    "axis_disagreement": 29.187442231720823,
+    "kp": [
+      [
+        137.39406642175857,
+        175.71385556459427
+      ],
+      [
+        93.86822537013464,
+        62.53911147231149
+      ],
+      [
+        87.15048409359795,
+        109.43986039502282
+      ]
+    ],
+    "old_gate": 21.036229112650645,
+    "old_coherent": 21.036229112650645,
+    "new_visibility": 21.036229112650645,
+    "new_coherent": 21.036229112650645,
+    "new_view_coherent": 21.036229112650645,
+    "photo_slot": 1,
+    "tta_pose": 18.55376743652012,
+    "tta_gate": 18.55376743652012,
+    "tta_r_base": 0.9960630784179935,
+    "tta_r_junction": 0.9954483289735759,
+    "tta_disagreement": 27.78609327687534,
+    "production_reconstructed": 24.035978907452243,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 101623448,
+    "obs_id": 63333942,
+    "ordinal": 3,
+    "taxon": "Lophiolepis eriophora",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 2.2966996329965403,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.7984457015991211,
+      0.1657545417547226,
+      0.03579968959093094
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9862725541349089,
+      0.011888607841525517,
+      0.0018388380235655713
+    ],
+    "new_reference_p": 0.9925210485192479,
+    "legacy": 95.54623714137276,
+    "pose": 18.329663535106672,
+    "junction": 27.644209206360024,
+    "axis_disagreement": 9.314545671253327,
+    "kp": [
+      [
+        68.44184267237073,
+        84.57626570690246
+      ],
+      [
+        52.50264218023845,
+        36.464145546867734
+      ],
+      [
+        59.466142347880776,
+        49.75909744841712
+      ]
+    ],
+    "old_gate": 18.329663535106672,
+    "old_coherent": 18.329663535106672,
+    "new_visibility": 18.329663535106672,
+    "new_coherent": 18.329663535106672,
+    "new_view_coherent": 18.329663535106672,
+    "photo_slot": 3,
+    "tta_pose": 32.72478753032401,
+    "tta_gate": 32.72478753032401,
+    "tta_r_base": 0.9676104508919776,
+    "tta_r_junction": 0.9669268646439043,
+    "tta_disagreement": 18.461651240229493,
+    "production_reconstructed": 95.54623672339082,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 203926776,
+    "obs_id": 120562593,
+    "ordinal": 7,
+    "taxon": "Klasea pinnatifida",
+    "identity": "A",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 2.8010993404688347,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.735456645488739,
+      0.19995242357254028,
+      0.06459102034568787
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.8928557477169419,
+      0.10209105610377041,
+      0.005053196179287641
+    ],
+    "new_reference_p": 0.9832980498998286,
+    "legacy": 5.217094690726317,
+    "pose": 1.1310884305874551,
+    "junction": 10.622417708222208,
+    "axis_disagreement": 11.753506138809781,
+    "kp": [
+      [
+        42.0460754221394,
+        117.67076202233633
+      ],
+      [
+        43.417174902700246,
+        48.22614034868423
+      ],
+      [
+        48.13811690466745,
+        73.39779746816274
+      ]
+    ],
+    "old_gate": 1.1310884305874551,
+    "old_coherent": 1.1310884305874551,
+    "new_visibility": 1.1310884305874551,
+    "new_coherent": 1.1310884305874551,
+    "new_view_coherent": 1.1310884305874551,
+    "photo_slot": 1,
+    "tta_pose": 0.0005606212187189147,
+    "tta_gate": 0.0005606212187189147,
+    "tta_r_base": 0.998269186208299,
+    "tta_r_junction": 0.998999016611386,
+    "tta_disagreement": 7.330522214168361,
+    "production_reconstructed": 5.2170944860656165,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 203926841,
+    "obs_id": 120562593,
+    "ordinal": 8,
+    "taxon": "Klasea pinnatifida",
+    "identity": "A",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 15.197606157493942,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.7491266131401062,
+      0.19307196140289307,
+      0.05780145898461342
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.8046538944464925,
+      0.17811824065611892,
+      0.017227864897388645
+    ],
+    "new_reference_p": 0.9545481989806955,
+    "legacy": 10.660232021078354,
+    "pose": 12.997888777918032,
+    "junction": 9.845054369049128,
+    "axis_disagreement": 3.152834408868745,
+    "kp": [
+      [
+        43.735858380794525,
+        144.54989951848984
+      ],
+      [
+        62.42418992519379,
+        63.58823177218437
+      ],
+      [
+        57.27635356783867,
+        93.2519346177578
+      ]
+    ],
+    "old_gate": 12.997888777918032,
+    "old_coherent": 12.997888777918032,
+    "new_visibility": 12.997888777918032,
+    "new_coherent": 12.997888777918032,
+    "new_view_coherent": 12.997888777918032,
+    "photo_slot": 2,
+    "tta_pose": 10.125700718250968,
+    "tta_gate": 10.125700718250968,
+    "tta_r_base": 0.9961373946622795,
+    "tta_r_junction": 0.9987703150384751,
+    "tta_disagreement": 3.2340499334442465,
+    "production_reconstructed": 10.754625405539253,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 203926878,
+    "obs_id": 120562593,
+    "ordinal": 9,
+    "taxon": "Klasea pinnatifida",
+    "identity": "A",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 3.7426076495057656,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.7003552317619324,
+      0.2235882729291916,
+      0.07605643570423126
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5789990920184536,
+      0.3991550010622925,
+      0.021845906919253904
+    ],
+    "new_reference_p": 0.9518431127208936,
+    "legacy": 2.7139346826904305,
+    "pose": 14.183549514974514,
+    "junction": 14.757834341687843,
+    "axis_disagreement": 0.574284826712852,
+    "kp": [
+      [
+        61.95540519271579,
+        142.30144295805977
+      ],
+      [
+        81.37109221730914,
+        65.47865202881042
+      ],
+      [
+        72.07574601968129,
+        100.7652527037121
+      ]
+    ],
+    "old_gate": 14.183549514974514,
+    "old_coherent": 14.183549514974514,
+    "new_visibility": 14.183549514974514,
+    "new_coherent": 14.183549514974514,
+    "new_view_coherent": 14.183549514974514,
+    "photo_slot": 3,
+    "tta_pose": 11.810707212771295,
+    "tta_gate": 11.810707212771295,
+    "tta_r_base": 0.9996069273175672,
+    "tta_r_junction": 0.9916361770174834,
+    "tta_disagreement": 8.092964951738647,
+    "production_reconstructed": 1.624738019793723,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 17824620,
+    "obs_id": 12372007,
+    "ordinal": 10,
+    "taxon": "Cirsium occidentale californicum",
+    "identity": "B",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "frontal_or_uncertain",
+    "old_view_p": [
+      0.25344255566596985,
+      0.2892072796821594,
+      0.4573502242565155
+    ],
+    "new_view": "frontal_or_uncertain",
+    "new_view_p": [
+      0.02850065402209014,
+      0.141330612283505,
+      0.8301687336944049
+    ],
+    "new_reference_p": 0.1627787115363838,
+    "legacy": 131.66419061690107,
+    "pose": 85.91164711226095,
+    "junction": 174.98568518841086,
+    "axis_disagreement": 99.10266769932824,
+    "kp": [
+      [
+        485.10573165757313,
+        312.36104028565546
+      ],
+      [
+        242.6027797517322,
+        295.0277612322853
+      ],
+      [
+        240.6999369462331,
+        273.3405757518042
+      ]
+    ],
+    "old_gate": 85.91164711226095,
+    "old_coherent": null,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 114.68317969423862,
+    "tta_gate": null,
+    "tta_r_base": 0.39536024820425353,
+    "tta_r_junction": 0.11213514306201527,
+    "tta_disagreement": 144.32494898019928,
+    "production_reconstructed": null,
+    "production_status": "head_peduncle_axis_not_recovered"
+  },
+  {
+    "photo_id": 17824656,
+    "obs_id": 12372007,
+    "ordinal": 11,
+    "taxon": "Cirsium occidentale californicum",
+    "identity": "B",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 3.4336315818029326,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.45101380348205566,
+      0.29921478033065796,
+      0.2497713565826416
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5169392562373861,
+      0.43009600333063935,
+      0.05296474043197459
+    ],
+    "new_reference_p": 0.9272884903684494,
+    "legacy": null,
+    "pose": 6.941053767002524,
+    "junction": 8.276989568173372,
+    "axis_disagreement": 15.218043335175883,
+    "kp": [
+      [
+        296.72461322375705,
+        391.66946828932987
+      ],
+      [
+        261.93455287388394,
+        105.89689703782395
+      ],
+      [
+        242.0350100312914,
+        242.68787154697233
+      ]
+    ],
+    "old_gate": 6.941053767002524,
+    "old_coherent": 6.941053767002524,
+    "new_visibility": 6.941053767002524,
+    "new_coherent": 6.941053767002524,
+    "new_view_coherent": 6.941053767002524,
+    "photo_slot": 2,
+    "tta_pose": 2.4529693550166,
+    "tta_gate": 2.4529693550166,
+    "tta_r_base": 0.9499943706748016,
+    "tta_r_junction": 0.9861774998133577,
+    "tta_disagreement": 8.42668114872448,
+    "production_reconstructed": null,
+    "production_status": "low_axis_quality"
+  },
+  {
+    "photo_id": 262881083,
+    "obs_id": 152293599,
+    "ordinal": 13,
+    "taxon": "Cirsium oleraceum",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 46.397173413381765,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.5661152601242065,
+      0.3209407329559326,
+      0.11294402182102203
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.11820288388271215,
+      0.8767641078465188,
+      0.005033008270769027
+    ],
+    "new_reference_p": 0.9758937107231133,
+    "legacy": 1.193992078110203,
+    "pose": 64.28541102219673,
+    "junction": 149.0314440816932,
+    "axis_disagreement": 84.74603305949645,
+    "kp": [
+      [
+        34.45880952051708,
+        105.91269455069587
+      ],
+      [
+        86.04618800254094,
+        81.0691860488483
+      ],
+      [
+        69.1044815211069,
+        52.83836896504674
+      ]
+    ],
+    "old_gate": 64.28541102219673,
+    "old_coherent": null,
+    "new_visibility": 64.28541102219673,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 72.37498635520042,
+    "tta_gate": null,
+    "tta_r_base": 0.9742096420925974,
+    "tta_r_junction": 0.78487571608546,
+    "tta_disagreement": 33.01364899526685,
+    "production_reconstructed": 1.1939920453369235,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 476724585,
+    "obs_id": 265409150,
+    "ordinal": 15,
+    "taxon": "Notobasis syriaca",
+    "identity": "C",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.5342900156974792,
+      0.329450786113739,
+      0.1362592577934265
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.26494050028817806,
+      0.6624586212549346,
+      0.07260087845688741
+    ],
+    "new_reference_p": 0.9031213488952076,
+    "legacy": 46.912669716743814,
+    "pose": 16.494873850982522,
+    "junction": 13.674220685506572,
+    "axis_disagreement": 2.820653165476094,
+    "kp": [
+      [
+        57.31786073957171,
+        97.60283056327273
+      ],
+      [
+        71.16087969144183,
+        50.854223347845526
+      ],
+      [
+        65.75892443032491,
+        73.05734528530212
+      ]
+    ],
+    "old_gate": 16.494873850982522,
+    "old_coherent": 16.494873850982522,
+    "new_visibility": 16.494873850982522,
+    "new_coherent": 16.494873850982522,
+    "new_view_coherent": 16.494873850982522,
+    "photo_slot": 1,
+    "tta_pose": 39.697725617392756,
+    "tta_gate": null,
+    "tta_r_base": 0.42031229093500366,
+    "tta_r_junction": 0.992916541627505,
+    "tta_disagreement": 26.119330270698853,
+    "production_reconstructed": 46.91267155168713,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 476724612,
+    "obs_id": 265409150,
+    "ordinal": 16,
+    "taxon": "Notobasis syriaca",
+    "identity": "C",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.5868295431137085,
+      0.31051984429359436,
+      0.10265060514211655
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.2292408779303918,
+      0.7375605346322225,
+      0.03319858743738568
+    ],
+    "new_reference_p": 0.8922200610642065,
+    "legacy": null,
+    "pose": 116.07269741859436,
+    "junction": 5.256953462737412,
+    "axis_disagreement": 110.81574395585699,
+    "kp": [
+      [
+        17.293798141536257,
+        19.31886208483151
+      ],
+      [
+        37.490419296991256,
+        29.20115363314038
+      ],
+      [
+        37.07980155093329,
+        33.66393021458671
+      ]
+    ],
+    "old_gate": 116.07269741859436,
+    "old_coherent": null,
+    "new_visibility": 116.07269741859436,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 2,
+    "tta_pose": 89.2044122518285,
+    "tta_gate": null,
+    "tta_r_base": 0.9640090744963175,
+    "tta_r_junction": 0.971954703820552,
+    "tta_disagreement": 71.24896295597632,
+    "production_reconstructed": null,
+    "production_status": "head_peduncle_axis_not_recovered"
+  },
+  {
+    "photo_id": 49462444,
+    "obs_id": 31594009,
+    "ordinal": 38,
+    "taxon": "Cirsium pendulum",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 147.08537487069984,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6144459247589111,
+      0.26075857877731323,
+      0.12479548156261444
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9610216032620723,
+      0.029945683909606165,
+      0.009032712828321287
+    ],
+    "new_reference_p": 0.9790999919335643,
+    "legacy": 157.41599577296972,
+    "pose": 139.76145318406606,
+    "junction": 135.50817054900492,
+    "axis_disagreement": 4.253282635061292,
+    "kp": [
+      [
+        43.3789773285389,
+        49.40307790040972
+      ],
+      [
+        154.35148835182193,
+        180.54225051403048
+      ],
+      [
+        86.45376622676852,
+        111.42931485176089
+      ]
+    ],
+    "old_gate": 139.76145318406606,
+    "old_coherent": 139.76145318406606,
+    "new_visibility": 139.76145318406606,
+    "new_coherent": 139.76145318406606,
+    "new_view_coherent": 139.76145318406606,
+    "photo_slot": 1,
+    "tta_pose": 137.88215719206934,
+    "tta_gate": 137.88215719206934,
+    "tta_r_base": 0.9991222721502765,
+    "tta_r_junction": 0.999244637185411,
+    "tta_disagreement": 2.5296846342114474,
+    "production_reconstructed": 158.0850754777167,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 162706299,
+    "obs_id": 97799495,
+    "ordinal": 41,
+    "taxon": "Cirsium pendulum",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 113.33813859053322,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.8082994222640991,
+      0.157018780708313,
+      0.03468175232410431
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.8205410263091352,
+      0.17162718296741744,
+      0.007831790723447281
+    ],
+    "new_reference_p": 0.9791839816248852,
+    "legacy": 78.72353334616605,
+    "pose": 110.97312821922205,
+    "junction": 87.92561256467137,
+    "axis_disagreement": 23.047515654550697,
+    "kp": [
+      [
+        74.33300600307328,
+        43.03495926800228
+      ],
+      [
+        124.37238760789236,
+        62.21635639951343
+      ],
+      [
+        84.66097886505581,
+        63.654732139337625
+      ]
+    ],
+    "old_gate": 110.97312821922205,
+    "old_coherent": 110.97312821922205,
+    "new_visibility": 110.97312821922205,
+    "new_coherent": 110.97312821922205,
+    "new_view_coherent": 110.97312821922205,
+    "photo_slot": 1,
+    "tta_pose": 111.66534198053913,
+    "tta_gate": null,
+    "tta_r_base": 0.5210555309008205,
+    "tta_r_junction": 0.900622625633137,
+    "tta_disagreement": 21.563937095126338,
+    "production_reconstructed": 78.72353368345962,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 697089787,
+    "obs_id": 380996820,
+    "ordinal": 45,
+    "taxon": "Cirsium erisithales",
+    "identity": "D",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 142.12501587604248,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.5452805757522583,
+      0.3239157497882843,
+      0.13080373406410217
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.8248238025884592,
+      0.15845798993169402,
+      0.016718207479846727
+    ],
+    "new_reference_p": 0.9608157061659552,
+    "legacy": 127.0534908532044,
+    "pose": 162.8192386261703,
+    "junction": 145.00088955258698,
+    "axis_disagreement": 17.818349073583292,
+    "kp": [
+      [
+        25.381162512870063,
+        11.05677343834014
+      ],
+      [
+        32.44334313699177,
+        33.89814070576713
+      ],
+      [
+        24.537200514759338,
+        22.606625765562057
+      ]
+    ],
+    "old_gate": 162.8192386261703,
+    "old_coherent": 162.8192386261703,
+    "new_visibility": 162.8192386261703,
+    "new_coherent": 162.8192386261703,
+    "new_view_coherent": 162.8192386261703,
+    "photo_slot": 1,
+    "tta_pose": 157.65560432486808,
+    "tta_gate": 157.65560432486808,
+    "tta_r_base": 0.9792994652098785,
+    "tta_r_junction": 0.9979425305481218,
+    "tta_disagreement": 12.955258310732203,
+    "production_reconstructed": 127.05348593467515,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 697089764,
+    "obs_id": 380996820,
+    "ordinal": 46,
+    "taxon": "Cirsium erisithales",
+    "identity": "D",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 155.73870976184512,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.604213535785675,
+      0.2702561914920807,
+      0.12553031742572784
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.8664377286840713,
+      0.12808450017560075,
+      0.005477771140327933
+    ],
+    "new_reference_p": 0.979821193533725,
+    "legacy": 156.70743498831246,
+    "pose": 171.6511327940027,
+    "junction": 163.05796926481725,
+    "axis_disagreement": 8.59316352918545,
+    "kp": [
+      [
+        105.93725146708036,
+        67.1229298710823
+      ],
+      [
+        119.84481476318271,
+        161.8899060232299
+      ],
+      [
+        102.63079012859438,
+        105.38094693848065
+      ]
+    ],
+    "old_gate": 171.6511327940027,
+    "old_coherent": 171.6511327940027,
+    "new_visibility": 171.6511327940027,
+    "new_coherent": 171.6511327940027,
+    "new_view_coherent": 171.6511327940027,
+    "photo_slot": 2,
+    "tta_pose": 154.62030461982351,
+    "tta_gate": 154.62030461982351,
+    "tta_r_base": 0.9711654441042106,
+    "tta_r_junction": 0.9984186862337177,
+    "tta_disagreement": 5.919812851813765,
+    "production_reconstructed": 157.09935402133118,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 736514639,
+    "obs_id": 401290956,
+    "ordinal": 47,
+    "taxon": "Cirsium erisithales",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 20.373011001233547,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.8591614961624146,
+      0.11807174235582352,
+      0.02276676706969738
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9559201496267611,
+      0.04184839648695191,
+      0.0022314538862870637
+    ],
+    "new_reference_p": 0.9960217686496426,
+    "legacy": 22.438501115616134,
+    "pose": 16.868653788788535,
+    "junction": 13.796795993036653,
+    "axis_disagreement": 3.071857795751992,
+    "kp": [
+      [
+        146.09748102937428,
+        235.76808357238772
+      ],
+      [
+        109.21521228551867,
+        114.13504021934102
+      ],
+      [
+        131.72633285181865,
+        205.80603542498181
+      ]
+    ],
+    "old_gate": 16.868653788788535,
+    "old_coherent": 16.868653788788535,
+    "new_visibility": 16.868653788788535,
+    "new_coherent": 16.868653788788535,
+    "new_view_coherent": 16.868653788788535,
+    "photo_slot": 1,
+    "tta_pose": 15.848227874273732,
+    "tta_gate": 15.848227874273732,
+    "tta_r_base": 0.9903616425351733,
+    "tta_r_junction": 0.9992864823654988,
+    "tta_disagreement": 4.212359740873525,
+    "production_reconstructed": 23.226392026029792,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 171892443,
+    "obs_id": 102788152,
+    "ordinal": 49,
+    "taxon": "Cirsium erisithales",
+    "identity": "E",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 153.37387075448294,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.662351667881012,
+      0.24491773545742035,
+      0.09273059666156769
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.7910821748148081,
+      0.20625693781397533,
+      0.002660887371216548
+    ],
+    "new_reference_p": 0.9940399079344971,
+    "legacy": 149.08882534406757,
+    "pose": 162.14255071812786,
+    "junction": 144.37677967660127,
+    "axis_disagreement": 17.76577104152661,
+    "kp": [
+      [
+        60.70429693091483,
+        31.147774811301915
+      ],
+      [
+        79.42424437545593,
+        89.25335152376265
+      ],
+      [
+        60.12339240454492,
+        62.31727671623229
+      ]
+    ],
+    "old_gate": 162.14255071812786,
+    "old_coherent": 162.14255071812786,
+    "new_visibility": 162.14255071812786,
+    "new_coherent": 162.14255071812786,
+    "new_view_coherent": 162.14255071812786,
+    "photo_slot": 1,
+    "tta_pose": 154.40763562332788,
+    "tta_gate": 154.40763562332788,
+    "tta_r_base": 0.9960830794380002,
+    "tta_r_junction": 0.9947861086728382,
+    "tta_disagreement": 15.353376511542493,
+    "production_reconstructed": 149.0888261739507,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 171899811,
+    "obs_id": 102788152,
+    "ordinal": 50,
+    "taxon": "Cirsium erisithales",
+    "identity": "E",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 144.93626987296193,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.61533522605896,
+      0.290789932012558,
+      0.09387480467557907
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.4294362530509176,
+      0.5435787574828114,
+      0.026984989466270995
+    ],
+    "new_reference_p": 0.9580673702863562,
+    "legacy": null,
+    "pose": 162.2108939799123,
+    "junction": 171.42072675073672,
+    "axis_disagreement": 26.36837926935098,
+    "kp": [
+      [
+        24.932858173336303,
+        12.620457104274205
+      ],
+      [
+        30.240828582218718,
+        29.163655374731334
+      ],
+      [
+        31.43456826891218,
+        21.25106108188629
+      ]
+    ],
+    "old_gate": 162.2108939799123,
+    "old_coherent": 162.2108939799123,
+    "new_visibility": 162.2108939799123,
+    "new_coherent": 162.2108939799123,
+    "new_view_coherent": 162.2108939799123,
+    "photo_slot": 2,
+    "tta_pose": 157.86407547062433,
+    "tta_gate": 157.86407547062433,
+    "tta_r_base": 0.9483073880834904,
+    "tta_r_junction": 0.8878526012125715,
+    "tta_disagreement": 9.04089805907249,
+    "production_reconstructed": 116.12029765120242,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 534761315,
+    "obs_id": 296955634,
+    "ordinal": 51,
+    "taxon": "Cirsium erisithales",
+    "identity": null,
+    "condition": "held",
+    "phi": 0,
+    "reference_angle": 68.25129258337509,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6078487038612366,
+      0.30868253111839294,
+      0.08346879482269287
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.16075375536706957,
+      0.8275004210028145,
+      0.011745823630115932
+    ],
+    "new_reference_p": 0.9711793409518248,
+    "legacy": 65.1837202292659,
+    "pose": 55.256274611852675,
+    "junction": 60.77729553078949,
+    "axis_disagreement": 5.521020918936804,
+    "kp": [
+      [
+        42.7671682777859,
+        98.34901642515547
+      ],
+      [
+        88.19862162215371,
+        66.83946494829087
+      ],
+      [
+        60.1484966930889,
+        82.53074034622739
+      ]
+    ],
+    "old_gate": 55.256274611852675,
+    "old_coherent": 55.256274611852675,
+    "new_visibility": 55.256274611852675,
+    "new_coherent": 55.256274611852675,
+    "new_view_coherent": 55.256274611852675,
+    "photo_slot": 1,
+    "tta_pose": 66.07853608218011,
+    "tta_gate": 66.07853608218011,
+    "tta_r_base": 0.993499473341024,
+    "tta_r_junction": 0.9950434767524861,
+    "tta_disagreement": 3.333459483549805,
+    "production_reconstructed": 65.18372298323192,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 720194879,
+    "obs_id": 392952701,
+    "ordinal": 54,
+    "taxon": "Cirsium \u00d7 ochroleucum",
+    "identity": "F",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.4799913465976715,
+      0.37982404232025146,
+      0.14018458127975464
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.26995182773091286,
+      0.555471405582005,
+      0.17457676668708205
+    ],
+    "new_reference_p": 0.7335724123999133,
+    "legacy": 36.08159331368924,
+    "pose": 38.73351162056075,
+    "junction": 111.3892419206102,
+    "axis_disagreement": 150.12275354117094,
+    "kp": [
+      [
+        68.58372328678767,
+        76.673608203729
+      ],
+      [
+        39.41998345653216,
+        40.3149119814237
+      ],
+      [
+        21.03984964887301,
+        33.115797171990074
+      ]
+    ],
+    "old_gate": 38.73351162056075,
+    "old_coherent": null,
+    "new_visibility": 38.73351162056075,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 48.478288974409516,
+    "tta_gate": null,
+    "tta_r_base": 0.032906761602626414,
+    "tta_r_junction": 0.9934540087653123,
+    "tta_disagreement": 70.53225048204129,
+    "production_reconstructed": 36.08159320113768,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 720194907,
+    "obs_id": 392952701,
+    "ordinal": 55,
+    "taxon": "Cirsium \u00d7 ochroleucum",
+    "identity": "F",
+    "condition": "held",
+    "phi": 0,
+    "reference_angle": 158.6112381398129,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.8824052810668945,
+      0.10100287944078445,
+      0.01659182645380497
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9488528125424769,
+      0.047063275635316176,
+      0.004083911822207026
+    ],
+    "new_reference_p": 0.9699239197258215,
+    "legacy": 174.43992318458538,
+    "pose": 150.9606059611385,
+    "junction": 147.14978419159792,
+    "axis_disagreement": 61.88960984726362,
+    "kp": [
+      [
+        163.55326330094113,
+        32.07841081775369
+      ],
+      [
+        104.38025691395714,
+        138.65645777043844
+      ],
+      [
+        79.15532796581584,
+        99.59026607871056
+      ]
+    ],
+    "old_gate": 150.9606059611385,
+    "old_coherent": null,
+    "new_visibility": 150.9606059611385,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 2,
+    "tta_pose": 172.09428588901466,
+    "tta_gate": null,
+    "tta_r_base": 0.8305019771104025,
+    "tta_r_junction": 0.9817484192683457,
+    "tta_disagreement": 39.49478670250361,
+    "production_reconstructed": 177.3215369241646,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 720194926,
+    "obs_id": 392952701,
+    "ordinal": 56,
+    "taxon": "Cirsium \u00d7 ochroleucum",
+    "identity": "F",
+    "condition": "held",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.6279911994934082,
+      0.2593538761138916,
+      0.11265493929386139
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.7661793402467966,
+      0.14621011750074334,
+      0.08761054225246022
+    ],
+    "new_reference_p": 0.871402799155739,
+    "legacy": 63.63774404101602,
+    "pose": 162.86677246509578,
+    "junction": 129.87470896900595,
+    "axis_disagreement": 67.25851856589827,
+    "kp": [
+      [
+        201.1479288140933,
+        18.401175528764696
+      ],
+      [
+        152.7361104687055,
+        175.44213835398358
+      ],
+      [
+        113.87812989950179,
+        142.98095657428104
+      ]
+    ],
+    "old_gate": 162.86677246509578,
+    "old_coherent": null,
+    "new_visibility": 162.86677246509578,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 3,
+    "tta_pose": 137.15335212631777,
+    "tta_gate": null,
+    "tta_r_base": 0.9604961771788223,
+    "tta_r_junction": 0.5359396113441564,
+    "tta_disagreement": 141.2171128527451,
+    "production_reconstructed": 66.64624101615262,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 530687472,
+    "obs_id": 294814786,
+    "ordinal": 57,
+    "taxon": "Cirsium erisithales",
+    "identity": "G",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 175.69942436927374,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.458639532327652,
+      0.34083062410354614,
+      0.2005297988653183
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.4356775678673179,
+      0.3937807723953459,
+      0.1705416597373361
+    ],
+    "new_reference_p": 0.786164357755856,
+    "legacy": 149.36370490204868,
+    "pose": 169.5281769394194,
+    "junction": 178.87111884123132,
+    "axis_disagreement": 9.342941901811788,
+    "kp": [
+      [
+        80.69841225374311,
+        20.53084335937387
+      ],
+      [
+        68.7226203452973,
+        85.32424717857722
+      ],
+      [
+        69.47459282761527,
+        47.163211409534725
+      ]
+    ],
+    "old_gate": 169.5281769394194,
+    "old_coherent": 169.5281769394194,
+    "new_visibility": 169.5281769394194,
+    "new_coherent": 169.5281769394194,
+    "new_view_coherent": 169.5281769394194,
+    "photo_slot": 1,
+    "tta_pose": 179.44322034198282,
+    "tta_gate": 179.44322034198282,
+    "tta_r_base": 0.9938129510423553,
+    "tta_r_junction": 0.9877523496874013,
+    "tta_disagreement": 4.007921679396451,
+    "production_reconstructed": 149.36370462633235,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 530687495,
+    "obs_id": 294814786,
+    "ordinal": 58,
+    "taxon": "Cirsium erisithales",
+    "identity": "G",
+    "condition": "held",
+    "phi": 0,
+    "reference_angle": 113.57324511386449,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.4623505771160126,
+      0.33263203501701355,
+      0.2050173580646515
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.47663205383172774,
+      0.3871331266780703,
+      0.13623481949020194
+    ],
+    "new_reference_p": 0.8072256888664606,
+    "legacy": 119.3594122020085,
+    "pose": 111.59199140912739,
+    "junction": 118.36099939857742,
+    "axis_disagreement": 6.76900798945004,
+    "kp": [
+      [
+        34.741860019309186,
+        54.93742400407791
+      ],
+      [
+        95.59258590993427,
+        79.02009248449689
+      ],
+      [
+        59.62295066884586,
+        59.6030137978849
+      ]
+    ],
+    "old_gate": 111.59199140912739,
+    "old_coherent": 111.59199140912739,
+    "new_visibility": 111.59199140912739,
+    "new_coherent": 111.59199140912739,
+    "new_view_coherent": 111.59199140912739,
+    "photo_slot": 2,
+    "tta_pose": 115.71293994877304,
+    "tta_gate": 115.71293994877304,
+    "tta_r_base": 0.9955426463432886,
+    "tta_r_junction": 0.9960751832301951,
+    "tta_disagreement": 5.774836821267231,
+    "production_reconstructed": 119.35941350679849,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 306837724,
+    "obs_id": 176490962,
+    "ordinal": 60,
+    "taxon": "Cirsium erisithales",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 144.70139920278532,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.5571997761726379,
+      0.30178752541542053,
+      0.14101272821426392
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.3716771900690252,
+      0.6051883221361969,
+      0.023134487794777822
+    ],
+    "new_reference_p": 0.9661278143837834,
+    "legacy": 3.6753973259589285,
+    "pose": 124.45692708051753,
+    "junction": 104.80565432234589,
+    "axis_disagreement": 19.65127275817168,
+    "kp": [
+      [
+        1.061555649553025,
+        31.37400085301626
+      ],
+      [
+        37.90087697619484,
+        56.65220986093793
+      ],
+      [
+        21.225626318227675,
+        52.244658047244656
+      ]
+    ],
+    "old_gate": 124.45692708051753,
+    "old_coherent": 124.45692708051753,
+    "new_visibility": 124.45692708051753,
+    "new_coherent": 124.45692708051753,
+    "new_view_coherent": 124.45692708051753,
+    "photo_slot": 1,
+    "tta_pose": 108.62737820703548,
+    "tta_gate": 108.62737820703548,
+    "tta_r_base": 0.9251994961664631,
+    "tta_r_junction": 0.9869175870210063,
+    "tta_disagreement": 6.397045481865459,
+    "production_reconstructed": 3.675396801840999,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 558880879,
+    "obs_id": 309711355,
+    "ordinal": 63,
+    "taxon": "Cirsium kamtschaticum",
+    "identity": "H",
+    "condition": "held",
+    "phi": 0,
+    "reference_angle": 93.08582908148897,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6475674510002136,
+      0.2578721046447754,
+      0.0945604220032692
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.6342815799052994,
+      0.35211591465490977,
+      0.01360250543979088
+    ],
+    "new_reference_p": 0.9723589712056351,
+    "legacy": 37.46842126037852,
+    "pose": 76.28356492463345,
+    "junction": 67.13357990232718,
+    "axis_disagreement": 9.149985022306295,
+    "kp": [
+      [
+        37.940973750182565,
+        78.32814241165207
+      ],
+      [
+        91.19233545519057,
+        65.3306759084974
+      ],
+      [
+        62.07039256606784,
+        77.61215790112813
+      ]
+    ],
+    "old_gate": 76.28356492463345,
+    "old_coherent": 76.28356492463345,
+    "new_visibility": 76.28356492463345,
+    "new_coherent": 76.28356492463345,
+    "new_view_coherent": 76.28356492463345,
+    "photo_slot": 1,
+    "tta_pose": 90.4302997642915,
+    "tta_gate": 90.4302997642915,
+    "tta_r_base": 0.9447039081759675,
+    "tta_r_junction": 0.9698535746418221,
+    "tta_disagreement": 0.5161327399806424,
+    "production_reconstructed": 37.46841887726692,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 558880908,
+    "obs_id": 309711355,
+    "ordinal": 64,
+    "taxon": "Cirsium kamtschaticum",
+    "identity": "H",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "oblique",
+    "old_view": "side",
+    "old_view_p": [
+      0.5529417395591736,
+      0.3320898115634918,
+      0.11496841162443161
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.7187230315825373,
+      0.1913416025155946,
+      0.0899353659018683
+    ],
+    "new_reference_p": 0.8078351842146922,
+    "legacy": 104.00047914033564,
+    "pose": 69.00651974332612,
+    "junction": 50.41174637807765,
+    "axis_disagreement": 18.594773365248432,
+    "kp": [
+      [
+        10.338586737712227,
+        41.81596686726526
+      ],
+      [
+        41.16612991264889,
+        29.9864063688687
+      ],
+      [
+        37.64055278187707,
+        32.901800178346186
+      ]
+    ],
+    "old_gate": 69.00651974332612,
+    "old_coherent": 69.00651974332612,
+    "new_visibility": 69.00651974332612,
+    "new_coherent": 69.00651974332612,
+    "new_view_coherent": 69.00651974332612,
+    "photo_slot": 2,
+    "tta_pose": 64.22103401633848,
+    "tta_gate": null,
+    "tta_r_base": 0.9647156992810104,
+    "tta_r_junction": 0.5167421613653501,
+    "tta_disagreement": 20.469963739546575,
+    "production_reconstructed": 104.00047907271853,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 593280567,
+    "obs_id": 327471051,
+    "ordinal": 69,
+    "taxon": "Cirsium kamtschaticum",
+    "identity": "I",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.6570719480514526,
+      0.2766987979412079,
+      0.06622925400733948
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5556970728633384,
+      0.4394307424102666,
+      0.004872184726395011
+    ],
+    "new_reference_p": 0.9948778441293709,
+    "legacy": 52.19574719390757,
+    "pose": 130.59573324547398,
+    "junction": 90.63850733383035,
+    "axis_disagreement": 39.95722591164364,
+    "kp": [
+      [
+        24.75036303202311,
+        14.527574610142478
+      ],
+      [
+        43.39438937959217,
+        30.505029647123244
+      ],
+      [
+        38.05725714990071,
+        30.445549888270243
+      ]
+    ],
+    "old_gate": 130.59573324547398,
+    "old_coherent": null,
+    "new_visibility": 130.59573324547398,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 139.48228027627965,
+    "tta_gate": null,
+    "tta_r_base": 0.9801213524206464,
+    "tta_r_junction": 0.5995279821192465,
+    "tta_disagreement": 71.98693101623559,
+    "production_reconstructed": 52.195749768380914,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 593280624,
+    "obs_id": 327471051,
+    "ordinal": 70,
+    "taxon": "Cirsium kamtschaticum",
+    "identity": "I",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.6024379730224609,
+      0.2932382822036743,
+      0.10432382673025131
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5654253051082541,
+      0.4220412372271365,
+      0.012533457664609431
+    ],
+    "new_reference_p": 0.991864038354084,
+    "legacy": 54.9891383546009,
+    "pose": 134.0447596987653,
+    "junction": 91.14656570395942,
+    "axis_disagreement": 42.898193994805865,
+    "kp": [
+      [
+        19.577888633523663,
+        11.683573009712353
+      ],
+      [
+        36.64212686674936,
+        28.188097994951974
+      ],
+      [
+        29.84460881778172,
+        28.052052344594685
+      ]
+    ],
+    "old_gate": 134.0447596987653,
+    "old_coherent": null,
+    "new_visibility": 134.0447596987653,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 2,
+    "tta_pose": 87.6816605639771,
+    "tta_gate": null,
+    "tta_r_base": 0.6984309506377318,
+    "tta_r_junction": 0.9779548391694239,
+    "tta_disagreement": 1.6540928738484497,
+    "production_reconstructed": 54.98913468682045,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 731195507,
+    "obs_id": 398587339,
+    "ordinal": 71,
+    "taxon": "Cirsium vulgare",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 20.69751717299114,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6054983139038086,
+      0.24338752031326294,
+      0.15111425518989563
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5846735633093195,
+      0.1982695213510778,
+      0.21705691533960267
+    ],
+    "new_reference_p": 0.6432988937641893,
+    "legacy": 10.086644310455439,
+    "pose": 6.310199113190817,
+    "junction": 12.90484297444057,
+    "axis_disagreement": 6.594643861249774,
+    "kp": [
+      [
+        90.10353140036264,
+        206.71549236206783
+      ],
+      [
+        103.55852198600769,
+        85.04029369496163
+      ],
+      [
+        94.23403245210648,
+        125.73734517324539
+      ]
+    ],
+    "old_gate": 6.310199113190817,
+    "old_coherent": 6.310199113190817,
+    "new_visibility": 6.310199113190817,
+    "new_coherent": 6.310199113190817,
+    "new_view_coherent": 6.310199113190817,
+    "photo_slot": 1,
+    "tta_pose": 15.212410501594206,
+    "tta_gate": 15.212410501594206,
+    "tta_r_base": 0.993701252486342,
+    "tta_r_junction": 0.9556606645817006,
+    "tta_disagreement": 5.716893465256158,
+    "production_reconstructed": null,
+    "production_status": "unstable_under_horizontal_flip"
+  },
+  {
+    "photo_id": 731195452,
+    "obs_id": 398587339,
+    "ordinal": 72,
+    "taxon": "Cirsium vulgare",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 16.43099900898791,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6284695267677307,
+      0.25912728905677795,
+      0.11240315437316895
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.6511147166004522,
+      0.2120543677699902,
+      0.13683091562955751
+    ],
+    "new_reference_p": 0.8347171813362964,
+    "legacy": 37.116251297907695,
+    "pose": 1.0496556636280094,
+    "junction": 43.535443886714155,
+    "axis_disagreement": 42.485788223086274,
+    "kp": [
+      [
+        36.3847944353308,
+        51.48723040308271
+      ],
+      [
+        35.968889721802306,
+        28.78748263631548
+      ],
+      [
+        42.80559037412916,
+        35.98294204899243
+      ]
+    ],
+    "old_gate": 1.0496556636280094,
+    "old_coherent": null,
+    "new_visibility": 1.0496556636280094,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 2,
+    "tta_pose": 0.21656606727295552,
+    "tta_gate": null,
+    "tta_r_base": 0.6939817030342618,
+    "tta_r_junction": 0.7924200580239003,
+    "tta_disagreement": 21.274930016013005,
+    "production_reconstructed": 37.11625105034868,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 731045806,
+    "obs_id": 398512748,
+    "ordinal": 73,
+    "taxon": "Cirsium arvense",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "frontal_or_uncertain",
+    "old_view_p": [
+      0.29746222496032715,
+      0.3507676124572754,
+      0.35177016258239746
+    ],
+    "new_view": "frontal_or_uncertain",
+    "new_view_p": [
+      0.15259568175955981,
+      0.34227946510202006,
+      0.5051248531384201
+    ],
+    "new_reference_p": 0.4178589097363301,
+    "legacy": null,
+    "pose": 34.05223621997555,
+    "junction": 4.886469930917787,
+    "axis_disagreement": 29.165766289057657,
+    "kp": [
+      [
+        91.49659313474385,
+        92.66148987270537
+      ],
+      [
+        62.37360503560022,
+        49.56968040693375
+      ],
+      [
+        64.35364749318079,
+        72.73013943717595
+      ]
+    ],
+    "old_gate": 34.05223621997555,
+    "old_coherent": null,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 24.47205538675425,
+    "tta_gate": null,
+    "tta_r_base": 0.8109797366882956,
+    "tta_r_junction": 0.9453165004953834,
+    "tta_disagreement": 0.5779005135170909,
+    "production_reconstructed": null,
+    "production_status": "head_peduncle_axis_not_recovered"
+  },
+  {
+    "photo_id": 730888043,
+    "obs_id": 398428044,
+    "ordinal": 76,
+    "taxon": "Cirsium vulgare",
+    "identity": "J",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 70.06599258925911,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.525638222694397,
+      0.3267683684825897,
+      0.1475934237241745
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.41968896595937855,
+      0.5403926687607199,
+      0.039918365279901495
+    ],
+    "new_reference_p": 0.8983689189426033,
+    "legacy": 86.6319321989605,
+    "pose": 66.15295186864587,
+    "junction": 60.971438806610735,
+    "axis_disagreement": 5.181513062035128,
+    "kp": [
+      [
+        14.793474734539076,
+        55.78052240610124
+      ],
+      [
+        60.81211626529695,
+        35.43872800043651
+      ],
+      [
+        41.83875864460355,
+        45.96819929565703
+      ]
+    ],
+    "old_gate": 66.15295186864587,
+    "old_coherent": 66.15295186864587,
+    "new_visibility": 66.15295186864587,
+    "new_coherent": 66.15295186864587,
+    "new_view_coherent": 66.15295186864587,
+    "photo_slot": 1,
+    "tta_pose": 59.2018252679439,
+    "tta_gate": 59.2018252679439,
+    "tta_r_base": 0.9812403538547567,
+    "tta_r_junction": 0.9949433654823586,
+    "tta_disagreement": 6.761758602668293,
+    "production_reconstructed": 86.63193265021798,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 730888027,
+    "obs_id": 398428044,
+    "ordinal": 78,
+    "taxon": "Cirsium vulgare",
+    "identity": "J",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.34094035625457764,
+      0.31937146186828613,
+      0.33968815207481384
+    ],
+    "new_view": "frontal_or_uncertain",
+    "new_view_p": [
+      0.20490546472737364,
+      0.3947316960344189,
+      0.40036283923820754
+    ],
+    "new_reference_p": 0.46348420308430943,
+    "legacy": 144.95920806953197,
+    "pose": 37.525081354476775,
+    "junction": 48.5449462524321,
+    "axis_disagreement": 11.01986489795532,
+    "kp": [
+      [
+        60.25387571681114,
+        196.12667384601778
+      ],
+      [
+        138.52339374167582,
+        94.21625355169887
+      ],
+      [
+        111.60998466468995,
+        117.9896145491373
+      ]
+    ],
+    "old_gate": 37.525081354476775,
+    "old_coherent": 37.525081354476775,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 3,
+    "tta_pose": 61.37336520127299,
+    "tta_gate": null,
+    "tta_r_base": 0.7368771767857046,
+    "tta_r_junction": 0.8372733779954847,
+    "tta_disagreement": 21.701896388067418,
+    "production_reconstructed": 140.37841013867677,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 729614053,
+    "obs_id": 397785065,
+    "ordinal": 79,
+    "taxon": "Cirsium vulgare",
+    "identity": "K",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 30.963740837705014,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6830445528030396,
+      0.2472674697637558,
+      0.06968794763088226
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.5647619649962407,
+      0.4265249811736519,
+      0.008713053830107452
+    ],
+    "new_reference_p": 0.9765195368039941,
+    "legacy": 17.152348895024197,
+    "pose": 23.259561026342237,
+    "junction": 41.088084823456306,
+    "axis_disagreement": 17.828523797114094,
+    "kp": [
+      [
+        32.7251577391511,
+        73.62097632317317
+      ],
+      [
+        49.43432418505351,
+        34.74722507454101
+      ],
+      [
+        42.351405614898326,
+        42.86993638390587
+      ]
+    ],
+    "old_gate": 23.259561026342237,
+    "old_coherent": 23.259561026342237,
+    "new_visibility": 23.259561026342237,
+    "new_coherent": 23.259561026342237,
+    "new_view_coherent": 23.259561026342237,
+    "photo_slot": 1,
+    "tta_pose": 26.743712002566106,
+    "tta_gate": 26.743712002566106,
+    "tta_r_base": 0.9979359062596053,
+    "tta_r_junction": 0.9816200687832746,
+    "tta_disagreement": 0.3636620792166962,
+    "production_reconstructed": 17.152348700856333,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 729614040,
+    "obs_id": 397785065,
+    "ordinal": 80,
+    "taxon": "Cirsium vulgare",
+    "identity": "K",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 15.255121165866356,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.7812882661819458,
+      0.15977399051189423,
+      0.05893775820732117
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9059053527813364,
+      0.05722180196565804,
+      0.0368728452530056
+    ],
+    "new_reference_p": 0.9337808529644713,
+    "legacy": 17.45813460269098,
+    "pose": 19.01651745267606,
+    "junction": 16.64706035379984,
+    "axis_disagreement": 2.369457098876041,
+    "kp": [
+      [
+        93.21394549097332,
+        251.25173549141203
+      ],
+      [
+        150.83116321904316,
+        84.07576111384802
+      ],
+      [
+        139.04676679202487,
+        123.48746695263046
+      ]
+    ],
+    "old_gate": 19.01651745267606,
+    "old_coherent": 19.01651745267606,
+    "new_visibility": 19.01651745267606,
+    "new_coherent": 19.01651745267606,
+    "new_view_coherent": 19.01651745267606,
+    "photo_slot": 2,
+    "tta_pose": 24.02548860487875,
+    "tta_gate": 24.02548860487875,
+    "tta_r_base": 0.9966597570935035,
+    "tta_r_junction": 0.9983186925132296,
+    "tta_disagreement": 3.1785741620562358,
+    "production_reconstructed": 16.77202594732815,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 729614078,
+    "obs_id": 397785065,
+    "ordinal": 81,
+    "taxon": "Cirsium vulgare",
+    "identity": "K",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 22.812506496642612,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6563023328781128,
+      0.23745563626289368,
+      0.10624201595783234
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.829214232428979,
+      0.12903210022517483,
+      0.04175366734584619
+    ],
+    "new_reference_p": 0.9583958052988849,
+    "legacy": 10.055754919935987,
+    "pose": 25.30968888583739,
+    "junction": 35.95167669915339,
+    "axis_disagreement": 10.641987813316053,
+    "kp": [
+      [
+        25.32129913568497,
+        98.88487817843756
+      ],
+      [
+        53.57996056477229,
+        39.12937330206235
+      ],
+      [
+        40.2786307533582,
+        57.46959161758423
+      ]
+    ],
+    "old_gate": 25.30968888583739,
+    "old_coherent": 25.30968888583739,
+    "new_visibility": 25.30968888583739,
+    "new_coherent": 25.30968888583739,
+    "new_view_coherent": 25.30968888583739,
+    "photo_slot": 3,
+    "tta_pose": 23.236378552342924,
+    "tta_gate": 23.236378552342924,
+    "tta_r_base": 0.9957844716707529,
+    "tta_r_junction": 0.9757301529429521,
+    "tta_disagreement": 7.119488673773346,
+    "production_reconstructed": 10.055754935492008,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 728367755,
+    "obs_id": 397136432,
+    "ordinal": 85,
+    "taxon": "Cirsium vulgare",
+    "identity": "L",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 16.886283905702708,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.7409752011299133,
+      0.18803223967552185,
+      0.07099249958992004
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.919647211936775,
+      0.057675162596674365,
+      0.022677625466550708
+    ],
+    "new_reference_p": 0.8793064545514656,
+    "legacy": 10.993612309476239,
+    "pose": 32.18430425388496,
+    "junction": 8.997387949104157,
+    "axis_disagreement": 23.18691630478075,
+    "kp": [
+      [
+        230.46722596032282,
+        286.0285974570684
+      ],
+      [
+        114.52783700398038,
+        101.80807311194283
+      ],
+      [
+        130.9361995628902,
+        205.43697333335876
+      ]
+    ],
+    "old_gate": 32.18430425388496,
+    "old_coherent": 32.18430425388496,
+    "new_visibility": 32.18430425388496,
+    "new_coherent": 32.18430425388496,
+    "new_view_coherent": 32.18430425388496,
+    "photo_slot": 1,
+    "tta_pose": 12.09137713017984,
+    "tta_gate": 12.09137713017984,
+    "tta_r_base": 0.9793398579877444,
+    "tta_r_junction": 0.997421579879495,
+    "tta_disagreement": 2.406552403411879,
+    "production_reconstructed": 11.211677870090593,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 728367770,
+    "obs_id": 397136432,
+    "ordinal": 87,
+    "taxon": "Cirsium vulgare",
+    "identity": "L",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 21.854073042497138,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.6395505666732788,
+      0.2840704917907715,
+      0.07637900114059448
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.7953700485957372,
+      0.17620743802722882,
+      0.028422513377033817
+    ],
+    "new_reference_p": 0.9064432831829059,
+    "legacy": 21.00232886461368,
+    "pose": 22.474766815113885,
+    "junction": 42.11867589327537,
+    "axis_disagreement": 64.59344270838926,
+    "kp": [
+      [
+        22.86175052324931,
+        84.03768153985342
+      ],
+      [
+        45.937443623940155,
+        28.258561958869294
+      ],
+      [
+        81.07030351956686,
+        67.11539936065674
+      ]
+    ],
+    "old_gate": 22.474766815113885,
+    "old_coherent": null,
+    "new_visibility": 22.474766815113885,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 3,
+    "tta_pose": 13.268462288104276,
+    "tta_gate": 13.268462288104276,
+    "tta_r_base": 0.9371200509736383,
+    "tta_r_junction": 0.9233773476157284,
+    "tta_disagreement": 8.103090695157055,
+    "production_reconstructed": 21.00232853614153,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 727958969,
+    "obs_id": 396932477,
+    "ordinal": 88,
+    "taxon": "Cirsium discolor",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 3.188324441236294,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.696815550327301,
+      0.2310018241405487,
+      0.07218257337808609
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9334932033064279,
+      0.04612065035206226,
+      0.02038614634150982
+    ],
+    "new_reference_p": 0.9610492134424922,
+    "legacy": 28.630026345784938,
+    "pose": 16.23201368337374,
+    "junction": 3.309551077823847,
+    "axis_disagreement": 12.922462605549859,
+    "kp": [
+      [
+        29.08998078107834,
+        62.643448054790504
+      ],
+      [
+        39.69271675745646,
+        26.224556853373848
+      ],
+      [
+        39.152602314949036,
+        35.56475196282069
+      ]
+    ],
+    "old_gate": 16.23201368337374,
+    "old_coherent": 16.23201368337374,
+    "new_visibility": 16.23201368337374,
+    "new_coherent": 16.23201368337374,
+    "new_view_coherent": 16.23201368337374,
+    "photo_slot": 1,
+    "tta_pose": 3.1122767234146234,
+    "tta_gate": null,
+    "tta_r_base": 0.7207336073273582,
+    "tta_r_junction": 0.9813240504052261,
+    "tta_disagreement": 12.786525784206303,
+    "production_reconstructed": 28.630023333887895,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 727791263,
+    "obs_id": 396847414,
+    "ordinal": 92,
+    "taxon": "Cirsium arvense",
+    "identity": "M",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.3712249994277954,
+      0.33144983649253845,
+      0.29732513427734375
+    ],
+    "new_view": "frontal_or_uncertain",
+    "new_view_p": [
+      0.16603663952980116,
+      0.30469074630279025,
+      0.5292726141674087
+    ],
+    "new_reference_p": 0.40643796877024096,
+    "legacy": 156.22551345944473,
+    "pose": 167.8185787153401,
+    "junction": 91.27429971012234,
+    "axis_disagreement": 76.54427900521775,
+    "kp": [
+      [
+        103.4177266955376,
+        26.148175320455007
+      ],
+      [
+        124.27051739749459,
+        122.74779018901644
+      ],
+      [
+        105.83556746868862,
+        122.33771590959459
+      ]
+    ],
+    "old_gate": 167.8185787153401,
+    "old_coherent": null,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 174.40411587369354,
+    "tta_gate": null,
+    "tta_r_base": 0.6020453359834901,
+    "tta_r_junction": 0.27824956843915866,
+    "tta_disagreement": 141.1788852816358,
+    "production_reconstructed": 155.41882390547156,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 727791264,
+    "obs_id": 396847414,
+    "ordinal": 93,
+    "taxon": "Cirsium arvense",
+    "identity": "M",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "frontal_or_uncertain",
+    "old_view": "side",
+    "old_view_p": [
+      0.3853934407234192,
+      0.3758058547973633,
+      0.23880068957805634
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.13087628721431338,
+      0.4404309520155771,
+      0.4286927607701095
+    ],
+    "new_reference_p": 0.4235414327718659,
+    "legacy": 141.35798150416647,
+    "pose": 54.87293674396882,
+    "junction": 103.37948807677917,
+    "axis_disagreement": 48.50655133281034,
+    "kp": [
+      [
+        21.377656745059163,
+        137.99637065898804
+      ],
+      [
+        83.24896575581461,
+        94.46881214209967
+      ],
+      [
+        57.81172467271489,
+        88.4184290908632
+      ]
+    ],
+    "old_gate": 54.87293674396882,
+    "old_coherent": null,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 2,
+    "tta_pose": 73.2250307057677,
+    "tta_gate": null,
+    "tta_r_base": 0.574894521568049,
+    "tta_r_junction": 0.9846582153181173,
+    "tta_disagreement": 32.24562204690064,
+    "production_reconstructed": 140.15266197258853,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 726977284,
+    "obs_id": 396409146,
+    "ordinal": 94,
+    "taxon": "Cirsium arvense",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 34.45149054902409,
+    "reference_view": "oblique",
+    "old_view": "frontal_or_uncertain",
+    "old_view_p": [
+      0.2690342366695404,
+      0.3148920238018036,
+      0.416073739528656
+    ],
+    "new_view": "frontal_or_uncertain",
+    "new_view_p": [
+      0.05739705166272652,
+      0.14006963145376417,
+      0.8025333168835093
+    ],
+    "new_reference_p": 0.1517151786407804,
+    "legacy": 34.53205003726001,
+    "pose": 173.52103822489607,
+    "junction": 52.19193802949425,
+    "axis_disagreement": 134.28702374560964,
+    "kp": [
+      [
+        100.07282734626816,
+        19.88381459315619
+      ],
+      [
+        113.73698436078573,
+        140.20536545202845
+      ],
+      [
+        156.7833758677755,
+        173.60527174529574
+      ]
+    ],
+    "old_gate": 173.52103822489607,
+    "old_coherent": null,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 169.35568025923806,
+    "tta_gate": null,
+    "tta_r_base": 0.5127226549679471,
+    "tta_r_junction": 0.9924930759627186,
+    "tta_disagreement": 148.24770329476146,
+    "production_reconstructed": 36.231592761456426,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 726861175,
+    "obs_id": 396347174,
+    "ordinal": 97,
+    "taxon": "Cirsium vulgare",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 3.8140732854094757,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.8236745595932007,
+      0.1398545801639557,
+      0.03647086024284363
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9672153271407529,
+      0.02463132551263468,
+      0.008153347346612407
+    ],
+    "new_reference_p": 0.9681002429850774,
+    "legacy": 15.372657350960093,
+    "pose": 51.10815055325063,
+    "junction": 8.462068753303415,
+    "axis_disagreement": 59.570219306554044,
+    "kp": [
+      [
+        48.220392831734245,
+        43.340929184641155
+      ],
+      [
+        27.35518108946936,
+        26.50972584741456
+      ],
+      [
+        26.01162874698639,
+        35.540537868227275
+      ]
+    ],
+    "old_gate": 51.10815055325063,
+    "old_coherent": null,
+    "new_visibility": 51.10815055325063,
+    "new_coherent": null,
+    "new_view_coherent": null,
+    "photo_slot": 1,
+    "tta_pose": 39.93947800911915,
+    "tta_gate": null,
+    "tta_r_base": 0.9513011215775258,
+    "tta_r_junction": 0.9882898011262965,
+    "tta_disagreement": 36.441234155391726,
+    "production_reconstructed": 15.372657841060478,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 726861199,
+    "obs_id": 396347174,
+    "ordinal": 98,
+    "taxon": "Cirsium vulgare",
+    "identity": null,
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 5.2900800790056035,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.8765691518783569,
+      0.09648174792528152,
+      0.026949074119329453
+    ],
+    "new_view": "side",
+    "new_view_p": [
+      0.9879857564472205,
+      0.006191630480615853,
+      0.005822613072163487
+    ],
+    "new_reference_p": 0.9710450369679506,
+    "legacy": 7.913358755997544,
+    "pose": 8.522660406116325,
+    "junction": 1.5195723282911453,
+    "axis_disagreement": 7.003088077825017,
+    "kp": [
+      [
+        89.27750188112259,
+        188.8971198882375
+      ],
+      [
+        74.03667936154775,
+        87.19356549637656
+      ],
+      [
+        75.26206570863724,
+        133.3861700126103
+      ]
+    ],
+    "old_gate": 8.522660406116325,
+    "old_coherent": 8.522660406116325,
+    "new_visibility": 8.522660406116325,
+    "new_coherent": 8.522660406116325,
+    "new_view_coherent": 8.522660406116325,
+    "photo_slot": 2,
+    "tta_pose": 9.362815884289223,
+    "tta_gate": 9.362815884289223,
+    "tta_r_base": 0.9982773174791008,
+    "tta_r_junction": 0.9995414374347827,
+    "tta_disagreement": 9.225966626900252,
+    "production_reconstructed": 8.111516080268636,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 725865931,
+    "obs_id": 395847573,
+    "ordinal": 100,
+    "taxon": "Cirsium acaulon",
+    "identity": "N",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": 12.439483822358834,
+    "reference_view": "side",
+    "old_view": "side",
+    "old_view_p": [
+      0.5492743849754333,
+      0.314961701631546,
+      0.13576391339302063
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.3623831719451409,
+      0.5783142048410577,
+      0.0593026232138015
+    ],
+    "new_reference_p": 0.8184947049530937,
+    "legacy": 10.585648824822984,
+    "pose": 18.222839917924155,
+    "junction": 25.320899407944175,
+    "axis_disagreement": 7.098059490020088,
+    "kp": [
+      [
+        49.73580927508217,
+        168.3861095564706
+      ],
+      [
+        79.92910194396973,
+        76.67591780424118
+      ],
+      [
+        66.24097190584453,
+        105.60606351920536
+      ]
+    ],
+    "old_gate": 18.222839917924155,
+    "old_coherent": 18.222839917924155,
+    "new_visibility": 18.222839917924155,
+    "new_coherent": 18.222839917924155,
+    "new_view_coherent": 18.222839917924155,
+    "photo_slot": 1,
+    "tta_pose": 11.222727569875685,
+    "tta_gate": 11.222727569875685,
+    "tta_r_base": 0.9960431068446405,
+    "tta_r_junction": 0.9883626226289308,
+    "tta_disagreement": 0.07627144668598838,
+    "production_reconstructed": 10.585650173705115,
+    "production_status": "usable"
+  },
+  {
+    "photo_id": 725865993,
+    "obs_id": 395847573,
+    "ordinal": 101,
+    "taxon": "Cirsium acaulon",
+    "identity": "N",
+    "condition": "natural",
+    "phi": 0,
+    "reference_angle": null,
+    "reference_view": "oblique",
+    "old_view": "oblique",
+    "old_view_p": [
+      0.3417925238609314,
+      0.39086002111434937,
+      0.267347514629364
+    ],
+    "new_view": "oblique",
+    "new_view_p": [
+      0.06354298948642129,
+      0.5551278749410135,
+      0.3813291355725652
+    ],
+    "new_reference_p": 0.27846716402798655,
+    "legacy": null,
+    "pose": 33.83259655477069,
+    "junction": 38.068010788322184,
+    "axis_disagreement": 4.235414233551543,
+    "kp": [
+      [
+        20.67726762805667,
+        70.40289636169162
+      ],
+      [
+        39.0741482831183,
+        42.955756073906315
+      ],
+      [
+        28.551744927962623,
+        56.39091583944503
+      ]
+    ],
+    "old_gate": 33.83259655477069,
+    "old_coherent": 33.83259655477069,
+    "new_visibility": null,
+    "new_coherent": null,
+    "new_view_coherent": 33.83259655477069,
+    "photo_slot": 2,
+    "tta_pose": 54.730453764116746,
+    "tta_gate": null,
+    "tta_r_base": 0.9265549332793973,
+    "tta_r_junction": 0.9680896952131594,
+    "tta_disagreement": 8.956614359843048,
+    "production_reconstructed": null,
+    "production_status": "head_peduncle_axis_not_recovered"
+  }
+]
