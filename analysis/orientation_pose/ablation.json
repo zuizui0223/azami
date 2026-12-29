@@ -1,0 +1,898 @@
+{
+  "holdout": {
+    "original": {
+      "n_ref": 9,
+      "n_nonref": 4,
+      "methods": {
+        "legacy": {
+          "n": 7,
+          "median": 17.2519410718262,
+          "mean": 26.82203791724405,
+          "within10": 0.42857142857142855,
+          "over90": 0
+        },
+        "pose": {
+          "n": 9,
+          "median": 8.079553198764785,
+          "mean": 39.39262285690456,
+          "within10": 0.5555555555555556,
+          "over90": 2
+        },
+        "junction_axis": {
+          "n": 9,
+          "median": 9.721695062893435,
+          "mean": 28.119354102104868,
+          "within10": 0.5555555555555556,
+          "over90": 1
+        },
+        "base_junction": {
+          "n": 9,
+          "median": 30.154146178722982,
+          "mean": 46.530782334438385,
+          "within10": 0.2222222222222222,
+          "over90": 2
+        },
+        "strict_view_axis": {
+          "n": 9,
+          "median": 8.079553198764785,
+          "mean": 39.39262285690456,
+          "within10": 0.5555555555555556,
+          "over90": 2
+        },
+        "coherent_axis": {
+          "n": 6,
+          "median": 20.225448350283642,
+          "mean": 40.05617264091156,
+          "within10": 0.5,
+          "over90": 1
+        },
+        "coherent_junction_axis": {
+          "n": 6,
+          "median": 10.088773513159595,
+          "mean": 38.091854571075885,
+          "within10": 0.5,
+          "over90": 1
+        },
+        "junction_view_axis": {
+          "n": 9,
+          "median": 9.721695062893435,
+          "mean": 28.119354102104868,
+          "within10": 0.5555555555555556,
+          "over90": 1
+        },
+        "legacy_corrected": {
+          "n": 7,
+          "median": 17.2519410718262,
+          "mean": 26.82203791724405,
+          "within10": 0.42857142857142855,
+          "over90": 0
+        },
+        "pose_corrected": {
+          "n": 9,
+          "median": 8.079553198764785,
+          "mean": 39.39262285690456,
+          "within10": 0.5555555555555556,
+          "over90": 2
+        },
+        "junction_corrected": {
+          "n": 9,
+          "median": 9.721695062893435,
+          "mean": 28.119354102104868,
+          "within10": 0.5555555555555556,
+          "over90": 1
+        }
+      },
+      "nonreference_finite": {
+        "legacy": 3,
+        "pose": 4,
+        "junction_axis": 4,
+        "base_junction": 4,
+        "strict_view_axis": 3,
+        "coherent_axis": 1,
+        "coherent_junction_axis": 1,
+        "junction_view_axis": 3,
+        "legacy_corrected": 3,
+        "pose_corrected": 4,
+        "junction_corrected": 4
+      },
+      "paired": [
+        {
+          "a": "pose",
+          "b": "junction_axis",
+          "n_cases": 9,
+          "n_photos": 9,
+          "a_error": {
+            "n": 9,
+            "median": 8.079553198764785,
+            "mean": 39.39262285690456,
+            "within10": 0.5555555555555556,
+            "over90": 2
+          },
+          "b_error": {
+            "n": 9,
+            "median": 9.721695062893435,
+            "mean": 28.119354102104868,
+            "within10": 0.5555555555555556,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": -11.273268754799695,
+          "ci95": [
+            -33.90591540541504,
+            3.535414883872119
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "junction_axis",
+          "n_cases": 7,
+          "n_photos": 7,
+          "a_error": {
+            "n": 7,
+            "median": 17.2519410718262,
+            "mean": 26.82203791724405,
+            "within10": 0.42857142857142855,
+            "over90": 0
+          },
+          "b_error": {
+            "n": 7,
+            "median": 4.187653933430568,
+            "mean": 33.248397337126555,
+            "within10": 0.5714285714285714,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": 6.4263594198825045,
+          "ci95": [
+            -12.58187462153376,
+            34.31702392035983
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_axis",
+          "n_cases": 6,
+          "n_photos": 6,
+          "a_error": {
+            "n": 6,
+            "median": 24.35443274134328,
+            "mean": 29.635446061721044,
+            "within10": 0.3333333333333333,
+            "over90": 0
+          },
+          "b_error": {
+            "n": 6,
+            "median": 20.225448350283642,
+            "mean": 40.05617264091156,
+            "within10": 0.5,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": 10.420726579190514,
+          "ci95": [
+            -9.869267793825623,
+            35.420901002323085
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_junction_axis",
+          "n_cases": 6,
+          "n_photos": 6,
+          "a_error": {
+            "n": 6,
+            "median": 24.35443274134328,
+            "mean": 29.635446061721044,
+            "within10": 0.3333333333333333,
+            "over90": 0
+          },
+          "b_error": {
+            "n": 6,
+            "median": 10.088773513159595,
+            "mean": 38.091854571075885,
+            "within10": 0.5,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": 8.456408509354839,
+          "ci95": [
+            -14.180081516446128,
+            40.85691926262967
+          ]
+        },
+        {
+          "a": "legacy_corrected",
+          "b": "junction_corrected",
+          "n_cases": 7,
+          "n_photos": 7,
+          "a_error": {
+            "n": 7,
+            "median": 17.2519410718262,
+            "mean": 26.82203791724405,
+            "within10": 0.42857142857142855,
+            "over90": 0
+          },
+          "b_error": {
+            "n": 7,
+            "median": 4.187653933430568,
+            "mean": 33.248397337126555,
+            "within10": 0.5714285714285714,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": 6.4263594198825045,
+          "ci95": [
+            -12.58187462153376,
+            34.31702392035983
+          ]
+        }
+      ]
+    },
+    "rotated": {
+      "n_ref": 36,
+      "n_nonref": 16,
+      "methods": {
+        "legacy": {
+          "n": 31,
+          "median": 29.86158283509179,
+          "mean": 40.07876405542213,
+          "within10": 0.2903225806451613,
+          "over90": 4
+        },
+        "pose": {
+          "n": 36,
+          "median": 23.02236436501662,
+          "mean": 37.20375780786508,
+          "within10": 0.19444444444444445,
+          "over90": 5
+        },
+        "junction_axis": {
+          "n": 36,
+          "median": 20.37745939066782,
+          "mean": 41.12583499272852,
+          "within10": 0.16666666666666666,
+          "over90": 7
+        },
+        "base_junction": {
+          "n": 36,
+          "median": 27.742512089799103,
+          "mean": 38.755947656733895,
+          "within10": 0.1388888888888889,
+          "over90": 5
+        },
+        "strict_view_axis": {
+          "n": 36,
+          "median": 23.02236436501662,
+          "mean": 37.20375780786508,
+          "within10": 0.19444444444444445,
+          "over90": 5
+        },
+        "coherent_axis": {
+          "n": 28,
+          "median": 20.158493252001954,
+          "mean": 29.190515366760103,
+          "within10": 0.25,
+          "over90": 2
+        },
+        "coherent_junction_axis": {
+          "n": 28,
+          "median": 18.80436919649882,
+          "mean": 27.575563858931325,
+          "within10": 0.14285714285714285,
+          "over90": 2
+        },
+        "junction_view_axis": {
+          "n": 36,
+          "median": 20.37745939066782,
+          "mean": 41.12583499272852,
+          "within10": 0.16666666666666666,
+          "over90": 7
+        },
+        "legacy_corrected": {
+          "n": 31,
+          "median": 20.777771922690278,
+          "mean": 37.275172121028994,
+          "within10": 0.22580645161290322,
+          "over90": 4
+        },
+        "pose_corrected": {
+          "n": 36,
+          "median": 9.138638075237616,
+          "mean": 29.580482730826752,
+          "within10": 0.5555555555555556,
+          "over90": 4
+        },
+        "junction_corrected": {
+          "n": 36,
+          "median": 9.159918422969087,
+          "mean": 34.118775990926764,
+          "within10": 0.5555555555555556,
+          "over90": 6
+        }
+      },
+      "nonreference_finite": {
+        "legacy": 13,
+        "pose": 16,
+        "junction_axis": 16,
+        "base_junction": 16,
+        "strict_view_axis": 16,
+        "coherent_axis": 2,
+        "coherent_junction_axis": 2,
+        "junction_view_axis": 16,
+        "legacy_corrected": 13,
+        "pose_corrected": 16,
+        "junction_corrected": 16
+      },
+      "paired": [
+        {
+          "a": "pose",
+          "b": "junction_axis",
+          "n_cases": 36,
+          "n_photos": 9,
+          "a_error": {
+            "n": 36,
+            "median": 23.02236436501662,
+            "mean": 37.20375780786508,
+            "within10": 0.19444444444444445,
+            "over90": 5
+          },
+          "b_error": {
+            "n": 36,
+            "median": 20.37745939066782,
+            "mean": 41.12583499272852,
+            "within10": 0.16666666666666666,
+            "over90": 7
+          },
+          "delta_mean_photo_weighted": 3.922077184863445,
+          "ci95": [
+            -15.029977569797113,
+            23.841800737376204
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "junction_axis",
+          "n_cases": 31,
+          "n_photos": 8,
+          "a_error": {
+            "n": 31,
+            "median": 29.86158283509179,
+            "mean": 40.07876405542213,
+            "within10": 0.2903225806451613,
+            "over90": 4
+          },
+          "b_error": {
+            "n": 31,
+            "median": 23.707442401585496,
+            "mean": 47.00263028831368,
+            "within10": 0.06451612903225806,
+            "over90": 7
+          },
+          "delta_mean_photo_weighted": 6.6203074169334615,
+          "ci95": [
+            -30.60593694921115,
+            40.339162968480125
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_axis",
+          "n_cases": 24,
+          "n_photos": 8,
+          "a_error": {
+            "n": 24,
+            "median": 25.56904829785612,
+            "mean": 41.68959778159811,
+            "within10": 0.2916666666666667,
+            "over90": 4
+          },
+          "b_error": {
+            "n": 24,
+            "median": 20.158493252001954,
+            "mean": 31.093121749712054,
+            "within10": 0.25,
+            "over90": 2
+          },
+          "delta_mean_photo_weighted": -2.9948240360945335,
+          "ci95": [
+            -40.46776594245781,
+            30.992808021250678
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_junction_axis",
+          "n_cases": 24,
+          "n_photos": 8,
+          "a_error": {
+            "n": 24,
+            "median": 25.56904829785612,
+            "mean": 41.68959778159811,
+            "within10": 0.2916666666666667,
+            "over90": 4
+          },
+          "b_error": {
+            "n": 24,
+            "median": 20.488828715829,
+            "mean": 31.307078884518067,
+            "within10": 0.041666666666666664,
+            "over90": 2
+          },
+          "delta_mean_photo_weighted": -4.780296285587109,
+          "ci95": [
+            -39.119728117485415,
+            26.930218583648998
+          ]
+        },
+        {
+          "a": "legacy_corrected",
+          "b": "junction_corrected",
+          "n_cases": 31,
+          "n_photos": 8,
+          "a_error": {
+            "n": 31,
+            "median": 20.777771922690278,
+            "mean": 37.275172121028994,
+            "within10": 0.22580645161290322,
+            "over90": 4
+          },
+          "b_error": {
+            "n": 31,
+            "median": 8.980679033922346,
+            "mean": 37.53166572246767,
+            "within10": 0.5806451612903226,
+            "over90": 6
+          },
+          "delta_mean_photo_weighted": -0.03317482335769206,
+          "ci95": [
+            -41.50312438861397,
+            37.659881742467846
+          ]
+        }
+      ]
+    }
+  },
+  "challenge": {
+    "original": {
+      "n_ref": 26,
+      "n_nonref": 4,
+      "methods": {
+        "legacy": {
+          "n": 23,
+          "median": 26.98716920412016,
+          "mean": 47.96923622774936,
+          "within10": 0.391304347826087,
+          "over90": 7
+        },
+        "pose": {
+          "n": 26,
+          "median": 11.583491183169187,
+          "mean": 30.165128889014166,
+          "within10": 0.38461538461538464,
+          "over90": 4
+        },
+        "junction_axis": {
+          "n": 26,
+          "median": 10.183216178815847,
+          "mean": 22.021697964909297,
+          "within10": 0.5,
+          "over90": 2
+        },
+        "base_junction": {
+          "n": 26,
+          "median": 15.411761684033646,
+          "mean": 41.253368674631815,
+          "within10": 0.2692307692307692,
+          "over90": 5
+        },
+        "strict_view_axis": {
+          "n": 24,
+          "median": 11.583491183169187,
+          "mean": 26.296300832859757,
+          "within10": 0.375,
+          "over90": 3
+        },
+        "coherent_axis": {
+          "n": 18,
+          "median": 9.39731020435731,
+          "mean": 10.333594207005946,
+          "within10": 0.5,
+          "over90": 0
+        },
+        "coherent_junction_axis": {
+          "n": 18,
+          "median": 10.064490147126659,
+          "mean": 10.340334330967552,
+          "within10": 0.5,
+          "over90": 0
+        },
+        "junction_view_axis": {
+          "n": 24,
+          "median": 10.064490147126659,
+          "mean": 22.631091893153197,
+          "within10": 0.5,
+          "over90": 2
+        },
+        "legacy_corrected": {
+          "n": 23,
+          "median": 26.98716920412016,
+          "mean": 47.96923622774936,
+          "within10": 0.391304347826087,
+          "over90": 7
+        },
+        "pose_corrected": {
+          "n": 26,
+          "median": 11.583491183169187,
+          "mean": 30.165128889014166,
+          "within10": 0.38461538461538464,
+          "over90": 4
+        },
+        "junction_corrected": {
+          "n": 26,
+          "median": 10.183216178815847,
+          "mean": 22.021697964909297,
+          "within10": 0.5,
+          "over90": 2
+        }
+      },
+      "nonreference_finite": {
+        "legacy": 3,
+        "pose": 4,
+        "junction_axis": 4,
+        "base_junction": 4,
+        "strict_view_axis": 3,
+        "coherent_axis": 1,
+        "coherent_junction_axis": 1,
+        "junction_view_axis": 3,
+        "legacy_corrected": 3,
+        "pose_corrected": 4,
+        "junction_corrected": 4
+      },
+      "paired": [
+        {
+          "a": "pose",
+          "b": "junction_axis",
+          "n_cases": 26,
+          "n_photos": 26,
+          "a_error": {
+            "n": 26,
+            "median": 11.583491183169187,
+            "mean": 30.165128889014166,
+            "within10": 0.38461538461538464,
+            "over90": 4
+          },
+          "b_error": {
+            "n": 26,
+            "median": 10.183216178815847,
+            "mean": 22.021697964909297,
+            "within10": 0.5,
+            "over90": 2
+          },
+          "delta_mean_photo_weighted": -8.143430924104866,
+          "ci95": [
+            -27.307299699169864,
+            10.841393307175027
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "junction_axis",
+          "n_cases": 23,
+          "n_photos": 23,
+          "a_error": {
+            "n": 23,
+            "median": 26.98716920412016,
+            "mean": 47.96923622774936,
+            "within10": 0.391304347826087,
+            "over90": 7
+          },
+          "b_error": {
+            "n": 23,
+            "median": 8.785181891843509,
+            "mean": 15.935477013088313,
+            "within10": 0.5652173913043478,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": -32.03375921466106,
+          "ci95": [
+            -55.50513069753367,
+            -9.14433851621857
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_axis",
+          "n_cases": 16,
+          "n_photos": 16,
+          "a_error": {
+            "n": 16,
+            "median": 11.128201089132101,
+            "mean": 33.68062564437636,
+            "within10": 0.5,
+            "over90": 3
+          },
+          "b_error": {
+            "n": 16,
+            "median": 9.261498069336891,
+            "mean": 10.390741603776402,
+            "within10": 0.5,
+            "over90": 0
+          },
+          "delta_mean_photo_weighted": -23.289884040599965,
+          "ci95": [
+            -43.59117119836236,
+            -6.010912407651858
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_junction_axis",
+          "n_cases": 16,
+          "n_photos": 16,
+          "a_error": {
+            "n": 16,
+            "median": 11.128201089132101,
+            "mean": 33.68062564437636,
+            "within10": 0.5,
+            "over90": 3
+          },
+          "b_error": {
+            "n": 16,
+            "median": 8.121866664761296,
+            "mean": 9.20041346317875,
+            "within10": 0.5625,
+            "over90": 0
+          },
+          "delta_mean_photo_weighted": -24.480212181197615,
+          "ci95": [
+            -46.68552926850639,
+            -5.4685833375696635
+          ]
+        },
+        {
+          "a": "legacy_corrected",
+          "b": "junction_corrected",
+          "n_cases": 23,
+          "n_photos": 23,
+          "a_error": {
+            "n": 23,
+            "median": 26.98716920412016,
+            "mean": 47.96923622774936,
+            "within10": 0.391304347826087,
+            "over90": 7
+          },
+          "b_error": {
+            "n": 23,
+            "median": 8.785181891843509,
+            "mean": 15.935477013088313,
+            "within10": 0.5652173913043478,
+            "over90": 1
+          },
+          "delta_mean_photo_weighted": -32.03375921466106,
+          "ci95": [
+            -55.50513069753367,
+            -9.14433851621857
+          ]
+        }
+      ]
+    },
+    "rotated": {
+      "n_ref": 104,
+      "n_nonref": 16,
+      "methods": {
+        "legacy": {
+          "n": 88,
+          "median": 31.733562398530324,
+          "mean": 46.226022602971646,
+          "within10": 0.26136363636363635,
+          "over90": 19
+        },
+        "pose": {
+          "n": 104,
+          "median": 27.398353890409886,
+          "mean": 35.93677987594966,
+          "within10": 0.125,
+          "over90": 7
+        },
+        "junction_axis": {
+          "n": 104,
+          "median": 23.043551243009155,
+          "mean": 29.578730165120437,
+          "within10": 0.3076923076923077,
+          "over90": 8
+        },
+        "base_junction": {
+          "n": 104,
+          "median": 32.12583372059443,
+          "mean": 43.78009753054091,
+          "within10": 0.11538461538461539,
+          "over90": 12
+        },
+        "strict_view_axis": {
+          "n": 103,
+          "median": 26.923826473167377,
+          "mean": 35.792035275808296,
+          "within10": 0.1262135922330097,
+          "over90": 7
+        },
+        "coherent_axis": {
+          "n": 66,
+          "median": 23.99094200080245,
+          "mean": 26.534993154689932,
+          "within10": 0.16666666666666666,
+          "over90": 1
+        },
+        "coherent_junction_axis": {
+          "n": 66,
+          "median": 22.12125888127928,
+          "mean": 23.967041438224197,
+          "within10": 0.30303030303030304,
+          "over90": 1
+        },
+        "junction_view_axis": {
+          "n": 103,
+          "median": 23.263489900251756,
+          "mean": 29.757202146401227,
+          "within10": 0.3106796116504854,
+          "over90": 8
+        },
+        "legacy_corrected": {
+          "n": 88,
+          "median": 28.92234257771464,
+          "mean": 43.682916405961926,
+          "within10": 0.20454545454545456,
+          "over90": 12
+        },
+        "pose_corrected": {
+          "n": 104,
+          "median": 12.502648015657604,
+          "mean": 28.241720438092855,
+          "within10": 0.4230769230769231,
+          "over90": 9
+        },
+        "junction_corrected": {
+          "n": 104,
+          "median": 12.864230869649848,
+          "mean": 24.480441033538018,
+          "within10": 0.40384615384615385,
+          "over90": 7
+        }
+      },
+      "nonreference_finite": {
+        "legacy": 12,
+        "pose": 16,
+        "junction_axis": 16,
+        "base_junction": 16,
+        "strict_view_axis": 13,
+        "coherent_axis": 2,
+        "coherent_junction_axis": 2,
+        "junction_view_axis": 13,
+        "legacy_corrected": 12,
+        "pose_corrected": 16,
+        "junction_corrected": 16
+      },
+      "paired": [
+        {
+          "a": "pose",
+          "b": "junction_axis",
+          "n_cases": 104,
+          "n_photos": 26,
+          "a_error": {
+            "n": 104,
+            "median": 27.398353890409886,
+            "mean": 35.93677987594966,
+            "within10": 0.125,
+            "over90": 7
+          },
+          "b_error": {
+            "n": 104,
+            "median": 23.043551243009155,
+            "mean": 29.578730165120437,
+            "within10": 0.3076923076923077,
+            "over90": 8
+          },
+          "delta_mean_photo_weighted": -6.358049710829229,
+          "ci95": [
+            -15.409304260099253,
+            3.6544634789757264
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "junction_axis",
+          "n_cases": 88,
+          "n_photos": 26,
+          "a_error": {
+            "n": 88,
+            "median": 31.733562398530324,
+            "mean": 46.226022602971646,
+            "within10": 0.26136363636363635,
+            "over90": 19
+          },
+          "b_error": {
+            "n": 88,
+            "median": 22.781811194144574,
+            "mean": 26.07920585683927,
+            "within10": 0.29545454545454547,
+            "over90": 3
+          },
+          "delta_mean_photo_weighted": -24.51133355385215,
+          "ci95": [
+            -39.911943521815644,
+            -10.01049471384069
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_axis",
+          "n_cases": 59,
+          "n_photos": 23,
+          "a_error": {
+            "n": 59,
+            "median": 21.616878401150572,
+            "mean": 37.70910426306994,
+            "within10": 0.3389830508474576,
+            "over90": 8
+          },
+          "b_error": {
+            "n": 59,
+            "median": 23.734186909902952,
+            "mean": 24.606473685347098,
+            "within10": 0.15254237288135594,
+            "over90": 0
+          },
+          "delta_mean_photo_weighted": -24.342879715406426,
+          "ci95": [
+            -44.16350659388826,
+            -5.862207749718128
+          ]
+        },
+        {
+          "a": "legacy",
+          "b": "coherent_junction_axis",
+          "n_cases": 59,
+          "n_photos": 23,
+          "a_error": {
+            "n": 59,
+            "median": 21.616878401150572,
+            "mean": 37.70910426306994,
+            "within10": 0.3389830508474576,
+            "over90": 8
+          },
+          "b_error": {
+            "n": 59,
+            "median": 22.74000980252259,
+            "mean": 23.208765040647858,
+            "within10": 0.288135593220339,
+            "over90": 0
+          },
+          "delta_mean_photo_weighted": -26.165922297216866,
+          "ci95": [
+            -45.45436437355122,
+            -8.035856855902587
+          ]
+        },
+        {
+          "a": "legacy_corrected",
+          "b": "junction_corrected",
+          "n_cases": 88,
+          "n_photos": 26,
+          "a_error": {
+            "n": 88,
+            "median": 28.92234257771464,
+            "mean": 43.682916405961926,
+            "within10": 0.20454545454545456,
+            "over90": 12
+          },
+          "b_error": {
+            "n": 88,
+            "median": 12.864230869649848,
+            "mean": 20.523728976634892,
+            "within10": 0.4090909090909091,
+            "over90": 3
+          },
+          "delta_mean_photo_weighted": -24.093352341468805,
+          "ci95": [
+            -38.39410038348431,
+            -10.097558203900764
+          ]
+        }
+      ]
+    }
+  }
+}
