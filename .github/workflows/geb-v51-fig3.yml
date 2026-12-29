@@ -93,7 +93,7 @@ jobs:
           AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
           set -euo pipefail
-          python -u ../current/manuscripts/integrated_v4_20261218/GEB_v51/build_r1_pair.py work/aggregate ../current/manuscripts/integrated_v4_20261218/GEB_v42/aggregate/r1
+          python -u ../current/manuscripts/integrated_v4_20261218/GEB_v51/build_r1_pair.py work/aggregate ../current/manuscripts/integrated_v4_20261218/GEB_v42/aggregate
       - name: Remove restored private data
         if: always()
         run: rm -rf work/bio18_geo/private work/bio18_geo/receipt
