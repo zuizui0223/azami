@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,shutil
 from docx import Document
-from docx.shared import Mm
+from docx.shared import Mm, Pt
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 import re
@@ -24,9 +24,9 @@ def remove(p):
     p._p.getparent().remove(p._p)
 def omit_row(t,i):
     t._tbl.remove(t.rows[i]._tr)
-def pic(p,path):
+def pic(p,path,width=166):
     clear(p);p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run().add_picture(str(path),width=Mm(166))
+    p.add_run().add_picture(str(path),width=Mm(width))
 def main():
     ap=argparse.ArgumentParser()
     for k in ('current','historical','out'):ap.add_argument('--'+k,type=Path,required=True)
@@ -54,11 +54,11 @@ def main():
     assert not any('Broennimann et al. 2012' in q.text for q in d.paragraphs)
     remove(p[77])
     # Figure images: exact same F4 image retained, other four updated.
-    for n,i in [(1,123),(2,126),(3,129),(5,135)]:pic(p[i],a.out/f'Fig{n}.png')
+    for n,i in [(1,123),(2,126),(3,129),(5,135)]:pic(p[i],a.out/f'Fig{n}.png',160 if n==1 else 166)
     r1=json.loads((a.out/'F1_receipt.json').read_text());r3=json.loads((a.out/'F3_receipt.json').read_text())
     p1=r1['production_example'];exs=r1['illustrations']
-    cap1='Figure 1. Photographic measurement of continuous flower-head traits. (a) Archived YOLO detection and 12% padded crop of C. pannonicum (photo 532420148, © Bobo-X); the displayed angle and chroma are replayed original/reflection averages, and L/W is calculated on the reconstructed original-view detector crop. These example replays do not replace archived ecological measurements. (b) High-resolution, manually localized examples, measured using the same trait algorithms; they are illustrations, not a validation sample. White arrow: image up; cyan arrow: signed head axis. Colour panels retain the pixels selected by the chroma routine; masks are proxies and may include non-floret pixels. Outline panels show the original-view foreground and direct principal/perpendicular spans, with one pixel added to each span before calculating L/W. '
-    cap1+='Photos (iNaturalist, CC BY 4.0): 532420148 (Bobo-X); '+ '; '.join(str(x['photo_id'])+' ('+x['attribution'].replace('(c) ','').split(', some rights')[0]+')' for x in exs)+'. Cropped and annotated; photo links: https://www.inaturalist.org/photos/ followed by the photo ID; license: https://creativecommons.org/licenses/by/4.0/. Source hashes and measurements are in F1_receipt.json.'
+    cap1='Figure 1. Photographic measurement of continuous flower-head traits. (a) Archived YOLO detection of C. pannonicum and reconstructed 12% padded crop. (b) High-resolution, manually localized illustrations using the same algorithms. White arrow: image up; cyan arrow: directed head axis. Angle and chroma are original/reflection averages; selected colour pixels may include non-floret pixels. L/W uses original-view foreground spans along principal and perpendicular axes (each plus one pixel). Example replays do not replace ecological measurements. '
+    cap1+='Photos (iNaturalist, CC BY 4.0): 532420148 (Bobo-X); '+ '; '.join(str(x['photo_id'])+' ('+x['attribution'].replace('(c) ','').split(', some rights')[0]+')' for x in exs)+'. Cropped and annotated; photos: https://www.inaturalist.org/photos/ID; license: https://creativecommons.org/licenses/by/4.0/. Source: F1_receipt.json.'
     settext(p[124],cap1)
     settext(p[130],f'Figure 3. Climatic affinity and shared floral variation among native Cirsium taxa. (a) Example of C. undulatum and C. drummondii (the same taxon pair marked in b). Contours enclose 50% and 95% of marginal density in angle–chroma space with outline integrated out; grey shading represents their shared marginal density. The full three-dimensional overlap and displayed two-dimensional overlap are shown separately. (b) All 28,920 taxon pairs; hexagons show counts on a logarithmic scale and points show unadjusted mean three-dimensional floral-density overlap within bins of five-dimensional climatic affinity. Pair counts range from 23,507 to 29; the adjusted contrast is the model-derived change in overlap in percentage points (pp) from affinity 0 to 0.9 at fixed covariates, with its 95% deletion interval.')
     settext(p[136],'Figure 5. Floral distributions persist across contrasting climates in the native and introduced ranges of Cirsium arvense and C. vulgare. Bars compare full three-trait and five-variable overlaps with overlap in three standardized native climate PCs. (a,b) Floral marginal densities in angle–chroma space (outline integrated out). (c,d) Marginal densities in the first two native climate PCs. Inner and outer contours enclose 50% and 95% of each marginal density; grey shading represents the pointwise minimum of the two normalized marginal densities. Panel-specific percentages refer to the displayed two-dimensional marginals, not the full-dimensional values in the bars. Each species uses its own native standardization and climate axes.')
@@ -71,6 +71,9 @@ def main():
             if t=='Cirsium taxa':
                 q.add_run('Cirsium').italic=True;q.add_run(' taxa')
             else:q.add_run(t).italic=bool(re.fullmatch(pat,t))
+    # Keep the reference list readable without an orphan data-availability page.
+    for rr in p[72:120]:
+        if rr is not p[77]:rr.paragraph_format.space_after=Pt(6)
     d.save(a.out/'Cirsium_GEB_v51_Main.docx')
     si=Document(a.current/'Cirsium_GEB_v50_Supporting.docx');q=list(si.paragraphs)
     assert q[29].text=='Appendix S2. Range comparisons' and q[40].text=='Appendix S3. Native-range coefficients'
@@ -88,6 +91,7 @@ def main():
     replace(q[46],' The previously explored resampling-stability and 5° sensitivities are historical, not substitutes for the locked 1° 24-draw analysis.','')
     omit_row(si.tables[0],3)
     omit_row(si.tables[1],3)
+    q[44].paragraph_format.page_break_before=False
     si.save(a.out/'Cirsium_GEB_v51_Supporting.docx')
     print('PASS: v49 introduction unchanged; five figures, active SI and preserved current numerical interpretations')
 if __name__=='__main__':main()
