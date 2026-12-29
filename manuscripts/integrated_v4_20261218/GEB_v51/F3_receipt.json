@@ -1,0 +1,24 @@
+{
+  "taxa": 241,
+  "observations": 157493,
+  "pairs": 28920,
+  "mean_full_overlap": 0.3897985171194586,
+  "example": [
+    "Cirsium undulatum",
+    "Cirsium drummondii"
+  ],
+  "example_n": [
+    3402,
+    278
+  ],
+  "climate_affinity": 0.3331874390252077,
+  "overlap_3d": 0.5037299888529065,
+  "overlap_2d": 0.5136468291526538,
+  "projection": "orientation/chroma; marginalized outline",
+  "all_bins_match": true,
+  "adjusted_effect_locked": [
+    4.7618079446532,
+    2.772904659750452,
+    6.750711229555948
+  ]
+}

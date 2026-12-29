@@ -1,3 +1,10 @@
+# Integrated manuscript archive
+
+**Current working manuscript: [GEB v51](GEB_v51/README.md).** [Main PDF](GEB_v51/Cirsium_GEB_v51_Main.pdf) · [Word](GEB_v51/Cirsium_GEB_v51_Main.docx) · [SI PDF](GEB_v51/Cirsium_GEB_v51_Supporting.pdf) · [Word](GEB_v51/Cirsium_GEB_v51_Supporting.docx). Streamlined v49 prose and updated five figures; [v42 analysis lock](GEB_v42/README.md). See [v41 archive](GEB_v41/README.md) for previous measurement and results.
+
+<details>
+<summary>Historical v4 integrated snapshot (17 December 2026)</summary>
+
 # Floral similarity across climatic gradients in native and introduced thistles
 
 Author review snapshot of 17 December 2026, archived on 18 December. [PDF](Cirsium_integrated_v4.pdf) · [Word](Cirsium_integrated_v4.docx). The last page lists outstanding submission materials. This snapshot preserves the previous Part I discussion and integrates the observation-level Part II analyses. It does not supersede subsequent changes to the adopted R1 pipeline.
@@ -23,3 +30,6 @@ The unit of replication for these intervals is a 5° spatial block. Equal 1° ce
 - [Equivalence methods](EQ_methods.md), [pair estimates](pairwise.csv), [joint tests](joint.csv), [matrix tests and effective counts](tests_cov3.csv) and [spatial prediction check](spatial_check.md).
 - [R3 volume methods](METHODS.md), [volume summaries](summary.csv), [3D overlaps](overlap.csv), [fixed support methods](fixed_methods.md) and [dispersion controls](CV_methods.md).
 - Run python verify.py from this folder to verify the equivalence summaries and SHA-256 manifest. Run python v4.py in a scratch copy with python-docx to rebuild the review document from the supplied text inputs and figures. figures4.py regenerates the climate and correlation panels with pandas, NumPy and Matplotlib. The 3D figure is a rendered input. Aggregate tables do not include raw photographs, observer IDs or observation coordinates.
+
+
+</details>

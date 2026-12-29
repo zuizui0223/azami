@@ -1,0 +1,71 @@
+name: Restore December 25 v49 prose with locked v43 evidence
+on:
+  push:
+    branches: ['manuscript/geb-v50-restore-v49-prose-20261229']
+    paths: ['.github/workflows/geb_v50_restore_prose.yml','manuscripts/integrated_v4_20261218/GEB_v50/restore_v49_prose.py']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    env:
+      V43: manuscripts/integrated_v4_20261218/GEB_v43
+      V50: manuscripts/integrated_v4_20261218/GEB_v50
+      V49_COMMIT: f6ad2d535e1268fc4f0362d6f0057cc7a837dfd5
+      V49_DOC: manuscripts/integrated_v4_20261218/GEB_v49/Cirsium_GEB_v49_Main.docx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact historical text and verify current package
+        run: |
+          set -euo pipefail
+          (cd "$V43" && sha256sum -c SHA256SUMS)
+          mkdir -p work/v50/output
+          git fetch --depth=1 origin "$V49_COMMIT"
+          git show "$V49_COMMIT:$V49_DOC" > work/v50/historical.docx
+          pip install python-docx pymupdf pillow
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libreoffice-writer fonts-liberation fonts-dejavu-core > /tmp/lo-v50.log
+      - name: Restore prose and render
+        run: |
+          set -euo pipefail
+          python "$V50/restore_v49_prose.py" --historical work/v50/historical.docx --current "$V43" --out work/v50/output
+          libreoffice -env:UserInstallation=file:///tmp/geb-v50-lo --headless --convert-to pdf --outdir work/v50/output work/v50/output/Cirsium_GEB_v50_Main.docx
+      - name: Verify current figures, SI and five ordered figure pages
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re
+          from pathlib import Path
+          import fitz
+          v43=Path(os.environ['V43']); out=Path('work/v50/output')
+          for n in range(1,6):
+              for ext in ('pdf','png'):
+                  assert (v43/f'Fig{n}.{ext}').read_bytes()==(out/f'Fig{n}.{ext}').read_bytes()
+          for ext in ('pdf','docx'):
+              assert (v43/f'Cirsium_GEB_v43_Supporting.{ext}').read_bytes()==(out/f'Cirsium_GEB_v50_Supporting.{ext}').read_bytes()
+          with fitz.open(out/'Cirsium_GEB_v50_Main.pdf') as d:
+              labels=[]
+              for p in d: labels.extend(re.findall(r'^Figure ([1-5])\s*$',p.get_text(),flags=re.M))
+              assert labels==list('12345'),labels
+              print('PASS: five exact v43 figures and SI; main pages',len(d))
+          PY
+          (cd work/v50/output && sha256sum Cirsium_GEB_v50_Main.{docx,pdf} Cirsium_GEB_v50_Supporting.{docx,pdf} Fig{1,2,3,4,5}.{pdf,png} > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geb-v50-restored-v49-prose
+          path: work/v50/output/
+          if-no-files-found: error
+      - name: Register package on candidate branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = manuscript/geb-v50-restore-v49-prose-20261229
+          cp work/v50/output/* "$V50/"
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$V50"
+          git add -f "$V50/Cirsium_GEB_v50_Main.docx" "$V50/Cirsium_GEB_v50_Supporting.docx"
+          git commit -m 'Register v50 restored prose and locked v43 graphics'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
