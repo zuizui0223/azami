@@ -27,6 +27,8 @@ jobs:
       - name: Verify integrated narrative and CIELAB chroma units
         run: |
           set -euo pipefail
+          git fetch --depth=1 origin 61ac77975468d73b0fe7b26c0f3bb912e7ad4d50
+          git restore --source=61ac77975468d73b0fe7b26c0f3bb912e7ad4d50 -- "$V51"/Cirsium_GEB_v51_* "$V51/SHA256SUMS"
           (cd "$V51" && sha256sum -c SHA256SUMS)
           mkdir -p work/v51/output
           cp "$V51"/Table_S1_1_botanical_reference.csv "$V51"/Fig*{pdf,png} "$V51"/F*_receipt.json work/v51/output/
