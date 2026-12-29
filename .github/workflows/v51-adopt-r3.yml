@@ -1,0 +1,38 @@
+name: GEB v51 R3 document proof
+on:
+  push:
+    branches: [manuscript/v51-adopt-r3-density-20261230]
+    paths: ['.github/workflows/v51-adopt-r3.yml','manuscripts/integrated_v4_20261218/GEB_v51/adopt_r3.py']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-docx pymupdf
+      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
+        run: |
+          mkdir proof
+          python - <<'PY'
+          import docx,glob,fitz
+          for fn in glob.glob('*.docx'):
+              d=docx.Document(fn)
+              print(fn,len(d.paragraphs),len(d.tables))
+              with open('proof/'+fn+'.txt','w') as o:
+                  for i,p in enumerate(d.paragraphs):
+                      print(i,p.style.name,len(p.runs),p.text,file=o)
+                  for i,t in enumerate(d.tables):print(i,[[c.text for c in r.cells] for r in t.rows],file=o)
+                  for shape in d.inline_shapes:print(shape.width,shape.height,shape._inline.graphic.graphicData.pic.blipFill.blip.embed,file=o)
+              pdf=fitz.open(fn.replace('.docx','.pdf'))
+              print(len(pdf),pdf.metadata)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof
+          path: manuscripts/integrated_v4_20261218/GEB_v51/proof/
