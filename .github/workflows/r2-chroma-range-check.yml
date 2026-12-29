@@ -1,7 +1,7 @@
 name: R2 chroma range boundary sensitivity
 on:
   push:
-    branches: [analysis/r2-chroma-range-check-20261229]
+    branches: [analysis/r2-continuous-error-20261229]
     paths: ['.github/workflows/r2-chroma-range-check.yml']
   workflow_dispatch:
 permissions:
@@ -14,6 +14,10 @@ jobs:
       matrix:
         trait: [1]
         adjust: [0, 1]
+        lower: [0.1, 5]
+        exclude:
+          - adjust: 0
+            lower: 5
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -126,7 +130,8 @@ jobs:
               zipfile.ZipFile(io.BytesIO(b.stdout)).extractall(pathlib.Path('work/shards')/name)
           with concurrent.futures.ThreadPoolExecutor(5) as ex:list(ex.map(fetch,items))
           PY
-      - name: Check shorter scales after chroma hit the 5 km lower bound
+      - if: matrix.lower == 0.1
+        name: Check shorter scales after chroma hit the 5 km lower bound
         run: |
           sed -i 's/^RANGE_BOUNDS=(np.log(5.),np.log(5000.))/RANGE_BOUNDS=(np.log(0.1),np.log(5000.))/' analysis/v5/part1_grid_free_hierarchical_vecchia.py
           grep -F 'RANGE_BOUNDS=(np.log(0.1),np.log(5000.))' analysis/v5/part1_grid_free_hierarchical_vecchia.py
@@ -140,7 +145,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r2-chroma-range-check-${{ matrix.trait }}-${{ matrix.adjust }}
+          name: r2-chroma-range-check-${{ matrix.lower }}-${{ matrix.adjust }}
           path: work/replay-public/
           if-no-files-found: warn
           retention-days: 90
