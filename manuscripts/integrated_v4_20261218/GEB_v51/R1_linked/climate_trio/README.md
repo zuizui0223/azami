@@ -8,7 +8,7 @@
 
 All pairs were scored before photo selection. For matching public photographs, 234 taxa had unambiguous unique species names under the source-name check. Candidate pairs needed ≥50 observations per taxon, climatic affinity ≥0.50 and overlap ≥0.60. A third taxon needed ≥40 observations, maximum affinity ≤0.17 and maximum overlap ≤0.36 with the first two. The [screen](../../r1_trios.py) favoured high values on both dimensions and low maxima for the comparison taxon. It returned 20 candidate taxa with 539 matched records in the photo shortlist. Only the shortlisted species were queried for photographs.
 
-We visually reviewed the first licensed photo candidates for the leading trio. The first two views show pale florets over a rounded involucre, both inclined to the right. The third shows intense pink-purple florets and an elongated green involucre. Crops preserve original proportions, colour and direction. Each number describes the corresponding multi-photo observation and cannot be assigned to the individual visible head alone.
+We reviewed licensed photographs for the leading trio, including alternative views. We chose two pale heads with similar observation-level chroma (17.0 and 16.8) for comparison with a bright pink-purple head (46.5). The first two examples differ in angle and outline. The third shows intense pink-purple florets and an elongated green involucre. Crops preserve original proportions, colour and direction. Each number describes the corresponding multi-photo observation and cannot be assigned to the individual visible head alone.
 
 | Pair in display order | Climatic affinity | Three-trait overlap |
 |---|---:|---:|
@@ -33,4 +33,4 @@ PY
 python draw_pairwise.py . originals rendered
 ```
 
-Cropped iNaturalist photographs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by [Will Pearce](https://www.inaturalist.org/photos/608414848), [mel letterman](https://www.inaturalist.org/photos/538849693) and [Ondřej Křivan](https://www.inaturalist.org/photos/587826928).
+Cropped iNaturalist photographs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by [Will Pearce](https://www.inaturalist.org/photos/608414848), [Jim Morefield](https://www.inaturalist.org/photos/13913433) and [Ondřej Křivan](https://www.inaturalist.org/photos/587826928).

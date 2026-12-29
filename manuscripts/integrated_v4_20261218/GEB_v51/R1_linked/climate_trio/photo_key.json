@@ -29,31 +29,31 @@
       ]
     },
     {
-      "obs": 299105901,
+      "obs": 10097445,
       "photo": {
-        "pid": 538849693,
-        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/538849693/original.jpg",
-        "credit": "(c) mel letterman, some rights reserved (CC BY)",
+        "pid": 13913433,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13913433/original.jpg",
+        "credit": "(c) Jim Morefield, some rights reserved (CC BY)",
         "license": "cc-by",
-        "sha256": "08f28c64c1e0fa8aec4ee0b143b7d83b61d85413a4fe714453814bc251e1deb2"
+        "sha256": "2fe6163f024c0885ac56e7ae97db0f3db855a1291cba13e9803733cac3b95957"
       },
       "photo_count_one": false,
       "taxon": "Cirsium mohavense",
       "values": [
-        67.91338462555332,
-        6.324555397033691,
-        1.2981385013900844
+        50.29076766240877,
+        16.79021453857422,
+        1.324397368732421
       ],
       "z": [
-        -0.11791314148458222,
-        -1.5930689406776064,
-        0.06014613169038989
+        -0.5501314754398846,
+        -0.6566018459082388,
+        0.21578321321206798
       ],
       "crop": [
-        603,
-        462,
-        714,
-        895
+        129,
+        41,
+        925,
+        1159
       ]
     },
     {
