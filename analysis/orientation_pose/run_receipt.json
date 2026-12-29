@@ -1,0 +1,13 @@
+{
+  "train_new": 47,
+  "train_legacy": 21,
+  "train_total": 68,
+  "holdout": 13,
+  "historical_challenge": 30,
+  "train_axes": 60,
+  "holdout_axes": 9,
+  "challenge_axes": 26,
+  "train_junction": 39,
+  "epochs": 20,
+  "seed": 20261229
+}
