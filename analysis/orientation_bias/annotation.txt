@@ -1,0 +1,118 @@
+# ordinal view condition bbox(x y X Y) base crown junction, sheet pixels. Exclude if too small, no suitable flowering head or developmental ambiguity. No predictions consulted.
+1 side natural 140 36 234 99 144 77 209 62 181 68
+2 side natural 343 90 442 210 389 94 391 174 391 135
+3 side natural 632 168 679 220 651 171 657 203 655 190
+4 side natural 877 129 934 183 931 148 902 156 916 151
+5 exclude
+6 side natural 364 379 491 512 394 383 426 466 410 423
+7 side natural 635 400 686 460 657 402 658 445 658 429
+8 side natural 941 421 992 494 975 423 970 470 974 450
+9 side held 89 669 143 728 130 677 111 707 121 688
+10 exclude
+11 exclude
+12 exclude
+13 side natural 134 143 175 186 141 145 154 175 149 160
+14 exclude
+15 exclude
+16 exclude
+17 exclude
+18 side natural 305 336 433 417 424 366 338 386 365 378
+19 side natural 553 382 625 463 604 389 579 444 592 426
+20 oblique natural 865 337 891 369 -1 -1 879 350 -1 -1
+21 exclude
+22 side natural 419 710 445 739 421 711 433 726 428 718
+23 exclude
+24 oblique natural 890 639 921 673 -1 -1 906 650 -1 -1
+25 exclude
+26 oblique natural 375 183 416 214 390 185 398 205 395 197
+27 side natural 611 56 677 115 641 60 645 94 644 78
+28 side natural 890 115 971 174 927 170 930 141 928 156
+29 frontal_or_uncertain natural 122 401 187 472 -1 -1 156 437 -1 -1
+30 frontal_or_uncertain natural 348 419 411 481 -1 -1 379 450 -1 -1
+31 side natural 582 376 620 418 603 415 601 391 602 403
+32 side natural 966 402 1000 453 984 451 981 420 981 435
+33 side natural 157 673 198 715 173 713 178 691 176 704
+34 side natural 350 668 382 698 364 696 365 679 365 689
+35 exclude
+36 side natural 848 599 976 731 906 729 911 654 907 698
+37 exclude
+38 frontal_or_uncertain natural 362 138 398 169 -1 -1 381 151 -1 -1
+39 exclude
+40 oblique natural 857 121 934 188 -1 -1 896 149 -1 -1
+41 exclude
+42 exclude
+43 exclude
+44 exclude
+45 frontal_or_uncertain natural 74 649 178 748 -1 -1 127 698 -1 -1
+46 oblique natural 374 682 410 709 -1 -1 392 697 -1 -1
+47 exclude
+48 frontal_or_uncertain natural 792 638 981 793 -1 -1 890 727 -1 -1
+49 exclude
+50 frontal_or_uncertain natural 391 161 423 192 -1 -1 407 174 -1 -1
+51 exclude
+52 frontal_or_uncertain natural 889 111 925 144 -1 -1 906 127 -1 -1
+53 exclude
+54 frontal_or_uncertain natural 400 401 445 442 -1 -1 422 423 -1 -1
+55 frontal_or_uncertain natural 622 410 669 457 -1 -1 646 435 -1 -1
+56 exclude
+57 exclude
+58 side natural 393 639 417 674 403 672 405 653 404 664
+59 exclude
+60 oblique natural 910 632 946 661 -1 -1 928 643 -1 -1
+61 side natural 82 46 199 174 119 171 140 84 132 118
+62 side natural 321 86 426 183 373 181 374 116 373 147
+63 side natural 629 70 672 115 651 113 650 88 650 102
+64 frontal_or_uncertain natural 914 114 947 153 -1 -1 930 134 -1 -1
+65 frontal_or_uncertain natural 70 389 124 442 -1 -1 98 416 -1 -1
+66 exclude
+67 side natural 616 347 702 438 661 436 657 376 659 401
+68 side natural 816 377 989 534 970 413 864 451 919 443
+69 oblique natural 91 639 158 714 108 709 125 671 117 691
+70 exclude
+71 side natural 645 632 720 705 668 702 684 651 678 670
+72 side natural 860 691 905 751 897 695 879 738 888 716
+73 exclude
+74 side natural 369 122 433 170 374 145 408 144 395 144
+75 exclude
+76 side natural 855 56 911 100 901 75 871 83 883 79
+77 side natural 164 410 241 469 164 437 222 444 209 442
+78 side natural 314 381 391 466 378 450 344 405 357 428
+79 side natural 618 352 663 470 646 463 643 390 644 429
+80 side natural 847 408 977 452 972 428 882 434 928 430
+81 side natural 89 620 166 797 137 793 116 688 133 749
+82 side natural 290 650 470 777 463 750 333 689 398 724
+83 side natural 580 635 671 748 650 742 614 667 636 706
+84 frontal_or_uncertain natural 861 716 904 757 -1 -1 882 739 -1 -1
+85 side natural 92 109 143 184 101 179 124 130 116 151
+86 side natural 289 78 486 221 481 170 348 132 416 167
+87 exclude
+88 oblique natural 920 108 964 158 -1 -1 943 129 -1 -1
+89 oblique natural 112 380 180 452 -1 -1 145 413 -1 -1
+90 oblique natural 357 399 409 443 -1 -1 383 420 -1 -1
+91 oblique natural 568 347 724 493 -1 -1 644 412 -1 -1
+92 oblique natural 896 423 946 473 917 469 918 444 919 456
+93 exclude
+94 frontal_or_uncertain natural 324 637 457 762 -1 -1 390 701 -1 -1
+95 oblique natural 599 687 634 717 -1 -1 616 701 -1 -1
+96 side natural 856 629 977 752 911 747 915 670 913 704
+97 side natural 88 91 172 180 128 176 131 119 131 143
+98 side natural 394 39 438 96 415 95 418 54 417 68
+99 exclude
+100 exclude
+101 frontal_or_uncertain natural 113 331 184 402 -1 -1 150 365 -1 -1
+102 side natural 394 372 429 408 414 406 411 384 412 395
+103 frontal_or_uncertain natural 639 439 667 464 -1 -1 653 450 -1 -1
+104 frontal_or_uncertain natural 813 390 882 453 -1 -1 848 421 -1 -1
+105 exclude
+106 oblique natural 323 693 354 720 -1 -1 338 705 -1 -1
+107 side natural 614 615 647 661 636 658 629 631 632 643
+108 exclude
+109 side natural 32 128 92 197 84 149 55 162 73 160
+110 exclude
+111 side natural 607 62 673 138 628 135 640 88 637 111
+112 exclude
+113 side natural 103 389 164 452 132 450 133 403 132 418
+114 side natural 314 409 350 454 336 453 332 425 334 438
+115 exclude
+116 side natural 897 344 976 448 932 446 938 381 934 409
+117 side natural 103 689 138 727 121 725 114 699 120 711
