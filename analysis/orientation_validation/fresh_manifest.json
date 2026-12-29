@@ -1,0 +1,1004 @@
+[
+  {
+    "obs_id": 59544154,
+    "photo_id": 95147923,
+    "taxon": "Cirsium edule",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95147923/medium.jpg",
+    "attribution": "(c) John Brew, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 1,
+    "sha256": "d12e2095b3db22694757774170f2512012a245ce3d2e0d7c529e6f886001d7cc",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.34074074074074073,
+      0.2814814814814815,
+      0.7592592592592593,
+      0.6
+    ],
+    "ref_full": [
+      [
+        0.5518518518518518,
+        0.5518518518518518
+      ],
+      [
+        0.5444444444444444,
+        0.3888888888888889
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 172528512,
+    "photo_id": 299518558,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/299518558/medium.jpeg",
+    "attribution": "(c) Jacqueline Worthington, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 2,
+    "sha256": "8cd85b0f2efff886be024acab991832f7b6ac6536cd607b2979d28cebcaf7424",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.3851851851851852,
+      0.4222222222222222,
+      0.7222222222222222,
+      0.6703703703703704
+    ],
+    "ref_full": null,
+    "view": "frontal"
+  },
+  {
+    "obs_id": 16361100,
+    "photo_id": 24596416,
+    "taxon": "Cirsium lecontei",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24596416/medium.jpeg",
+    "attribution": "(c) Lauren McLaurin, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 3,
+    "sha256": "7050528bba0fc391cd700a1b4d3b0cfaad20cd2699562175caf65910e469e0e1",
+    "size": [
+      313,
+      500
+    ],
+    "bbox_normalized": [
+      0.22962962962962963,
+      0.06296296296296296,
+      0.7814814814814814,
+      0.6
+    ],
+    "ref_full": [
+      [
+        0.5,
+        0.5814814814814815
+      ],
+      [
+        0.4962962962962963,
+        0.2037037037037037
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 187951338,
+    "photo_id": 328805998,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328805998/medium.jpg",
+    "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 4,
+    "sha256": "b0e906ff1d11e6cc123a5df05269a589487b4f1620b9de924f87b85b59c8ec01",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.1259259259259259,
+      0.2,
+      0.6148148148148148,
+      0.5407407407407407
+    ],
+    "ref_full": [
+      [
+        0.4,
+        0.4925925925925926
+      ],
+      [
+        0.35555555555555557,
+        0.3333333333333333
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 30438980,
+    "photo_id": 47555518,
+    "taxon": "Cirsium muticum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/47555518/medium.jpeg",
+    "attribution": "(c) naturalist charlie, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 5,
+    "sha256": "fe6fd2f88d705d3c7411ac569dfcbe159218557809017bd35567fe96ef9d49b9",
+    "size": [
+      281,
+      500
+    ],
+    "bbox_normalized": [
+      0.4111111111111111,
+      0.26296296296296295,
+      0.5703703703703704,
+      0.42592592592592593
+    ],
+    "ref_full": [
+      [
+        0.4962962962962963,
+        0.4111111111111111
+      ],
+      [
+        0.4925925925925926,
+        0.3074074074074074
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 352410681,
+    "photo_id": 643201089,
+    "taxon": "Cirsium texanum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/643201089/medium.jpg",
+    "attribution": "(c) Linda Jo Conn, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 6,
+    "sha256": "1420376d794f851dc2386fb92c05eebad883b4e7c1c7f5b13e6cb759270e73ad",
+    "size": [
+      500,
+      417
+    ],
+    "bbox_normalized": [
+      0.037037037037037035,
+      0.011111111111111112,
+      0.9555555555555556,
+      0.9074074074074074
+    ],
+    "ref_full": [
+      [
+        0.5111111111111111,
+        0.9
+      ],
+      [
+        0.4962962962962963,
+        0.4148148148148148
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 301933686,
+    "photo_id": 544116789,
+    "taxon": "Cirsium flodmanii",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544116789/medium.jpg",
+    "attribution": "(c) Chris Friesen, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 7,
+    "sha256": "c1f27f004f13732313b99129c1e682e8286d9fd665b1c9fed1854e0cbee98ba3",
+    "size": [
+      174,
+      500
+    ],
+    "bbox_normalized": [
+      0.4740740740740741,
+      0.05555555555555555,
+      0.8148148148148148,
+      0.2851851851851852
+    ],
+    "ref_full": [
+      [
+        0.6481481481481481,
+        0.26666666666666666
+      ],
+      [
+        0.6555555555555556,
+        0.13703703703703704
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 329286528,
+    "photo_id": 596858379,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596858379/medium.jpg",
+    "attribution": "(c) considerthelilies, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 8,
+    "sha256": "31c1e7242fcac6ff6d154f4b66b5df5b629c80001022d5a44c7f7156d78711b5",
+    "size": [
+      309,
+      500
+    ],
+    "bbox_normalized": [
+      0.4185185185185185,
+      0.12962962962962962,
+      0.6407407407407407,
+      0.3111111111111111
+    ],
+    "ref_full": null,
+    "view": "frontal"
+  },
+  {
+    "obs_id": 342356909,
+    "photo_id": 623431623,
+    "taxon": "Cirsium horridulum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/623431623/medium.jpg",
+    "attribution": "(c) zm77, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 9,
+    "sha256": "8732dcb3e0e96a15c0ff82ca857564465b84688bf47c3a3e633ecf4459d96d81",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": [
+      0.1925925925925926,
+      0.08148148148148149,
+      0.8333333333333334,
+      0.9407407407407408
+    ],
+    "ref_full": [
+      [
+        0.5444444444444444,
+        0.8555555555555555
+      ],
+      [
+        0.4962962962962963,
+        0.3851851851851852
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 88872427,
+    "photo_id": 146691480,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/146691480/medium.jpg",
+    "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 10,
+    "sha256": "487e29db6c83d50a3857d5d327f87f1cdee270c723a3c2bf30823b665f5b1352",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.5074074074074074,
+      0.26666666666666666,
+      0.9259259259259259,
+      0.6333333333333333
+    ],
+    "ref_full": [
+      [
+        0.6333333333333333,
+        0.6074074074074074
+      ],
+      [
+        0.7555555555555555,
+        0.36666666666666664
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 236179072,
+    "photo_id": 420144062,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420144062/medium.jpeg",
+    "attribution": "(c) Therese Phillips, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 11,
+    "sha256": "66aee4423518763e61aa06bb1701b8820ab6d093b6d4d50f0bdaed579be56d49",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "open head clipped by image edge"
+  },
+  {
+    "obs_id": 323323805,
+    "photo_id": 585007058,
+    "taxon": "Cirsium monspessulanum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/585007058/medium.jpg",
+    "attribution": "(c) Louis Aureglia, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 12,
+    "sha256": "aba491c56f1003db81c1dfb91f6bb0662783946588d33f51fd299502a169ae7b",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": [
+      0.11481481481481481,
+      0.16296296296296298,
+      0.6259259259259259,
+      0.9259259259259259
+    ],
+    "ref_full": [
+      [
+        0.5851851851851851,
+        0.5370370370370371
+      ],
+      [
+        0.35555555555555557,
+        0.5444444444444444
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 305819785,
+    "photo_id": 551440215,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/551440215/medium.jpg",
+    "attribution": "(c) Chris Friesen, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 13,
+    "sha256": "ed4757cea753159590fc2542fa8147a935ac4034118d14957d740c9f6c925310",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.13333333333333333,
+      0.018518518518518517,
+      0.8592592592592593,
+      0.8296296296296296
+    ],
+    "ref_full": [
+      [
+        0.5074074074074074,
+        0.7962962962962963
+      ],
+      [
+        0.5074074074074074,
+        0.2518518518518518
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 183873379,
+    "photo_id": 320858017,
+    "taxon": "Cirsium discolor",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320858017/medium.jpg",
+    "attribution": "(c) Sandra Keller, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 14,
+    "sha256": "bcf45633e0e07afa92b0c4f80f193261e23c86c04470c37b967a48483ea235e9",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.26666666666666666,
+      0.362962962962963,
+      0.6666666666666666,
+      0.6333333333333333
+    ],
+    "ref_full": [
+      [
+        0.4444444444444444,
+        0.5962962962962963
+      ],
+      [
+        0.4444444444444444,
+        0.48518518518518516
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 209702693,
+    "photo_id": 371040765,
+    "taxon": "Cirsium horridulum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371040765/medium.jpg",
+    "attribution": "(c) Jefferson County R.J. Bailar Public Library, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 15,
+    "sha256": "7fb2df36a95d4b27dce1943c720a6df3f078dd063fc9eeec9e66a4275a196c51",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.2777777777777778,
+      0.34074074074074073,
+      0.4111111111111111,
+      0.4703703703703704
+    ],
+    "ref_full": [
+      [
+        0.362962962962963,
+        0.44814814814814813
+      ],
+      [
+        0.32222222222222224,
+        0.37777777777777777
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 90104166,
+    "photo_id": 148872275,
+    "taxon": "Cirsium andersonii",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148872275/medium.jpg",
+    "attribution": "(c) mushroomshindig, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 16,
+    "sha256": "c3fd0de95adc4ee78c3f9ab88a0a6367ec8d3b5898bced9896225569aea2710e",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.06666666666666667,
+      0.6259259259259259,
+      0.3925925925925926,
+      0.9592592592592593
+    ],
+    "ref_full": [
+      [
+        0.35185185185185186,
+        0.6518518518518519
+      ],
+      [
+        0.2222222222222222,
+        0.8333333333333334
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 176120135,
+    "photo_id": 306154351,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306154351/medium.jpg",
+    "attribution": "(c) Marilyne Busque-Dubois, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 17,
+    "sha256": "979e9d241233b129ef4c4eb36c6cdf81c77a25d060b635ca84e5409715af1f1a",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.11851851851851852,
+      0.1962962962962963,
+      0.6925925925925925,
+      0.5740740740740741
+    ],
+    "ref_full": [
+      [
+        0.6518518518518519,
+        0.4666666666666667
+      ],
+      [
+        0.31851851851851853,
+        0.35555555555555557
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 376011293,
+    "photo_id": 687445661,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/687445661/medium.jpg",
+    "attribution": "(c) Marilynn Miller, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 18,
+    "sha256": "91af98286c12158a3e37ea1f55a6f476ab444d340d76a57d0499d7248879004a",
+    "size": [
+      376,
+      500
+    ],
+    "bbox_normalized": [
+      0.43703703703703706,
+      0.35185185185185186,
+      0.5925925925925926,
+      0.5037037037037037
+    ],
+    "ref_full": [
+      [
+        0.5185185185185185,
+        0.4777777777777778
+      ],
+      [
+        0.5185185185185185,
+        0.4148148148148148
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 180745458,
+    "photo_id": 314901791,
+    "taxon": "Cirsium serratuloides",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314901791/medium.jpeg",
+    "attribution": "(c) Roman A. Lagazyuk (Роман А. Лагазюк), some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 19,
+    "sha256": "6464ea8b5e151b063072d97b161d8af8ef2985b617c4481ff341c34f32c310ce",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.3074074074074074,
+      0.562962962962963,
+      0.5370370370370371,
+      0.7592592592592593
+    ],
+    "ref_full": [
+      [
+        0.42592592592592593,
+        0.7296296296296296
+      ],
+      [
+        0.42592592592592593,
+        0.6444444444444445
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 15059212,
+    "photo_id": 22483231,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22483231/medium.jpg",
+    "attribution": "(c) Helen Linda, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 20,
+    "sha256": "96838abea2c149f2cc32f27fb6db26c5d1ac6398731bf20fcefc5805bc8ed5f9",
+    "size": [
+      500,
+      500
+    ],
+    "bbox_normalized": [
+      0.5444444444444444,
+      0.42962962962962964,
+      0.7111111111111111,
+      0.6111111111111112
+    ],
+    "ref_full": [
+      [
+        0.6074074074074074,
+        0.5814814814814815
+      ],
+      [
+        0.6111111111111112,
+        0.4962962962962963
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 41496676,
+    "photo_id": 65832241,
+    "taxon": "Cirsium horridulum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65832241/medium.jpeg",
+    "attribution": "(c) Lauren McLaurin, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 21,
+    "sha256": "4163adb8b2e4f5d5ad0741ca39dbcdc066f327c09080d0818aa3704b065ab77c",
+    "size": [
+      500,
+      497
+    ],
+    "bbox_normalized": [
+      0.34814814814814815,
+      0.25925925925925924,
+      0.7703703703703704,
+      0.7222222222222222
+    ],
+    "ref_full": [
+      [
+        0.6037037037037037,
+        0.6925925925925925
+      ],
+      [
+        0.5407407407407407,
+        0.42592592592592593
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 306814488,
+    "photo_id": 553333254,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/553333254/medium.jpg",
+    "attribution": "(c) Carolyn Koehn, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 22,
+    "sha256": "f73050a4cdb3c77acfade14248a0bcf8238f98733f02cb9edfb2be53b9768680",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.37407407407407406,
+      0.5777777777777777,
+      0.6444444444444445,
+      0.8148148148148148
+    ],
+    "ref_full": [
+      [
+        0.4111111111111111,
+        0.6074074074074074
+      ],
+      [
+        0.5481481481481482,
+        0.7407407407407407
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 16050000,
+    "photo_id": 24028355,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/24028355/medium.jpg",
+    "attribution": "(c) alicia penney, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 23,
+    "sha256": "dc5f7966f974b0b555ee9400d45224b90d9950a7554450c7a16ed6b589772472",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "spent heads"
+  },
+  {
+    "obs_id": 53189191,
+    "photo_id": 84582568,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/84582568/medium.jpg",
+    "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 24,
+    "sha256": "78ee3b44d34a63e9a5e1b11ab746fab4fb5508cd8e46d1d9275022cb4e9a9753",
+    "size": [
+      500,
+      333
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "tiny mostly unopened heads"
+  },
+  {
+    "obs_id": 128422259,
+    "photo_id": 218134712,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/218134712/medium.jpeg",
+    "attribution": "(c) Markus Krieger, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 25,
+    "sha256": "050e2ecc5494c7819b689fd4e9313a8893ce83805bdd7b1c5558c205499d3111",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "no assessable flower"
+  },
+  {
+    "obs_id": 32348804,
+    "photo_id": 50726890,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50726890/medium.jpeg",
+    "attribution": "(c) kitbeard, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 26,
+    "sha256": "60569e0441ae4da99c9609d08f833eb046e42922f4c43119c51919fd476e9798",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "head too small to locate axis reliably"
+  },
+  {
+    "obs_id": 47746673,
+    "photo_id": 75739068,
+    "taxon": "Cirsium texanum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75739068/medium.jpg",
+    "attribution": "(c) Sam Kieschnick, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 27,
+    "sha256": "c6519b8f94495ef741e96354c2516224418c334c84a745fe65bb787f891351dc",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.2814814814814815,
+      0.12962962962962962,
+      0.6851851851851852,
+      0.48148148148148145
+    ],
+    "ref_full": [
+      [
+        0.5074074074074074,
+        0.45925925925925926
+      ],
+      [
+        0.4925925925925926,
+        0.24444444444444444
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 294097533,
+    "photo_id": 529331148,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/529331148/medium.jpg",
+    "attribution": "(c) Mason Heberling, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 28,
+    "sha256": "22d1b4299c85b143bcf0cb085bc10f5f83bab0dc65b6c25cfc2936becd3e1fe4",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.2814814814814815,
+      0.34444444444444444,
+      0.37407407407407406,
+      0.42962962962962964
+    ],
+    "ref_full": null,
+    "view": "uncertain"
+  },
+  {
+    "obs_id": 126486786,
+    "photo_id": 214618188,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/214618188/medium.jpeg",
+    "attribution": "(c) Heather Mazzaccaro, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 29,
+    "sha256": "eb7edbc97cb4ce97fcfbdb2a57e0cf03ae9a464559f5d82336361064fdb57b1f",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.2962962962962963,
+      0.16296296296296298,
+      0.5407407407407407,
+      0.3814814814814815
+    ],
+    "ref_full": [
+      [
+        0.4148148148148148,
+        0.36666666666666664
+      ],
+      [
+        0.4148148148148148,
+        0.25555555555555554
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 121119715,
+    "photo_id": 204925193,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/204925193/medium.jpg",
+    "attribution": "(c) Brenda Black, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 30,
+    "sha256": "435d89806de5bbe0a928d7c4ffb960a8bd1f0a4ad9eeda8c545321c7814f17d6",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.4703703703703704,
+      0.0962962962962963,
+      0.7814814814814814,
+      0.45555555555555555
+    ],
+    "ref_full": [
+      [
+        0.5925925925925926,
+        0.40370370370370373
+      ],
+      [
+        0.6296296296296297,
+        0.17777777777777778
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 248317367,
+    "photo_id": 443661855,
+    "taxon": "Cirsium texanum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/443661855/medium.jpeg",
+    "attribution": "(c) Chet Burrier, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 31,
+    "sha256": "978614c41da2493745e5c9bd62415c96d02a9ed86aa82938ff94f83c84b668d0",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": [
+      0.5185185185185185,
+      0.2962962962962963,
+      0.6518518518518519,
+      0.4444444444444444
+    ],
+    "ref_full": null,
+    "view": "frontal"
+  },
+  {
+    "obs_id": 128556377,
+    "photo_id": 218376264,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/218376264/medium.jpg",
+    "attribution": "(c) Yoshihiro Tokue, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 32,
+    "sha256": "2e7e1002ffe3048036914ddeff8c285086efb3609f95096a0a9ceb62b37c917b",
+    "size": [
+      500,
+      375
+    ],
+    "bbox_normalized": [
+      0.43333333333333335,
+      0.25925925925925924,
+      0.8333333333333334,
+      0.5814814814814815
+    ],
+    "ref_full": [
+      [
+        0.5111111111111111,
+        0.4111111111111111
+      ],
+      [
+        0.7296296296296296,
+        0.4074074074074074
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 118605335,
+    "photo_id": 200265164,
+    "taxon": "Cirsium edule",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/200265164/medium.jpg",
+    "attribution": "(c) John Rosford, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 33,
+    "sha256": "c66f9736ebf4c9b5dc3a1ca288795dbd883d275b5013f9d9640b3ab23131a4a0",
+    "size": [
+      500,
+      361
+    ],
+    "bbox_normalized": [
+      0.5592592592592592,
+      0.2851851851851852,
+      0.9444444444444444,
+      0.6407407407407407
+    ],
+    "ref_full": [
+      [
+        0.6259259259259259,
+        0.3925925925925926
+      ],
+      [
+        0.837037037037037,
+        0.46296296296296297
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 138198403,
+    "photo_id": 236162964,
+    "taxon": "Cirsium vulgare",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236162964/medium.jpg",
+    "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 34,
+    "sha256": "567a8b9f210658b83c7fb231341f68d3cc33bb00c9c91dcda0c89231646d0c65",
+    "size": [
+      375,
+      500
+    ],
+    "bbox_normalized": [
+      0.5,
+      0.06666666666666667,
+      0.8111111111111111,
+      0.46296296296296297
+    ],
+    "ref_full": [
+      [
+        0.6333333333333333,
+        0.43333333333333335
+      ],
+      [
+        0.6666666666666666,
+        0.18888888888888888
+      ]
+    ],
+    "view": "side"
+  },
+  {
+    "obs_id": 31388727,
+    "photo_id": 49122852,
+    "taxon": "Cirsium arvense",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/49122852/medium.jpg",
+    "attribution": "(c) Георгий Виноградов (Georgy Vinogradov), some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 35,
+    "sha256": "64b5c92d55f3ee6fbbad4c049cf9ab35199f27013f7e2af5ca64bd6bcf602a0d",
+    "size": [
+      500,
+      331
+    ],
+    "bbox_normalized": [
+      0.15925925925925927,
+      0.29259259259259257,
+      0.34814814814814815,
+      0.5148148148148148
+    ],
+    "ref_full": [
+      [
+        0.27037037037037037,
+        0.45925925925925926
+      ],
+      [
+        0.22962962962962963,
+        0.3962962962962963
+      ]
+    ],
+    "view": "oblique"
+  },
+  {
+    "obs_id": 355743716,
+    "photo_id": 648741600,
+    "taxon": "Cirsium horridulum",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/648741600/medium.jpg",
+    "attribution": "(c) Linda Jo Conn, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "ordinal": 36,
+    "sha256": "792afe334259696b1638df96897a67208d9d2fcbbf01a2b2b770f1219d8cb010",
+    "size": [
+      500,
+      436
+    ],
+    "bbox_normalized": null,
+    "ref_full": null,
+    "view": "excluded",
+    "exclusion": "head appears spent; anthesis uncertain"
+  }
+]
