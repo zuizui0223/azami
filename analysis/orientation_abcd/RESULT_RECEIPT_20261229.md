@@ -1,0 +1,14 @@
+# Accuracy-selection receipt — 29 December 2026
+
+**C selected, no GrabCut for orientation.** The frozen four-way comparison succeeded ([run 52478743526](https://github.com/zuizui0223/azami/actions/runs/52478743526), artifact 18127496422, ZIP SHA256 `0d57fad53aead4683781570ea1ad1467ea62de30ea558661974754e9782097a2`). All 807 archived crops processed; fresh 360/52 reference axes across 46 taxa, complementary 447/105 across 91 taxa. The fresh panel alone determines winner. Visual image-plane reference, single blinded AI assessor, no measured gravity or independent human validation.
+
+| method | fresh median abs error (degrees) | mean abs error, accepted | reference retained | predeclared taxon-equal missing-penalized MAE | supplementary score |
+|---|---:|---:|---:|---:|---:|
+| A | 48.488 | 52.689 | 46/52 | 57.122 | 42.413 |
+| B | 17.639 | 34.908 | 39/52 | 47.332 | 56.033 |
+| C | 8.547 | 15.026 | 52/52 | 15.164 | 12.843 |
+| D | 11.943 | 24.400 | 50/52 | 27.225 | 25.756 |
+
+All four methods measured 34 common reference axes on fresh panel: median errors A 44.38°, B 18.61°, C 7.25°, D 14.38°. On the earlier panel (61 common axes), medians A 14.93°, B 16.11°, C 6.31°, D 10.59°. Across fresh C/D common axes (50, 45 taxa), D minus C taxon-equal mean absolute error +9.845° (taxon bootstrap 95% CI 1.028–20.302). Missing-penalized D–C +12.061° (2.783–22.771); earlier panel +12.913° (6.817–19.231). C retains 12/12 fresh down axes; D 12/12; C definite nonheads accepted 9/53 (not universally correct). B improvement over A on fresh panel does not replicate by the penalized endpoint on earlier panel. Masking a model trained on unmasked crops is a particular intervention, not proof that all GrabCut/anatomy approaches are inferior.
+
+Winner deployment [52479061753](https://github.com/zuizui0223/azami/actions/runs/52479061753) succeeded with C-specific reuse; alternative measurement jobs skipped intentionally. Existing C measurement [R2 partition](https://github.com/zuizui0223/azami/actions/runs/52475072332) and [complement](https://github.com/zuizui0223/azami/actions/runs/52475998665) cover disjoint complete archived detection roster of 1,255,791 head candidates / 637,745 photos / 406,582 unique observations. Full aggregate and analysis not yet complete. [Unified ledger and full R1–R3 replay](https://github.com/zuizui0223/azami/actions/runs/52481382714) launched: source restore and wait for complete existing aggregates concurrently, then historical, matched-old, matched-C, full-new eligible arms. R1 all-taxon distribution/variance, R2 1° covariance inference, R3 focal full density overlap/holdouts. Retain current main's archived chroma and adopted outline; further P-value sensitivity not used for measurement selection. Main v51 unchanged pending completed ecological estimates and review.
