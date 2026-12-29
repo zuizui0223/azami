@@ -1,0 +1,22 @@
+{
+  "n_queries_sampled": 117,
+  "n_exact_or_infraspecific_name": 115,
+  "excluded_name_discrepancies": [
+    {
+      "ordinal": 10,
+      "photo_id": 227691804,
+      "target_taxon": "Cirsium erisithales",
+      "taxon": "Cirsium × flavescens",
+      "view": "excluded"
+    },
+    {
+      "ordinal": 53,
+      "photo_id": 312068468,
+      "target_taxon": "Cirsium scariosum",
+      "taxon": "Cirsium coloradense",
+      "view": "excluded"
+    }
+  ],
+  "n_localized_changed": 0,
+  "note": "Name-based sensitivity, not formal taxonomic reconciliation. Both returned different names lacked localized target; no numerical angle results change."
+}
