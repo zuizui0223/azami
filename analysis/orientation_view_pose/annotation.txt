@@ -1,0 +1,30 @@
+# ordinal view identity condition bbox [base crown junction] (absolute sheet pixels)
+# condition natural/held; uncertain references -1 -1. same identity across images = likely same head only, not proven.
+1 side - natural 77 106 151 196 112 193 115 127 112 146
+3 side - natural 620 135 664 176 641 172 640 147 641 157
+7 side A natural 102 664 139 725 119 723 121 682 118 697
+8 side A natural 363 645 412 721 374 718 387 670 383 684
+9 side A natural 616 636 675 709 645 707 648 661 646 677
+10 frontal_or_uncertain B natural 6 867 246 1113 -1 -1 113 983 -1 -1
+11 side B natural 267 866 514 1068 403 1065 394 915 400 961
+13 oblique - natural 116 86 174 149 132 137 153 117 142 127
+15 frontal_or_uncertain C natural 106 418 157 468 -1 -1 132 443 -1 -1
+16 frontal_or_uncertain C natural 365 412 389 435 -1 -1 377 423 -1 -1
+38 side - natural 131 387 230 497 148 389 199 468 177 442
+41 oblique - natural 87 664 164 707 118 674 148 687 135 680
+45 side D natural 149 111 173 134 157 114 164 123 160 119
+46 side D natural 348 93 442 202 363 95 395 166 379 127
+47 side - natural 73 329 165 463 147 455 117 374 130 417
+49 side E natural 105 678 163 734 118 682 135 716 130 701
+50 side E natural 360 648 383 668 367 650 374 660 371 656
+51 side - held 145 950 206 997 151 987 181 975 167 979
+54 oblique F natural 142 121 175 158 -1 -1 160 138 -1 -1
+55 side F held 373 131 447 220 383 132 408 196 399 171
+56 frontal_or_uncertain F held 600 107 721 207 -1 -1 662 154 -1 -1
+57 side G natural 109 389 162 447 138 390 135 430 134 413
+58 oblique G held 366 420 431 486 373 437 405 451 387 440
+60 oblique - natural 138 703 166 742 142 710 154 727 149 719
+63 side H held 104 918 162 984 108 948 145 950 128 948
+64 oblique H natural 376 904 408 927 -1 -1 391 916 -1 -1
+69 frontal_or_uncertain I natural 118 634 144 657 -1 -1 134 646 -1 -1
+70 frontal_or_uncertain I natural 389 649 415 675 -1 -1 402 663 -1 -1
