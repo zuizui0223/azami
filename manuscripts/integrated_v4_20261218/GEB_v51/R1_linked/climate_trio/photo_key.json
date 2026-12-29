@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "obs": 334972544,
+      "photo": {
+        "pid": 608414848,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608414848/original.jpg",
+        "credit": "(c) Will Pearce, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "b529467191aa844a7f87a48113ea9d86e11cb1ab8d84243b055e6260b0ab2f25"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium neomexicanum",
+      "values": [
+        64.59552235925442,
+        17.01486825942993,
+        1.1836223720734478
+      ],
+      "z": [
+        -0.19928816677350433,
+        -0.6364998327952921,
+        -0.6185943456364726
+      ],
+      "crop": [
+        901,
+        117,
+        942,
+        1176
+      ]
+    },
+    {
+      "obs": 299105901,
+      "photo": {
+        "pid": 538849693,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/538849693/original.jpg",
+        "credit": "(c) mel letterman, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "08f28c64c1e0fa8aec4ee0b143b7d83b61d85413a4fe714453814bc251e1deb2"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium mohavense",
+      "values": [
+        67.91338462555332,
+        6.324555397033691,
+        1.2981385013900844
+      ],
+      "z": [
+        -0.11791314148458222,
+        -1.5930689406776064,
+        0.06014613169038989
+      ],
+      "crop": [
+        603,
+        462,
+        714,
+        895
+      ]
+    },
+    {
+      "obs": 324738361,
+      "photo": {
+        "pid": 587826928,
+        "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/587826928/original.jpg",
+        "credit": "(c) Ond\u0159ej K\u0159ivan, some rights reserved (CC BY)",
+        "license": "cc-by",
+        "sha256": "6144bcec8342b5211583e601f8bc4b205bbcfa7d2ae2464d31e513b83f10036d"
+      },
+      "photo_count_one": false,
+      "taxon": "Cirsium acaulon",
+      "values": [
+        44.715178450360526,
+        46.47078895568848,
+        1.264938296385485
+      ],
+      "z": [
+        -0.6868802843761843,
+        1.9992157112637647,
+        -0.1366324629638548
+      ],
+      "crop": [
+        3,
+        76,
+        459,
+        573
+      ]
+    }
+  ]
+}
