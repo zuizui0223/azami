@@ -1,0 +1,10 @@
+{
+  "native_roster": 313350,
+  "archive_roster": 406582,
+  "axis_only_global_valid": 404567,
+  "same_native_climate_roster": true,
+  "old_chroma_and_angle_retained": true,
+  "no_ecological_model_fit": true,
+  "no_result_driven_selection": true,
+  "limitations": "Axis-only replay uses original mask algorithm and direct PCA extents, new downloaded original-view crops; not exact numerical repair of frozen reflected/context historical values. Availability and agreement are not ground-truth accuracy."
+}
