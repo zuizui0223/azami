@@ -104,6 +104,6 @@ def main():
     tab['holm15']=tab.groupby('cohort').p.transform(lambda p:multipletests(p,method='holm')[1])
     assert tab.p.notna().all()
     tab.to_csv(out/'paired.csv',index=False)
-    (out/'coverage.json').write_text(json.dumps(coverage)+'\\n')
+    (out/'coverage.json').write_text(json.dumps(coverage)+'\n')
     print('PAIRED_TABLE',tab.to_csv(index=False),flush=True)
 if __name__=='__main__':main()
