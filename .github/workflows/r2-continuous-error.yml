@@ -1,8 +1,5 @@
 name: R2 continuous space and repeat precision
 on:
-  push:
-    branches: [analysis/r2-continuous-error-20261229]
-    paths: ['.github/workflows/r2-continuous-error.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,8 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trait: [1]
-        adjust: [1]
+        trait: [0, 1]
+        adjust: [0, 1]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -108,7 +105,8 @@ jobs:
           PY
           python replay-scripts/analysis/final_traits/export_three_traits.py work/final-source/observations-final.aesgcm work/final
           python replay-scripts/analysis/final_ecology/final_bridge.py
-      - name: Verify all 256 groups using paginated artifact API
+      - if: matrix.trait == 1 && matrix.adjust == 1
+        name: Verify all 256 groups using paginated artifact API
         run: |
           set -euo pipefail
           gh api --paginate 'repos/zuizui0223/azami/actions/runs/52045133238/artifacts?per_page=100' --jq '.artifacts[] | select(.name | startswith("final-traits-group-")) | [.id,.name,.digest] | @tsv' > work/manifest.tsv
