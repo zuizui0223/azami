@@ -10,7 +10,7 @@ Working manuscript, not submitted. Textual baseline: [25 December v49](https://g
 
 1. [F1 — photographic phenotyping](Fig1.pdf): archived YOLO detection, original measurement crop, signed orientation, chroma selection, direct projection outline; three manually localized heads ordered by angle. [Source photos and boxes](F1_sources.json) were chosen for visible florets, minimal background in the chroma selection and legible axis and outline overlays. The examples illustrate the procedure and do not estimate accuracy. Pale heads can include bracts and background in the colour mask. The full analysis sample is unchanged. 
 2. [F2 — analysis coverage](Fig2.pdf): unchanged maps; clarified plotted and analysed sample counts.
-3. [F3 — R1](Fig3.pdf): example taxon pair linked to all 28,920 pairs, computed from the same locked standardized distributions; no model refit.
+3. [F3 — R1](Fig3.pdf): [Three native observations and trait distributions](F3/README.md), the adjusted climatic gradient across 28,920 pairs and the intercontinental comparison. The [partial residual replay](https://github.com/zuizui0223/azami/actions/runs/52533984931) reproduced the adopted slope. Use F3/draw_pairwise.py for this edition. build_r1_pair.py describes the earlier two-taxon figure.
 4. [F4 — R2](Fig4.pdf): unchanged 15 coefficients and three focal relationships.
 5. [F5 — R3](Fig5.pdf): full three-trait and five-climate overlap, three-PC comparison, projected density and shared density. Marginal and full overlap values are explicitly distinguished.
 
