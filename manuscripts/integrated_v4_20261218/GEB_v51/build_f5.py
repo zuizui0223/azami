@@ -1,7 +1,7 @@
 """Display the exact locked R3 full-dimensional overlaps and corresponding 2-D density marginals."""
 from pathlib import Path
 import sys,json
-import numpy as np,pandas as pd
+import numpy as np,csv
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,43 +9,48 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 inp,out=map(Path,sys.argv[1:3]);out.mkdir(parents=True,exist_ok=True)
 ds=[dict(np.load(inp/f'marginal_grids_{i}.npz')) for i in range(2)]
-summary=pd.read_csv(inp/'r3_summary.csv')
+summary=list(csv.DictReader(open(inp/'r3_summary.csv')))
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8.5,'pdf.fonttype':42})
-native='#237A76';introduced='#B66A3C'
-def cut(z,q):
-    v=np.sort(z.ravel())[::-1];return v[np.searchsorted(np.cumsum(v),q*v.sum())]
-def bounds(typ):
-    bb=[]
-    for d in ds:
-        x,y=d[typ+'_x'],d[typ+'_y'];a,b=[d[typ+'_'+s] for s in ('native','introduced')]
-        i,j=np.nonzero((a>=cut(a,.95))|(b>=cut(b,.95)));bb.append([x[i.min()],x[i.max()],y[j.min()],y[j.max()]])
-    q=np.array(bb);lo=q[:,[0,2]].min(0);hi=q[:,[1,3]].max(0);pad=.14*(hi-lo)
-    return [np.floor((lo[0]-pad[0])*2)/2,np.ceil((hi[0]+pad[0])*2)/2,np.floor((lo[1]-pad[1])*2)/2,np.ceil((hi[1]+pad[1])*2)/2]
-f=plt.figure(figsize=(168/25.4,6.30))
-gs=f.add_gridspec(3,2,left=.182,right=.965,bottom=.132,top=.84,hspace=.81,wspace=.27,height_ratios=[.65,1,1])
+from kde_style import panel,cmap
+ink='#152e39';native='#006f74';introduced='#b34617'
+plt.rcParams.update({'text.color':ink,'axes.labelcolor':ink,'axes.edgecolor':'#789098','axes.linewidth':.55,'xtick.color':ink,'ytick.color':ink,'xtick.major.size':2.2,'ytick.major.size':2.2,'xtick.labelsize':7.6,'ytick.labelsize':7.6})
+f=plt.figure(figsize=(180/25.4,155/25.4))
+def label(x,y,t,sz=8.6,**kw):f.text(x,y,t,fontsize=sz,**kw)
 rec=[]
-for j,sp in enumerate(['C. arvense','C. vulgare']):
-    a=f.add_subplot(gs[0,j]);r=summary.iloc[j]; vals=[r.floral_overlap,r.annual3_overlap,r.annual5_overlap]
-    a.barh([2,1,0],np.array(vals)*100,color=['#285764','#b3bfc4','#788b94'],height=.53)
-    for y,v in zip([2,1,0],vals):a.text(v*100+1.6,y,f'{v:.1%}',va='center',fontsize=8.5,weight='bold')
-    a.set_xlim(0,112);a.set_ylim(-.6,2.6);a.set_yticks([2,1,0],['Floral (3D)','Climate (3 PCs)','Climate (5D)'] if j==0 else ['','',''])
-    a.set_xticks([0,25,50,75,100],['0','25','50','75','100%']);a.tick_params(length=0,axis='y');a.tick_params(axis='x',labelsize=7.5,length=2)
-    a.spines[['top','right','left']].set_visible(False);a.set_title(sp,style='italic',weight='bold',fontsize=10.5)
-    for i,kind in enumerate(['floral','climate']):
-        ax=f.add_subplot(gs[i+1,j]);d=ds[j];x,y=d[kind+'_x'],d[kind+'_y']
-        an,ai=[d[kind+'_'+s].astype(float) for s in ('native','introduced')];an/=an.sum();ai/=ai.sum()
-        shared=np.minimum(an,ai);over=float(shared.sum());mx=shared.max()
-        ax.contourf(x,y,shared.T,levels=np.r_[mx*np.array([.012,.04,.12,.30,.60]),mx*1.00001],cmap='Greys',alpha=.70)
-        for z,col in [(an,native),(ai,introduced)]:
-            ax.contour(x,y,z.T,levels=[cut(z,.95),cut(z,.5)],colors=[col],linewidths=[1.,1.55])
-        br=bounds(kind);ax.set(xlim=br[:2],ylim=br[2:]);ax.spines[['top','right']].set_visible(False)
-        ax.set_xlabel('Head angle (SD)' if i==0 else 'Climate PC1')
-        if j==0:ax.set_ylabel('Chroma (SD)' if i==0 else 'Climate PC2')
-        ax.set_title(f'{chr(97+i*2+j)}  Displayed 2D overlap: {over:.1%}',loc='left',pad=5,fontsize=8.6,weight='bold')
-        rec.append(dict(species=r.species,kind=kind,marginal_overlap=over,full_overlap=float(r.floral_overlap if i==0 else r.annual5_overlap)))
-f.text(.182,.97,'Full-dimensional density overlap',weight='bold',fontsize=10.5)
-f.text(.182,.929,'Native versus introduced range',fontsize=8.6,color='#395663')
-f.legend(handles=[Line2D([0],[0],color=native,lw=1.6,label='Native'),Line2D([0],[0],color=introduced,lw=1.6,label='Introduced'),Patch(facecolor='#a3a3a3',label='Shared density')],loc='upper center',bbox_to_anchor=(.56,.035),ncol=3,frameon=False,fontsize=8.3)
-f.savefig(out/'Fig5.pdf');f.savefig(out/'Fig5.png',dpi=360);plt.close(f)
-(out/'F5_receipt.json').write_text(json.dumps(rec,indent=2)+'\n')
-print(rec)
+for x0,title in zip([.264,.748],['Climate','Flower heads']):
+    label(x0,.959,title,11.6,weight='bold',ha='center')
+handles=[Line2D([0],[0],color=native,lw=1.5,label='Native range'),Line2D([0],[0],color=introduced,lw=1.5,ls=(0,(3.4,2)),label='Introduced range')]
+f.legend(handles=handles,loc='center left',bbox_to_anchor=(.018,.911),ncol=2,frameon=False,fontsize=8.3,columnspacing=1.0)
+label(.442,.903,'Thick 50%   Thin 95%',7.9)
+label(.686,.903,'Shared density',7.9)
+
+key=f.add_axes([.827,.903,.132,.017])
+key.imshow(np.linspace(0,1,128)[None,:],aspect='auto',cmap=cmap)
+key.axis('off')
+
+for j,r in enumerate(summary):
+    top=.84-.434*j
+    label(.023,top+.006,r['species'].replace('Cirsium ','C. '),10.8,style='italic',weight='bold')
+    label(.29,top+.006,f"Native  n = {int(r['native']):,}       Introduced  n = {int(r['introduced']):,}",8.1)
+    for k,kind in enumerate(['climate','floral']):
+        left=.096+.484*k
+        d=ds[j];x,y=d[kind+'_x'],d[kind+'_y']
+        n,i=[d[kind+'_'+key].astype(float) for key in ('native','introduced')]
+        n/=n.sum();i/=i.sum()
+        full=float(r['annual5_overlap' if k==0 else 'floral_overlap'])
+        shared=np.minimum(n,i)
+        rec.append(dict(species=r['species'],kind=kind,marginal_overlap=float(shared.sum()),full_overlap=full))
+        ax=f.add_axes([left,top-.319,.367,.248])
+        bounds=((-5.5,6),((-3.5,7) if j==0 else (-10,4))) if k==0 else ((-3.4,3.9),(-3.4,3.7))
+        panel(ax,x,y,n,i,shared,(native,introduced),bounds)
+        ax.set_xlabel('Climate PC1' if k==0 else 'Head angle (SD)',labelpad=1.6)
+        ax.set_ylabel('Climate PC2' if k==0 else 'Chroma (SD)',labelpad=2)
+        if k==0:ax.set(xticks=[-4,-2,0,2,4],yticks=([-2,0,2,4,6] if j==0 else [-10,-8,-6,-4,-2,0,2,4]))
+        else:ax.set(xticks=[-2,0,2],yticks=[-2,0,2])
+        label(left-.082,top-.05,chr(97+2*j+k),10,weight='bold')
+        label(left,top-.05,'5-variable overlap' if k==0 else '3-trait overlap',8.8)
+        label(left+.365,top-.05,f'{full:.1%}',11,weight='bold',ha='right')
+f.savefig(out/'Fig5.pdf',dpi=450)
+f.savefig(out/'Fig5.png',dpi=450)
+f.savefig(out/'Fig5.jpg',dpi=175,pil_kwargs={'quality':95})
+(out/'F5_receipt.json').write_text(json.dumps(sorted(rec,key=lambda v:(v['species'],v['kind']!='floral')),indent=2)+'\n')
