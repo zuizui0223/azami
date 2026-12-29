@@ -65,6 +65,41 @@ def regional_methods(doc, supporting=False):
     prose(find('Focal climatic contrasts.'),
           'The three associations were highlighted retrospectively. In the same order, two-sided conditional normal P values were 0.04233, 0.01860 and 0.000745 (Holm adjustment across 15 tests, 0.5503, 0.2603 and 0.01118). Changing only the cell sampling seed (1–1,000, original seed 20261109) preserved all three directions in every run. Pointwise intervals excluded zero in 18.5%, 35.7% and 99.5% of runs, respectively, and for all three together in 7.2%.')
 
+def exposure_revision(doc, supporting=False):
+    """Revise the orientation discussion and streamline the supporting methods."""
+    def find(prefix):
+        p, = [p for p in doc.paragraphs if p.text.startswith(prefix)]
+        return p
+    if not supporting:
+        rain=find('A single change in the angle')
+        sun=find('Where solar radiation was higher')
+        def write(p,text):
+            clear(p)
+            for i,t in enumerate(text.split('*')):
+                p.add_run(t).italic=bool(i%2)
+        write(rain, 'A thistle head presents pollen from many florets on a single surface. Tilting that surface could affect both how much pollen survives a rain shower and how readily visitors collect it afterwards. In our within-taxon comparisons, heads tended to face downwards where rainfall was greater and upwards where solar radiation was higher, each at a given level of the other (Fig. 4a,b). In wet habitats, downward orientation may shelter exposed pollen (Aizen 2003, Lawson & Rands 2019). In another aster, *Cremanthodium campanulatum*, nodding heads protected pollen from rain and ultraviolet radiation, prolonging pollen presentation (Chen et al. 2013).')
+        write(sun, 'What might a more upright head gain in sunlight? In *Arabidopsis halleri*, upward orientation on sunny days increased pollen removal by visitors and improved fruit set, whereas downward orientation in rain limited pollen damage (Shibata et al. 2025). Sunlight may also change when pollen becomes available. In sunflower, east-facing heads warmed and presented pollen earlier than west-facing heads (Creux et al. 2021). That experiment varied compass direction, whereas our photographs capture tilt. The thermal benefit of exposure may also depend on evaporative cooling, documented in summer-flowering Cardueae (Herrera 2025).')
+        p=sun.insert_paragraph_before('',style=sun.style)
+        sun._p.addnext(p._p)
+        write(p, 'These mechanisms predict different outcomes in thistles. If shelter matters, downward-facing heads should retain more viable pollen after rain. If early warming matters, any advantage of upward presentation should be greatest on cool, sunny mornings and diminish when head temperatures are equalized. The geographic gradients varied among taxa and were sensitive to cell sampling (Appendix S3). They motivate these tests but cannot establish whether individual heads move with the weather.')
+        return
+    q=list(doc.paragraphs)
+    assert q[2].text.startswith('Appendix S1') and q[29].text.startswith('Appendix S2')
+    settext(q[4],q[4].text.replace('The archived routine used','We used').replace('It computed','We computed').replace('Within a central ellipse it also retained','Within a central ellipse we also retained'))
+    settext(q[9],'For outline, we used an elliptical kernel for opening and closing (5.5% of the shorter crop dimension, rounded to an odd integer ≥3). We projected the centred coordinates of the central component (≥20 pixels) onto orthogonal PCA axes and divided the longitudinal span by the perpendicular span. Each span equals the coordinate range plus one pixel.')
+    settext(q[11],'We averaged original and horizontally reflected estimates for angle and chroma. Minimum confidence was 0.65 for angle and 0.55 for colour. Paired angles had to be finite and agree within 20°. Colour tolerances were 12 chroma units, 15 lightness units and 30° for finite hue. We measured outline in the original view and took the median of eligible heads per observation for each trait.')
+    settext(q[15],'Head detection')
+    settext(q[17],'We trained YOLO11n from yolo11n.pt (Ultralytics 8.4.87) for 40 epochs with batches of eight 640-pixel images on CPU (checkpoint 8076736948).')
+    settext(q[19],'We screened batches of up to 16 images at confidence 0.25 using library defaults for image size and non-maximum suppression (inference version unrecorded). Crops extended 12% beyond each side of the box. Context padding was 1.5 times the corresponding dimension, clipped at image boundaries.')
+    settext(q[22],'We linked finite outline ratios to the eligible three-trait cohorts by observation ID. This retained 157,493 of 157,822 native observations and 160,762 of 161,089 observations for range comparisons.')
+    settext(q[26],'For 6,626 reflected crops, the 95th percentile of retained angle differences was 4.67°. Shifting detection boxes by 5% in 100 heads gave a rank correlation of 0.758 and a 95th percentile difference of 54.1°. Median outline error was 13.9% in an independent geometric benchmark. Within-taxon variation accounted for 73.6% of observed variance in angle, 57.9% in chroma and 57.4% in outline.')
+    settext(q[28],'Figure S1.1. Botanical descriptions and photographic measurements of (a) head orientation and (b) corolla colour. Points show taxon medians and vertical lines show group medians. Table S1.1 lists sources and sample sizes. The asterisk marks a taxon with fewer than five observations, excluded from the colour comparison.')
+    for i in (31,21,20,14):remove(q[i])
+    # Present input records and detection before pixel measurements.
+    for i in (12,13,15,16,17,18,19):q[3]._p.addprevious(q[i]._p)
+    q[37].style='Heading 1'
+    q[37].paragraph_format.page_break_before=False
+
 def main():
     ap=argparse.ArgumentParser()
     for k in ('current','historical','out'):ap.add_argument('--'+k,type=Path,required=True)
@@ -113,6 +148,7 @@ def main():
     for rr in p[72:120]:
         if rr is not p[77]:rr.paragraph_format.space_after=Pt(6)
     regional_methods(d)
+    exposure_revision(d)
     d.save(a.out/'Cirsium_GEB_v51_Main.docx')
     si=Document(a.current/'Cirsium_GEB_v50_Supporting.docx');q=list(si.paragraphs)
     assert q[29].text=='Appendix S2. Range comparisons' and q[40].text=='Appendix S3. Native-range coefficients'
@@ -132,6 +168,7 @@ def main():
     omit_row(si.tables[1],3)
     q[44].paragraph_format.page_break_before=False
     regional_methods(si, supporting=True)
+    exposure_revision(si, supporting=True)
     si.save(a.out/'Cirsium_GEB_v51_Supporting.docx')
     print('PASS: v49 introduction unchanged; five figures, active SI and preserved current numerical interpretations')
 if __name__=='__main__':main()
