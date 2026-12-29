@@ -1,0 +1,60 @@
+{
+  "support": [
+    {
+      "method": "equal",
+      "pairs": 463,
+      "sector_types": 3,
+      "taxa": 60,
+      "cells": 7064,
+      "records": 153048,
+      "min_degree": 2,
+      "max_degree": 39,
+      "unmapped": 10
+    },
+    {
+      "method": "pair_degree",
+      "pairs": 463,
+      "sector_types": 3,
+      "taxa": 60,
+      "cells": 7064,
+      "records": 153048,
+      "min_degree": 2,
+      "max_degree": 39,
+      "unmapped": 10
+    },
+    {
+      "method": "fraction",
+      "pairs": 130,
+      "sector_types": 3,
+      "taxa": 47,
+      "cells": 6543,
+      "records": 137834,
+      "min_degree": 1,
+      "max_degree": 16,
+      "unmapped": 9
+    }
+  ],
+  "fits": [
+    {
+      "trait": "angle",
+      "range_km": 230.1624263587416,
+      "boundaries": 0,
+      "start_gap": 0.00006334825446996373,
+      "converged": true
+    },
+    {
+      "trait": "chroma",
+      "range_km": 186.55267015201608,
+      "boundaries": 0,
+      "start_gap": 0.00290274795904899,
+      "converged": true
+    },
+    {
+      "trait": "outline",
+      "range_km": 554.6025368564201,
+      "boundaries": 1,
+      "start_gap": 0.183064961032803,
+      "converged": true
+    }
+  ]
+}
