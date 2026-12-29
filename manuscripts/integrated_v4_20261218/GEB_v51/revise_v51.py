@@ -28,15 +28,42 @@ def pic(p,path,width=166):
     clear(p);p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     p.add_run().add_picture(str(path),width=Mm(width))
 def regional_methods(doc, supporting=False):
-    """Use the same text in the full build and in a methods-only refresh."""
+    """Refresh only the regional analysis in the full and incremental builds."""
+    def find(*starts):
+        p, = [p for p in doc.paragraphs if p.text.startswith(starts)]
+        return p
+
+    def prose(p, text):
+        clear(p)
+        for i, fragment in enumerate(text.split('*')):
+            p.add_run(fragment).italic = bool(i % 2)
+
     if not supporting:
-        para, = [p for p in doc.paragraphs if p.text.startswith('We calculated taxon-by-cell medians at 1°')]
-        settext(para, 'We asked whether floral traits varied along climatic gradients within taxa that experienced similar climates in different regions. We calculated 1° cell medians for 63 taxa with at least 40 observations and eight occupied cells each (153,527 observations in 7,112 taxon–cells). To balance sampling effort, we drew eight cells per taxon 24 times. Within each draw, we centred traits and climate within taxa and weighted each taxon by the number of climatically similar taxa in other regions. We pooled draws with equal weight and fitted all five predictors jointly for each trait. Pointwise 95% intervals account for taxonomic section, taxon and spatial covariance (Appendix S3).')
+        prose(find('We calculated taxon-by-cell medians at 1°', 'We asked whether floral traits varied along'),
+              'We estimated within-taxon climate gradients from 1° cell medians (153,527 observations, 7,112 taxon–cells, 63 taxa). To give taxa equal opportunities to find climatic matches across regions, we sampled eight cells per taxon in each of 24 draws. We centred traits and climate within each taxon and draw, weighted taxa by their number of matching partners and pooled draws equally. Each trait model included all five climate variables. Intervals accounted for section, taxon and spatial dependence (Appendix S3).')
+        prose(find('Across taxa, the pooled regional association'),
+              'In the pooled within-taxon analysis, heads tended to face further downwards in wetter regions (+0.57° per 100 mm of annual rainfall, β = +0.116, pointwise 95% interval 0.004–0.228) and further upwards where solar radiation was higher (−5.59° per SD, β = −0.184, interval −0.337 to −0.031), holding the other climate variables constant (Fig. 4a,b).')
+        prose(find('Chroma increased with precipitation seasonality'),
+              'Chroma increased with precipitation seasonality (+1.98 C* per SD, β = +0.201, pointwise 95% interval 0.084–0.318, Fig. 4c). Only this association retained support after Holm adjustment across the 15 comparisons. All five intervals for outline included zero (Fig. 4d, Appendix S3).')
+        prose(find('Single-species experiments reveal'),
+              'A single change in the angle of a thistle head alters the exposure of many florets at once. The tendency for heads to face downwards in wetter regions could help shelter pollen from rain (Fig. 4a). Downward-facing flowers occur in wet environments (Aizen 2003), and holding the nodding heads of *Cremanthodium campanulatum* upright reduced reproductive success (Chen et al. 2013). The benefit of shelter likely varies with floral architecture and pollen properties (Lawson & Rands 2019).')
+        prose(find('Conversely, our measurements associated'),
+              'Where solar radiation was higher, heads tended to face upwards (Fig. 4b). This position could enhance floral display on sunny days, as observed in *Arabidopsis halleri*, where upward-facing flowers attracted more visitors and downward movement protected flowers during rain (Shibata et al. 2025). Orientation also affects sunflower head temperature and pollen presentation (Creux et al. 2021), and summer-flowering Cardueae can cool their heads by evaporation (Herrera 2025). The two gradients suggest a balance between shelter and display, although the contribution of floral temperature remains unresolved. Both slopes varied among taxa (Appendix S3).')
+        prose(find('Colour presented a distinct pattern'),
+              'At similar annual rainfall, florets showed greater chroma where rainfall was distributed more unevenly through the year (Fig. 4c). This was the most consistent regional association. Water stress can alter petal anthocyanin accumulation in *Chaenomeles speciosa* and roses (Zhang et al. 2024, Ma et al. 2025) and the relative performance of colour morphs (Warren & Mackenzie 2001). Both developmental responses to water availability and differences in the local frequency of colour morphs could therefore contribute to the gradient.')
+        prose(find('Floral pigmentation has changed over decades'),
+              'Floral pigmentation can change over decades (Koski et al. 2020), and geographic variation in flower colour covaries with climate and insect diversity (Dalrymple et al. 2020). Measuring pigment concentrations and pollinator responses across rainfall regimes would help establish what the photographic chroma gradient means for plants and their visitors.')
         return
-    para, = [p for p in doc.paragraphs if p.text.startswith('Taxon-specific directions and natural scales.')]
-    para.insert_paragraph_before('Regional regression. We assigned each taxon to the longitude sector containing the most occupied cells (boundaries at 30° W and 60° E). Drawing eight cells without replacement gave each taxon the same opportunity to match. Two taxa from different sectors qualified as a pair if at least three cell combinations spanning at least two cells per taxon had a Euclidean distance ≤0.9 × √(5/3) (approximately 1.162) across five standardized climate variables. This criterion selected taxa for comparison. All eight sampled cells of each qualifying taxon entered the regression.',style=para.style)
-    para.insert_paragraph_before('Within each draw, the weight of each taxon was its number of qualifying partners divided by the total number of qualifying pairs. This gives each pair equal weight in the sum of within-taxon cross-products. All 24 draws met the minimum of 40 pairs across two or more sector combinations. We pooled the cross-products before estimating slopes. We propagated the fitted section, taxon and within-taxon Matérn covariance through the regression weights, accounting for repeated use of cells. Intervals are conditional on the draws and fitted covariance.',style=para.style)
-    settext(para, 'Taxon-specific directions and natural scales. Of 63 eligible taxa, 56 contributed to the regression. The rainfall–angle, radiation–angle and rainfall-seasonality–chroma slopes had the highlighted signs in 28, 30 and 34 of these taxa, respectively. Equal-taxon cell standard deviations' + para.text.split('Equal-taxon cell standard deviations',1)[1])
+
+    local=find('Taxon-specific directions and natural scales.')
+    for p in list(doc.paragraphs):
+        if p.text.startswith(('Regional regression.', 'Within each draw, the weight of each taxon')):
+            remove(p)
+    local.insert_paragraph_before('Regional regression. Taxa required ≥40 observations and ≥8 occupied 1° cells. We assigned each taxon to the sector with the most occupied cells (longitude boundaries 30° W and 60° E) and drew eight cells without replacement. Taxa in different sectors qualified as partners if at least three cell combinations, spanning ≥2 cells per taxon, fell within a Euclidean distance of 0.9 × √(5/3) across five standardized climate variables. Matching determined eligibility. All eight cells of each partner contributed to the slope.',style=local.style)
+    local.insert_paragraph_before('We weighted each taxon by its number of partners divided by the total number of qualifying pairs in that draw. We pooled weighted within-taxon cross-products over all 24 draws (each ≥40 pairs across ≥2 sector combinations). Pointwise intervals condition on these draws and the fitted covariance. We propagated section, taxon and within-taxon Matérn covariance through the regression weights to account for repeated use of cells.',style=local.style)
+    prose(local,'Taxon-specific slopes. Of 63 eligible taxa, 56 contributed. Slopes agreed with the pooled direction for rainfall–angle in 28 taxa, radiation–angle in 30 and precipitation seasonality–chroma in 34. Using equal-taxon cell standard deviations (624.96 mm for rainfall, 30.41° for angle and 9.81 for chroma), the corresponding changes were +0.566° per 100 mm (pointwise 95% interval 0.020–1.112°), −5.594° per radiation SD (−10.252 to −0.935°) and +1.975 C* per precipitation seasonality SD (0.827–3.123).')
+    prose(find('Focal climatic contrasts.'),
+          'The three associations were highlighted retrospectively. In the same order, two-sided conditional normal P values were 0.04233, 0.01860 and 0.000745 (Holm adjustment across 15 tests, 0.5503, 0.2603 and 0.01118). Changing only the cell sampling seed (1–1,000, original seed 20261109) preserved all three directions in every run. Pointwise intervals excluded zero in 18.5%, 35.7% and 99.5% of runs, respectively, and for all three together in 7.2%.')
 
 def main():
     ap=argparse.ArgumentParser()
