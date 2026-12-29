@@ -1,0 +1,13 @@
+{
+  "historical": 157822,
+  "matched": 157493,
+  "unmatched_id": 0,
+  "invalid_axis": 329,
+  "main_r2": 153527,
+  "common_pre_gates": 149022,
+  "common_in_main_r2": 145298,
+  "retained": 145233,
+  "retained_taxa": 62,
+  "retained_cells": 7028,
+  "unmapped": 10
+}
