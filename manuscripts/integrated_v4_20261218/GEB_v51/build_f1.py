@@ -32,7 +32,7 @@ def axis(im,ctx):
     s=min(1.,320/max(ctx.shape[:2]));q=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA) if s<1 else im
     fg,_=M.central_foreground(q);yy,xx=np.nonzero(fg)
     ctr,vec,ev=cv2.PCACompute2(np.column_stack([xx,yy]).astype(np.float32),mean=None,maxComponents=2)
-    c=ctr[0].astype(float);v=vec[0].astype(float)
+    c=ctr[0].astype(float);v=vec[0].astype(float);v/=max(np.linalg.norm(v),1e-9)
     fl,_,_=v2._exclusive_colour_masks(q,fg);y,x=np.nonzero(fl)
     if not len(x):return None
     if np.median((np.column_stack([x,y])-c)@v)<0:v=-v
@@ -51,14 +51,16 @@ def source(ex):
 def prep(im,box,archive=False):
     w,h=im.size;bb=pad(box,.12,w,h);cc=pad(box,1.5,w,h)
     tight=cut(im,bb);ctx=cut(im,cc)
+    if archive: tight=jpeg(tight);ctx=jpeg(ctx)
     a=bgr(tight);c=bgr(ctx);flip=cv2.flip(a,1);cf=cv2.flip(c,1)
     aa=v2.orientation_measurement_v2(a,c);ab=v2.orientation_measurement_v2(flip,cf)
     ca=v2.colour_measurement_v2(a);cb=v2.colour_measurement_v2(flip)
     os=M.status_orientation(aa,ab,.65,20);cs=M.status_colour(ca,cb,.55)
-    ar=axis(a,c);assert ar is not None and abs(ar[2]-aa['angle_degrees'])<.02
+    ar=axis(a,c);print('REPLAY angle',archive,ar[2] if ar else None,aa.get('angle_degrees'),flush=True)
+    assert ar is not None and abs(ar[2]-aa['angle_degrees'])<.02
     col=selected(a);assert col.any()
     # Reconstruct the actual original-view JPEG crop used in the outline replay.
-    o=bgr(jpeg(tight));mask=foreground(M,o);geom=axes(mask)
+    o=a if archive else bgr(jpeg(tight));mask=foreground(M,o);geom=axes(mask)
     assert geom is not None
     return dict(tight=tight,bb=bb,angle=mean(aa,ab,'angle_degrees'),chroma=mean(ca,cb,'median_lab_chroma'),angle_status=os[0],chroma_status=cs[0],axis=ar,selected=col,outline=o,mask=mask,geom=geom,ratio=float(geom[-1][0]/geom[-1][1]))
 def show(ax,img):
