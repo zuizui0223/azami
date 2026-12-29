@@ -1,0 +1,8 @@
+group,records,taxa,angle_median,annual_rain_median
+common,149022,241,66.69959989384179,809.0
+old_only,8800,117,72.66964239349547,734.0
+chroma_rescue,1662,80,83.56321322542797,740.5
+outline_rescue,4978,108,80.11913003561665,787.5
+both_rescue,2945,90,85.0320234340241,744.0
+chroma_only_new_not_final,0,0,,
+outline_only_new_not_final,138,12,80.2019414550161,724.0
