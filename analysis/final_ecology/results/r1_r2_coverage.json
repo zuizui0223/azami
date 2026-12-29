@@ -1,0 +1,21 @@
+{
+  "original_n": 157822,
+  "paired_n": 149022,
+  "coverage": 0.9442409803449455,
+  "not_in_archive": 0,
+  "missing_by_trait": {
+    "orientation_final_median": 0,
+    "chroma_final_median": 8753,
+    "outline_final_median": 8117
+  },
+  "groups": 242,
+  "groups_lost": 1,
+  "min_group_coverage": 0.0,
+  "median_abs_difference": {
+    "orientation_image_vertical_angle": 0.0,
+    "corolla_lab_chroma": 2.3288016319274902,
+    "capitulum_outline_aspect_ratio": 0.24665216632597464
+  },
+  "max_abs_angle_difference": 0.0,
+  "unchanged_nontrait_fields": true
+}
