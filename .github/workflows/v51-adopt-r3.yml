@@ -4,35 +4,54 @@ on:
     branches: [manuscript/v51-adopt-r3-density-20261230]
     paths: ['.github/workflows/v51-adopt-r3.yml','manuscripts/integrated_v4_20261218/GEB_v51/adopt_r3.py']
 permissions:
-  contents: read
+  contents: write
 jobs:
   proof:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+          sparse-checkout: |
+            manuscripts/integrated_v4_20261218/GEB_v51
+            analysis/axis_reanalysis
+      - uses: actions/checkout@v4
+        with:
+          ref: c2f7297cfabf83f96639d5c54614bcdd2d85f7c2
+          path: reference
+          persist-credentials: false
+          sparse-checkout: analysis/axis_reanalysis
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install python-docx pymupdf
-      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
-        run: |
-          mkdir proof
-          python - <<'PY'
-          import docx,glob,fitz
-          for fn in glob.glob('*.docx'):
-              d=docx.Document(fn)
-              print(fn,len(d.paragraphs),len(d.tables))
-              with open('proof/'+fn+'.txt','w') as o:
-                  for i,p in enumerate(d.paragraphs):
-                      print(i,p.style.name,len(p.runs),p.text,file=o)
-                  for i,t in enumerate(d.tables):print(i,[[c.text for c in r.cells] for r in t.rows],file=o)
-                  for shape in d.inline_shapes:print(shape.width,shape.height,shape._inline.graphic.graphicData.pic.blipFill.blip.embed,file=o)
-              pdf=fitz.open(fn.replace('.docx','.pdf'))
-              print(len(pdf),pdf.metadata)
-          PY
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          pip install python-docx pymupdf pillow
+      - run: |
+          set -eu
+          D=manuscripts/integrated_v4_20261218/GEB_v51
+          A=analysis/axis_reanalysis
+          mkdir -p /tmp/base /tmp/proof
+          cp "$D"/*.docx /tmp/base/
+          cp reference/$A/{hv_r3,novelty_r3,f5_data}.py $A/
+          H=$A/hv_results
+          mkdir -p $H/{figure5,empirical}
+          cp reference/$H/{volume_summary,benchmarks}.csv $H/
+          cp -r reference/$H/{rarity,density} $H/
+          cp -r reference/$H/figure5/{inputs,kde_style.py} $H/figure5/
+          cp reference/$H/empirical/{*.npz,*.csv} $H/empirical/
+          python "$D/adopt_r3.py" edit
+          libreoffice -env:UserInstallation=file:///tmp/lo-r3 --headless --convert-to pdf --outdir /tmp/proof "$D"/*.docx
+          cp /tmp/proof/*.pdf "$D/"
+          python "$D/adopt_r3.py" verify
+          (cd "$D" && sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D" "$A"
+          git commit -m 'Assemble v51 manuscript, SI and verified Figure 5 with matched R3 data'
+          git push origin HEAD:refs/heads/manuscript/v51-adopt-r3-density-20261230
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: proof
-          path: manuscripts/integrated_v4_20261218/GEB_v51/proof/
+          path: /tmp/proof/
