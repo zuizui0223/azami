@@ -86,30 +86,33 @@ for col,k in enumerate([0,1,2]):
         a.scatter(*records[h]['z'][:2],s=34,marker=marks[h],facecolor=cols[h],edgecolor='white',lw=.72,zorder=4)
     a.set(xlim=(-3.4,3.5),ylim=(-3.25,5),xlabel='Angle (SD)',xticks=[-2,0,2],yticks=[-2,0,2,4])
     if not col:a.set_ylabel('Chroma (SD)')
-hd(.292,'c   All 28,920 taxon pairs')
-txt(.6,.292,'d   Climatic affinity and overlap',9.5,weight='bold')
+hd(.292,'c   Observed overlap (28,920 pairs)')
+txt(.548,.292,'d   Adjusted change in overlap',10.3,weight='bold')
 a=f.add_axes([.09,.075,.434,.18])
 a.hexbin(d['x'],100*d['y'],gridsize=42,extent=(0,1,0,100),mincnt=1,cmap='Greys',norm=LogNorm(vmin=1))
-a.plot(d['bc'],100*d['bo'],color=teal,lw=1.5,ms=3.4,marker='o')
+a.plot(d['bc'],100*d['bo'],color=teal,ls='none',ms=4.3,marker='o',mec='white',mew=.45)
 for k,(aff,ov) in enumerate(stats):
     a.scatter(aff,100*ov,marker='D',s=31,facecolor='#fed17b',edgecolor='#71370c',linewidth=.8,zorder=5,clip_on=False)
     a.annotate(f'{ov:.1%}',(aff,100*ov),xytext=(-27 if k==0 else 8,-14 if k==0 else (-1 if k==1 else -5)),textcoords='offset points',fontsize=7.1,weight='bold',color='#70340b',bbox=dict(facecolor='white',edgecolor='none',pad=.3,alpha=.9))
 a.set(xlim=(0,1),ylim=(0,100),yticks=[0,25,50,75,100],xlabel='Climatic affinity',ylabel='Floral overlap (%)')
-a=f.add_axes([.615,.075,.346,.18])
-a.axvline(0,color='#94a4ac',lw=.85,ls=':')
-for y,t,(v,l,h) in zip([1,0],['All pairs (28,920)','North America × Old World (13,534)'],slopes):
-    a.text(-.005,y+.34,t,fontsize=7.45,bbox=dict(facecolor='white',edgecolor='none',pad=.35))
-    a.errorbar(v,y,xerr=[[v-l],[h-v]],fmt='o',ms=4.7,color='#614482',capsize=3.5,lw=1.7)
-a.set(ylim=(-.38,1.66),xlim=(-.005,.066),yticks=[],xticks=[0,.02,.04,.06],xlabel='Standardized slope (β)')
-a.spines['left'].set_visible(False)
-a.text(.5,1.06,'More overlap in similar climates →',transform=a.transAxes,ha='center',fontsize=7.5,color='#614482')
+a=f.add_axes([.618,.075,.338,.18])
+affinity=np.linspace(0,.9,91)
+change,lower,upper=np.outer(slopes[0]*100*d['y'].std()/d['x'].std(),affinity)
+np.testing.assert_allclose([change[-1],lower[-1],upper[-1]],e['adjusted'])
+a.axhline(0,color='#65747e',lw=.8,ls='--')
+a.fill_between(affinity,lower,upper,color='#ded7f0')
+a.plot(affinity,change,color=indigo,lw=2)
+a.scatter([.9],[change[-1]],s=28,facecolor=indigo,edgecolor='white',lw=.7,zorder=5)
+a.text(.03,7.12,'+4.8 percentage points',color=indigo,weight='bold',fontsize=8.5)
+a.text(.03,6.1,'95% interval  +2.8 to +6.8',fontsize=7.4)
+a.set(xlim=(0,.93),ylim=(-.45,8),yticks=[0,2,4,6,8],xticks=[0,.3,.6,.9],xlabel='Climatic affinity',ylabel='Change (percentage points)')
 f.savefig(out/'Fig3.pdf',dpi=450)
 f.savefig(out/'Fig3.png',dpi=450)
 f.savefig(out/'Fig3.jpg',dpi=170,pil_kwargs={'quality':95})
 (out/'checks.json').write_text(json.dumps(dict(pairwise=stats,slopes=slopes.tolist(),mean=float(d['y'].mean()),pairs=len(d['y']),bins_verified=10),indent=2))
 import fitz
 counts=', '.join(f'{v:,}' for v in e['counts'][:2]) + f" and {e['counts'][2]:,}"
-caption=f"""Figure 3. Flower-head distributions overlap more, on average, in taxa occupying similar climates. (a) We selected two taxa with high climatic affinity and floral overlap and a third with low values for both comparisons. The first two photographs illustrate similar chroma. Values and points show trait medians across eligible heads in each multi-photo observation. Images are not to scale. (b) Distributions use {counts} observations, respectively, in the order in a. The percentages compare whole taxa, not the photographs above. Overlap is the sum of the smaller probability mass at each grid point in angle, chroma and outline, standardized across pairs for regression. Darker purple indicates more shared mass summed over outline, on a common scale. Lines enclose 95% of each taxon’s angle–chroma distribution. (c) Gold diamonds identify the pairs in b. Darker hexagons contain more pairs on a logarithmic scale. Teal points are unadjusted bin means. (d) Standardized slopes with 95% deletion intervals for all pairs and the North America–Old World subset. The full model estimated an increase of 4.8 percentage points (95% interval 2.8–6.8) from climatic affinity 0 to 0.9."""
+caption=f"""Figure 3. Taxa in similar climates share more flower-head phenotypes on average. (a) Two taxa selected for high climatic affinity and floral overlap and a third for contrast. Values and symbols represent observation medians across eligible heads in multiple photographs. Images are not to scale. (b) The three taxa contribute {counts} observations, respectively. Overlap sums the smaller probability mass at each grid point in angle, chroma and outline. Purple shows shared mass summed over outline on a common scale. Contours enclose 95% of each taxon’s angle–chroma distribution. (c) Darker hexagons show more pairs on a log scale. Diamonds locate the examples. Teal dots show unadjusted bin means. (d) The line shows the adjusted difference from affinity zero at fixed covariates (β = 0.038). Shading shows the 95% block-deletion interval. The label gives the contrast at 0.9. The association persisted in 13,534 North America–Old World pairs (β = 0.035, interval 0.013–0.056)."""
 credit=[]
 for row in records:
     p=row['photo']

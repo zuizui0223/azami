@@ -34,3 +34,7 @@ python draw_pairwise.py . originals rendered
 ```
 
 Cropped iNaturalist photographs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by [Will Pearce](https://www.inaturalist.org/photos/608414848), [Jim Morefield](https://www.inaturalist.org/photos/13913433) and [Ondřej Křivan](https://www.inaturalist.org/photos/587826928).
+
+## Reading the slope
+
+Panel c keeps the unadjusted means separate from the fitted contrast. Panel d plots the modelled change in overlap relative to climatic affinity zero, holding other predictors fixed. For affinity x this is 100 × x × β × SD(overlap) / SD(affinity) percentage points. The interval uses the same linear transformation of the block-deletion limits. It collapses at zero by definition. The line is a cross-sectional comparison among taxa. It does not track evolutionary trajectories. The intercontinental estimate is reported in the caption.
