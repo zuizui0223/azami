@@ -1,0 +1,50 @@
+name: Render R1 comparison plates
+on:
+  push:
+    branches: [manuscript/v51-r1-worked-example]
+    paths: ['.github/workflows/v51-r1-layout.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    env:
+      V: manuscripts/integrated_v4_20261218/GEB_v51
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore reviewed inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/proof
+          gh api repos/zuizui0223/azami/actions/artifacts/18142875058/zip > work/grids.zip
+          echo 'f08556736d64717088a1744575139d4bb1adbb132197d1424c309323a73574ce  work/grids.zip' | sha256sum -c -
+          unzip -oq work/grids.zip -d work/proof
+          cat work/proof/example.json
+      - name: Draw comparisons
+        run: |
+          pip install numpy matplotlib pymupdf
+          python "$V/draw_r1_examples.py" work/proof "$V/r1_proof"
+          python - <<'PY'
+          import os,fitz
+          from pathlib import Path
+          out=Path(os.environ['V'])/'r1_proof'
+          doc=fitz.open()
+          for kind in ['profiles','maps']:
+              src=fitz.open(out/f'F3_{kind}.pdf')
+              p=doc.new_page(width=545,height=780)
+              p.show_pdf_page(src[0].rect+(34,20,34,20),src,0)
+              view=('Curves show the distributions of individual traits. Each purple area represents the same joint overlap, projected onto one trait. The diamonds mark the three coordinates of the observation in a.' if kind=='profiles' else 'Contours enclose 95% of each angle–chroma distribution. The purple component shows shared density summed over outline, and teal and orange show the excess for each taxon. The diamond marks the observation in a.')
+              cap='Figure 3. How much floral variation do two taxa share? (a) Each observation contributes one point. Its coordinates are the medians of eligible heads for each trait, standardized across the native dataset with equal taxon weights. (b) We compared C. heterophyllum (solid line, 6,364 observations) with C. nivale (168) and C. arvense (45,800). At each location in three-trait space, the smaller of the two probability masses counts as shared. Summing these masses gives the percentage shared by the two taxa. '+view+' (c) Points show unadjusted mean overlap by similarity of five-variable climate distributions. The examples were chosen near the means of two bins. Across all pairs, the adjusted increase from affinity 0 to 0.9 was 4.8 percentage points (95% deletion interval 2.8–6.8).'
+              assert p.insert_textbox((41,586,504,770),cap,fontname='tiro',fontsize=10.2,lineheight=1.23)>0
+          doc.save(out/'F3_comparison.pdf',garbage=4,deflate=True)
+          PY
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$V/r1_proof"
+          git commit -m 'Verify and render R1 examples in two views'
+          git push origin HEAD:$GITHUB_REF_NAME
