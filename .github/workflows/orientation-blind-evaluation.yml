@@ -1,0 +1,45 @@
+name: Score production orientation against blinded references
+on:
+  push:
+    branches: ['analysis/orientation-blind-evaluation-20261229']
+    paths: ['.github/workflows/orientation-blind-evaluation.yml','analysis/orientation_blind_evaluation/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 cryptography
+      - name: Restore authenticated production outputs and pre-prediction reference roster
+        run: |
+          set -euo pipefail
+          mkdir -p work/input work/aggregate
+          gh api repos/zuizui0223/azami/actions/artifacts/18121574504/zip > work/input.zip
+          echo '76763de3397ca278e7e4df78ac2fbb730172e851b5e84640a629c5ecb0d04202  work/input.zip' | sha256sum -c -
+          unzip -q work/input.zip -d work/input
+          gh api repos/zuizui0223/azami/actions/artifacts/18123571167/zip > work/aggregate.zip
+          echo '14cc886f065c9b9171e1d6f52f8d9c34ffcb7c65ce22631a599e6694bb33a00b  work/aggregate.zip' | sha256sum -c -
+          unzip -q work/aggregate.zip -d work/aggregate
+      - name: Compare all fixed methods against frozen blinded image-based landmarks
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: python analysis/orientation_blind_evaluation/score_blind.py --labels analysis/orientation_blind_evaluation/labels.csv --input work/input --aggregate work/aggregate --output work/output
+      - if: always()
+        run: rm -rf work/input work/aggregate work/input.zip work/aggregate.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-production-blind-evaluation-aggregate
+          path: work/output/
+          if-no-files-found: error
+          retention-days: 90
