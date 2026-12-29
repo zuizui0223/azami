@@ -1,0 +1,4 @@
+trait,observations,taxa,mapped_taxa,mapped_obs,sections,singleton_taxa,clusters,range_km,converged,both_starts,gap,boundaries
+angle,158607,242,99,152244,10,36,153,5.849826418219252,True,True,0.070114168646054,0
+chroma,158607,242,99,152244,10,36,153,3.9875540164379486,True,True,0.0947805095955252,0
+outline,158607,242,99,152244,10,36,153,2.597622395112985,True,True,56.08542095335213,0
