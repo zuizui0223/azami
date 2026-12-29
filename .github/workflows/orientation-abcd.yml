@@ -1,0 +1,52 @@
+name: Four-way actual-photo orientation precision — A B C D
+on:
+  push:
+    branches: ['analysis/orientation-abcd-20261229']
+    paths: ['.github/workflows/orientation-abcd.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 opencv-python-headless==5.1.0.95 pillow==13.0.0 cryptography requests scipy scikit-learn
+      - name: Restore frozen blind rosters and source taxonomy without exposing IDs
+        run: |
+          set -euo pipefail
+          mkdir -p work/{roster,prior,fresh}
+          gh api repos/zuizui0223/azami/actions/artifacts/18121574504/zip > work/roster.zip
+          echo '76763de3397ca278e7e4df78ac2fbb730172e851b5e84640a629c5ecb0d04202  work/roster.zip' | sha256sum -c -
+          unzip -q work/roster.zip -d work/roster
+          gh api repos/zuizui0223/azami/actions/artifacts/18123571167/zip > work/prior.zip
+          echo '14cc886f065c9b9171e1d6f52f8d9c34ffcb7c65ce22631a599e6694bb33a00b  work/prior.zip' | sha256sum -c -
+          unzip -q work/prior.zip -d work/prior
+          gh api repos/zuizui0223/azami/actions/artifacts/18123948766/zip > work/fresh.zip
+          echo 'f20625c25ae23cce9e75ed400d99d34b821571cfe1167b2f4ac799f7c029a0a5  work/fresh.zip' | sha256sum -c -
+          unzip -q work/fresh.zip -d work/fresh
+      - name: Redownload original actual photos once per blind review; exact boxes; frozen four arms
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
+        run: |
+          python -u analysis/orientation_abcd/compare.py --old-roster work/roster --fresh-roster work/fresh --prior work/prior --labels-old analysis/orientation_blind_evaluation/labels.csv --labels-fresh analysis/orientation_validity/fresh_labels.csv --weights analysis/orientation_production/weights --validity-model analysis/orientation_validity/validity_model.json --out work/out
+      - if: always()
+        run: rm -rf work/roster* work/prior* work/fresh*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orientation-four-way-precision-summary
+          path: work/out
+          if-no-files-found: error
+          retention-days: 90
