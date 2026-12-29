@@ -1,0 +1,1296 @@
+{
+  "development": {
+    "original": {
+      "all_cases": 22,
+      "reference_cases": 21,
+      "source_photos": 22,
+      "methods": {
+        "legacy_benchmark": {
+          "n": 18,
+          "median": 4.828742998332659,
+          "mean": 6.693237964836581,
+          "within10": 0.7222222222222222
+        },
+        "legacy_production_gate": {
+          "n": 20,
+          "median": 8.440254739592223,
+          "mean": 17.249187757744338,
+          "within10": 0.5
+        },
+        "legacy_known_roll": {
+          "n": 18,
+          "median": 4.828742998332659,
+          "mean": 6.693237964836581,
+          "within10": 0.7222222222222222
+        },
+        "anatomy_v2": {
+          "n": 21,
+          "median": 12.150584564045019,
+          "mean": 31.27311390908863,
+          "within10": 0.42857142857142855
+        },
+        "anatomical_landmark": {
+          "n": 21,
+          "median": 21.91399135389001,
+          "mean": 38.50712598108561,
+          "within10": 0.3333333333333333
+        },
+        "organ_consensus": {
+          "n": 12,
+          "median": 8.472360394440667,
+          "mean": 18.262250755595655,
+          "within10": 0.5833333333333334
+        },
+        "organ_view_gate": {
+          "n": 5,
+          "median": 7.293913279275797,
+          "mean": 12.98283485450437,
+          "within10": 0.8
+        },
+        "organ_known_roll": {
+          "n": 5,
+          "median": 7.293913279275797,
+          "mean": 12.98283485450437,
+          "within10": 0.8
+        },
+        "organ_bg_roll": {
+          "n": 1,
+          "median": 0.6184067456497129,
+          "mean": 0.6184067456497129,
+          "within10": 1.0
+        }
+      },
+      "paired": [
+        {
+          "n_cases": 18,
+          "n_photos": 18,
+          "a": "legacy_benchmark",
+          "b": "anatomy_v2",
+          "a_errors": {
+            "n": 18,
+            "median": 4.828742998332659,
+            "mean": 6.693237964836581,
+            "within10": 0.7222222222222222
+          },
+          "b_errors": {
+            "n": 18,
+            "median": 11.507433575532556,
+            "mean": 34.25843933799734,
+            "within10": 0.4444444444444444
+          },
+          "mean_photo_weighted_b_minus_a": 27.565201373160757,
+          "bootstrap_95": [
+            9.926607696844934,
+            50.10744486380604
+          ]
+        },
+        {
+          "n_cases": 18,
+          "n_photos": 18,
+          "a": "legacy_benchmark",
+          "b": "anatomical_landmark",
+          "a_errors": {
+            "n": 18,
+            "median": 4.828742998332659,
+            "mean": 6.693237964836581,
+            "within10": 0.7222222222222222
+          },
+          "b_errors": {
+            "n": 18,
+            "median": 24.472425806866486,
+            "mean": 41.72728888430002,
+            "within10": 0.3333333333333333
+          },
+          "mean_photo_weighted_b_minus_a": 35.03405091946345,
+          "bootstrap_95": [
+            17.745901566241194,
+            55.356014163324694
+          ]
+        },
+        {
+          "n_cases": 10,
+          "n_photos": 10,
+          "a": "legacy_benchmark",
+          "b": "organ_consensus",
+          "a_errors": {
+            "n": 10,
+            "median": 4.574709683710148,
+            "mean": 6.923247682652168,
+            "within10": 0.7
+          },
+          "b_errors": {
+            "n": 10,
+            "median": 10.830090383259149,
+            "mean": 20.864595769472107,
+            "within10": 0.5
+          },
+          "mean_photo_weighted_b_minus_a": 13.94134808681994,
+          "bootstrap_95": [
+            3.413981950792827,
+            26.268052089717106
+          ]
+        },
+        {
+          "n_cases": 4,
+          "n_photos": 4,
+          "a": "legacy_benchmark",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 4,
+            "median": 2.6733615531263366,
+            "mean": 4.467063025792693,
+            "within10": 0.75
+          },
+          "b_errors": {
+            "n": 4,
+            "median": 6.87786069698155,
+            "mean": 14.16760842298117,
+            "within10": 0.75
+          },
+          "mean_photo_weighted_b_minus_a": 9.700545397188476,
+          "bootstrap_95": [
+            -2.5914419478882835,
+            28.300127206544055
+          ]
+        },
+        {
+          "n_cases": 5,
+          "n_photos": 5,
+          "a": "legacy_production_gate",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 5,
+            "median": 13.896917312421262,
+            "mean": 23.093950976912073,
+            "within10": 0.2
+          },
+          "b_errors": {
+            "n": 5,
+            "median": 7.293913279275797,
+            "mean": 12.98283485450437,
+            "within10": 0.8
+          },
+          "mean_photo_weighted_b_minus_a": -10.1111161224077,
+          "bootstrap_95": [
+            -40.152610174247755,
+            15.809922256248095
+          ]
+        },
+        {
+          "n_cases": 5,
+          "n_photos": 5,
+          "a": "organ_view_gate",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 5,
+            "median": 7.293913279275797,
+            "mean": 12.98283485450437,
+            "within10": 0.8
+          },
+          "b_errors": {
+            "n": 5,
+            "median": 7.293913279275797,
+            "mean": 12.98283485450437,
+            "within10": 0.8
+          },
+          "mean_photo_weighted_b_minus_a": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n_cases": 18,
+          "n_photos": 18,
+          "a": "legacy_benchmark",
+          "b": "legacy_known_roll",
+          "a_errors": {
+            "n": 18,
+            "median": 4.828742998332659,
+            "mean": 6.693237964836581,
+            "within10": 0.7222222222222222
+          },
+          "b_errors": {
+            "n": 18,
+            "median": 4.828742998332659,
+            "mean": 6.693237964836581,
+            "within10": 0.7222222222222222
+          },
+          "mean_photo_weighted_b_minus_a": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n_cases": 4,
+          "n_photos": 4,
+          "a": "legacy_known_roll",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 4,
+            "median": 2.6733615531263366,
+            "mean": 4.467063025792693,
+            "within10": 0.75
+          },
+          "b_errors": {
+            "n": 4,
+            "median": 6.87786069698155,
+            "mean": 14.16760842298117,
+            "within10": 0.75
+          },
+          "mean_photo_weighted_b_minus_a": 9.700545397188476,
+          "bootstrap_95": [
+            -2.5914419478882835,
+            28.300127206544055
+          ]
+        },
+        {
+          "n_cases": 1,
+          "n_photos": 1,
+          "a": "organ_view_gate",
+          "b": "organ_bg_roll",
+          "a_errors": {
+            "n": 1,
+            "median": 7.293913279275797,
+            "mean": 7.293913279275797,
+            "within10": 1.0
+          },
+          "b_errors": {
+            "n": 1,
+            "median": 0.6184067456497129,
+            "mean": 0.6184067456497129,
+            "within10": 1.0
+          },
+          "mean_photo_weighted_b_minus_a": -6.675506533626084,
+          "bootstrap_95": null
+        }
+      ],
+      "background_hypothesis_count": 2,
+      "view_counts": {
+        "oblique_or_frontal_risk": 15,
+        "side_supported": 7
+      }
+    },
+    "rotated": {
+      "all_cases": 88,
+      "reference_cases": 84,
+      "source_photos": 22,
+      "methods": {
+        "legacy_benchmark": {
+          "n": 70,
+          "median": 15.605077360260651,
+          "mean": 21.705444184183044,
+          "within10": 0.32857142857142857
+        },
+        "legacy_production_gate": {
+          "n": 72,
+          "median": 15.370882645106711,
+          "mean": 22.110282712612914,
+          "within10": 0.3472222222222222
+        },
+        "legacy_known_roll": {
+          "n": 70,
+          "median": 11.916885704131502,
+          "mean": 18.028870338933967,
+          "within10": 0.4
+        },
+        "anatomy_v2": {
+          "n": 84,
+          "median": 24.237535467635222,
+          "mean": 47.8984053330081,
+          "within10": 0.16666666666666666
+        },
+        "anatomical_landmark": {
+          "n": 84,
+          "median": 29.00947494093486,
+          "mean": 49.33490900528208,
+          "within10": 0.10714285714285714
+        },
+        "organ_consensus": {
+          "n": 61,
+          "median": 22.963478963644746,
+          "mean": 36.42767720025276,
+          "within10": 0.16393442622950818
+        },
+        "organ_view_gate": {
+          "n": 35,
+          "median": 20.19250765593969,
+          "mean": 26.432273790657487,
+          "within10": 0.17142857142857143
+        },
+        "organ_known_roll": {
+          "n": 35,
+          "median": 4.467322716838806,
+          "mean": 12.919494463353743,
+          "within10": 0.7714285714285715
+        },
+        "organ_bg_roll": {
+          "n": 3,
+          "median": 4.733684892760353,
+          "mean": 3.6653359740557856,
+          "within10": 1.0
+        }
+      },
+      "paired": [
+        {
+          "n_cases": 70,
+          "n_photos": 21,
+          "a": "legacy_benchmark",
+          "b": "anatomy_v2",
+          "a_errors": {
+            "n": 70,
+            "median": 15.605077360260651,
+            "mean": 21.705444184183044,
+            "within10": 0.32857142857142857
+          },
+          "b_errors": {
+            "n": 70,
+            "median": 23.3195899355973,
+            "mean": 45.6405980993349,
+            "within10": 0.18571428571428572
+          },
+          "mean_photo_weighted_b_minus_a": 23.60725081658623,
+          "bootstrap_95": [
+            5.345139936747109,
+            44.12318192791812
+          ]
+        },
+        {
+          "n_cases": 70,
+          "n_photos": 21,
+          "a": "legacy_benchmark",
+          "b": "anatomical_landmark",
+          "a_errors": {
+            "n": 70,
+            "median": 15.605077360260651,
+            "mean": 21.705444184183044,
+            "within10": 0.32857142857142857
+          },
+          "b_errors": {
+            "n": 70,
+            "median": 28.287141837067825,
+            "mean": 47.91186681748667,
+            "within10": 0.11428571428571428
+          },
+          "mean_photo_weighted_b_minus_a": 25.460049502955798,
+          "bootstrap_95": [
+            7.466784590137805,
+            44.75471341171727
+          ]
+        },
+        {
+          "n_cases": 50,
+          "n_photos": 20,
+          "a": "legacy_benchmark",
+          "b": "organ_consensus",
+          "a_errors": {
+            "n": 50,
+            "median": 15.089095636282778,
+            "mean": 22.22784353082543,
+            "within10": 0.32
+          },
+          "b_errors": {
+            "n": 50,
+            "median": 21.279813674513626,
+            "mean": 35.18472035264251,
+            "within10": 0.18
+          },
+          "mean_photo_weighted_b_minus_a": 21.68566214120667,
+          "bootstrap_95": [
+            2.2819273867671748,
+            43.69050853388849
+          ]
+        },
+        {
+          "n_cases": 29,
+          "n_photos": 12,
+          "a": "legacy_benchmark",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 29,
+            "median": 18.321681976174904,
+            "mean": 24.752428348488856,
+            "within10": 0.27586206896551724
+          },
+          "b_errors": {
+            "n": 29,
+            "median": 19.832429069172925,
+            "mean": 23.683400654970985,
+            "within10": 0.20689655172413793
+          },
+          "mean_photo_weighted_b_minus_a": 1.093287282248,
+          "bootstrap_95": [
+            -16.122603448737056,
+            18.50254394243553
+          ]
+        },
+        {
+          "n_cases": 32,
+          "n_photos": 12,
+          "a": "legacy_production_gate",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 32,
+            "median": 19.966839760921165,
+            "mean": 25.583627670152065,
+            "within10": 0.25
+          },
+          "b_errors": {
+            "n": 32,
+            "median": 20.188466540306955,
+            "mean": 24.530333914960828,
+            "within10": 0.15625
+          },
+          "mean_photo_weighted_b_minus_a": 1.4568211561361182,
+          "bootstrap_95": [
+            -12.697241134647133,
+            17.974934032514152
+          ]
+        },
+        {
+          "n_cases": 35,
+          "n_photos": 12,
+          "a": "organ_view_gate",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 35,
+            "median": 20.19250765593969,
+            "mean": 26.432273790657487,
+            "within10": 0.17142857142857143
+          },
+          "b_errors": {
+            "n": 35,
+            "median": 4.467322716838806,
+            "mean": 12.919494463353743,
+            "within10": 0.7714285714285715
+          },
+          "mean_photo_weighted_b_minus_a": -10.78242971868012,
+          "bootstrap_95": [
+            -17.900835397352118,
+            -2.1224898483322536
+          ]
+        },
+        {
+          "n_cases": 70,
+          "n_photos": 21,
+          "a": "legacy_benchmark",
+          "b": "legacy_known_roll",
+          "a_errors": {
+            "n": 70,
+            "median": 15.605077360260651,
+            "mean": 21.705444184183044,
+            "within10": 0.32857142857142857
+          },
+          "b_errors": {
+            "n": 70,
+            "median": 11.916885704131502,
+            "mean": 18.028870338933967,
+            "within10": 0.4
+          },
+          "mean_photo_weighted_b_minus_a": -3.6662920996471295,
+          "bootstrap_95": [
+            -7.751454501367245,
+            0.7205603805587572
+          ]
+        },
+        {
+          "n_cases": 29,
+          "n_photos": 12,
+          "a": "legacy_known_roll",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 29,
+            "median": 13.239892393053303,
+            "mean": 18.259546632923374,
+            "within10": 0.3448275862068966
+          },
+          "b_errors": {
+            "n": 29,
+            "median": 5.184425424674209,
+            "mean": 12.618664791815494,
+            "within10": 0.7586206896551724
+          },
+          "mean_photo_weighted_b_minus_a": 1.7777142429216062,
+          "bootstrap_95": [
+            -15.059737445878207,
+            20.557161467667115
+          ]
+        },
+        {
+          "n_cases": 3,
+          "n_photos": 2,
+          "a": "organ_view_gate",
+          "b": "organ_bg_roll",
+          "a_errors": {
+            "n": 3,
+            "median": 30.523670410500507,
+            "mean": 29.212294176256062,
+            "within10": 0.0
+          },
+          "b_errors": {
+            "n": 3,
+            "median": 4.733684892760353,
+            "mean": 3.6653359740557856,
+            "within10": 1.0
+          },
+          "mean_photo_weighted_b_minus_a": -27.04591818128613,
+          "bootstrap_95": [
+            -31.542798118543693,
+            -22.549038244028566
+          ]
+        }
+      ],
+      "background_hypothesis_count": 3,
+      "view_counts": {
+        "oblique_or_frontal_risk": 50,
+        "side_supported": 38
+      }
+    },
+    "background_relative_roll_error": {
+      "n": 0,
+      "median": null,
+      "mean": null,
+      "within10": null
+    }
+  },
+  "fresh": {
+    "original": {
+      "all_cases": 30,
+      "reference_cases": 26,
+      "source_photos": 30,
+      "methods": {
+        "legacy_benchmark": {
+          "n": 23,
+          "median": 26.98716920412016,
+          "mean": 47.969236227749406,
+          "within10": 0.391304347826087
+        },
+        "legacy_production_gate": {
+          "n": 21,
+          "median": 25.584852908391838,
+          "mean": 37.40110802568143,
+          "within10": 0.42857142857142855
+        },
+        "legacy_known_roll": {
+          "n": 23,
+          "median": 26.98716920412016,
+          "mean": 47.969236227749406,
+          "within10": 0.391304347826087
+        },
+        "anatomy_v2": {
+          "n": 25,
+          "median": 24.81783828993862,
+          "mean": 46.26051075182145,
+          "within10": 0.4
+        },
+        "anatomical_landmark": {
+          "n": 26,
+          "median": 23.21357468590871,
+          "mean": 45.179096248282384,
+          "within10": 0.3076923076923077
+        },
+        "organ_consensus": {
+          "n": 14,
+          "median": 51.26466424273711,
+          "mean": 57.793326633764366,
+          "within10": 0.2857142857142857
+        },
+        "organ_view_gate": {
+          "n": 5,
+          "median": 5.443528108647048,
+          "mean": 37.229177308584646,
+          "within10": 0.6
+        },
+        "organ_known_roll": {
+          "n": 5,
+          "median": 5.443528108647048,
+          "mean": 37.229177308584646,
+          "within10": 0.6
+        },
+        "organ_bg_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        }
+      },
+      "paired": [
+        {
+          "n_cases": 22,
+          "n_photos": 22,
+          "a": "legacy_benchmark",
+          "b": "anatomy_v2",
+          "a_errors": {
+            "n": 22,
+            "median": 26.28601101563757,
+            "mean": 45.06770532156578,
+            "within10": 0.4090909090909091
+          },
+          "b_errors": {
+            "n": 22,
+            "median": 21.77939707478358,
+            "mean": 45.85056506852315,
+            "within10": 0.4090909090909091
+          },
+          "mean_photo_weighted_b_minus_a": 0.7828597469573605,
+          "bootstrap_95": [
+            -29.732463354416257,
+            31.113459006092388
+          ]
+        },
+        {
+          "n_cases": 23,
+          "n_photos": 23,
+          "a": "legacy_benchmark",
+          "b": "anatomical_landmark",
+          "a_errors": {
+            "n": 23,
+            "median": 26.98716920412016,
+            "mean": 47.969236227749406,
+            "within10": 0.391304347826087
+          },
+          "b_errors": {
+            "n": 23,
+            "median": 22.94230833138523,
+            "mean": 44.334527722759546,
+            "within10": 0.30434782608695654
+          },
+          "mean_photo_weighted_b_minus_a": -3.634708504989853,
+          "bootstrap_95": [
+            -31.043555353759587,
+            25.291891457182
+          ]
+        },
+        {
+          "n_cases": 12,
+          "n_photos": 12,
+          "a": "legacy_benchmark",
+          "b": "organ_consensus",
+          "a_errors": {
+            "n": 12,
+            "median": 6.984560059869825,
+            "mean": 29.970692817979856,
+            "within10": 0.5833333333333334
+          },
+          "b_errors": {
+            "n": 12,
+            "median": 33.176216783057086,
+            "mean": 55.459230499433744,
+            "within10": 0.3333333333333333
+          },
+          "mean_photo_weighted_b_minus_a": 25.488537681453888,
+          "bootstrap_95": [
+            -10.651154602560217,
+            60.7146477140697
+          ]
+        },
+        {
+          "n_cases": 4,
+          "n_photos": 4,
+          "a": "legacy_benchmark",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 4,
+            "median": 16.880434085614702,
+            "mean": 35.12154268160088,
+            "within10": 0.5
+          },
+          "b_errors": {
+            "n": 4,
+            "median": 3.8229360376489887,
+            "mean": 33.30466505617906,
+            "within10": 0.75
+          },
+          "mean_photo_weighted_b_minus_a": -1.8168776254218129,
+          "bootstrap_95": [
+            -18.240774657881637,
+            13.39715833561614
+          ]
+        },
+        {
+          "n_cases": 3,
+          "n_photos": 3,
+          "a": "legacy_production_gate",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 3,
+            "median": 6.403701648916879,
+            "mean": 11.231852384253365,
+            "within10": 0.6666666666666666
+          },
+          "b_errors": {
+            "n": 3,
+            "median": 2.202343966650929,
+            "mean": 3.064300368252159,
+            "within10": 1.0
+          },
+          "mean_photo_weighted_b_minus_a": -8.167552016001205,
+          "bootstrap_95": [
+            -25.4401407931508,
+            5.138842427413129
+          ]
+        },
+        {
+          "n_cases": 5,
+          "n_photos": 5,
+          "a": "organ_view_gate",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 5,
+            "median": 5.443528108647048,
+            "mean": 37.229177308584646,
+            "within10": 0.6
+          },
+          "b_errors": {
+            "n": 5,
+            "median": 5.443528108647048,
+            "mean": 37.229177308584646,
+            "within10": 0.6
+          },
+          "mean_photo_weighted_b_minus_a": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n_cases": 23,
+          "n_photos": 23,
+          "a": "legacy_benchmark",
+          "b": "legacy_known_roll",
+          "a_errors": {
+            "n": 23,
+            "median": 26.98716920412016,
+            "mean": 47.969236227749406,
+            "within10": 0.391304347826087
+          },
+          "b_errors": {
+            "n": 23,
+            "median": 26.98716920412016,
+            "mean": 47.969236227749406,
+            "within10": 0.391304347826087
+          },
+          "mean_photo_weighted_b_minus_a": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "n_cases": 4,
+          "n_photos": 4,
+          "a": "legacy_known_roll",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 4,
+            "median": 16.880434085614702,
+            "mean": 35.12154268160088,
+            "within10": 0.5
+          },
+          "b_errors": {
+            "n": 4,
+            "median": 3.8229360376489887,
+            "mean": 33.30466505617906,
+            "within10": 0.75
+          },
+          "mean_photo_weighted_b_minus_a": -1.8168776254218129,
+          "bootstrap_95": [
+            -18.240774657881637,
+            13.39715833561614
+          ]
+        },
+        {
+          "n_cases": 0,
+          "n_photos": 0,
+          "a": "organ_view_gate",
+          "b": "organ_bg_roll",
+          "a_errors": {
+            "n": 0,
+            "median": null,
+            "mean": null,
+            "within10": null
+          },
+          "b_errors": {
+            "n": 0,
+            "median": null,
+            "mean": null,
+            "within10": null
+          },
+          "mean_photo_weighted_b_minus_a": null,
+          "bootstrap_95": null
+        }
+      ],
+      "background_hypothesis_count": 0,
+      "view_counts": {
+        "oblique_or_frontal_risk": 18,
+        "side_supported": 12
+      }
+    },
+    "rotated": {
+      "all_cases": 120,
+      "reference_cases": 104,
+      "source_photos": 30,
+      "methods": {
+        "legacy_benchmark": {
+          "n": 88,
+          "median": 31.733562398530324,
+          "mean": 46.22602260297174,
+          "within10": 0.26136363636363635
+        },
+        "legacy_production_gate": {
+          "n": 78,
+          "median": 37.201829009013395,
+          "mean": 48.66951871516388,
+          "within10": 0.21794871794871795
+        },
+        "legacy_known_roll": {
+          "n": 88,
+          "median": 28.92234257771473,
+          "mean": 43.682916405962025,
+          "within10": 0.20454545454545456
+        },
+        "anatomy_v2": {
+          "n": 104,
+          "median": 37.190783624987965,
+          "mean": 58.175518214863715,
+          "within10": 0.17307692307692307
+        },
+        "anatomical_landmark": {
+          "n": 104,
+          "median": 39.984126139444015,
+          "mean": 59.671149087347956,
+          "within10": 0.125
+        },
+        "organ_consensus": {
+          "n": 69,
+          "median": 37.898236785865805,
+          "mean": 59.29106989780442,
+          "within10": 0.10144927536231885
+        },
+        "organ_view_gate": {
+          "n": 29,
+          "median": 31.20057611016007,
+          "mean": 42.078264172512974,
+          "within10": 0.13793103448275862
+        },
+        "organ_known_roll": {
+          "n": 29,
+          "median": 8.670375205362546,
+          "mean": 25.924502631388386,
+          "within10": 0.5172413793103449
+        },
+        "organ_bg_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        }
+      },
+      "paired": [
+        {
+          "n_cases": 88,
+          "n_photos": 26,
+          "a": "legacy_benchmark",
+          "b": "anatomy_v2",
+          "a_errors": {
+            "n": 88,
+            "median": 31.733562398530324,
+            "mean": 46.22602260297174,
+            "within10": 0.26136363636363635
+          },
+          "b_errors": {
+            "n": 88,
+            "median": 34.58184117860814,
+            "mean": 55.10498472986255,
+            "within10": 0.18181818181818182
+          },
+          "mean_photo_weighted_b_minus_a": 6.026773084055579,
+          "bootstrap_95": [
+            -15.444197902210124,
+            26.691659718557215
+          ]
+        },
+        {
+          "n_cases": 88,
+          "n_photos": 26,
+          "a": "legacy_benchmark",
+          "b": "anatomical_landmark",
+          "a_errors": {
+            "n": 88,
+            "median": 31.733562398530324,
+            "mean": 46.22602260297174,
+            "within10": 0.26136363636363635
+          },
+          "b_errors": {
+            "n": 88,
+            "median": 33.29841602198783,
+            "mean": 56.32895209428072,
+            "within10": 0.14772727272727273
+          },
+          "mean_photo_weighted_b_minus_a": 7.434922898374517,
+          "bootstrap_95": [
+            -13.89048767833904,
+            27.6691479971585
+          ]
+        },
+        {
+          "n_cases": 63,
+          "n_photos": 22,
+          "a": "legacy_benchmark",
+          "b": "organ_consensus",
+          "a_errors": {
+            "n": 63,
+            "median": 23.901260028964106,
+            "mean": 38.21411772511473,
+            "within10": 0.3333333333333333
+          },
+          "b_errors": {
+            "n": 63,
+            "median": 37.34489715837071,
+            "mean": 57.87042489452539,
+            "within10": 0.1111111111111111
+          },
+          "mean_photo_weighted_b_minus_a": 12.069593595460416,
+          "bootstrap_95": [
+            -10.374941604782515,
+            34.57272215321138
+          ]
+        },
+        {
+          "n_cases": 27,
+          "n_photos": 13,
+          "a": "legacy_benchmark",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 27,
+            "median": 31.22163011028161,
+            "mean": 40.298703949669054,
+            "within10": 0.2962962962962963
+          },
+          "b_errors": {
+            "n": 27,
+            "median": 29.948604298439438,
+            "mean": 41.91500503639185,
+            "within10": 0.14814814814814814
+          },
+          "mean_photo_weighted_b_minus_a": -1.202360060292726,
+          "bootstrap_95": [
+            -27.88342933494107,
+            26.388150899928508
+          ]
+        },
+        {
+          "n_cases": 21,
+          "n_photos": 9,
+          "a": "legacy_production_gate",
+          "b": "organ_view_gate",
+          "a_errors": {
+            "n": 21,
+            "median": 30.549541045176966,
+            "mean": 32.85407908721034,
+            "within10": 0.2857142857142857
+          },
+          "b_errors": {
+            "n": 21,
+            "median": 24.25654235026498,
+            "mean": 30.104579000592377,
+            "within10": 0.19047619047619047
+          },
+          "mean_photo_weighted_b_minus_a": -7.868313745694625,
+          "bootstrap_95": [
+            -32.593310182313424,
+            21.54369640413588
+          ]
+        },
+        {
+          "n_cases": 29,
+          "n_photos": 13,
+          "a": "organ_view_gate",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 29,
+            "median": 31.20057611016007,
+            "mean": 42.078264172512974,
+            "within10": 0.13793103448275862
+          },
+          "b_errors": {
+            "n": 29,
+            "median": 8.670375205362546,
+            "mean": 25.924502631388386,
+            "within10": 0.5172413793103449
+          },
+          "mean_photo_weighted_b_minus_a": -16.408629726413203,
+          "bootstrap_95": [
+            -22.809426772853076,
+            -8.886121416592733
+          ]
+        },
+        {
+          "n_cases": 88,
+          "n_photos": 26,
+          "a": "legacy_benchmark",
+          "b": "legacy_known_roll",
+          "a_errors": {
+            "n": 88,
+            "median": 31.733562398530324,
+            "mean": 46.22602260297174,
+            "within10": 0.26136363636363635
+          },
+          "b_errors": {
+            "n": 88,
+            "median": 28.92234257771473,
+            "mean": 43.682916405962025,
+            "within10": 0.20454545454545456
+          },
+          "mean_photo_weighted_b_minus_a": -5.513933508190737,
+          "bootstrap_95": [
+            -10.666727351903688,
+            -0.368565976953689
+          ]
+        },
+        {
+          "n_cases": 27,
+          "n_photos": 13,
+          "a": "legacy_known_roll",
+          "b": "organ_known_roll",
+          "a_errors": {
+            "n": 27,
+            "median": 23.238482154879566,
+            "mean": 35.856088529240026,
+            "within10": 0.2222222222222222
+          },
+          "b_errors": {
+            "n": 27,
+            "median": 8.670375205362546,
+            "mean": 26.231335232961722,
+            "within10": 0.5185185185185185
+          },
+          "mean_photo_weighted_b_minus_a": -12.345387985393986,
+          "bootstrap_95": [
+            -38.03214608116284,
+            15.87087797666188
+          ]
+        },
+        {
+          "n_cases": 0,
+          "n_photos": 0,
+          "a": "organ_view_gate",
+          "b": "organ_bg_roll",
+          "a_errors": {
+            "n": 0,
+            "median": null,
+            "mean": null,
+            "within10": null
+          },
+          "b_errors": {
+            "n": 0,
+            "median": null,
+            "mean": null,
+            "within10": null
+          },
+          "mean_photo_weighted_b_minus_a": null,
+          "bootstrap_95": null
+        }
+      ],
+      "background_hypothesis_count": 4,
+      "view_counts": {
+        "oblique_or_frontal_risk": 70,
+        "side_supported": 50
+      }
+    },
+    "visual_view_confusion": {
+      "side": {
+        "side_supported": 6,
+        "oblique_or_frontal_risk": 14,
+        "unassessable": 0
+      },
+      "oblique": {
+        "side_supported": 4,
+        "oblique_or_frontal_risk": 2,
+        "unassessable": 0
+      },
+      "frontal": {
+        "side_supported": 1,
+        "oblique_or_frontal_risk": 2,
+        "unassessable": 0
+      }
+    },
+    "view_error_by_visual_label": {
+      "side": {
+        "legacy_benchmark": {
+          "n": 18,
+          "median": 12.090416212434604,
+          "mean": 35.28595657686614,
+          "within10": 0.5
+        },
+        "legacy_production_gate": {
+          "n": 18,
+          "median": 12.455484596089782,
+          "mean": 30.03640682643614,
+          "within10": 0.5
+        },
+        "legacy_known_roll": {
+          "n": 18,
+          "median": 12.090416212434604,
+          "mean": 35.28595657686614,
+          "within10": 0.5
+        },
+        "anatomy_v2": {
+          "n": 20,
+          "median": 15.69323669778576,
+          "mean": 36.96878667055448,
+          "within10": 0.45
+        },
+        "anatomical_landmark": {
+          "n": 20,
+          "median": 19.395051265661102,
+          "mean": 36.64141469155302,
+          "within10": 0.35
+        },
+        "organ_consensus": {
+          "n": 11,
+          "median": 16.750331398846924,
+          "mean": 41.796412885295005,
+          "within10": 0.36363636363636365
+        },
+        "organ_view_gate": {
+          "n": 3,
+          "median": 2.202343966650929,
+          "mean": 3.064300368252159,
+          "within10": 1.0
+        },
+        "organ_known_roll": {
+          "n": 3,
+          "median": 2.202343966650929,
+          "mean": 3.064300368252159,
+          "within10": 1.0
+        },
+        "organ_bg_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        }
+      },
+      "oblique": {
+        "legacy_benchmark": {
+          "n": 5,
+          "median": 104.63909633898548,
+          "mean": 93.62904297092913,
+          "within10": 0.0
+        },
+        "legacy_production_gate": {
+          "n": 3,
+          "median": 98.83494384686084,
+          "mean": 81.58931522115317,
+          "within10": 0.0
+        },
+        "legacy_known_roll": {
+          "n": 5,
+          "median": 104.63909633898548,
+          "mean": 93.62904297092913,
+          "within10": 0.0
+        },
+        "anatomy_v2": {
+          "n": 5,
+          "median": 58.57782759436705,
+          "mean": 83.42740707688935,
+          "within10": 0.2
+        },
+        "anatomical_landmark": {
+          "n": 6,
+          "median": 52.63275951645802,
+          "mean": 73.63803477071359,
+          "within10": 0.16666666666666666
+        },
+        "organ_consensus": {
+          "n": 3,
+          "median": 124.02575911995977,
+          "mean": 116.44867704481868,
+          "within10": 0.0
+        },
+        "organ_view_gate": {
+          "n": 2,
+          "median": 88.47649271908338,
+          "mean": 88.47649271908338,
+          "within10": 0.0
+        },
+        "organ_known_roll": {
+          "n": 2,
+          "median": 88.47649271908338,
+          "mean": 88.47649271908338,
+          "within10": 0.0
+        },
+        "organ_bg_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        }
+      },
+      "frontal": {
+        "legacy_benchmark": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "legacy_production_gate": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "legacy_known_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "anatomy_v2": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "anatomical_landmark": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "organ_consensus": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "organ_view_gate": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "organ_known_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        },
+        "organ_bg_roll": {
+          "n": 0,
+          "median": null,
+          "mean": null,
+          "within10": null
+        }
+      }
+    },
+    "background_relative_roll_error": {
+      "n": 0,
+      "median": null,
+      "mean": null,
+      "within10": null
+    }
+  }
+}
