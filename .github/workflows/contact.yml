@@ -25,7 +25,7 @@ jobs:
           git show "$ref:$base/GEB_v49/532420148.jpg" > work/v51-f1/532420148.jpg
           git show "$ref:$base/GEB_v48/figure1_examples.json" > work/v51-f1/figure1_examples.json
           for f in 52_measure_primary_traits_continuous.py 55_run_primary_traits_continuous.py 56_run_primary_traits_continuous_v2.py; do git show "$ref:$base/GEB_v48/code/$f" > "work/v51-f1/code/$f"; done
-          pip install numpy pandas pillow matplotlib opencv-python-headless
+          pip install requests numpy pandas pillow matplotlib opencv-python-headless
       - name: Inspect CC BY sources
         run: |
           python - <<'PY'
