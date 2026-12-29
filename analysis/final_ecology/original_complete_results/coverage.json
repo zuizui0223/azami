@@ -1,0 +1,19 @@
+{
+  "source_native": 313350,
+  "old_complete": 157822,
+  "new_complete": 158607,
+  "old_taxa": 242,
+  "new_taxa": 242,
+  "common_complete": 149022,
+  "old_only": 8800,
+  "new_only": 9585,
+  "common_taxa": 241,
+  "angle_values_checked": 170066,
+  "max_abs_angle_difference_on_common": 0.0,
+  "angle_value_and_flag_retained": true,
+  "eligibility_loader_unchanged": true,
+  "median_abs_shift_on_common": {
+    "corolla_lab_chroma": 2.3288016319274902,
+    "capitulum_outline_aspect_ratio": 0.24665216632597464
+  }
+}
