@@ -90,6 +90,8 @@ jobs:
           echo '59f358b0d201be0e04015b4907591637df09e105b76adeed18a3710b1c4d4faa  work/bio18_geo/private/axis.zip' | sha256sum -c -
           unzip -q work/bio18_geo/private/axis.zip -d work/bio18_geo/private/axis
       - name: Render F3 from fixed distributions and verify all pair bins
+        env:
+          AZAMI_METADATA_KEY: ${{ secrets.AZAMI_METADATA_KEY }}
         run: |
           set -euo pipefail
           python -u ../current/manuscripts/integrated_v4_20261218/GEB_v51/r1_trios.py work/aggregate ../current/manuscripts/integrated_v4_20261218/GEB_v42/aggregate
