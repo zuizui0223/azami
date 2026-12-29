@@ -1,6 +1,6 @@
-# Analysis | GEB v42 reproducibility entry point
+# Analysis | GEB v43 reproducibility entry point
 
-The current working paper is [GEB v42](../manuscripts/integrated_v4_20261218/GEB_v42/README.md). The outline geometry alone has been corrected; original angle/chroma and historical complete-case targets remain, as do the original R1/R2 estimators. [Verified aggregate tables](../manuscripts/integrated_v4_20261218/GEB_v42/aggregate/) and [replay code](axis_reanalysis/) are the current numerical source. R1/R2 runs and R3 run are linked in the v42 package. The primary 1° R2 intervals are conditional pointwise intervals (only chroma passes Holm15); the original exterior-volume receipt was not reproduced and that historical sensitivity is not a v42 result. No raw private observations or keys are redistributed.
+The current working paper is [GEB v43](../manuscripts/integrated_v4_20261218/GEB_v43/README.md), with five figures and the unchanged v42 analysis. The outline geometry alone has been corrected; original angle/chroma and historical complete-case targets remain, as do the original R1/R2 estimators. [Verified aggregate tables](../manuscripts/integrated_v4_20261218/GEB_v42/aggregate/) and [replay code](axis_reanalysis/) are the current numerical source. R1/R2 runs and R3 run are linked in the v42 package. Figure 1 is methodology, Figure 2 sampling scope, and Figures 3–5 report R1–R3. The primary 1° R2 intervals are conditional pointwise intervals (only chroma passes Holm15); the original exterior-volume receipt was not reproduced and that historical sensitivity is not a v42 result. No raw private observations or keys are redistributed.
 
 <details>
 <summary>Historical V14.3 analysis and reproduction notes</summary>

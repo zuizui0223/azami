@@ -1,6 +1,6 @@
 # Integrated manuscript archive
 
-**Current working manuscript: [GEB v42](GEB_v42/README.md).** [Main PDF](GEB_v42/Cirsium_GEB_v42_Main.pdf) · [Word](GEB_v42/Cirsium_GEB_v42_Main.docx) · [SI PDF](GEB_v42/Cirsium_GEB_v42_Supporting.pdf) · [Word](GEB_v42/Cirsium_GEB_v42_Supporting.docx). See [v41 archive](GEB_v41/README.md) for previous measurement and results.
+**Current working manuscript: [GEB v43](GEB_v43/README.md).** [Main PDF](GEB_v43/Cirsium_GEB_v43_Main.pdf) · [Word](GEB_v43/Cirsium_GEB_v43_Main.docx) · [SI PDF](GEB_v43/Cirsium_GEB_v43_Supporting.pdf) · [Word](GEB_v43/Cirsium_GEB_v43_Supporting.docx). Five figures; [v42 analysis lock](GEB_v42/README.md). See [v41 archive](GEB_v41/README.md) for previous measurement and results.
 
 <details>
 <summary>Historical v4 integrated snapshot (17 December 2026)</summary>

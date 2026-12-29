@@ -1,8 +1,8 @@
-# Manuscripts | GEB v42 working paper
+# Manuscripts | GEB v43 working paper
 
-**Current author-approved revision (2026-12-29):** [GEB v42](integrated_v4_20261218/GEB_v42/README.md), *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Main [PDF](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Main.pdf) and [Word](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Main.docx), [SI PDF](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Supporting.pdf) and [Word](integrated_v4_20261218/GEB_v42/Cirsium_GEB_v42_Supporting.docx), Figures 1–4 and verified aggregates. Not submitted or published.
+**Current author-approved revision (2026-12-29):** [GEB v43](integrated_v4_20261218/GEB_v43/README.md), *Flower-head diversity in thistles from large-scale photographs: across species and after introduction*. Main [PDF](integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Main.pdf) and [Word](integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Main.docx), [SI PDF](integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Supporting.pdf) and [Word](integrated_v4_20261218/GEB_v43/Cirsium_GEB_v43_Supporting.docx), Figures 1–5 and the unchanged v42 verified aggregates. Not submitted or published.
 
-The v42 package governs current inference; older manuscripts and analysis outputs are historical.
+The v43 package governs current inference; older manuscripts and analysis outputs are historical.
 
 <details>
 <summary>Historical V14.3 manuscript index (superseded)</summary>
