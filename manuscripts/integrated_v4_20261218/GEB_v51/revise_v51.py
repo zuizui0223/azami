@@ -175,6 +175,52 @@ def integrate_story(doc, supporting=False):
     for i in (106,103,49,19):
         remove(p[i])
 
+FINAL_TITLE = 'Global photographs reveal variation and resemblance in thistle flower heads across climates'
+
+def trait_gradients(doc, supporting=False):
+    """Lead with regional gradients and distinguish the two historical contexts."""
+    p=list(doc.paragraphs)
+    doc.core_properties.title=FINAL_TITLE+(' — Supporting Information' if supporting else '')
+    if supporting:
+        assert p[1].text==PAPER_TITLE
+        settext(p[1],FINAL_TITLE)
+        return
+    assert p[12].text=='Introduction' and p[51].text=='Discussion'
+    assert p[56].text.startswith('Rainfall, sunlight') and p[66].text=='Conclusion'
+    def write(i,text,label=None):
+        clear(p[i])
+        if label:
+            p[i].add_run(label+': ').bold=True
+        for k,frag in enumerate(text.split('*')):
+            if frag:
+                r=p[i].add_run(frag)
+                if k%2:r.italic=True
+    settext(p[0],'Global photographs reveal'+chr(10)+'variation and resemblance')
+    settext(p[1],'in thistle flower heads across climates')
+    settext(p[2],'Running title: Thistle flower heads across climates')
+    write(4,'Which aspects of climate track variation in flower heads within thistle species? We placed these gradients in the context of millions of years of diversification and intercontinental introductions over recent centuries.','Aim')
+    write(8,'We measured head angle, chroma and outline in field photographs. Using 157,493 native observations, we estimated regional gradients within 63 taxa and compared trait distributions across 241 taxa. We compared native and introduced ranges using 160,762 observations of two species.','Methods')
+    write(9,'Within taxa, heads tended to face downwards with greater annual rainfall and upwards with higher solar radiation. At similar annual rainfall, chroma increased with precipitation seasonality. All three pointwise intervals excluded zero. Only the chroma association retained support after multiplicity adjustment. Across 28,920 taxon pairs, adjusted floral overlap increased by 4.8 percentage points over a 0.9 increase in climatic affinity. Native and introduced floral distributions overlapped by 95.6% in *C. arvense* and 93.8% in *C. vulgare*, despite climatic overlaps of 8.5% and 11.0%, respectively.','Results')
+    write(10,'Rainfall amount and seasonality tracked different features of the same floral display. Greater floral resemblance in similar climates across the genus coexisted with substantial retention of native floral variation in both introduced species.','Main conclusions')
+    write(13,'Rain can damage pollen on an open flower, yet a shortage of water may affect that same flower before it opens. These effects depend on different aspects of climate. Annual rainfall describes the total supply of water, while its distribution across months can leave developing buds exposed to a dry season. The exposure of open flowers presents a further trade-off. A downward tilt may shelter pollen from rain, whereas an upward tilt may favour its removal by visitors on sunny days (Aizen 2003, Lawson & Rands 2019, Shibata et al. 2025). Do these climatic gradients leave distinct signatures in the orientation and colour of flowers within species?')
+    write(14,'Thistles bring these questions together in a single structure. The angle of a head affects the exposure of many florets at once, while their colour contributes to a shared display. Pigmentation can respond to environmental stress as well as influence pollinator attraction (Dalrymple et al. 2020). Regional differences in these traits can disappear when each species is represented by a mean. Even species with different means may share much of their floral variation (Messier et al. 2010, Violle et al. 2012, Siefert et al. 2015, Carmona et al. 2016, 2019).')
+    write(15,'The genus *Cirsium* provides two historical settings in which to interpret regional variation. Its two major lineages began diversifying about 7.2–7.3 million years ago, with more recent radiations in North America and Japan during the Pleistocene (Moreyra et al. 2025). Precipitation has been implicated in North American diversification (Siniscalchi et al. 2023), and similar floral morphologies may have evolved repeatedly (Ackerfield et al. 2020). If similar climates repeatedly favour similar floral forms, taxa occupying those climates should share more of their trait distributions today.')
+    write(16,'Introductions bring populations into different climates over much shorter intervals (Petitpierre et al. 2012, Atwater et al. 2018, Liu et al. 2020, Rönnfeldt et al. 2026). For example, *C. arvense* reached North America in the seventeenth century and *C. vulgare* in the mid-nineteenth century (Winston et al. 2017). Climatic shifts are documented in *C. vulgare* (Cruz Román et al. 2021). Selection can act over these centuries (Colautti & Barrett 2013), and phenotypic change can accompany introduction (Turner et al. 2015, Irimia et al. 2025). Alternatively, variation already present within a species may facilitate establishment in new climates (Agosta & Klemens 2008, Cao Pinna et al. 2025).')
+    write(17,'We used field photographs from around the world to measure the angle, colour and outline of living thistle heads and reconstruct their joint distributions (Fig. 1, Schiller et al. 2021, McKenzie et al. 2025, 2026). Our central question was how traits varied within taxa along gradients of annual rainfall, solar radiation and precipitation seasonality (R2). Two comparisons placed these gradients in context (Velásquez-Puentes et al. 2023). Did native taxa in similar climates share more floral variation (R1)? How much of the native floral distribution persisted in the introduced ranges of two widespread species (R3)?')
+    write(56,'Rainfall amount, sunlight and the timing of water supply')
+    write(57,'The amount and seasonal distribution of rainfall tracked different features of thistle heads (Fig. 4). Within taxa, heads tended to face downwards in wetter regions and upwards under higher solar radiation. Colour followed a different gradient. At a given annual rainfall, florets had greater chroma where rain was distributed more unevenly among months. This was the most consistent of the three associations across cell samples (Appendix S3).')
+    write(52,'Floral resemblance across a diversifying genus')
+    write(53,'Regional shifts in the most common floral forms need not separate entire trait distributions. Within-taxon differences accounted for 63% of observed floral variance. A region can therefore contain a higher frequency of vivid or downward-facing heads while sharing many forms with other regions. Photographs made this overlap measurable across taxa as well as within them.')
+    write(54,'Across a genus whose major lineages began diversifying millions of years ago (Moreyra et al. 2025), taxa in similar climates shared more of their floral distributions. The association persisted even in comparisons between North America and the Old World (Fig. 3, Appendix S3). This pattern is consistent with convergence, given repeated evolution of similar morphologies in *Cirsium* (Ackerfield et al. 2020). Ecological sorting and shared ancestry could also contribute. Regional gradients identify traits that may be involved, but the pairwise analysis measures overlap of all three traits together.')
+    write(55,'Changes in the frequency of particular forms can matter ecologically even when distributions overlap widely (Laughlin et al. 2012, Carmona et al. 2016). In *C. palustre*, for example, pollinator preferences vary with flower colour (Mogford 1974a, 1974b). Hybridization can also contribute to variation in European thistles (Bureš et al. 2010).')
+    write(62,'Floral variation after intercontinental introduction')
+    write(63,'The two introduced species offer a shorter historical perspective on these regional gradients. In *C. arvense* and *C. vulgare*, floral overlap between native and introduced ranges exceeded 93%, while climatic overlap was 11% or less (Fig. 5). The small floral differences detected against random native splits fell within the geographical variation of the native ranges. Thus, substantial local variation in head traits can coexist with close resemblance between continents.')
+    write(64,'In both thistles, these results are consistent with ecological fitting through existing variation (Agosta & Klemens 2008). Local changes in the frequency of head orientations or colours could leave range-wide distributions broadly similar. Even inherited differences can occur within those distributions. Common gardens have revealed genetically based differentiation between native and introduced *C. arvense* (Hodgins et al. 2020).')
+    write(65,'The contrast between millions of years of diversification and centuries of introductions raises the possibility that climatic patterns in head traits build up over generations. The comparisons span different taxa and geographic settings, so they cannot isolate elapsed time. Selection on standing variation (Barrett & Schluter 2008) and introduction history (Dlugosch & Parker 2008) may influence which forms establish. Comparing offspring from native and introduced populations under common rainfall and light regimes would test whether the regional gradients in orientation and chroma have a heritable component.')
+    write(67,'Global photographs revealed two distinct rainfall associations within thistle taxa. Head orientation tracked annual rainfall and solar radiation, whereas chroma tracked the seasonal concentration of rainfall. These gradients occurred within a broad range of floral forms shared more extensively by taxa in similar climates. In two species introduced across continents over recent centuries, much of the native floral variation persisted even where climates differed sharply.')
+    for para in p[56:62]:
+        p[52]._p.addprevious(para._p)
+
 def main():
     ap=argparse.ArgumentParser()
     for k in ('current','historical','out'):ap.add_argument('--'+k,type=Path,required=True)
@@ -226,6 +272,7 @@ def main():
     exposure_revision(d)
     rainfall_synthesis(d)
     integrate_story(d)
+    trait_gradients(d)
     d.save(a.out/'Cirsium_GEB_v51_Main.docx')
     si=Document(a.current/'Cirsium_GEB_v50_Supporting.docx');q=list(si.paragraphs)
     assert q[29].text=='Appendix S2. Range comparisons' and q[40].text=='Appendix S3. Native-range coefficients'
@@ -247,6 +294,7 @@ def main():
     regional_methods(si, supporting=True)
     exposure_revision(si, supporting=True)
     integrate_story(si, supporting=True)
+    trait_gradients(si, supporting=True)
     si.save(a.out/'Cirsium_GEB_v51_Supporting.docx')
     print('PASS: v49 introduction unchanged; five figures, active SI and preserved current numerical interpretations')
 if __name__=='__main__':main()
