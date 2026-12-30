@@ -1,0 +1,100 @@
+name: Verify v51 ecological synthesis
+on:
+  push:
+    branches: [manuscript/v51-intraspecific-synthesis]
+    paths: ['.github/workflows/v51-synthesis.yml']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          pip install lxml pymupdf
+      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
+        run: |
+          set -eu
+          mkdir /tmp/proof
+          git fetch --depth=1 origin 33baf740fae13b6a39a10b7568cfb543d85e888f
+          git restore --source=FETCH_HEAD -- Cirsium_GEB_v51_Main.docx SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from copy import deepcopy
+          import re
+          from lxml import etree as E
+          w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          fn=Path('Cirsium_GEB_v51_Main.docx')
+          key='word/document.xml'
+          parts={k:ZipFile(fn).read(k) for k in ZipFile(fn).namelist()}
+          root=E.fromstring(parts[key])
+          def text(p):return ''.join(t.text or '' for t in p.iter(w+'t'))
+          edits={"Aim:":"Aim: Species means hide geographical variation in flowers. We asked which aspects of climate track this variation within thistle species and how much floral variation different taxa and ranges share.","Methods:":"Methods: We measured head angle, chroma and outline together in georeferenced photographs. From 157,493 native observations we reconstructed trait distributions for 241 taxa and estimated regional gradients within 63. We compared native and introduced ranges using 160,762 observations of two species.","Results:":"Results: Within-taxon differences accounted for 63% of observed floral variance. Within taxa, heads tended to face downwards in wetter regions and upwards under higher solar radiation. At similar annual rainfall, chroma increased with precipitation seasonality. All three pointwise intervals excluded zero. Only chroma retained support after multiplicity adjustment. Across 28,920 taxon pairs, adjusted floral overlap increased by 4.8 percentage points over a 0.9 increase in climatic affinity. Native distributions contained 100% and 95% of introduced floral trait space in *C. arvense* and *C. vulgare*, respectively, but only 22% and 17% of introduced climate space. In *C. vulgare*, climatic and floral rarity covaried weakly across cells.","Main conclusions:":"Main conclusions: Repeated photographs revealed that head orientation tracked rainfall amount and sunlight, while colour tracked rainfall seasonality. These regional gradients coexisted with broad overlap in floral forms between native and introduced ranges.","The amount and seasonal distribution":"A thistle head exposes many florets to the same shower. Its angle can change how much rain reaches their pollen, whereas the colour of those florets may reflect water supply earlier, as the head developed. These two stages offer a way to interpret the geographical gradients we found within taxa (Fig. 4). Heads tended to face downwards in wetter regions and upwards under higher solar radiation. At similar annual rainfall, florets had greater chroma where rain fell more unevenly across months. This colour gradient was the most consistent across cell samples (Appendix S3).","Tilting a thistle head":"A downward tilt could preserve viable pollen through a shower (Aizen 2003, Lawson & Rands 2019). In *Cremanthodium campanulatum*, nodding heads shielded pollen from rain and ultraviolet radiation, extending pollen presentation (Chen et al. 2013). An upward tilt could instead favour pollen export during sunny periods. In *Arabidopsis halleri*, upward orientation in sunshine increased pollen removal by visitors and improved fruit set, while downward orientation in rain reduced pollen damage (Shibata et al. 2025).","Sunlight could also":"Sunlight could also affect when pollen becomes available. East-facing sunflower heads warmed and presented pollen earlier than west-facing heads (Creux et al. 2021). Our photographs record the tilt of a head in the image. If tilt affects warming, its benefits may be greatest on cool, sunny mornings and depend on evaporative cooling, as documented in summer-flowering Cardueae (Herrera 2025). Both orientation slopes were sensitive to cell sampling (Appendix S3). Tracking marked heads through showers and sunny intervals would distinguish movement of individual heads from persistent regional differences in orientation.","Regional shifts in the most":"Photographs of the same species from different places revealed variation that a single species mean would conceal. Across 241 taxa, 63% of the observed variance in angle, chroma and outline lay within taxa. This estimate includes differences among photographs, especially in angle (Appendix S1). A species described as nodding may include many nearly upright heads. Retaining the angle of each observation allowed us to measure a regional shift without requiring a change of category. Recording colour and outline alongside angle then allowed us to compare how often particular combinations occurred across taxa (Fig. 3).","The two widespread thistles illustrate":"The introduced thistles show why both the extent and the frequency of floral variation matter (Fig. 5). Most of the climate space occupied in their introduced ranges lay outside the native climatic envelope, yet nearly all of their floral trait space lay within the native floral envelope. Within the introduced range of *C. vulgare*, cells with climates rare in the native range also tended to have unusual median combinations of angle, chroma and outline. Even a combination well inside the native distribution can be rare there.","Global photographs revealed":"A single description of a thistle species would miss much of the floral variation visible across its range. By measuring the same three traits in photographs from many localities, we found that head orientation tracked rainfall amount and sunlight, while colour tracked how unevenly rain fell through the year. Taxa in similar climates shared more of their floral variation. Yet when two thistles reached contrasting climates on other continents, nearly all of their introduced floral trait space fell within the bounds observed at home. In *C. vulgare*, that resemblance across continents coexisted with a weak tendency for unusual climates and unusual floral forms to occur in the same localities."}
+          body=root.find(w+'body')
+          changed=[]
+          for prefix,line in edits.items():
+              i,=[i for i,q in enumerate(body) if text(q).strip().startswith(prefix)]
+              changed.append(i)
+              p=body[i]
+              for item in list(p):
+                  if item.tag!=w+'pPr':p.remove(item)
+              def run(s,style=None):
+                  r=E.SubElement(p,w+'r')
+                  if style:E.SubElement(E.SubElement(r,w+'rPr'),w+style)
+                  t=E.SubElement(r,w+'t')
+                  t.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+                  t.text=s
+              if prefix.endswith(':'):
+                  run(prefix,'b')
+                  line=line[len(prefix):]
+              for idx,s in enumerate(line.split('*')):
+                  if s:run(s,'i' if idx%2 else None)
+          print('CHANGED',changed)
+          assert len(set(changed))==len(edits)
+          abstract=' '.join(text(p) for p in body if p.tag==w+'p')
+          words=len(abstract.split('Abstract ')[1].split('Keywords:')[0].split())
+          print('ABSTRACT',words)
+          assert words<=250
+          with ZipFile(fn) as a,ZipFile('/tmp/new.docx','w') as b:
+              for info in a.infolist():
+                  b.writestr(info,E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True) if info.filename==key else parts[info.filename])
+          fn.write_bytes(Path('/tmp/new.docx').read_bytes())
+          with ZipFile(fn) as a:
+              assert all(a.read(k)==v for k,v in parts.items() if k!=key)
+              def fixed(tree):
+                  return [E.tostring(p,method='c14n') for k,p in enumerate(tree.find(w+'body')) if k not in changed]
+              assert fixed(E.fromstring(a.read(key)))==fixed(E.fromstring(parts[key]))
+          print('PASS only selected paragraphs changed, all media unchanged')
+          PY
+          libreoffice -env:UserInstallation=file:///tmp/lo --headless --convert-to pdf --outdir /tmp/proof Cirsium_GEB_v51_Main.docx
+          cp /tmp/proof/*.pdf .
+          python - <<'PY'
+          import fitz,hashlib
+          from pathlib import Path
+          pdf=fitz.open('Cirsium_GEB_v51_Main.pdf')
+          for i,p in enumerate(pdf):
+              print(i+1,p.get_text()[:40],len(p.get_text()))
+              p.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('/tmp/proof/page%02d.png'%(i+1))
+          assert all(any('Figure '+str(i)+'.' in p.get_text() for p in pdf) for i in range(1,6))
+          sums=Path('SHA256SUMS')
+          sums.write_text(''.join((hashlib.sha256(Path(l[66:]).read_bytes()).hexdigest()+l[64:] if 'Cirsium_GEB_v51_Main.' in l else l)+'\n' for l in sums.read_text().splitlines() if l.strip()))
+          PY
+          sha256sum -c SHA256SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cirsium_GEB_v51_Main.docx Cirsium_GEB_v51_Main.pdf SHA256SUMS
+          git commit -m 'Render revised abstract, discussion and conclusion in v51 Word and PDF'
+          git push origin HEAD:refs/heads/manuscript/v51-intraspecific-synthesis
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intro-proof
+          path: /tmp/proof/
