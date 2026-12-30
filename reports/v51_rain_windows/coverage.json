@@ -1,0 +1,10 @@
+{
+  "n": 153527,
+  "cells": 7112,
+  "dates": 153527,
+  "draws": 24,
+  "taxa": 63,
+  "represented": 56,
+  "no_month_above_threshold": 5,
+  "annual_vs_sum_r": 0.9999998091152167
+}
