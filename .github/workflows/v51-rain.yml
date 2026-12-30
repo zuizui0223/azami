@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: ['analysis/v51-rain-windows']
-    paths: ['.github/workflows/v51-rain.yml','analysis/axis_reanalysis/*.py']
+concurrency:
+  group: v51-fixed-rain-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
