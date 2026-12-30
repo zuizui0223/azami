@@ -1,0 +1,29 @@
+name: GEB v51 author submission preflight
+on:
+  push:
+    branches: [manuscript/geb-v39-submission-prep-20261223]
+    paths: ['manuscripts/integrated_v4_20261218/GEB_v51/submission/**','.github/workflows/geb-v51-submission-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the locked files and the draft author paperwork
+        run: |
+          set -euo pipefail
+          P=manuscripts/integrated_v4_20261218/GEB_v51/submission
+          python -m pip install -r "$P/requirements.txt"
+          python "$P/preflight.py" | tee v51-submission-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v51-submission-preflight
+          path: v51-submission-preflight.json
+          retention-days: 30
