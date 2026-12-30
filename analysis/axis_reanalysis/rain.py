@@ -77,7 +77,7 @@ def fit(name,taxa,draws,lab):
     for k,trait in enumerate(M.TRAITS):
         seed=20261208+10000*k
         T=M.H.prepare([dict(z=np.column_stack([t['x'],t['y'][:,k]]),geo=t['geo']) for t in taxa],lab,seed,M.H.M)
-        theta,det,dg,scale=M.H.estimate(T,True)
+        theta,det,dg,_,scale=M.H.estimate(T,True)
         assert dg['converged'] and np.isfinite(theta).all()
         cov,_=M.projection_cov(T,L,theta,det['nugget'],seed)
         for j,axis in enumerate(M.B.AXES):
