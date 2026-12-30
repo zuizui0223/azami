@@ -93,6 +93,7 @@ jobs:
           if ! python -c 'import pandas as pd,sys;sys.exit(0 if "observed_on" in pd.read_csv("work/bio18_geo/private/decoded/observations.csv.gz",nrows=0).columns else 1)'; then
             gh api -H "Accept: application/octet-stream" repos/zuizui0223/azami/releases/assets/658986481 > work/bio18_geo/private/original-metadata.aesgcm
           fi
+          python main-lock/analysis/axis_reanalysis/test_rain.py
           python -u main-lock/analysis/axis_reanalysis/rain.py
       - if: always()
         run: rm -rf work/bio18_geo/private work/bio18_geo/receipt
