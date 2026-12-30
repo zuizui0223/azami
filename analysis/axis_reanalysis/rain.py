@@ -37,7 +37,7 @@ def monthly(d):
         path=root/(var+month+'.tif')
         for trial in range(4):
             try:
-                rec=C.retrieve_month(C.SOURCE_TEMPLATE.format(var=var,month=int(month)),path)
+                rec=C.retrieve_month(C.SOURCE_TEMPLATE.replace('os.unil.cloud.switch.ch','zhc-c.s3.cloud.switch.ch').format(var=var,month=int(month)),path)
                 assert rec['download_sha256']==h[key]
                 with rasterio.open(path) as ds:
                     assert ds.count==1 and ds.crs.to_epsg()==4326
@@ -48,7 +48,7 @@ def monthly(d):
                 print('verified',key,int(np.isfinite(v).sum()),flush=True)
                 return np.asarray(v)
             except Exception as e:
-                print(key,type(e).__name__,trial,flush=True)
+                print(key,type(e).__name__,str(e)[:120],trial,flush=True)
                 if trial==3:raise
                 time.sleep(10*(trial+1))
             finally:path.unlink(missing_ok=True)

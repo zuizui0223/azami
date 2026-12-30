@@ -2,6 +2,7 @@ name: R2 fixed precipitation windows
 on:
   workflow_dispatch:
   push:
+    paths: [".github/workflows/v51-rain.yml","analysis/axis_reanalysis/**"]
     branches: ['analysis/v51-rain-windows']
 concurrency:
   group: v51-fixed-rain-${{ github.ref }}
@@ -104,3 +105,4 @@ jobs:
           name: fixed-r2-rain
           path: work/results/
           if-no-files-found: error
+
