@@ -1,0 +1,100 @@
+name: Verify revised v51 introduction
+on:
+  push:
+    branches: [manuscript/v51-intro-variation-20261230]
+    paths: ['.github/workflows/v51-introduction.yml','manuscripts/integrated_v4_20261218/GEB_v51/Introduction.md']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          pip install lxml pymupdf
+      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
+        run: |
+          set -eu
+          mkdir /tmp/proof
+          git fetch --depth=1 origin 312cc5a319e56922879862b41999686bbd71bb97
+          git restore --source=FETCH_HEAD -- Cirsium_GEB_v51_Main.docx SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from copy import deepcopy
+          import re
+          from lxml import etree as E
+          w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+          fn=Path('Cirsium_GEB_v51_Main.docx')
+          key='word/document.xml'
+          parts={k:ZipFile(fn).read(k) for k in ZipFile(fn).namelist()}
+          root=E.fromstring(parts[key])
+          def text(p):return ''.join(t.text or '' for t in p.iter(w+'t'))
+          def split(root):
+              body=root.find(w+'body')
+              i=next(k for k,p in enumerate(body) if text(p).strip()=='Introduction')
+              j=next(k for k,p in enumerate(body) if text(p).strip()=='Methods')
+              return body,i,j
+          body,i,j=split(root)
+          assert j-i==6,(i,j)
+          old=body[i+1:j]
+          lines=Path('Introduction.md').read_text().strip().split('\n\n')
+          assert len(lines)==7
+          for p in old:body.remove(p)
+          for k,line in enumerate(lines):
+              p=deepcopy(old[-1] if k==len(lines)-1 else old[1])
+              for attr in list(p.attrib):
+                  if attr.endswith(('paraId','textId')):del p.attrib[attr]
+              for item in list(p):
+                  if item.tag!=w+'pPr':p.remove(item)
+              for idx,s in enumerate(line.split('*')):
+                  if not s:continue
+                  r=E.SubElement(p,w+'r')
+                  if idx%2:E.SubElement(E.SubElement(r,w+'rPr'),w+'i')
+                  t=E.SubElement(r,w+'t')
+                  t.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+                  t.text=s
+              body.insert(i+1+k,p)
+          with ZipFile(fn) as a,ZipFile('/tmp/new.docx','w') as b:
+              for info in a.infolist():
+                  b.writestr(info,E.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True) if info.filename==key else parts[info.filename])
+          fn.write_bytes(Path('/tmp/new.docx').read_bytes())
+          with ZipFile(fn) as a:
+              assert all(a.read(k)==v for k,v in parts.items() if k!=key)
+              def fixed(tree):
+                  b,l,h=split(tree)
+                  return [E.tostring(p,method='c14n') for p in list(b)[:l+1]+list(b)[h:]]
+              assert fixed(E.fromstring(a.read(key)))==fixed(E.fromstring(parts[key]))
+          print('PASS identical XML outside introduction and unchanged media',len(' '.join(lines).split()))
+          PY
+          libreoffice -env:UserInstallation=file:///tmp/lo --headless --convert-to pdf --outdir /tmp/proof Cirsium_GEB_v51_Main.docx
+          cp /tmp/proof/*.pdf .
+          python - <<'PY'
+          import fitz,hashlib
+          from pathlib import Path
+          pdf=fitz.open('Cirsium_GEB_v51_Main.pdf')
+          for i,p in enumerate(pdf):
+              print(i+1,p.get_text()[:40],len(p.get_text()))
+              p.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('/tmp/proof/page%02d.png'%(i+1))
+          assert all(any('Figure '+str(i)+'.' in p.get_text() for p in pdf) for i in range(1,6))
+          sums=Path('SHA256SUMS')
+          sums.write_text(''.join((hashlib.sha256(Path(l[66:]).read_bytes()).hexdigest()+l[64:] if 'Cirsium_GEB_v51_Main.' in l else l)+'\n' for l in sums.read_text().splitlines() if l.strip()))
+          PY
+          sha256sum -c SHA256SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cirsium_GEB_v51_Main.docx Cirsium_GEB_v51_Main.pdf SHA256SUMS
+          git commit -m 'Render revised introduction in v51 Word and PDF'
+          git push origin HEAD:refs/heads/manuscript/v51-intro-variation-20261230
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intro-proof
+          path: /tmp/proof/
