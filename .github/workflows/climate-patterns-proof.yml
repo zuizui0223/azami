@@ -1,0 +1,119 @@
+name: Verify v51 ecological synthesis
+on:
+  push:
+    branches: [manuscript/floral-timescales-v51]
+    paths: ['.github/workflows/climate-patterns-proof.yml']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq -o Acquire::Retries=1 || true
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          pip install python-docx lxml pymupdf
+      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
+        run: |
+          set -eu
+          mkdir /tmp/proof
+          python - <<'PY'
+          from docx import Document
+          from docx.shared import Pt
+          from pathlib import Path
+          import hashlib
+          def put(p,s):
+              p.clear()
+              for i,v in enumerate(s.split('*')):
+                  if v:
+                      r=p.add_run(v)
+                      if i%2:r.italic=True
+                      if i==0 and v.startswith(('Aim:', 'Main conclusions:', 'Methods:', 'Results:')):
+                          r.text=v.split(':',1)[0]+':'
+                          r.bold=True
+                          p.add_run(v.split(':',1)[1])
+          def find(s):
+              a=[p for p in d.paragraphs if p.text.strip().startswith(s)]
+              assert len(a)==1,(s,len(a))
+              return a[0]
+          def drop(p):p._p.getparent().remove(p._p)
+          def strip_after(pre,end):
+              a=find(pre)
+              while a._p.getnext() is not None:
+                  node=a._p.getnext()
+                  v=''.join(node.itertext()).strip()
+                  from docx.text.paragraph import Paragraph
+                  if Paragraph(node,a._parent).text.strip().startswith(end):break
+                  assert node.tag.endswith('}p') and 'drawing' not in node.xml
+                  node.getparent().remove(node)
+          def save():
+              assert not any('63%' in p.text or '63.0%' in p.text or 'trace of the standardized' in p.text for p in d.paragraphs)
+              d.save(fn)
+              from zipfile import ZipFile
+              with ZipFile(fn) as z:assert {k:z.read(k) for k in z.namelist() if k.startswith('word/media/')}==media
+          from zipfile import ZipFile
+          def read(fn):
+              with ZipFile(fn) as z:return Document(fn),{k:z.read(k) for k in z.namelist() if k.startswith('word/media/')}
+          fn='Cirsium_GEB_v51_Main.docx'
+          d,media=read(fn)
+          from copy import deepcopy
+          from docx.text.paragraph import Paragraph
+          def before(p,template,v):
+              node=deepcopy(template._p)
+              p._p.addprevious(node)
+              q=Paragraph(node,p._parent)
+              if template.style.name.startswith('Heading') or template.text.startswith('Rainfall amount'):
+                  q.runs[0].text=v
+                  for r in q.runs[1:]:r.text=''
+              else:put(q,v)
+              return q
+          h=find('Rainfall amount, sunlight')
+          def head(p,v):
+              q=before(p,h,v)
+              drop(p)
+              return q
+          before(find('For chroma,'),h,'Rainfall seasonality and colour during floral development')
+          before(find('For chroma,'),find('Sunlight may also'),'The photographs compare regions with different long-term climates. A regional difference in tilt could arise if heads move with the weather and spend more time facing downwards in rainy places. It could also persist through changes in weather. The radiation slope had a pointwise interval excluding zero in all five models, while the rainfall slope did so only in the annual model. Both slopes were sensitive to cell sampling (Appendix S3). Following marked heads through showers and sunny intervals would separate reversible movements from persistent differences among sites.')
+          find('Floral resemblance across')._p.addprevious(find('Even where two populations')._p)
+          head(find('Floral resemblance across'),'Floral resemblance across diversification and recent introductions')
+          drop(find('Regional variation within a shared'))
+          before(find('Conclusion'),h,'From local frequencies to shared floral forms')
+          before(find('Conclusion'),find('Sunlight may also'),'A head with intensely coloured florets may be common in one region and scarce in another, even if both regions contain the same range of colours. Repeated photographs let us follow such differences in frequency while keeping each head’s colour, tilt and outline together. This distinction between which forms occur and how common they are helps explain how regional climate gradients can coexist with extensive overlap across ranges.')
+          head(h,'Rain and sunlight during flowering')
+          edits={"A shower reaches":"A thistle head meets a shower with its florets already open and coloured. Its tilt may affect how much rain reaches the pollen that day, whereas its colour may reflect conditions as the buds developed. These two periods of exposure suggest different explanations for the regional gradients we observed within taxa (Fig. 4). Heads tended to face further downwards in wetter regions and further upwards in sunnier ones. The clearest gradient involved floret chroma, which increased with the seasonal concentration of rainfall.","Sunlight may also":"Sunlight can also affect the timing of pollen presentation. East-facing sunflower heads warmed and presented pollen earlier than west-facing heads (Creux et al. 2021). Whether vertical tilt has a similar effect may depend on the capacity of the head to dissipate heat. In Mediterranean thistles, the interior of a head can remain cooler than the surrounding air in summer (Herrera 2025).","For chroma,":"Across 339 plant species, Dalrymple et al. (2020) found more chromatic flowers in regions with lower rainfall. Within thistle taxa, regions receiving similar annual totals differed in floret chroma according to how unevenly rain fell through the year. Replacing annual totals with rainfall in the warmest quarter, growing season, month of photography or preceding three months barely changed the seasonality slope (β = 0.195–0.201). None of the five rainfall totals showed a clear association with chroma (Table S3.3).","Two processes could":"The same seasonal climate can expose early and late buds to very different water supplies. If water stress during development enhances pigmentation, successive heads on a single plant should differ in colour according to whether their buds developed during wet or dry weeks. Drought altered anthocyanin accumulation in *Chaenomeles speciosa* flowers (Zhang et al. 2024), and detached rose petals darkened as they dried (Ma et al. 2025). Testing this explanation in thistles requires matching bud development to local soil moisture and measuring pigments alongside photographic chroma. The seasonality index alone does not locate the dry months.","Even where two populations":"Over generations, the frequencies of colour forms could also differ among populations. In five polymorphic species, the relative performance of pigmented and unpigmented plants varied with water supply (Warren & Mackenzie 2001). Pollination success differed between white and purple heads of *C. palustre* (Mogford 1974a, 1974b). If differences among populations persist when plants are grown under the same watering regime, shifts in the composition of populations could contribute to the regional gradient even where individual plants change little in colour.","Two species with similar":"The regional gradients raise a broader question. If the frequencies of particular head forms vary with climate within species, do different species share more of those forms where climates are similar? Across a genus whose major lineages began diversifying about seven million years ago (Moreyra et al. 2025), the association was modest but extended across continents. Adjusted floral overlap increased by 4.8 percentage points as climatic affinity rose from 0 to 0.9, against a mean overlap of 39.0% (Fig. 3).","This tendency for":"Similar combinations of head traits could arise independently or persist in related taxa occupying similar climates. Hybridization also occurs among European thistles (Bureš et al. 2010). Tracing changes in head traits along the phylogeny would help distinguish repeated origins from retention of ancestral forms (Ackerfield et al. 2020).","The two introduced":"Introductions in recent centuries offer a complementary comparison within species (Fig. 5). In *C. arvense* and *C. vulgare*, native ranges contained only 22% and 17% of introduced climatic volume, respectively, yet contained 100% and 95% of introduced floral volume. High density overlap showed that many of the same combinations were common in both ranges.","The two historical":"Existing variation may facilitate establishment in new environments (Agosta & Klemens 2008), and source populations influence which forms arrive (Dlugosch & Parker 2008). Common gardens have revealed growth differences between native and introduced *C. arvense* (Hodgins et al. 2020). Growing plants from both ranges under contrasting light and watering regimes could reveal differences in how their flower heads respond, even when the ranges share most floral forms.","Within thistle species, floret":"Within thistle species, floret chroma tracked the seasonal distribution of rainfall even after accounting for rainfall near flowering. Head tilt showed contrasting tendencies along rainfall and sunlight gradients. Across species, similar climates were associated with greater floral resemblance. In two widespread thistles, regional variation coexisted with extensive sharing of floral forms across climatically distinct native and introduced ranges."}
+          for pre,v in edits.items():put(find(pre),v)
+          save()
+          PY
+          libreoffice -env:UserInstallation=file:///tmp/lo --headless --convert-to pdf --outdir /tmp/proof Cirsium_GEB_v51_Main.docx
+          cp /tmp/proof/*.pdf .
+          python - <<'PY'
+          import fitz,hashlib
+          from pathlib import Path
+          pdf=fitz.open('Cirsium_GEB_v51_Main.pdf')
+          for i,p in enumerate(pdf):
+              print(i+1,p.get_text()[:40],len(p.get_text()))
+              p.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('/tmp/proof/page%02d.png'%(i+1))
+          assert all(any('Figure '+str(i)+'.' in p.get_text() for p in pdf) for i in range(1,6))
+          import re
+          assert 'Table S3.3' in ' '.join(p.get_text() for p in pdf)
+          assert 'Caruso' in pdf[0].get_text()+pdf[1].get_text() and '10.1111/evo.13639' in ''.join(page.get_text() for page in pdf)
+          sums=Path('SHA256SUMS')
+          sums.write_text(''.join((hashlib.sha256(Path(l[66:]).read_bytes()).hexdigest()+l[64:] if 'Cirsium_GEB_v51_Main.' in l else l)+'\n' for l in sums.read_text().splitlines() if l.strip()))
+          PY
+          sha256sum -c SHA256SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cirsium_GEB_v51_Main.docx Cirsium_GEB_v51_Main.pdf Introduction.md SHA256SUMS
+          git commit -m 'Separate flowering weather, development and historical comparisons in Discussion'
+          git push origin HEAD:refs/heads/manuscript/floral-timescales-v51
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intro-proof
+          path: /tmp/proof/
