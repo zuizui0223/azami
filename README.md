@@ -8,7 +8,7 @@
 
 | Result | Main finding |
 | --- | --- |
-| Method ([Fig. 1](manuscripts/integrated_v4_20261218/GEB_v51/Fig1.pdf)) | Original foreground-mask extraction, direct measurement of PCA principal/perpendicular coordinate spans. Orientation and chroma retained; no GrabCut. 157,493 native observations, 241 taxa; 63.0% of standardized observed variance within taxa (95% taxon-resampling interval 52.2–72.0%). |
+| Method ([Fig. 1](manuscripts/integrated_v4_20261218/GEB_v51/Fig1.pdf)) | We measured angle, floret chroma and outline together in 157,493 native observations of 241 taxa. Appendix S1 compares measurements with botanical descriptions, repeated photographs and a geometric benchmark. |
 | Sampling scope ([Fig. 2](manuscripts/integrated_v4_20261218/GEB_v51/Fig2.pdf)) | Native R1 observations and R2 subset counts; mapped native/introduced focal cohorts for R3. |
 | R1 ([Fig. 3](manuscripts/integrated_v4_20261218/GEB_v51/Fig3.pdf)) | Adjusted floral overlap increases 4.76 percentage points (95% deletion interval 2.77–6.75) across a 0.9 climatic affinity contrast among 28,920 pairs; persists across 13,534 North America–Old World pairs. |
 | R2 ([Fig. 4](manuscripts/integrated_v4_20261218/GEB_v51/Fig4.pdf)) | At 1°, three focal standardized associations remain supported by conditional pointwise 95% intervals: annual rainfall–angle +0.116, radiation–angle −0.184, precipitation seasonality–chroma +0.201. Only chroma passes Holm across 15 tests. Original 24 rarefactions and spatial/section covariance retained. |
