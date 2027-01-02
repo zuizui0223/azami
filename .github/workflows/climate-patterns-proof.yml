@@ -16,8 +16,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          sudo apt-get update -qq -o Acquire::Retries=1 || true
-          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          sudo timeout 45 apt-get update -o Acquire::https::Timeout=10 -o Acquire::http::Timeout=10 -qq -o Acquire::Retries=1 || true
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::https::Timeout=15 -o Acquire::http::Timeout=15 install -y -qq libreoffice-writer fonts-liberation
           pip install python-docx lxml pymupdf
       - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
         run: |
