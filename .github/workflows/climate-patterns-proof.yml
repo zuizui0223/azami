@@ -1,0 +1,109 @@
+name: Verify v51 ecological synthesis
+on:
+  push:
+    branches: [manuscript/floral-distributions-abstract]
+    paths: ['.github/workflows/climate-patterns-proof.yml']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: manuscripts/integrated_v4_20261218/GEB_v51
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq -o Acquire::Retries=1 || true
+          sudo apt-get install -y -qq libreoffice-writer fonts-liberation
+          pip install python-docx lxml pymupdf
+      - working-directory: manuscripts/integrated_v4_20261218/GEB_v51/
+        run: |
+          set -eu
+          mkdir /tmp/proof
+          python - <<'PY'
+          from docx import Document
+          from docx.shared import Pt
+          from pathlib import Path
+          import hashlib
+          def put(p,s):
+              p.clear()
+              for i,v in enumerate(s.split('*')):
+                  if v:
+                      r=p.add_run(v)
+                      if i%2:r.italic=True
+                      if i==0 and v.startswith(('Aim:', 'Main conclusions:', 'Methods:', 'Results:')):
+                          r.text=v.split(':',1)[0]+':'
+                          r.bold=True
+                          p.add_run(v.split(':',1)[1])
+          def find(s):
+              a=[p for p in d.paragraphs if p.text.strip().startswith(s)]
+              assert len(a)==1,(s,len(a))
+              return a[0]
+          def drop(p):p._p.getparent().remove(p._p)
+          def strip_after(pre,end):
+              a=find(pre)
+              while a._p.getnext() is not None:
+                  node=a._p.getnext()
+                  v=''.join(node.itertext()).strip()
+                  from docx.text.paragraph import Paragraph
+                  if Paragraph(node,a._parent).text.strip().startswith(end):break
+                  assert node.tag.endswith('}p') and 'drawing' not in node.xml
+                  node.getparent().remove(node)
+          def save():
+              assert not any('63%' in p.text or '63.0%' in p.text or 'trace of the standardized' in p.text for p in d.paragraphs)
+              d.save(fn)
+              from zipfile import ZipFile
+              with ZipFile(fn) as z:assert {k:z.read(k) for k in z.namelist() if k.startswith('word/media/')}==media
+          from zipfile import ZipFile
+          def read(fn):
+              with ZipFile(fn) as z:return Document(fn),{k:z.read(k) for k in z.namelist() if k.startswith('word/media/')}
+          fn='Cirsium_GEB_v51_Main.docx'
+          d,media=read(fn)
+          old=[p.text for p in d.paragraphs]
+          intro=["Flower colour helps pollinators locate flowers, and floral orientation affects how visitors encounter pollen. These traits also mediate interactions with the physical environment. A review of rainfall effects on pollination identified pollen damage and nectar dilution as consequences of exposure to rain (Lawson & Rands 2019). In a meta-analysis of field experiments, selection on floral traits by abiotic factors such as soil water availability was similar in strength to selection by pollinators (Caruso et al. 2019).","Studies at different scales have linked floral traits to climate and weather. In southern South America, more genera bore downward-facing flowers in wetter regions (Aizen 2003). Experiments have linked floral orientation to the timing of pollen presentation in sunflower and to pollen protection and removal in *Arabidopsis halleri* (Creux et al. 2021, Shibata et al. 2025). Across 339 plant species, flower colour varied with annual precipitation, solar radiation and pollinating insect diversity (Dalrymple et al. 2020). How consistently do climatic gradients correspond to variation in multiple floral traits within species?","Geographical differences in floral displays can arise through species turnover or through variation within species. Species means conceal the latter, a substantial component of plant functional diversity (Messier et al. 2010, Violle et al. 2012, Siefert et al. 2015). Two populations may both bear upright and nodding flowers, yet visitors may encounter mostly upright flowers in one and mostly nodding flowers in the other. Comparing trait distributions captures both the forms populations share and their relative frequencies (Carmona et al. 2016, 2019).","Georeferenced photographs bring these comparisons within reach across entire species ranges. Image models can predict plant traits from field photographs (Schiller et al. 2021). Community photographs have also linked flower colour to flowering time and revealed geographical variation in colour within *Monarda* (McKenzie et al. 2025, 2026). In thistles (*Cirsium*), many florets form a single head, or capitulum. By measuring tilt, floret chroma and outline together on each photographed head (Fig. 1), we could compare the combinations of traits found in different parts of a species’ range and quantify how much of that variation other species share.","The history of *Cirsium* provides two settings for comparing floral distributions. The two major lineages of *Cirsium* began diversifying about seven million years ago, with more recent radiations in North America and Japan (Moreyra et al. 2025). Many traits in North American thistles show phylogenetic signal (Siniscalchi et al. 2023). In other plant lineages, floral dimensions also vary with climate (Velásquez-Puentes et al. 2023). The extent to which species in similar climates share the same combinations of floral traits remains unclear.","Introductions bring populations into contact with different climates over centuries. *C. arvense* reached North America in the seventeenth century and *C. vulgare* in the mid-nineteenth century (Winston et al. 2017). The extent of climatic overlap between native and introduced ranges varies among species and regions (Petitpierre et al. 2012, Atwater et al. 2018, Liu et al. 2020, Cao Pinna et al. 2025, Rönnfeldt et al. 2026). Climatic shifts between ranges have been documented in *C. vulgare* (Cruz Román et al. 2021).","Our central question was how head traits vary within taxa along regional gradients of rainfall, precipitation seasonality and sunlight (R2). Across the native ranges of a diversifying genus, we tested whether taxa in similar climates shared more of their floral distributions (R1). For two species introduced in recent centuries, we asked how much introduced floral trait space fell within the native distribution and whether localities with climates rare in the native range also had unusual floral combinations (R3)."]
+          assert old[12].strip()=='Introduction' and old[20].strip()=='Methods'
+          for p,v in zip(d.paragraphs[13:20],intro,strict=True):put(p,v)
+          Path('Introduction.md').write_text('\n\n'.join(intro)+'\n')
+          edits={"Aim:":"Aim: Species averages hide variation in the flowers pollinators encounter. Can global photographs reveal how floral traits vary with climate within species and how much variation species share?","Methods:":"Methods: We measured tilt, floret chroma and outline together on individual heads. We compared joint trait distributions among taxa (157,493 native observations), estimated within-taxon gradients (153,527 observations, 56 contributing taxa) and compared native and introduced ranges (160,762 observations).","Results:":"Results: Within taxa, florets had higher chroma where rainfall was more seasonal at similar annual totals. This held across five rainfall windows. Heads tilted further downwards in wetter regions and upwards in sunnier ones. All three pointwise intervals excluded zero in the annual model. Only the chroma association retained support after multiplicity adjustment. Across 28,920 pairs, floral overlap increased by 4.8 percentage points per 0.9 increase in climatic affinity. Native ranges contained 100% and 95% of introduced floral volume but only 22% and 17% of introduced climatic volume in *C. arvense* and *C. vulgare*, respectively. In introduced *C. vulgare*, climatic and floral rarity were weakly associated across cells (ρ = 0.188).","Main conclusions:":"Main conclusions: Within a genus that diversified over millions of years, regional variation in colour and tilt coexisted with greater floral resemblance in similar climates. Two species introduced in recent centuries shared most floral forms across contrasting climates."}
+          for pre,v in edits.items():put(find(pre),v)
+          save()
+          after=[p.text for p in Document(fn).paragraphs]
+          assert len(old)==len(after)
+          delta=[i for i,(u,v) in enumerate(zip(old,after)) if u!=v]
+          print('Changed paragraphs',delta)
+          assert set(delta)=={4,8,9,10,*range(13,20)}
+          assert [v.replace('*','') for v in intro]==after[13:20]
+          count=len(' '.join(after[4:11]).split())
+          print('Abstract words', count)
+          assert count<=250
+          PY
+          libreoffice -env:UserInstallation=file:///tmp/lo --headless --convert-to pdf --outdir /tmp/proof Cirsium_GEB_v51_Main.docx
+          cp /tmp/proof/*.pdf .
+          python - <<'PY'
+          import fitz,hashlib
+          from pathlib import Path
+          pdf=fitz.open('Cirsium_GEB_v51_Main.pdf')
+          for i,p in enumerate(pdf):
+              print(i+1,p.get_text()[:40],len(p.get_text()))
+              p.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('/tmp/proof/page%02d.png'%(i+1))
+          assert all(any('Figure '+str(i)+'.' in p.get_text() for p in pdf) for i in range(1,6))
+          import re
+          assert 'Table S3.3' in ' '.join(p.get_text() for p in pdf)
+          assert 'Caruso' in pdf[0].get_text()+pdf[1].get_text() and '10.1111/evo.13639' in ''.join(page.get_text() for page in pdf)
+          sums=Path('SHA256SUMS')
+          sums.write_text(''.join((hashlib.sha256(Path(l[66:]).read_bytes()).hexdigest()+l[64:] if 'Cirsium_GEB_v51_Main.' in l else l)+'\n' for l in sums.read_text().splitlines() if l.strip()))
+          PY
+          sha256sum -c SHA256SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cirsium_GEB_v51_Main.docx Cirsium_GEB_v51_Main.pdf Introduction.md SHA256SUMS
+          git commit -m 'Lead with within-species variation and integrate floral distributions across ranges'
+          git push origin HEAD:refs/heads/manuscript/floral-distributions-abstract
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intro-proof
+          path: /tmp/proof/
